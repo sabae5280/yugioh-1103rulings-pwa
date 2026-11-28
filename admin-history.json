@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "7fb3f53d6e375107d824d60fff4ffa82964c4548",
+  "sourceCommit": "c7d39d0e401401265cadf327a3a40919cf0e0d1f",
   "entries": [
+    {
+      "sha": "c7d39d0e401401265cadf327a3a40919cf0e0d1f",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-28T10:08:05+09:00",
+      "date": "2026-11-28T10:08:05+09:00",
+      "message": "フォーチュンレディ追加、その他整理",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "fortune-lady-light-1103.jpg",
+        "fortune-lady-windy-1103.jpg",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-fortune-lady-20261128.js",
+        "rulings-s-row-remaining.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "7fb3f53d6e375107d824d60fff4ffa82964c4548",
       "author": "igaiundine",
