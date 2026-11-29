@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "4dd1276394c1cc2251b6e387b6ffb55df4c85465",
+  "sourceCommit": "07db3aa49377bb48d268d9ef3db878eb88edca2c",
   "entries": [
+    {
+      "sha": "07db3aa49377bb48d268d9ef3db878eb88edca2c",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-29T13:38:53+09:00",
+      "date": "2026-11-29T13:38:53+09:00",
+      "message": "黒庭",
+      "files": [
+        "admin-history.json",
+        "attack.webp",
+        "breaker.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-h-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4dd1276394c1cc2251b6e387b6ffb55df4c85465",
       "author": "igaiundine",
