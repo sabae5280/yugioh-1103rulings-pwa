@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "c7d39d0e401401265cadf327a3a40919cf0e0d1f",
+  "sourceCommit": "4dd1276394c1cc2251b6e387b6ffb55df4c85465",
   "entries": [
+    {
+      "sha": "4dd1276394c1cc2251b6e387b6ffb55df4c85465",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-29T01:12:47+09:00",
+      "date": "2026-11-29T01:12:47+09:00",
+      "message": "エーリアン追加、団結の力",
+      "files": [
+        "admin-history.json",
+        "alien-hypno-1103.jpg",
+        "alien-kid-1103.jpg",
+        "alien-overlord-1103.jpg",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-aliens-united-20261129.js",
+        "site-release.js",
+        "sw.js",
+        "united-we-stand-1103.jpg"
+      ]
+    },
     {
       "sha": "c7d39d0e401401265cadf327a3a40919cf0e0d1f",
       "author": "igaiundine",
