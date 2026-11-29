@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "07db3aa49377bb48d268d9ef3db878eb88edca2c",
+  "sourceCommit": "2bfa29379dcb7a5f70de1bb22823ca7e0c8b825e",
   "entries": [
+    {
+      "sha": "2bfa29379dcb7a5f70de1bb22823ca7e0c8b825e",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-29T13:58:47+09:00",
+      "date": "2026-11-29T13:58:47+09:00",
+      "message": "黒庭２",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-a-row-batch-05.js",
+        "rulings-h-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "07db3aa49377bb48d268d9ef3db878eb88edca2c",
       "author": "igaiundine",
