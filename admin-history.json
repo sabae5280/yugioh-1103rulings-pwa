@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "e388a3606718f56458e5e08e5badf72bbef1d4d6",
+  "sourceCommit": "d4c6d5531a4da7025f67b3988adf8743bddea88c",
   "entries": [
+    {
+      "sha": "d4c6d5531a4da7025f67b3988adf8743bddea88c",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-30T10:54:41+09:00",
+      "date": "2026-11-30T10:54:41+09:00",
+      "message": "巨大化と収縮の表更新",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "megamorph-recalculation.jpg",
+        "recent-updates.js",
+        "rulings-gale-shrink-stat-fixing-20261121.js",
+        "rulings-megamorph-20261129.js",
+        "shrink-recalculation.png",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e388a3606718f56458e5e08e5badf72bbef1d4d6",
       "author": "igaiundine",
