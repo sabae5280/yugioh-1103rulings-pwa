@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "f8adb9846e3b7740d999139833daaf2970ecc422",
+  "sourceCommit": "eb3bb0f994116c46112984d629c62fd9a788c4e7",
   "entries": [
+    {
+      "sha": "eb3bb0f994116c46112984d629c62fd9a788c4e7",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-30T22:54:34+09:00",
+      "date": "2026-11-30T22:54:34+09:00",
+      "message": "エンドフェイズの除外等",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-a-row-batch-05.js",
+        "rulings-dimension-20261109.js",
+        "rulings-revival-ravine-kycoo-rabbit-20261105.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f8adb9846e3b7740d999139833daaf2970ecc422",
       "author": "igaiundine",
