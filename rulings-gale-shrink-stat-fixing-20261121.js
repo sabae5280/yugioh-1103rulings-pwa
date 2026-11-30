@@ -128,7 +128,7 @@
     ],
     "overviewImages": [
       {
-        "src": "./shrink-recalculation.png?v=301",
+        "src": "./shrink-recalculation.png?v=302",
         "openOriginal": true,
         "alt": "「収縮」を発動した際の既存のステータス効果再計算有無",
         "caption": "「収縮」を発動した際の既存のステータス効果再計算有無"

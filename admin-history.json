@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "2bfa29379dcb7a5f70de1bb22823ca7e0c8b825e",
+  "sourceCommit": "e388a3606718f56458e5e08e5badf72bbef1d4d6",
   "entries": [
+    {
+      "sha": "e388a3606718f56458e5e08e5badf72bbef1d4d6",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-29T14:39:40+09:00",
+      "date": "2026-11-29T14:39:40+09:00",
+      "message": "巨大化追加、収縮修正",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "management-ids.js",
+        "megamorph-1103.png",
+        "megamorph-recalculation.png",
+        "recent-updates.js",
+        "rulings-gale-shrink-stat-fixing-20261121.js",
+        "rulings-megamorph-20261129.js",
+        "shrink-recalculation.png",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "2bfa29379dcb7a5f70de1bb22823ca7e0c8b825e",
       "author": "igaiundine",
