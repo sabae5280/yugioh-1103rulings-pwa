@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "d4c6d5531a4da7025f67b3988adf8743bddea88c",
+  "sourceCommit": "8b4250812f1f32420c9573ada7c9c5a78a5cc0f6",
   "entries": [
+    {
+      "sha": "8b4250812f1f32420c9573ada7c9c5a78a5cc0f6",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-30T12:46:58+09:00",
+      "date": "2026-11-30T12:46:58+09:00",
+      "message": "新規カード7枚、ガーデン補足",
+      "files": [
+        "admin-history.json",
+        "book-of-life-1103.jpg",
+        "card-readings.js",
+        "genex-ally-axel-1103.jpg",
+        "goblin-zombie-1103.jpg",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "recurring-nightmare-1103.jpg",
+        "rulings-a-row-batch-05.js",
+        "rulings-h-row.js",
+        "rulings-k-row.js",
+        "rulings-s-row.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "steelswarm-sting-1103.jpg",
+        "stygian-security-1103.jpg",
+        "sw.js",
+        "tg-recipro-dragonfly-1103.jpg"
+      ]
+    },
     {
       "sha": "d4c6d5531a4da7025f67b3988adf8743bddea88c",
       "author": "igaiundine",

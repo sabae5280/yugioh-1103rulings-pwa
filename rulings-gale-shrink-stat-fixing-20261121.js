@@ -733,23 +733,6 @@
   }
 
   // 《収縮》の再計算表と既存のQAを揃える。
-  const sirocco = window.RULINGS.find(card => card.name === "BF－暁のシロッコ");
-  const siroccoShrink = sirocco?.qa.find(entry => entry.managementId === "R-VQCYSUCSLW");
-  if (siroccoShrink) {
-    delete siroccoShrink.answer;
-    siroccoShrink.environments = ["1103", "1209", "1402"];
-    siroccoShrink.answers = [
-      {
-        environments: ["1103", "1209"],
-        answer: "攻撃力は元々の攻撃力の半分になります。このカードによる攻撃力の上昇分は打ち消されます。"
-      },
-      {
-        environments: ["1402"],
-        answer: "元々の攻撃力を半分にした後、このカードによる攻撃力の上昇分を加えます。"
-      }
-    ];
-  }
-
   const tensen = window.RULINGS.find(card => card.name === "炎舞－「天璇」");
   const tensenShrink = tensen?.qa.find(entry => entry.question.startsWith(
     "このカードの効果で攻撃力が700アップしているモンスターに《収縮》"

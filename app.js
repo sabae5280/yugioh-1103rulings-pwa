@@ -444,9 +444,14 @@ function findCard(name) {
   return cardsByNormalizedName.get(target);
 }
 
+// カード名・テーマ名の表示だけを揃え、検索やリンクには登録名を使う。
+function displayBfText(text) {
+  return String(text ?? "").replace(/ＢＦ(?=[－-]|」)/g, "BF");
+}
+
 function cardReference(name, displayName = `《${name}》`, highlightCurrent = false) {
   const target = findCard(name);
-  const label = escapeHtml(displayName);
+  const label = escapeHtml(displayBfText(displayName));
   if (!target) return `<span class="card-reference is-pending" title="カードページ準備中">${label}</span>`;
   const modifier = highlightCurrent ? " card-reference--current" : "";
   return `<a class="card-reference${modifier}" href="#card=${encodeURIComponent(target.name)}" data-card="${escapeHtml(target.name)}">${label}</a>`;
@@ -468,7 +473,7 @@ function linkedText(value, currentCardName = null, preserveSingleLines = false) 
     ["《スクラップ》共通効果", "《スクラップ》共通効果"],
     ["《Sin》共通効果", "《Sin》共通効果"]
   ]);
-  return escapeHtml(readable).replace(/《甲虫装機》の共通効果|《アーティファクト》の共通効果|《征竜》の共通効果|《剣闘獣》共通効果|《カラクリ》共通効果|《スクラップ》共通効果|《Sin》共通効果|《([^》]+)》/g, (match, name) => {
+  return escapeHtml(displayBfText(readable)).replace(/《甲虫装機》の共通効果|《アーティファクト》の共通効果|《征竜》の共通効果|《剣闘獣》共通効果|《カラクリ》共通効果|《スクラップ》共通効果|《Sin》共通効果|《([^》]+)》/g, (match, name) => {
     const category = categoryReferences.get(match);
     if (category) return cardReference(category, match);
     const isCurrentCard = Boolean(currentCardName && normalize(name) === normalize(currentCardName));
@@ -545,13 +550,16 @@ function cardTitle(item) {
   const parts = window.CARD_TITLE_RUBY?.[item.name];
   // 未登録の名前を機械的に分割せず、誤ったルビや名前の欠落を防ぐ。
   if (!Array.isArray(parts) || parts.map(part => part[0]).join("") !== item.name) {
-    const name = escapeHtml(item.name);
+    const name = escapeHtml(displayBfText(item.name));
     return isCategory ? name : `《${name}》`;
   }
   const name = parts.map(([text, reading]) => {
     // 略称の表示だけを統一し、カード名・リンク・検索用データは保持する。
-    if (text.normalize("NFKC") === "TG" && reading === "テックジーナス") {
-      return `<ruby class="card-title-tg"><span class="card-title-tg-base">TG</span><rt>${escapeHtml(reading)}</rt></ruby>`;
+    const abbreviation = text.normalize("NFKC");
+    if ((abbreviation === "BF" && reading === "ブラックフェザー") ||
+        (abbreviation === "TG" && reading === "テックジーナス")) {
+      const className = "card-title-" + abbreviation.toLowerCase();
+      return `<ruby class="${className}"><span class="${className}-base">${abbreviation}</span><rt>${escapeHtml(reading)}</rt></ruby>`;
     }
     return reading
       ? `<ruby>${escapeHtml(text)}<rt>${escapeHtml(reading)}</rt></ruby>`
@@ -1053,7 +1061,7 @@ function renderOverviewText(value, errataNotice = null) {
   const basic = `<section class="overview-basic"><div class="overview-heading-row"><span class="overview-heading-label"><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">基本情報 ＋ 補足</span></span></div><div class="overview-basic__body">${errataNoticePanel(errataNotice)}${renderOverviewBody(basicText)}</div></section>`;
   const folded = details.filter((segment) => !isBasicHeading(segment.title)).map((segment) => `
     <details class="overview-disclosure">
-      <summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(segment.title || "詳細")}</span></summary>
+      <summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(displayBfText(segment.title || "詳細"))}</span></summary>
       <div class="overview-disclosure__body">${renderOverviewBody(segment.lines)}</div>
     </details>`).join("");
   return `${basic}${folded}`;
@@ -1776,7 +1784,7 @@ function snippetNeedlesFor(tokens) {
 }
 
 function searchSnippet(value, tokens) {
-  const text = String(value || '').replace(/\s+/g, ' ');
+  const text = displayBfText(value).replace(/\s+/g, ' ');
   let flat = '';
   const positions = [];
   for (let i = 0; i < text.length; i++) {

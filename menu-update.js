@@ -22,10 +22,10 @@
  for(const entry of (window.RECENT_UPDATES||[]).slice(0,15)){
   const li=document.createElement('li'),button=document.createElement('button'),time=document.createElement('time'),heading=document.createElement('a'),detail=document.createElement('span');
   time.dateTime=entry.date;time.textContent=entry.date.replaceAll('-','/');
-  heading.className='update-heading';heading.textContent=`${entry.card}　${entry.change||`Q&A ${entry.added}件追加`}`;heading.title=heading.textContent;
+  heading.className='update-heading';heading.textContent=`${displayBfText(entry.card)}　${entry.change||`Q&A ${entry.added}件追加`}`;heading.title=heading.textContent;
   heading.href='#card='+encodeURIComponent(entry.card);
   heading.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();closeMenu();navigateToCard(entry.card);});
-  detail.className='update-detail';detail.textContent=entry.summary;detail.title=entry.summary;
+  detail.className='update-detail';detail.textContent=displayBfText(entry.summary);detail.title=detail.textContent;
   button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',entry.card+'の更新内容を展開');button.append(detail);li.append(time,heading,button);updates.append(li);
   button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(expanded));li.classList.toggle('is-expanded',expanded);});
  }
