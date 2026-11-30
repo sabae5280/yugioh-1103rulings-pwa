@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "cbe4d29ef6a34578bf3a64c222ceeef164167353",
+  "sourceCommit": "073ab1be8e2345ffae895c922b8fd8716361656b",
   "entries": [
+    {
+      "sha": "073ab1be8e2345ffae895c922b8fd8716361656b",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-30T21:02:53+09:00",
+      "date": "2026-11-30T21:02:53+09:00",
+      "message": "ラビット難解",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-a-row-batch-05.js",
+        "rulings-revival-ravine-kycoo-rabbit-20261105.js",
+        "rulings-summoner-of-illusions-20261102.js",
+        "rulings-wisel-infernity-honest-20261116.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "cbe4d29ef6a34578bf3a64c222ceeef164167353",
       "author": "igaiundine",
