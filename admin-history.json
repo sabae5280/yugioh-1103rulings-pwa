@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "073ab1be8e2345ffae895c922b8fd8716361656b",
+  "sourceCommit": "f8adb9846e3b7740d999139833daaf2970ecc422",
   "entries": [
+    {
+      "sha": "f8adb9846e3b7740d999139833daaf2970ecc422",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-11-30T21:51:00+09:00",
+      "date": "2026-11-30T21:51:00+09:00",
+      "message": "キメフォ、エクゾディオス整理",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-h-row.js",
+        "rulings-ha-20261022.js",
+        "rulings-k-row.js",
+        "rulings-laggia-gemini-tuner-20261116.js",
+        "rulings-wind-decree-merrow-20261114.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "073ab1be8e2345ffae895c922b8fd8716361656b",
       "author": "igaiundine",
