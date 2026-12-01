@@ -7,11 +7,29 @@
  const active=()=>menu.dataset.adminPage==='true'&&!menu.hidden;
  const dateKey=s=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s));
  const timestamp=s=>new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(s));
+ let cardQuery='';
+ function renderCardCredits(host){
+  host.innerHTML='<label>カード名・担当者名<input type="search" id="admin-card-query"></label><p id="admin-card-count" role="status"></p><ul class="admin-history-list" id="admin-card-list" aria-label="カード別の実装担当" tabindex="0"></ul>';
+  const input=host.querySelector('#admin-card-query');
+  input.value=cardQuery;
+  const records=(window.RECENT_UPDATES||[]).filter(entry=>entry.implementer);
+  function showMatches(){
+   const query=cardQuery.trim().normalize('NFKC').toLocaleLowerCase('ja');
+   const matches=records.filter(entry=>[entry.card,entry.implementer].some(text=>text.normalize('NFKC').toLocaleLowerCase('ja').includes(query)));
+   host.querySelector('#admin-card-count').textContent=`担当者の記録がある更新：${matches.length}件`;
+   host.querySelector('#admin-card-list').innerHTML=matches.map(entry=>
+    `<li><time datetime="${esc(entry.date)}">${esc(entry.date)}</time>　<strong>${esc(entry.card)}</strong><p>${esc(entry.change)}　実装担当：${esc(entry.implementer)}</p></li>`
+   ).join('')||'<li>該当する記録はありません。</li>';
+  }
+  input.addEventListener('input',()=>{cardQuery=input.value;showMatches();});
+  showMatches();
+ }
  function render(){
   if(!active())return;
   if(!unlocked){body.innerHTML='<div class="admin-panel"><p>管理者・主催者向けの更新履歴です。</p><form class="admin-login"><label>専用パスワード<input id="admin-password" type="password" autocomplete="current-password" required></label><button type="submit">開く</button><p id="admin-login-status" role="status"></p></form><p class="admin-note">簡易ロックです。機密情報の保管には使用しません。</p></div>';return;}
-  body.innerHTML=`<div class="admin-panel"><div class="admin-toolbar"><button data-admin-tab="history" aria-pressed="${tab==='history'}">実装・更新履歴</button><button data-admin-lock>ロックする</button></div><div id="admin-content"></div></div>`;
+  body.innerHTML=`<div class="admin-panel"><div class="admin-toolbar"><button data-admin-tab="history" aria-pressed="${tab==='history'}">実装・更新履歴</button><button data-admin-tab="cards" aria-pressed="${tab==='cards'}">カード別の実装担当</button><button data-admin-lock>ロックする</button></div><div id="admin-content"></div></div>`;
   const host=body.querySelector('#admin-content');
+  if(tab==='cards'){renderCardCredits(host);return;}
   const authors=[...new Set(entries.map(e=>e.author))].sort((a,b)=>a.localeCompare(b,'ja'));
   host.innerHTML=`<p class="admin-note">GitHubに保存された変更を記録しています。日時は日本時間の保存日時です。記録上の作成者・保存者であり、実際の実装担当者や公開完了時刻と異なる場合があります。分割アップロードは別々の記録になります。</p><div class="admin-filters"><label>開始日<input id="admin-from" type="date" value="${esc(filters.from)}"></label><label>終了日<input id="admin-to" type="date" value="${esc(filters.to)}"></label><label>記録上の作成者<select id="admin-author"><option value="">すべて</option>${authors.map(a=>`<option${filters.author===a?' selected':''} value="${esc(a)}">${esc(a)}</option>`).join('')}</select></label><label>内容・担当者・ファイル名<input id="admin-text" type="search" value="${esc(filters.text)}" placeholder="例：ガイド、裁定、担当者名"></label></div><div class="admin-toolbar"><button data-admin-reset>条件をクリア</button><button data-admin-refresh ${loading?'disabled':''}>最新の履歴を取得</button></div><p class="admin-status" id="admin-history-status" role="status">${esc(notice)}</p><p id="admin-count"></p><ul class="admin-history-list" aria-label="実装・更新履歴" tabindex="0"></ul><button data-admin-more>さらに50件表示</button>`;
   renderList();
@@ -30,7 +48,7 @@
   if(loading)return;loading=true;const token=++generation;notice='履歴を確認しています…';render();
   try{
    if(!loaded){try{const snapshot=await json('./admin-history.json');entries=snapshot.entries;loaded=true;}catch{} }
-   if(token!==generation)return;render();
+   if(token!==generation)return;if(tab==='history')render();
    let page=1,live=[],done=false;
    while(!done){const rows=await json(`${api}/commits?sha=main&per_page=100&page=${page}`);if(token!==generation)return;if(!Array.isArray(rows))throw Error('Invalid history');
     live.push(...rows.map(r=>({sha:r.sha,author:r.commit.author?.name||r.author?.login||'不明',committer:r.commit.committer?.name||'不明',authoredAt:r.commit.author?.date,date:r.commit.committer?.date||r.commit.author?.date,message:r.commit.message})));
@@ -38,7 +56,7 @@
    }
    const old=new Map(entries.map(e=>[e.sha,e]));entries=live.map(e=>({...e,files:old.get(e.sha)?.files}));loaded=true;notice='GitHubの最新記録を取得しました。ファイル名検索は変更ファイルを取得済みの記録が対象です。';
   }catch{notice=entries.length?'最新記録を取得できませんでした。同梱・取得済みの履歴を表示しています。時間をおいて再取得してください。':'履歴を取得できませんでした。通信を確認して再取得してください。';}
-  finally{if(token===generation){loading=false;entries.sort((a,b)=>new Date(b.date)-new Date(a.date));render();}}
+  finally{if(token===generation){loading=false;entries.sort((a,b)=>new Date(b.date)-new Date(a.date));if(tab==='history')render();}}
  }
  window.AdminMode={open(){menu.dataset.adminPage='true';render();if(unlocked&&tab==='history'&&!loaded)load();},leave(){menu.dataset.adminPage='false';}};
  body.addEventListener('submit',async event=>{

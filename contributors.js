@@ -3,7 +3,10 @@
   const igaiLinks = { X: "https://x.com/igaiundine", note: "https://note.com/igaiundine", blog: "https://igaiundine.hatenablog.com/" };
   const organizer = id => "https://tonamel.com/organization/" + id + "?game=yugioh_ocg";
   const profiles = [
-    { deck: "暗黒界", name: "ふぉる", image: "T_Morikawa_F.webp", links: {
+    { deck: "代行天使", name: "きょろろ", image: "kyororo.webp", links: {
+      X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
+      主催: organizer("MW8fT") } },
+    { newRow: true, deck: "暗黒界", name: "ふぉる", image: "T_Morikawa_F.webp", links: {
       X: "https://x.com/T_Morikawa_F", note: "https://note.com/t_fort_morikawa", 主催: organizer("9W04L") } },
     { deck: "六武衆", name: "大嵐", image: "adsoji3.webp", links: {
       X: "https://x.com/adsoji3", blog: "https://oo-arashi.hatenablog.com/" } },
@@ -12,14 +15,14 @@
     { deck: "TGガジェット・０ガジェ", name: "みらーふぉーす", image: "ayumirrorforce.webp", links: {
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
-    { deck: "BF", name: "みんまや", image: "minmaya_.webp", links: {
-      X: "https://x.com/minmaya_", note: "https://note.com/proper_stilt9947" } },
+    { deck: "剣闘獣", name: "あんだるぽ", image: "andal_po.png", links: {
+      X: "https://x.com/andal_po?s=20", blog: "https://andal-po.blog.jp/" } },
     { deck: "カラクリ", name: "キャリア", image: "PZFace.webp", links: {
       X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") } },
     { deck: "ドラグニティ", name: "ジグザグ", image: "zigzag8225.webp", links: {
       X: "https://x.com/zigzag8225", note: "https://note.com/zigzag8225" } },
-    { deck: "剣闘獣", name: "あんだるぽ", image: "andal_po.png", links: {
-      X: "https://x.com/andal_po?s=20", blog: "https://andal-po.blog.jp/" } },
+    { deck: "BF", name: "みんまや", image: "minmaya_.webp", links: {
+      X: "https://x.com/minmaya_", note: "https://note.com/proper_stilt9947" } },
     { deck: "墓守", name: "墓守村3名", image: "hakamorimura.webp", members: [
       { name: "menaka", links: { X: "https://x.com/kanamenakana", note: "https://note.com/menakanamenaka",
         主催: organizer("jw3Rz"), YouTube: "https://www.youtube.com/channel/UCGFSbkoC7SRvgpbiEaL73Qg" } },

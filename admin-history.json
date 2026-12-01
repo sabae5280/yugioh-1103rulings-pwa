@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "eb3bb0f994116c46112984d629c62fd9a788c4e7",
+  "sourceCommit": "477faedbc727341f16920c4dc1ea13119bd3a307",
   "entries": [
+    {
+      "sha": "477faedbc727341f16920c4dc1ea13119bd3a307",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-02T07:58:47+09:00",
+      "date": "2026-12-02T07:58:47+09:00",
+      "message": "代行天使・きょろろ氏の監修バナーを追加\n\n実装担当：Codex（さばえ氏の依頼）\r\n変更内容：協力者一覧と詳細で使用するご提供のバナーをWebPで登録。",
+      "files": [
+        "images/links/kyororo.webp"
+      ]
+    },
+    {
+      "sha": "21b982892aa7e8ab08d18d54ed89272c74f0e7d2",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-01T06:29:51+09:00",
+      "date": "2026-12-01T06:29:51+09:00",
+      "message": "転移整理",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-k-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "eb3bb0f994116c46112984d629c62fd9a788c4e7",
       "author": "igaiundine",
