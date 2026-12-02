@@ -232,6 +232,10 @@ function itemByManagementId(value) {
   return allRulings.find((item) => [item.id, item.managementId, item.overviewManagementId, previousManagementIds.get(item)]
     .some((id) => normalizedManagementId(id) === wanted)) || null;
 }
+function qaMatchesId(entry, wanted) {
+  return [entry.managementId, previousManagementIds.get(entry), ...(entry.managementIdAliases || [])]
+    .some(id => id && normalizedManagementId(id) === wanted);
+}
 function rulingByManagementId(value) {
   const raw = String(value || "").trim().replace(/^ID\s*:\s*/i, "");
   if (!/^R-/i.test(raw)) {
@@ -241,7 +245,7 @@ function rulingByManagementId(value) {
   const wanted = normalizedManagementId(raw);
   for (const card of allRulings) {
     for (const entry of card.qa || []) {
-      if ([entry.managementId, previousManagementIds.get(entry), ...(entry.managementIdAliases || [])].some(id => normalizedManagementId(id) === wanted)) return { item: card, entry };
+      if (qaMatchesId(entry, wanted)) return { item: card, entry };
     }
   }
   return null;
@@ -663,29 +667,57 @@ function qaImagesPanel(entry, item) {
   }).join("")}</div>`;
 }
 
-function qaPanel(item, entriesOverride = null) {
-  let entries = entriesOverride ?? orderedQa(item);
+function visibleQaEntries(item) {
+  let entries = orderedQa(item);
   if (activeDifficultSearch) entries = entries.filter((entry) => entry.difficult);
   if (activeQaSearchItem === item && activeQaSearchId) {
     entries = entries.filter((entry) => normalizedManagementId(entry.managementId) === activeQaSearchId);
   }
+  return entries;
+}
+
+function qaAnswerKey(answer, item, answers) {
+  if (answers.length < 2) return "";
+  const key = qaEnvironments(answer, item).slice().sort().join("-");
+  const same = answers.filter(part => qaEnvironments(part, item).slice().sort().join("-") === key);
+  return same.length === 1 ? key : `${key}-${same.indexOf(answer) + 1}`;
+}
+
+function qaShareUrl(card, id, answer) {
+  const url = new URL(location.href);
+  url.search = "";
+  const params = new URLSearchParams({ card, qa: id, env: environmentMode });
+  if (answer) params.set("answer", answer);
+  url.hash = params.toString();
+  return url.href;
+}
+
+function qaPanel(item, entries = visibleQaEntries(item)) {
   if (entries.length) {
     return `
       <section class="card-section">
-        <h3>Q&amp;A</h3>
+        <h3 class="qa-section-heading" tabindex="-1">Q&amp;A</h3>
         <div class="qa-list">
-          ${entries.map((entry, index) => `
+          ${entries.map(entry => {
+            const answers = entry.answers?.length ? entry.answers : [entry];
+            return `
             <details class="qa-item" data-qa-id="${escapeHtml(entry.managementId || '')}"${activeQaSearchItem === item && activeQaSearchId ? " open" : ""}>
               <summary><span class="qa-marker">Q</span>${entry.difficult ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}<span class="qa-question">${linkedQaText(entry.question)}</span></summary>
-              ${(entry.answers && entry.answers.length ? entry.answers : [entry]).map((answerEntry) => `
-                <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer)}</div></div>
-                <p class="qa-environment">対応：${escapeHtml(environmentLabel(qaEnvironments(answerEntry, item)))}</p>
-              `).join("")}
+              ${answers.map(answerEntry => {
+                const key = qaAnswerKey(answerEntry, item, answers);
+                const url = qaShareUrl(item.name, entry.managementId, key);
+                return `<div class="qa-answer-part" data-answer-key="${escapeHtml(key)}" tabindex="-1">
+                  <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer)}</div></div>
+                  <div class="qa-answer-footer"><p class="qa-environment">対応：${escapeHtml(environmentLabel(qaEnvironments(answerEntry, item)))}</p>
+                    <a class="qa-share" href="${escapeHtml(url)}">この裁定を共有</a>
+                    <span class="qa-share-status" role="status"></span></div>
+                </div>`;
+              }).join("")}
               ${entry.sharedAnswerNote ? renderAnswer(entry.answer) : ""}
               ${qaImagesPanel(entry, item)}
               ${entry.managementId ? `<p class="qa-management-id"><span>管理ID：${escapeHtml(entry.managementId)}</span>${copyIconButton(`ID: ${entry.managementId}`, "管理IDをコピー")}</p>` : ""}
-            </details>
-          `).join("")}
+            </details>`;
+          }).join("")}
         </div>
       </section>`;
   }
@@ -1133,10 +1165,14 @@ function scheduleSearchRender(delay = 220) {
   }, delay);
 }
 
-function renderCardBody(item) {
+function renderCardBody(item, sharedEntry = null) {
   if (activeQaSearchItem === item && activeQaSearchId) {
     return `<div class="full-width-content id-search-qa-only">${qaPanel(item)}</div>`;
   }
+  const entries = visibleQaEntries(item);
+  // A ruling listed under an existing card's new rulings can have separate environment metadata.
+  if (sharedEntry && !entries.includes(sharedEntry)) entries.push(sharedEntry);
+  const jump = entries.length ? `<button type="button" class="qa-section-jump">Q&amp;A ${entries.length}件 ↓</button>` : "";
   const content = item.type === "category"
     ? `
         <div class="category-overview">
@@ -1149,11 +1185,11 @@ function renderCardBody(item) {
           ${overviewPanel(item)}
         </div>`;
 
-  return `${content}
+  return `${jump}${content}
     <div class="full-width-content">
       ${damageStepReferencePanel(item)}
       ${supplementalImagesPanel(item)}
-      ${qaPanel(item)}
+      ${qaPanel(item, entries)}
       ${relatedPanel(item)}
       ${externalArticlesPanel(item)}
       ${tagsPanel(item)}
@@ -1187,11 +1223,11 @@ function renderCard(item, index) {
     </article>`;
 }
 
-function populateCardBody(body) {
+function populateCardBody(body, sharedEntry = null) {
   if (body.dataset.loaded === "true") return;
   const item = findCard(body.dataset.cardName);
   if (!item) return;
-  body.innerHTML = renderCardBody(item);
+  body.innerHTML = renderCardBody(item, sharedEntry);
   body.dataset.loaded = "true";
 }
 
@@ -1215,7 +1251,7 @@ function goBackToCard() {
   filters.querySelectorAll(".filter").forEach((item) => item.classList.toggle("is-active", item.dataset.filter === currentFilter));
   render();
   appendCards(previous.shown);
-  const hash = previous.cardName ? `#card=${encodeURIComponent(previous.cardName)}` : "";
+  const hash = previous.linkedHash || (previous.cardName ? `#card=${encodeURIComponent(previous.cardName)}` : "");
   history.replaceState(null, "", `${location.pathname}${location.search}${hash}`);
   syncBackToCardButton();
   requestAnimationFrame(() => {
@@ -1524,6 +1560,21 @@ document.querySelector(".result-section").addEventListener("click", async (event
     if (cardNavigationStack.length) goBackToCard(); else goHome();
     return;
   }
+  const sectionJump = event.target.closest('.qa-section-jump');
+  if (sectionJump) {
+    const heading = sectionJump.closest('.ruling-body').querySelector('.qa-section-heading');
+    heading.focus({preventScroll: true});
+    heading.scrollIntoView({block: 'start'});
+    return;
+  }
+  const share = event.target.closest('.qa-share');
+  if (share) {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    const card = share.closest('.ruling-card').dataset.cardName;
+    await shareLink({title: `《${card}》の裁定`, url: share.href}, share.nextElementSibling);
+    return;
+  }
   const qaJump = event.target.closest('[data-qa-jump]');
   if (qaJump) {
     const article = qaJump.closest('.ruling-card');
@@ -1604,7 +1655,7 @@ function materializeRow(hash) {
 function scrollToLinkedRow() {
   materializeRow(location.hash)?.scrollIntoView({block: 'start'});
 }
-window.addEventListener('hashchange', scrollToLinkedRow);
+window.addEventListener('hashchange', openLinkedLocation);
 
 rowNavigation.addEventListener("click", (event) => {
   const link = event.target.closest("a[href^='#row-']");
@@ -1640,11 +1691,24 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !siteMenu.hidden && !document.querySelector("dialog[open]")) closeMenu();
 });
 
-function navigateToCard(name, sourceCardName = "") {
+function openLinkedLocation() {
+  if (!location.hash.startsWith('#card=')) {
+    scrollToLinkedRow();
+    return;
+  }
+  const params = new URLSearchParams(location.hash.slice(1));
+  const name = params.get("card");
+  if (!name) return;
+  if (params.has("qa")) setEnvironmentMode(params.get("env"));
+  navigateToCard(name, "", params.has("qa") ? params : null);
+}
+
+function navigateToCard(name, sourceCardName = "", shared = null) {
   if (sourceCardName && normalize(sourceCardName) === normalize(name)) return;
   if (normalize(sourceCardName) !== normalize(name)) {
     cardNavigationStack.push({
       reference: referencedCardName,
+      linkedHash: referencedCardName === sourceCardName ? location.hash : "",
       shown: resultPage?.shown || 0,
       openCards: [...document.querySelectorAll('.result-section .ruling-card')].filter(article => !article.querySelector('.ruling-body').hidden).map(article => ({name: article.dataset.cardName, details: [...article.querySelectorAll('.ruling-body details')].flatMap((el,i) => el.open ? [i] : [])})),
       cardName: sourceCardName,
@@ -1657,16 +1721,28 @@ function navigateToCard(name, sourceCardName = "") {
   const target = findCard(name);
   referencedCardName = target?.name || name;
   render();
-  history.replaceState(null, "", `#card=${encodeURIComponent(name)}`);
+  if (!shared) history.replaceState(null, "", `#card=${encodeURIComponent(name)}`);
   requestAnimationFrame(() => {
     if (referencedCardName !== (target?.name || name)) return;
     const article = [...document.querySelectorAll('.result-section .ruling-card')].find(el => el.dataset.cardName === target?.name);
     const button = article?.querySelector(".ruling-toggle");
     if (!button) return;
     const body = document.getElementById(button.getAttribute("aria-controls"));
-    populateCardBody(body);
+    const entry = shared && target.qa?.find(qa => qaMatchesId(qa, normalizedManagementId(shared.get("qa"))));
+    populateCardBody(body, entry);
     button.setAttribute("aria-expanded", "true");
     body.hidden = false;
+    if (entry) {
+      const detail = [...body.querySelectorAll('.qa-item')].find(el => el.dataset.qaId === entry.managementId);
+      detail.open = true;
+      const part = shared.get("answer") && [...detail.querySelectorAll('.qa-answer-part')].find(el => el.dataset.answerKey === shared.get("answer"));
+      const destination = part || detail.querySelector("summary");
+      if (part) part.classList.add("is-shared-answer");
+      destination.focus({preventScroll: true});
+      destination.scrollIntoView({behavior: 'instant', block: 'start'});
+      return;
+    }
+    if (shared) article.previousElementSibling.prepend("共有されたQ&Aが見つかりません。 ");
     article.previousElementSibling?.classList.contains('reference-notice')
       ? article.previousElementSibling.scrollIntoView({ behavior: 'smooth', block: 'start' })
       : button.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1680,18 +1756,23 @@ async function shareSite() {
   siteUrl.hash = "";
   const url = siteUrl.toString();
   const shareData = { title: document.title, text: "遊戯王 GB 裁定アーカイブ", url };
+  return shareLink(shareData, shareStatus);
+}
+
+async function shareLink(shareData, status) {
+  status.textContent = "";
   try {
     if (navigator.share) {
       await navigator.share(shareData);
-      shareStatus.textContent = "共有メニューを開きました。";
+      status.textContent = "共有メニューを開きました。";
       return;
     }
-    await navigator.clipboard.writeText(url);
-    shareStatus.textContent = "共有リンクをコピーしました。";
+    await navigator.clipboard.writeText(shareData.url);
+    status.textContent = "共有リンクをコピーしました。";
   } catch (error) {
     if (error?.name === "AbortError") return;
     const helper = document.createElement("textarea");
-    helper.value = url;
+    helper.value = shareData.url;
     helper.style.position = "fixed";
     helper.style.opacity = "0";
     document.body.append(helper);
@@ -1699,7 +1780,7 @@ async function shareSite() {
     let copied = false;
     try { copied = document.execCommand("copy"); } catch (_error) { copied = false; }
     helper.remove();
-    shareStatus.textContent = copied ? "共有リンクをコピーしました。" : "共有リンクをコピーできませんでした。";
+    status.textContent = copied ? "共有リンクをコピーしました。" : "共有リンクをコピーできませんでした。";
   }
 }
 
@@ -2037,10 +2118,7 @@ window.addEventListener('scroll', closeTermHelp, { passive: true });
 setEnvironmentMode(environmentMode);
 buildAdvancedFilters();
 render();
-if (location.hash.startsWith('#row-')) scrollToLinkedRow();
-if (location.hash.startsWith('#card=')) {
-  try { navigateToCard(decodeURIComponent(location.hash.slice(6))); } catch (_) { /* Ignore malformed external fragments. */ }
-}
+openLinkedLocation();
 
 // Keep sharing available in browsers and installed PWAs alike.
 shareButton.hidden = false;

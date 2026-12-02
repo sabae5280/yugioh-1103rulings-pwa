@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "5ac5bfc2e7884566eb714c583659bb6a0ebefca3",
+  "sourceCommit": "420664eddb05de6c0ef34bdc94463acec5554202",
   "entries": [
+    {
+      "sha": "420664eddb05de6c0ef34bdc94463acec5554202",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-02T15:54:42+09:00",
+      "date": "2026-12-02T15:54:42+09:00",
+      "message": "v311：メニューと資料の入口を整理し、裁定一覧を段階表示\n\n実装担当：Codex（さばえ氏の依頼）\r\n変更内容：メニュー上段の資料・監修者の入口、更新履歴1件／15件切替、検索と詳細条件の配置、入力時のみの消去ボタン、操作状態のシアン表示を更新。裁定一覧は32件ずつ追加し、検索索引を分割して準備。全849件の並び、検索・環境の結果と参照復帰を旧版と照合。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "charcoal.css",
+        "index.html",
+        "menu-update.js",
+        "reference-library.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5ac5bfc2e7884566eb714c583659bb6a0ebefca3",
       "author": "sabae5280",

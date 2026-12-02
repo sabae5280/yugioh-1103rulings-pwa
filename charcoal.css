@@ -143,3 +143,16 @@ body { background: var(--paper); }
 @media (hover: hover) {
   #menuHome button:hover, #menuHome summary:hover, #referenceOpen:hover, #moreCards:hover { background-color: #303a42; }
 }
+
+.qa-section-jump, .qa-share {
+  display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box;
+  color: var(--accent-frame); font: inherit; font-size: .875rem; font-weight: 650;
+}
+.qa-section-jump { padding: 0 8px; margin-bottom: 4px; border: 0; background: transparent; cursor: pointer; }
+.qa-answer-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 0 12px 8px; }
+.qa-answer-footer .qa-environment { flex: 1 1 auto; margin: 0; }
+.qa-share { text-decoration: underline; text-underline-offset: .2em; }
+.qa-share-status:not(:empty) { flex-basis: 100%; color: var(--muted); font-size: .875rem; }
+.qa-share-status:empty { position: absolute; }
+.qa-section-heading, .qa-answer-part { scroll-margin-top: 12px; }
+.qa-answer-part.is-shared-answer { box-shadow: inset 3px 0 var(--accent-frame); }
