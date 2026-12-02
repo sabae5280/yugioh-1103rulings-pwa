@@ -3,7 +3,7 @@
   const igaiLinks = { X: "https://x.com/igaiundine", note: "https://note.com/igaiundine", blog: "https://igaiundine.hatenablog.com/" };
   const organizer = id => "https://tonamel.com/organization/" + id + "?game=yugioh_ocg";
   const profiles = [
-    { deck: "代行天使", name: "きょろろ", image: "kyororo.webp", links: {
+    { deck: "代行天使", name: "きょろろ", image: "kyororo.webp?v=310", links: {
       X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
       主催: organizer("MW8fT") } },
     { newRow: true, deck: "暗黒界", name: "ふぉる", image: "T_Morikawa_F.webp", links: {

@@ -8,12 +8,90 @@
   <title>遊戯王 GB 裁定アーカイブ</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./menu-update.css?v=309">
-  <link rel="stylesheet" href="./charcoal.css?v=309">
-<link rel="stylesheet" href="./admin-mode.css?v=309">
+  <style>
+    #archive-loader:not([open]) { display: none; }
+    #archive-loader[open] {
+      position: fixed; inset: 0; box-sizing: border-box;
+      width: 100%; height: 100%; max-width: none; max-height: none;
+      margin: 0; border: 0; padding: 24px;
+      display: grid; place-items: center; overflow: auto;
+      color: #e6f7fa; background: #080e14;
+      background-image: radial-gradient(ellipse at 50% 50%, #12303b 0, transparent 62%),
+        linear-gradient(#65dcec0a 1px, transparent 1px), linear-gradient(90deg, #65dcec0a 1px, transparent 1px);
+      background-size: auto, 32px 32px, 32px 32px;
+      font-family: system-ui, sans-serif;
+    }
+    #archive-loader::backdrop { background: #080e14; }
+    .archive-load-panel {
+      position: relative; box-sizing: border-box; width: min(100%, 23rem); padding: 32px 24px 28px;
+      border: 1px solid #41606b; background: #0a151e;
+      box-shadow: 0 14px 44px #02070966;
+    }
+    .archive-load-panel::before, .archive-load-panel::after {
+      position: absolute; width: 28px; height: 9px; content: ""; border: solid #8ef2ef;
+    }
+    .archive-load-panel::before { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
+    .archive-load-panel::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+    .archive-load-label {
+      display: flex; align-items: center; gap: 13px; margin: 0 0 16px;
+      font: 600 12px/1.2 ui-monospace, monospace; letter-spacing: .2em; color: #86ece6;
+    }
+    .archive-load-cards {
+      width: 16px; height: 21px; margin: 0 4px 2px 2px; border: 1px solid currentColor;
+      transform: skewY(-8deg); box-shadow: 3px 2px #0a151e, 4px 3px #5a929b;
+      background: linear-gradient(180deg, transparent 65%, #73dcdb36 65%);
+    }
+    #archive-load-title {
+      margin: 0; color: #effcff; font-size: clamp(18px, 4.9vw, 25px);
+      font-weight: 750; line-height: 1.45; letter-spacing: .015em;
+    }
+    .archive-load-status { margin: 8px 0 21px; font-size: 14px; color: #a8c8cf; }
+    .archive-load-track { position: relative; overflow: hidden; height: 4px; background: #253e49; }
+    .archive-load-track::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 35%;
+      background: linear-gradient(90deg, #2a9eac, #99fff0 78%, #ffd179 78%);
+      animation: archive-load-sweep 1.45s ease-in-out infinite;
+    }
+    @keyframes archive-load-sweep {
+      from { transform: translateX(-100%); } to { transform: translateX(290%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .archive-load-track::before { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <dialog id="archive-loader" aria-labelledby="archive-load-title" aria-describedby="archive-load-status">
+    <div class="archive-load-panel">
+      <p class="archive-load-label" aria-hidden="true"><span class="archive-load-cards"></span>LOADING</p>
+      <p id="archive-load-title">遊戯王 GB 裁定アーカイブ</p>
+      <p id="archive-load-status" class="archive-load-status" role="status">裁定データを読み込み中…</p>
+      <div class="archive-load-track" aria-hidden="true"></div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const loader = document.getElementById('archive-loader');
+      const key = 'gb-rulings:initial-load-complete';
+      try {
+        if (sessionStorage.getItem(key)) return;
+      } catch { /* Storage can be unavailable in private browsing. */ }
+
+      if (typeof loader.showModal !== 'function') return;
+      loader.showModal();
+      const dismiss = () => { if (loader.open) loader.close(); };
+      // The card scripts and the first search render run before DOMContentLoaded.
+      document.addEventListener('DOMContentLoaded', () => {
+        dismiss();
+        try { sessionStorage.setItem(key, '1'); } catch { /* Keep working without storage. */ }
+      }, { once: true });
+      window.addEventListener('pagehide', dismiss, { once: true });
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./menu-update.css?v=310">
+  <link rel="stylesheet" href="./charcoal.css?v=310">
+<link rel="stylesheet" href="./admin-mode.css?v=310">
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
         <rect pathLength="100" />
@@ -151,23 +229,23 @@
   <script src="./card-metadata.js"></script>
   <script src="./card-metadata-a-row-batch-04.js"></script>
   <script src="./card-metadata-a-row-batch-05.js"></script>
-  <script src="./card-readings.js?v=309"></script>
-  <script src="./rulings.js?v=309"></script>
-  <script src="./rulings-a-row-batch-04.js?v=309"></script>
-  <script src="./rulings-a-row-batch-05.js?v=309"></script>
-  <script src="./rulings-k-row.js?v=309"></script>
-  <script src="./rulings-s-row.js?v=309"></script>
-  <script src="./rulings-s-row-remaining.js?v=309"></script>
-  <script src="./s-row-overview-fixes.js?v=309"></script>
+  <script src="./card-readings.js?v=310"></script>
+  <script src="./rulings.js?v=310"></script>
+  <script src="./rulings-a-row-batch-04.js?v=310"></script>
+  <script src="./rulings-a-row-batch-05.js?v=310"></script>
+  <script src="./rulings-k-row.js?v=310"></script>
+  <script src="./rulings-s-row.js?v=310"></script>
+  <script src="./rulings-s-row-remaining.js?v=310"></script>
+  <script src="./s-row-overview-fixes.js?v=310"></script>
   <script src="./corrections-a-row.js"></script>
-  <script src="./rulings-t-row.js?v=309"></script>
-  <script src="./rulings-h-row.js?v=309"></script>
-  <script src="./rulings-n-row.js?v=309"></script>
-  <script src="./rulings-r-row.js?v=309"></script>
-  <script src="./rulings-m-row.js?v=309"></script>
-  <script src="./rulings-w-row.js?v=309"></script>
-  <script src="./rulings-m-row-fixes.js?v=309"></script>
-  <script src="./rulings-a-o-j-row.js?v=309"></script>
+  <script src="./rulings-t-row.js?v=310"></script>
+  <script src="./rulings-h-row.js?v=310"></script>
+  <script src="./rulings-n-row.js?v=310"></script>
+  <script src="./rulings-r-row.js?v=310"></script>
+  <script src="./rulings-m-row.js?v=310"></script>
+  <script src="./rulings-w-row.js?v=310"></script>
+  <script src="./rulings-m-row-fixes.js?v=310"></script>
+  <script src="./rulings-a-o-j-row.js?v=310"></script>
   <script src="./site-enhancements.js"></script>
   <script src="./rulings-update-20261004.js"></script>
   <script src="./rulings-instructions-20261004.js"></script>
@@ -176,23 +254,23 @@
   <script src="./rulings-instructions-20261007-05.js"></script>
   <script src="./rulings-instructions-20261009.js"></script>
   <script src="./rulings-instructions-20261009-2.js"></script>
-  <script src="./search-config.js?v=309"></script>
+  <script src="./search-config.js?v=310"></script>
   <script src="./rulings-update-20261012.js"></script>
   <script src="./rulings-ta-20261012.js"></script>
   <script src="./rulings-na-20261021.js"></script>
-  <script src="./rulings-ha-20261022.js?v=309"></script>
+  <script src="./rulings-ha-20261022.js?v=310"></script>
   <script src="./rulings-maya-20261022.js"></script>
-  <script src="./rulings-ra-bk-20261022.js?v=309"></script>
-  <script src="./hero-background.js?v=309"></script>
+  <script src="./rulings-ra-bk-20261022.js?v=310"></script>
+  <script src="./hero-background.js?v=310"></script>
   <script src="./rulings-galaxy-20261026.js"></script>
   <script src="./torrential-qa-order-20261026.js"></script>
-  <script src="./rulings-return-cards-20261027.js?v=309"></script>
+  <script src="./rulings-return-cards-20261027.js?v=310"></script>
   <script src="./rulings-convulsion-20261028.js"></script>
   <script src="./rulings-control-cards-20261029.js"></script>
   <script src="./rulings-chaos-infinity-20261030.js"></script>
   <script src="./rulings-maharaghi-magicbox-20261101.js"></script>
-  <script src="./rulings-summoner-of-illusions-20261102.js?v=309"></script>
-  <script src="./rulings-fusion-cards-20261102.js?v=309"></script>
+  <script src="./rulings-summoner-of-illusions-20261102.js?v=310"></script>
+  <script src="./rulings-fusion-cards-20261102.js?v=310"></script>
   <script src="./rulings-trap-monsters-20261103.js"></script>
   <script src="./rulings-metal-reflect-slime-20261103.js"></script>
   <script src="./rulings-econ-squirrel-20261104.js"></script>
@@ -202,13 +280,13 @@
   <script src="./rulings-jar-rai-oh-20261105.js"></script>
   <script src="./rulings-light-darkness-dragon-20261105.js"></script>
   <script src="./rulings-laval-update-20261105.js"></script>
-  <script src="./rulings-revival-ravine-kycoo-rabbit-20261105.js?v=309"></script>
+  <script src="./rulings-revival-ravine-kycoo-rabbit-20261105.js?v=310"></script>
   <script src="./rulings-samurai-r-row-20261105.js"></script>
   <script src="./rulings-worm-king-gateway-20261105.js"></script>
   <script src="./rulings-magical-hats-20261105.js"></script>
   <script src="./rulings-battle-trap-interactions-20261105.js"></script>
   <script src="./rulings-amazoness-20261105.js"></script>
-  <script src="./rulings-phantom-alien-and-more-20261105.js?v=309"></script>
+  <script src="./rulings-phantom-alien-and-more-20261105.js?v=310"></script>
   <script src="./rulings-synchro-three-20261105.js"></script>
   <script src="./rulings-fairy-relinquished-20261105.js"></script>
   <script src="./rulings-cloudian-starlight-20261105.js"></script>
@@ -223,20 +301,20 @@
   <script src="./rulings-radion-20261107.js"></script>
   <script src="./rulings-decisive-arms-20261108.js"></script>
   <script src="./rulings-koaki-crusader-20261108.js"></script>
-  <script src="./rulings-birdman-theme-20261108.js?v=309"></script>
-  <script src="./rulings-aoj-justice-20261108.js?v=309"></script>
+  <script src="./rulings-birdman-theme-20261108.js?v=310"></script>
+  <script src="./rulings-aoj-justice-20261108.js?v=310"></script>
   <script src="./rulings-darkworld-grave-20261109.js"></script>
   <script src="./rulings-barbaros-gunner-20261109.js"></script>
   <script src="./rulings-darkworld2-20261109.js"></script>
   <script src="./rulings-spirit-safety-20261109.js"></script>
-  <script src="./rulings-dimension-20261109.js?v=309"></script>
+  <script src="./rulings-dimension-20261109.js?v=310"></script>
   <script src="./rulings-swordswoman-20261109.js"></script>
   <script src="./rulings-attack-qa-20261110.js"></script>
   <script src="./rulings-shuffle-20261110.js"></script>
   <script src="./rulings-successor-quasar-20261110.js"></script>
   <script src="./rulings-falcon-big-bang-shooting-star-20261110.js"></script>
   <script src="./rulings-phoenix-shooting-star-20261110.js"></script>
-  <script src="./rulings-crane-assault-mirror-20261110.js?v=309"></script>
+  <script src="./rulings-crane-assault-mirror-20261110.js?v=310"></script>
   <script src="./rulings-illusions-fiend-skull-20261112.js"></script>
   <script src="./rulings-screen-necrovalley-chaos-20261112.js"></script>
   <script src="./rulings-odin-moon-20261112.js"></script>
@@ -246,25 +324,25 @@
   <script src="./rulings-staplen-worms-20261113.js"></script>
   <script src="./rulings-merrowgeist-20261113.js"></script>
   <script src="./rulings-roach-dad-custom-20261113.js"></script>
-  <script src="./rulings-instant-dd-style-20261114.js?v=309"></script>
-  <script src="./rulings-wind-decree-merrow-20261114.js?v=309"></script>
+  <script src="./rulings-instant-dd-style-20261114.js?v=310"></script>
+  <script src="./rulings-wind-decree-merrow-20261114.js?v=310"></script>
   <script src="./rulings-minefield-merrow-20261115.js"></script>
   <script src="./rulings-dragon-ice-gem-knights-20261116.js"></script>
   <script src="./rulings-aoi-madira-20261116.js"></script>
   <script src="./rulings-gem-turtle-wingbeat-20261116.js"></script>
   <script src="./rulings-gadjiltron-transporter-20261116.js"></script>
-  <script src="./rulings-wisel-infernity-honest-20261116.js?v=309"></script>
+  <script src="./rulings-wisel-infernity-honest-20261116.js?v=310"></script>
   <script src="./rulings-infernity-rest-commander-20261116.js"></script>
   <script src="./rulings-fire-kings-20261116.js"></script>
-  <script src="./rulings-disigma-relinquished-fire-20261116.js?v=309"></script>
+  <script src="./rulings-disigma-relinquished-fire-20261116.js?v=310"></script>
   <script src="./rulings-pachy-vanity-zephyros-20261116.js"></script>
   <script src="./rulings-reasoning-cardcar-20261116.js"></script>
   <script src="./rulings-adoration-chaos-20261116.js"></script>
-  <script src="./rulings-laggia-gemini-tuner-20261116.js?v=309"></script>
+  <script src="./rulings-laggia-gemini-tuner-20261116.js?v=310"></script>
   <script src="./rulings-rivalry-gozen-20261116.js"></script>
   <script src="./rulings-rivalry-extra-qa-20261116.js"></script>
   <script src="./rulings-gozen-rivalry-followup-20261116.js"></script>
-  <script src="./rulings-gozen-zephyros-gorz-20261117.js?v=309"></script>
+  <script src="./rulings-gozen-zephyros-gorz-20261117.js?v=310"></script>
   <script src="./rulings-veiler-bls-backs-20261117.js"></script>
   <script src="./rulings-zero-watt-worm-ice-20261117.js"></script>
   <script src="./rulings-chaos-infinity-rivalry-20261117.js"></script>
@@ -272,37 +350,37 @@
   <script src="./rulings-rivalry-chaos-third-20261118.js"></script>
   <script src="./rulings-gallis-tanngnjostr-20261118.js"></script>
   <script src="./rulings-shining-darkend-20261118.js"></script>
-  <script src="./rulings-hero-ancient-overviews-20261118.js?v=309"></script>
+  <script src="./rulings-hero-ancient-overviews-20261118.js?v=310"></script>
   <script src="./rulings-rivalry-gozen-inline-20261118.js"></script>
   <script src="./rulings-guard-hedge-thor-20261119.js"></script>
   <script src="./rulings-earthbound-genex-20261119.js"></script>
   <script src="./rulings-ceasefire-20261119.js"></script>
   <script src="./rulings-nightmare-cross-future-20261120.js"></script>
   <script src="./rulings-gladiator-beasts-20261120.js"></script>
-  <script src="./rulings-gale-shrink-stat-fixing-20261121.js?v=309"></script>
+  <script src="./rulings-gale-shrink-stat-fixing-20261121.js?v=310"></script>
   <script src="./rulings-karakuri-watt-bicorn-20261122.js"></script>
   <script src="./rulings-ritua-zombie-merrow-20261122.js"></script>
-  <script src="./rulings-alien-mist-valley-20261127.js?v=309"></script>
-  <script src="./rulings-frogs-genex-20261128.js?v=309"></script>
-  <script src="./rulings-fortune-lady-20261128.js?v=309"></script>
-  <script src="./rulings-aliens-united-20261129.js?v=309"></script>
-  <script src="./rulings-megamorph-20261129.js?v=309"></script>
-  <script src="./qa-environments-20261104.js?v=309"></script>
-  <script src="./rulings-psychicker-rulings-20261123.js?v=309"></script>
+  <script src="./rulings-alien-mist-valley-20261127.js?v=310"></script>
+  <script src="./rulings-frogs-genex-20261128.js?v=310"></script>
+  <script src="./rulings-fortune-lady-20261128.js?v=310"></script>
+  <script src="./rulings-aliens-united-20261129.js?v=310"></script>
+  <script src="./rulings-megamorph-20261129.js?v=310"></script>
+  <script src="./qa-environments-20261104.js?v=310"></script>
+  <script src="./rulings-psychicker-rulings-20261123.js?v=310"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=309"></script>
-  <script src="./menu-content.js?v=309"></script>
-  <script src="./recent-updates.js?v=309"></script>
-  <script src="./management-ids.js?v=309"></script>
-  <script src="./contributors.js?v=309"></script>
-  <script src="./app.js?v=309"></script>
+  <script src="./site-release.js?v=310"></script>
+  <script src="./menu-content.js?v=310"></script>
+  <script src="./recent-updates.js?v=310"></script>
+  <script src="./management-ids.js?v=310"></script>
+  <script src="./contributors.js?v=310"></script>
+  <script src="./app.js?v=310"></script>
 
 <script src="./reference-library.js"></script>
-<script src="./menu-guide.js?v=309"></script>
+<script src="./menu-guide.js?v=310"></script>
 <dialog id="noticeDialog" aria-labelledby="noticeTitle"><h2 id="noticeTitle">ご利用にあたって</h2><p>当サイトはファンメイドの非公式サイトです。掲載する遊戯王関連の画像・名称等の権利は各権利者に帰属します。裁定は参考資料としてご活用いただき、イベントでは当日の運営・ジャッジの指示に従ってください。</p><button type="button" id="noticeClose">閉じて戻る</button></dialog>
-<script src="./menu-update.js?v=309"></script>
+<script src="./menu-update.js?v=310"></script>
 
-<script src="./admin-config.js?v=309"></script>
-<script src="./admin-mode.js?v=309"></script>
+<script src="./admin-config.js?v=310"></script>
+<script src="./admin-mode.js?v=310"></script>
 </body>
 </html>
