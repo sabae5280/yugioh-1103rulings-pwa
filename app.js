@@ -431,8 +431,7 @@ function kanaRowFor(item) {
   return kanaRows.find((row) => row.pattern.test(first)) || null;
 }
 
-function renderKanaNavigation(items) {
-  const availableRows = new Set(items.map(kanaRowFor).filter(Boolean).map((row) => row.id));
+function renderKanaNavigation(availableRows) {
   rowNavigation.innerHTML = kanaRows.map((row) => availableRows.has(row.id)
     ? `<a href="#row-${row.id}">${row.label}</a>`
     : `<span aria-disabled="true">${row.label}</span>`).join("");
@@ -1084,20 +1083,43 @@ function qaSearchableText(item) {
 }
 
 // Search strings are large; normalize them once instead of rebuilding them on every keystroke.
-const rulingSearchIndex = new WeakMap();
-let indexedEnvironmentMode = null;
-function rebuildEnvironmentSearchIndex() {
-for (const item of allRulings) {
-  rulingSearchIndex.set(item, {
+let rulingSearchIndex = new WeakMap();
+let indexedEnvironmentMode;
+let warmIndex = 0;
+let warmScheduled = false;
+function searchRecord(item) {
+  const cached = rulingSearchIndex.get(item);
+  if (cached) return cached;
+  const record = {
     all: expandSearchText(searchableText(item)),
     name: normalize(item.name),
     reading: normalize(cardSearchReadings(item).join(" ")),
     qa: expandSearchText(qaSearchableText(item)),
     qaEntries: new Map(orderedQa(item).map(entry => [entry, expandSearchText([item.name, ...cardSearchReadings(item), entry.question, entry.answer, ...(entry.tags || [])].join(" "))])),
     overview: expandSearchText([item.name, ...cardSearchReadings(item), item.overview, item.summary, ...(item.details || [])].join(" "))
-  });
+  };
+  rulingSearchIndex.set(item, record);
+  return record;
 }
-indexedEnvironmentMode = environmentMode;
+// Build on demand for searching, and use spare frames to prepare later searches.
+function prepareSearchIndex() {
+  if (indexedEnvironmentMode !== environmentMode) {
+    indexedEnvironmentMode = environmentMode;
+    rulingSearchIndex = new WeakMap();
+    warmIndex = 0;
+  }
+  if (warmScheduled || warmIndex >= allRulings.length) return;
+  warmScheduled = true;
+  const warm = () => {
+    warmScheduled = false;
+    const until = performance.now() + 6;
+    while (warmIndex < allRulings.length && performance.now() < until) {
+      searchRecord(allRulings[warmIndex++]);
+    }
+    prepareSearchIndex();
+  };
+  if (window.requestIdleCallback) requestIdleCallback(warm);
+  else setTimeout(warm, 45);
 }
 
 let searchRenderTimer = 0;
@@ -1192,12 +1214,13 @@ function goBackToCard() {
   searchInput.value = previous.query;
   filters.querySelectorAll(".filter").forEach((item) => item.classList.toggle("is-active", item.dataset.filter === currentFilter));
   render();
+  appendCards(previous.shown);
   const hash = previous.cardName ? `#card=${encodeURIComponent(previous.cardName)}` : "";
   history.replaceState(null, "", `${location.pathname}${location.search}${hash}`);
   syncBackToCardButton();
   requestAnimationFrame(() => {
     for (const saved of previous.openCards || []) {
-      const article = [...list.querySelectorAll('.ruling-card')].find(item => item.dataset.cardName === saved.name);
+      const article = [...document.querySelectorAll('.result-section .ruling-card')].find(item => item.dataset.cardName === saved.name);
       if (!article) continue;
       const toggle = article.querySelector(".ruling-toggle");
       const body = document.getElementById(toggle.getAttribute("aria-controls"));
@@ -1259,21 +1282,38 @@ function goHome() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function openMenu(page = "about") {
+const menuHome = document.querySelector('#menuHome');
+const menuReturn = document.querySelector('#menuReturn');
+let menuOrigin;
+function openMenu(page = null) {
   if (page === "ai") page = "admin";
   window.AdminMode?.leave();
-  const content = sitePages[page] || sitePages.about;
-  menuPageTitle.textContent = content.title;
-  menuPageBody.innerHTML = content.html;
+  const content = sitePages[page];
+  const onHome = !content;
+  menuHome.hidden = !onHome;
+  menuReturn.hidden = onHome;
+  document.querySelector('#menuLabel').hidden = !onHome;
+  menuPageTitle.parentElement.hidden = onHome;
+  menuPageTitle.textContent = content?.title || '';
+  menuPageBody.innerHTML = content?.html || '';
   if (page === "credits") window.openContributorDirectory(menuPageBody.querySelector("#contributorDirectory"));
   siteMenu.hidden = false;
+  siteMenu.setAttribute('aria-labelledby', onHome ? 'menuLabel' : 'menuPageTitle');
   document.body.classList.add("menu-open");
-  siteMenu.querySelectorAll("[data-menu-page]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.menuPage === page);
-  });
+  siteMenu.querySelectorAll("[data-menu-page]").forEach(button =>
+    button.classList.toggle("is-active", button.dataset.menuPage === page));
   if (page === "admin") window.AdminMode?.open();
-  menuClose.focus();
+  siteMenu.querySelector('.site-menu__drawer').scrollTop = 0;
+  if (onHome) menuClose.focus();
+  else {
+    menuPageTitle.tabIndex = -1;
+    menuPageTitle.focus({preventScroll: true});
+  }
 }
+menuReturn.addEventListener('click', () => {
+  openMenu();
+  menuOrigin?.focus();
+});
 
 function closeMenu() {
   siteMenu.hidden = true;
@@ -1330,9 +1370,77 @@ function renderExistingNewRulings(groups) {
   </section>`;
 }
 
+const pageSize = 32;
+const moreCards = document.querySelector('#moreCards');
+const extraRulings = document.querySelector('#environmentAdditions');
+let resultPage = null;
+const pageObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  if (entries.some(entry => entry.isIntersecting) && !moreCards.hidden && document.activeElement !== moreCards) appendCards();
+}, {rootMargin: '320px 0px'}) : null;
+
+function appendCards(limit = (resultPage?.shown || 0) + pageSize) {
+  if (!resultPage) return;
+  const page = resultPage;
+  const end = Math.min(limit, page.total);
+  while (page.shown < end) {
+    const group = page.groups[page.groupIndex];
+    const from = page.shown - group.start;
+    const next = Math.min(end - group.start, group.items.length);
+    group.section.hidden = false;
+    group.cards.insertAdjacentHTML('beforeend', group.items.slice(from, next)
+      .map((item, offset) => renderCard(item, page.shown + offset)).join(''));
+    page.shown = group.start + next;
+    if (next === group.items.length) page.groupIndex++;
+  }
+  moreCards.hidden = page.shown === page.total;
+  if (moreCards.hidden) pageObserver?.unobserve(moreCards);
+}
+function showCardGroups(groups) {
+  list.replaceChildren();
+  const page = { groups: [], total: 0, shown: 0, groupIndex: 0 };
+  for (const group of groups) {
+    if (!group.items.length) continue;
+    const section = document.createElement('section');
+    section.hidden = true;
+    const heading = document.createElement('h3');
+    const cards = document.createElement('div');
+    section.className = group.row ? 'row-section' : 'search-group';
+    heading.className = section.className + '__title';
+    cards.className = section.className + '__cards';
+    heading.textContent = group.title;
+    if (group.row) {
+      section.id = 'row-' + group.row;
+      heading.id = 'row-title-' + group.row;
+      section.setAttribute('aria-labelledby', heading.id);
+    } else {
+      const size = document.createElement('span');
+      size.textContent = group.items.length + '件';
+      heading.append(size);
+    }
+    section.append(heading, cards);
+    list.append(section);
+    page.groups.push({...group, section, cards, start: page.total});
+    page.total += group.items.length;
+  }
+  resultPage = page;
+  appendCards(pageSize);
+  if (!moreCards.hidden) pageObserver?.observe(moreCards);
+}
+moreCards.addEventListener('click', () => {
+  const start = resultPage.shown;
+  appendCards();
+  list.querySelectorAll('.ruling-toggle')[start]?.focus();
+});
+window.addEventListener('beforeprint', () => { if (resultPage) appendCards(resultPage.total); });
+
 function render() {
   syncFilterSummary();
-  if (indexedEnvironmentMode !== environmentMode) rebuildEnvironmentSearchIndex();
+  clearButton.hidden = !searchInput.value;
+  prepareSearchIndex();
+  pageObserver?.disconnect();
+  resultPage = null;
+  moreCards.hidden = true;
+  extraRulings.replaceChildren();
   window.clearTimeout(searchRenderTimer);
   searchRenderTimer = 0;
   if (referencedCardName) {
@@ -1358,7 +1466,6 @@ function render() {
     const environmentMatchesItem = environmentMode.endsWith('-only')
       ? firstCardEnvironment(item) === environmentMode.split('-')[0]
       : environmentMatches(item.environments);
-    const haystack = rulingSearchIndex.get(item).all;
     return typeMatches && environmentMatchesItem && advancedFilterMatches(item)
       && (!directIdMatch || item === directIdMatch.item)
       && (!directIdMatch?.entry || environmentMatches(qaEnvironments(directIdMatch.entry, item)))
@@ -1367,38 +1474,33 @@ function render() {
 
   const existingGroups = existingNewRulingGroups(tokens, directIdMatch);
   const existingCount = existingGroups.reduce((total, group) => total + group.entries.length, 0);
-  const existingHtml = renderExistingNewRulings(existingGroups);
+  extraRulings.innerHTML = renderExistingNewRulings(existingGroups);
   count.textContent = `${items.length}件${existingCount ? ` ＋ 既存カードの新規裁定 ${existingCount}件` : ''}`;
   document.querySelector('#showResults').textContent = `${items.length + existingCount}件の結果を見る`;
   emptyState.hidden = items.length + existingCount !== 0;
 
   if (!query) {
-    renderKanaNavigation(items);
-    let rowCardIndex = 0;
-    list.innerHTML = kanaRows.map((row) => {
-      const rowItems = items.filter((item) => kanaRowFor(item)?.id === row.id);
-      if (!rowItems.length) return "";
-      return `<section id="row-${row.id}" class="row-section" aria-labelledby="row-title-${row.id}">
-        <h3 id="row-title-${row.id}" class="row-section__title">${row.label}</h3>
-        <div class="row-section__cards">${rowItems.map((item) => renderCard(item, rowCardIndex++)).join("")}</div>
-      </section>`;
-    }).join("") + existingHtml;
+    const rows = new Map(kanaRows.map(row => [row.id, {row: row.id, title: row.label, items: []}]));
+    for (const item of items) rows.get(kanaRowFor(item)?.id)?.items.push(item);
+    const groups = [...rows.values()].filter(group => group.items.length);
+    renderKanaNavigation(new Set(groups.map(group => group.row)));
+    showCardGroups(groups);
     return;
   }
 
   rowNavigation.hidden = true;
 
   const nameMatches = items
-    .filter((item) => tokens.every(token => rulingSearchIndex.get(item).name.includes(token)))
+    .filter((item) => tokens.every(token => searchRecord(item).name.includes(token)))
     .sort((a, b) => {
-      const aExact = rulingSearchIndex.get(a).name === query;
-      const bExact = rulingSearchIndex.get(b).name === query;
+      const aExact = searchRecord(a).name === query;
+      const bExact = searchRecord(b).name === query;
       if (aExact !== bExact) return bExact - aExact;
       return a.name.localeCompare(b.name, "ja");
     });
   const nameSet = new Set(nameMatches);
   const readingMatches = items.filter((item) =>
-    !nameSet.has(item) && tokens.every(token => rulingSearchIndex.get(item).reading.includes(token))
+    !nameSet.has(item) && tokens.every(token => searchRecord(item).reading.includes(token))
   );
   const readingSet = new Set(readingMatches);
   const qaMatches = items.filter((item) =>
@@ -1407,7 +1509,6 @@ function render() {
   const groupedSet = new Set([...nameMatches, ...readingMatches, ...qaMatches]);
   const otherMatches = items.filter((item) => !groupedSet.has(item));
 
-  let cardIndex = 0;
   const groups = [
     { title: "カード名に該当", items: nameMatches },
     { title: "読みがなに該当", items: readingMatches },
@@ -1415,19 +1516,10 @@ function render() {
     { title: "その他の該当カード", items: otherMatches }
   ];
 
-  list.innerHTML = groups
-    .filter((group) => group.items.length)
-    .map((group) => `
-      <section class="search-group">
-        <h3 class="search-group__title">${group.title}<span>${group.items.length}件</span></h3>
-        <div class="search-group__cards">
-          ${group.items.map((item) => renderCard(item, cardIndex++)).join("")}
-        </div>
-      </section>`)
-    .join("") + existingHtml;
+  showCardGroups(groups);
 }
 
-list.addEventListener("click", async (event) => {
+document.querySelector(".result-section").addEventListener("click", async (event) => {
   if (event.target.closest('[data-reference-back]')) {
     if (cardNavigationStack.length) goBackToCard(); else goHome();
     return;
@@ -1503,10 +1595,21 @@ list.addEventListener("click", async (event) => {
   body.hidden = open;
 });
 
+function materializeRow(hash) {
+  const group = resultPage?.groups.find(group => '#row-' + group.row === hash);
+  if (!group) return null;
+  appendCards(group.start + Math.min(group.items.length, pageSize));
+  return group.section;
+}
+function scrollToLinkedRow() {
+  materializeRow(location.hash)?.scrollIntoView({block: 'start'});
+}
+window.addEventListener('hashchange', scrollToLinkedRow);
+
 rowNavigation.addEventListener("click", (event) => {
   const link = event.target.closest("a[href^='#row-']");
   if (!link) return;
-  const target = document.querySelector(link.getAttribute("href"));
+  const target = materializeRow(link.hash);
   if (!target) return;
   event.preventDefault();
   advancedPanel.hidden = true;
@@ -1534,7 +1637,7 @@ imageLightbox.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !imageLightbox.hidden) closeLightbox();
-  if (event.key === "Escape" && !siteMenu.hidden) closeMenu();
+  if (event.key === "Escape" && !siteMenu.hidden && !document.querySelector("dialog[open]")) closeMenu();
 });
 
 function navigateToCard(name, sourceCardName = "") {
@@ -1542,7 +1645,8 @@ function navigateToCard(name, sourceCardName = "") {
   if (normalize(sourceCardName) !== normalize(name)) {
     cardNavigationStack.push({
       reference: referencedCardName,
-      openCards: [...list.querySelectorAll('.ruling-card')].filter(article => !article.querySelector('.ruling-body').hidden).map(article => ({name: article.dataset.cardName, details: [...article.querySelectorAll('.ruling-body details')].flatMap((el,i) => el.open ? [i] : [])})),
+      shown: resultPage?.shown || 0,
+      openCards: [...document.querySelectorAll('.result-section .ruling-card')].filter(article => !article.querySelector('.ruling-body').hidden).map(article => ({name: article.dataset.cardName, details: [...article.querySelectorAll('.ruling-body details')].flatMap((el,i) => el.open ? [i] : [])})),
       cardName: sourceCardName,
       query: searchInput.value,
       filter: currentFilter,
@@ -1556,7 +1660,7 @@ function navigateToCard(name, sourceCardName = "") {
   history.replaceState(null, "", `#card=${encodeURIComponent(name)}`);
   requestAnimationFrame(() => {
     if (referencedCardName !== (target?.name || name)) return;
-    const article = [...list.querySelectorAll('.ruling-card')].find(el => el.dataset.cardName === target?.name);
+    const article = [...document.querySelectorAll('.result-section .ruling-card')].find(el => el.dataset.cardName === target?.name);
     const button = article?.querySelector(".ruling-toggle");
     if (!button) return;
     const body = document.getElementById(button.getAttribute("aria-controls"));
@@ -1605,6 +1709,7 @@ searchInput.addEventListener("compositionstart", () => {
   searchRenderTimer = 0;
 });
 searchInput.addEventListener("input", (event) => {
+  clearButton.hidden = !searchInput.value;
   clearCardNavigation();
   if (event.isComposing || searchIsComposing) {
     window.clearTimeout(searchRenderTimer);
@@ -1667,7 +1772,7 @@ document.querySelector(".search-panel").addEventListener("change", (event) => {
   render();
 });
 
-menuButton.addEventListener("click", () => openMenu("about"));
+menuButton.addEventListener("click", () => openMenu());
 shareButton.addEventListener("click", shareSite);
 homeButton.addEventListener("click", goHome);
 backToTopButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
@@ -1680,10 +1785,8 @@ siteMenu.addEventListener("click", (event) => {
   }
   const pageButton = event.target.closest("[data-menu-page]");
   if (!pageButton) return;
+  menuOrigin = pageButton;
   openMenu(pageButton.dataset.menuPage);
-  menuPageTitle.tabIndex = -1;
-  menuPageTitle.focus({ preventScroll: true });
-  menuPageTitle.scrollIntoView({ block: "start" });
 });
 
 window.addEventListener("beforeinstallprompt", (event) => {
@@ -1750,7 +1853,7 @@ function nameMatchesTokens(item, tokens) {
 }
 
 function matchingQa(item, tokens) {
-  const indexed = rulingSearchIndex.get(item);
+  const indexed = searchRecord(item);
   return orderedQa(item).filter(entry => {
     const text = indexed?.qaEntries.get(entry) || expandSearchText([item.name, ...cardSearchReadings(item), entry.question, entry.answer].join(' '));
     return tokens.every(token => text.includes(token));
@@ -1758,7 +1861,7 @@ function matchingQa(item, tokens) {
 }
 
 function matchesSearch(item, tokens) {
-  const indexed = rulingSearchIndex.get(item);
+  const indexed = searchRecord(item);
   if (nameMatchesTokens(item, tokens)) return true;
   // Multiple terms must occur in one Q&A (including its owning card) or overview.
   // Never combine unrelated Q&As into a false A+B match.
@@ -1934,6 +2037,7 @@ window.addEventListener('scroll', closeTermHelp, { passive: true });
 setEnvironmentMode(environmentMode);
 buildAdvancedFilters();
 render();
+if (location.hash.startsWith('#row-')) scrollToLinkedRow();
 if (location.hash.startsWith('#card=')) {
   try { navigateToCard(decodeURIComponent(location.hash.slice(6))); } catch (_) { /* Ignore malformed external fragments. */ }
 }

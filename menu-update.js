@@ -19,7 +19,7 @@
  document.querySelector('#noticeClose').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('close',()=>opener.focus());
  const updates=document.querySelector('#recentUpdates');
- for(const entry of (window.RECENT_UPDATES||[]).slice(0,15)){
+ for(const entry of history.slice(0,15)){
   const li=document.createElement('li'),button=document.createElement('button'),time=document.createElement('time'),heading=document.createElement('a'),detail=document.createElement('span');
   time.dateTime=entry.date;time.textContent=entry.date.replaceAll('-','/');
   heading.className='update-heading';heading.textContent=`${displayBfText(entry.card)}　${entry.change||`Q&A ${entry.added}件追加`}`;heading.title=heading.textContent;
@@ -29,6 +29,18 @@
   button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',entry.card+'の更新内容を展開');button.append(detail);li.append(time,heading,button);updates.append(li);
   button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(expanded));li.classList.toggle('is-expanded',expanded);});
  }
+ const toggleUpdates=document.querySelector('#toggleUpdates');
+ const rows=Array.from(updates.children);
+ function showUpdates(expanded){
+  rows.slice(1).forEach(row=>{row.hidden=!expanded;});
+  toggleUpdates.hidden=rows.length<2;
+  toggleUpdates.setAttribute('aria-expanded',String(expanded));
+  toggleUpdates.textContent=expanded?'最新1件に戻す':`最近${rows.length}件を見る`;
+  updates.classList.toggle('show-history',expanded);
+  updates.scrollTop=0;
+ }
+ showUpdates(false);
+ toggleUpdates.addEventListener('click',()=>showUpdates(toggleUpdates.getAttribute('aria-expanded')==='false'));
  // Trap keyboard focus within the existing menu without changing guide behavior.
  const menu=document.querySelector('#siteMenu');
  menu.addEventListener('keydown',event=>{

@@ -89,9 +89,9 @@
     })();
   </script>
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./menu-update.css?v=310">
-  <link rel="stylesheet" href="./charcoal.css?v=310">
-<link rel="stylesheet" href="./admin-mode.css?v=310">
+  <link rel="stylesheet" href="./menu-update.css?v=311">
+  <link rel="stylesheet" href="./charcoal.css?v=311">
+<link rel="stylesheet" href="./admin-mode.css?v=311">
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
         <rect pathLength="100" />
@@ -122,10 +122,11 @@
       <div class="search-box">
         <span aria-hidden="true">⌕</span>
         <input id="searchInput" type="search" placeholder="例：ライオウ、禁じられた、ダメステ" autocomplete="off">
-        <button id="clearButton" type="button" aria-label="検索文字を消去">×</button>
+        <button id="clearButton" hidden type="button" aria-label="検索文字を消去">×</button>
       </div>
+      <div class="search-options">
         <details id="formatPicker" class="filter-section environment-section">
-          <summary>フォーマット： <span id="environmentSummary" class="selection-summary">すべての掲載カード</span></summary>
+          <summary>環境　<span id="environmentSummary" class="selection-summary">すべての掲載カード</span></summary>
           <fieldset class="environment-filter">
             <legend class="visually-hidden">対応環境</legend>
             <div class="environment-options">
@@ -137,13 +138,9 @@
             </div>
           </fieldset>
         </details>
-      <p id="shareStatus" class="visually-hidden" aria-live="polite"></p>
-      <div class="advanced-controls">
-<button id="referenceOpen" type="button" aria-haspopup="dialog"><span aria-hidden="true">▦</span> 各種表・フローチャート</button>
-        <button id="advancedToggle" class="advanced-toggle" type="button" aria-expanded="false" aria-controls="advancedPanel">
-          詳細検索 <span aria-hidden="true">⌄</span>
-        </button>
+        <button id="advancedToggle" class="advanced-toggle" type="button" aria-expanded="false" aria-controls="advancedPanel">詳細検索 <span aria-hidden="true">⌄</span></button>
       </div>
+      <p id="shareStatus" class="visually-hidden" aria-live="polite"></p>
       <div id="activeConditions" class="active-conditions" aria-label="適用中の絞り込み条件"></div>
       <div id="advancedPanel" class="advanced-panel" hidden>
       <nav id="rowNavigation" class="row-navigation" aria-label="五十音順の行へ移動"></nav>
@@ -158,14 +155,17 @@
         <div id="advancedFilters" class="advanced-filter-groups"></div>
         <div class="filter-actions"><button id="clearConditions" type="button">条件をクリア</button><button id="showResults" type="button">結果を見る</button></div>
       </div>
+      <button id="referenceOpen" class="reference-entry" type="button" data-open-library aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4.1 5.8 3.7 2 4.8v14c3.6-1 7-.7 10 1.2 3-1.9 6.4-2.2 10-1.2v-14C18.2 3.7 15 4.1 12 6Zm0 0v14"/></svg>裁定資料・早見表</button>
     </section>
 
-    <section class="result-section" aria-live="polite">
+    <section class="result-section">
       <div class="result-heading">
         <h2>裁定一覧</h2>
-        <p id="resultCount"></p>
+        <p id="resultCount" role="status"></p>
       </div>
       <div id="rulingList" class="ruling-list"></div>
+      <button id="moreCards" type="button" hidden>続きを表示</button>
+      <div id="environmentAdditions"></div>
       <div id="emptyState" class="empty-state" hidden>
         <p>該当する裁定が見つかりませんでした。</p>
         <button id="resetButton" type="button">検索条件をリセット</button>
@@ -194,11 +194,12 @@
     <img id="lightboxImage" alt="">
   </div>
 
-  <div id="siteMenu" class="site-menu" role="dialog" aria-modal="true" aria-labelledby="menuPageTitle" hidden>
+  <div id="siteMenu" class="site-menu" role="dialog" aria-modal="true" aria-labelledby="menuLabel" hidden>
     <button class="site-menu__backdrop" type="button" data-menu-close aria-label="メニューを閉じる"></button>
     <section class="site-menu__drawer">
       <div class="site-menu__header">
-        <strong>メニュー</strong>
+        <strong id="menuLabel">メニュー</strong>
+        <button id="menuReturn" type="button" hidden>‹ メニューに戻る</button>
         <div class="menu-header-actions">
       <button id="shareButton" class="menu-share-button" type="button" aria-label="このサイトを共有">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.83-4H15a3 3 0 0 0 .16 1l-7.1 4.14a3.5 3.5 0 1 0 0 5.72l7.1 4.14A3 3 0 1 0 16 17.2l-7.1-4.14a3.5 3.5 0 0 0 0-2.12L16 6.8A3 3 0 0 0 18 8Z"/></svg>
@@ -206,20 +207,33 @@
       </button>
 <button id="menuClose" class="site-menu__close" type="button" aria-label="メニューを閉じる">×</button></div>
       </div>
-      <section class="recent-updates" aria-labelledby="updatesTitle"><h2 id="updatesTitle">最近の更新</h2><p class="updates-hint">最近15件 · カード名から裁定へ</p><ol id="recentUpdates" tabindex="0" aria-label="最近の更新一覧"></ol></section>
-<nav class="site-menu__nav" aria-label="サイトメニュー">
-<button type="button" data-menu-page="about">このサイトについて</button>
-<button type="button" data-menu-page="precautions">使用上の注意</button>
-<button type="button" data-menu-page="guide">使用方法</button>
-<button type="button" data-menu-page="philosophy">当サイトの理念・方針</button>
-<button type="button" data-menu-page="decision">裁定決定におけるフローチャート</button>
-<button type="button" data-menu-page="credits">サポート・監修協力者 一覧</button>
-<button type="button" data-menu-page="links">各種リンク集</button>
-<button type="button" data-menu-page="simulator">ステータス自動計算シミュレーター</button>
-<button type="button" data-menu-page="contact">お問い合わせ</button>
-<button type="button" data-menu-page="admin">管理者・主催モード</button>
-</nav>
-      <article class="site-menu__page">
+      <div id="menuHome">
+        <nav class="menu-shortcuts" aria-label="資料と監修者">
+          <button type="button" data-open-library aria-haspopup="dialog" class="menu-feature menu-library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4.1 5.8 3.7 2 4.8v14c3.6-1 7-.7 10 1.2 3-1.9 6.4-2.2 10-1.2v-14C18.2 3.7 15 4.1 12 6Zm0 0v14"/></svg><span>裁定資料・早見表</span></button>
+          <button type="button" data-menu-page="credits" class="menu-feature menu-credits"><span class="menu-credits-art" aria-hidden="true"></span><span>監修者一覧</span></button>
+        </nav>
+        <section class="recent-updates" aria-labelledby="updatesTitle">
+          <h2 id="updatesTitle">最近の更新</h2>
+          <ol id="recentUpdates" aria-label="最近の更新一覧"></ol>
+          <button id="toggleUpdates" type="button" aria-expanded="false" aria-controls="recentUpdates" hidden>最近15件を見る</button>
+        </section>
+        <nav class="site-menu__nav" aria-label="サイトメニュー">
+          <details class="menu-group"><summary>使い方・注意事項</summary>
+            <button type="button" data-menu-page="guide">使用方法</button>
+            <button type="button" data-menu-page="precautions">使用上の注意</button>
+          </details>
+          <details class="menu-group"><summary>サイトについて</summary>
+            <button type="button" data-menu-page="about">このサイトについて</button>
+            <button type="button" data-menu-page="philosophy">当サイトの理念・方針</button>
+            <button type="button" data-menu-page="decision">裁定決定におけるフローチャート</button>
+          </details>
+          <button type="button" data-menu-page="links">各種リンク集</button>
+          <button type="button" data-menu-page="simulator">ステータス自動計算シミュレーター</button>
+          <button type="button" data-menu-page="contact">お問い合わせ</button>
+          <button type="button" data-menu-page="admin">管理者・主催モード</button>
+        </nav>
+      </div>
+      <article class="site-menu__page" hidden>
         <h2 id="menuPageTitle">このサイトについて</h2>
         <div id="menuPageBody"></div>
       </article>
@@ -229,23 +243,23 @@
   <script src="./card-metadata.js"></script>
   <script src="./card-metadata-a-row-batch-04.js"></script>
   <script src="./card-metadata-a-row-batch-05.js"></script>
-  <script src="./card-readings.js?v=310"></script>
-  <script src="./rulings.js?v=310"></script>
-  <script src="./rulings-a-row-batch-04.js?v=310"></script>
-  <script src="./rulings-a-row-batch-05.js?v=310"></script>
-  <script src="./rulings-k-row.js?v=310"></script>
-  <script src="./rulings-s-row.js?v=310"></script>
-  <script src="./rulings-s-row-remaining.js?v=310"></script>
-  <script src="./s-row-overview-fixes.js?v=310"></script>
+  <script src="./card-readings.js?v=311"></script>
+  <script src="./rulings.js?v=311"></script>
+  <script src="./rulings-a-row-batch-04.js?v=311"></script>
+  <script src="./rulings-a-row-batch-05.js?v=311"></script>
+  <script src="./rulings-k-row.js?v=311"></script>
+  <script src="./rulings-s-row.js?v=311"></script>
+  <script src="./rulings-s-row-remaining.js?v=311"></script>
+  <script src="./s-row-overview-fixes.js?v=311"></script>
   <script src="./corrections-a-row.js"></script>
-  <script src="./rulings-t-row.js?v=310"></script>
-  <script src="./rulings-h-row.js?v=310"></script>
-  <script src="./rulings-n-row.js?v=310"></script>
-  <script src="./rulings-r-row.js?v=310"></script>
-  <script src="./rulings-m-row.js?v=310"></script>
-  <script src="./rulings-w-row.js?v=310"></script>
-  <script src="./rulings-m-row-fixes.js?v=310"></script>
-  <script src="./rulings-a-o-j-row.js?v=310"></script>
+  <script src="./rulings-t-row.js?v=311"></script>
+  <script src="./rulings-h-row.js?v=311"></script>
+  <script src="./rulings-n-row.js?v=311"></script>
+  <script src="./rulings-r-row.js?v=311"></script>
+  <script src="./rulings-m-row.js?v=311"></script>
+  <script src="./rulings-w-row.js?v=311"></script>
+  <script src="./rulings-m-row-fixes.js?v=311"></script>
+  <script src="./rulings-a-o-j-row.js?v=311"></script>
   <script src="./site-enhancements.js"></script>
   <script src="./rulings-update-20261004.js"></script>
   <script src="./rulings-instructions-20261004.js"></script>
@@ -254,23 +268,23 @@
   <script src="./rulings-instructions-20261007-05.js"></script>
   <script src="./rulings-instructions-20261009.js"></script>
   <script src="./rulings-instructions-20261009-2.js"></script>
-  <script src="./search-config.js?v=310"></script>
+  <script src="./search-config.js?v=311"></script>
   <script src="./rulings-update-20261012.js"></script>
   <script src="./rulings-ta-20261012.js"></script>
   <script src="./rulings-na-20261021.js"></script>
-  <script src="./rulings-ha-20261022.js?v=310"></script>
+  <script src="./rulings-ha-20261022.js?v=311"></script>
   <script src="./rulings-maya-20261022.js"></script>
-  <script src="./rulings-ra-bk-20261022.js?v=310"></script>
-  <script src="./hero-background.js?v=310"></script>
+  <script src="./rulings-ra-bk-20261022.js?v=311"></script>
+  <script src="./hero-background.js?v=311"></script>
   <script src="./rulings-galaxy-20261026.js"></script>
   <script src="./torrential-qa-order-20261026.js"></script>
-  <script src="./rulings-return-cards-20261027.js?v=310"></script>
+  <script src="./rulings-return-cards-20261027.js?v=311"></script>
   <script src="./rulings-convulsion-20261028.js"></script>
   <script src="./rulings-control-cards-20261029.js"></script>
   <script src="./rulings-chaos-infinity-20261030.js"></script>
   <script src="./rulings-maharaghi-magicbox-20261101.js"></script>
-  <script src="./rulings-summoner-of-illusions-20261102.js?v=310"></script>
-  <script src="./rulings-fusion-cards-20261102.js?v=310"></script>
+  <script src="./rulings-summoner-of-illusions-20261102.js?v=311"></script>
+  <script src="./rulings-fusion-cards-20261102.js?v=311"></script>
   <script src="./rulings-trap-monsters-20261103.js"></script>
   <script src="./rulings-metal-reflect-slime-20261103.js"></script>
   <script src="./rulings-econ-squirrel-20261104.js"></script>
@@ -280,13 +294,13 @@
   <script src="./rulings-jar-rai-oh-20261105.js"></script>
   <script src="./rulings-light-darkness-dragon-20261105.js"></script>
   <script src="./rulings-laval-update-20261105.js"></script>
-  <script src="./rulings-revival-ravine-kycoo-rabbit-20261105.js?v=310"></script>
+  <script src="./rulings-revival-ravine-kycoo-rabbit-20261105.js?v=311"></script>
   <script src="./rulings-samurai-r-row-20261105.js"></script>
   <script src="./rulings-worm-king-gateway-20261105.js"></script>
   <script src="./rulings-magical-hats-20261105.js"></script>
   <script src="./rulings-battle-trap-interactions-20261105.js"></script>
   <script src="./rulings-amazoness-20261105.js"></script>
-  <script src="./rulings-phantom-alien-and-more-20261105.js?v=310"></script>
+  <script src="./rulings-phantom-alien-and-more-20261105.js?v=311"></script>
   <script src="./rulings-synchro-three-20261105.js"></script>
   <script src="./rulings-fairy-relinquished-20261105.js"></script>
   <script src="./rulings-cloudian-starlight-20261105.js"></script>
@@ -301,20 +315,20 @@
   <script src="./rulings-radion-20261107.js"></script>
   <script src="./rulings-decisive-arms-20261108.js"></script>
   <script src="./rulings-koaki-crusader-20261108.js"></script>
-  <script src="./rulings-birdman-theme-20261108.js?v=310"></script>
-  <script src="./rulings-aoj-justice-20261108.js?v=310"></script>
+  <script src="./rulings-birdman-theme-20261108.js?v=311"></script>
+  <script src="./rulings-aoj-justice-20261108.js?v=311"></script>
   <script src="./rulings-darkworld-grave-20261109.js"></script>
   <script src="./rulings-barbaros-gunner-20261109.js"></script>
   <script src="./rulings-darkworld2-20261109.js"></script>
   <script src="./rulings-spirit-safety-20261109.js"></script>
-  <script src="./rulings-dimension-20261109.js?v=310"></script>
+  <script src="./rulings-dimension-20261109.js?v=311"></script>
   <script src="./rulings-swordswoman-20261109.js"></script>
   <script src="./rulings-attack-qa-20261110.js"></script>
   <script src="./rulings-shuffle-20261110.js"></script>
   <script src="./rulings-successor-quasar-20261110.js"></script>
   <script src="./rulings-falcon-big-bang-shooting-star-20261110.js"></script>
   <script src="./rulings-phoenix-shooting-star-20261110.js"></script>
-  <script src="./rulings-crane-assault-mirror-20261110.js?v=310"></script>
+  <script src="./rulings-crane-assault-mirror-20261110.js?v=311"></script>
   <script src="./rulings-illusions-fiend-skull-20261112.js"></script>
   <script src="./rulings-screen-necrovalley-chaos-20261112.js"></script>
   <script src="./rulings-odin-moon-20261112.js"></script>
@@ -324,25 +338,25 @@
   <script src="./rulings-staplen-worms-20261113.js"></script>
   <script src="./rulings-merrowgeist-20261113.js"></script>
   <script src="./rulings-roach-dad-custom-20261113.js"></script>
-  <script src="./rulings-instant-dd-style-20261114.js?v=310"></script>
-  <script src="./rulings-wind-decree-merrow-20261114.js?v=310"></script>
+  <script src="./rulings-instant-dd-style-20261114.js?v=311"></script>
+  <script src="./rulings-wind-decree-merrow-20261114.js?v=311"></script>
   <script src="./rulings-minefield-merrow-20261115.js"></script>
   <script src="./rulings-dragon-ice-gem-knights-20261116.js"></script>
   <script src="./rulings-aoi-madira-20261116.js"></script>
   <script src="./rulings-gem-turtle-wingbeat-20261116.js"></script>
   <script src="./rulings-gadjiltron-transporter-20261116.js"></script>
-  <script src="./rulings-wisel-infernity-honest-20261116.js?v=310"></script>
+  <script src="./rulings-wisel-infernity-honest-20261116.js?v=311"></script>
   <script src="./rulings-infernity-rest-commander-20261116.js"></script>
   <script src="./rulings-fire-kings-20261116.js"></script>
-  <script src="./rulings-disigma-relinquished-fire-20261116.js?v=310"></script>
+  <script src="./rulings-disigma-relinquished-fire-20261116.js?v=311"></script>
   <script src="./rulings-pachy-vanity-zephyros-20261116.js"></script>
   <script src="./rulings-reasoning-cardcar-20261116.js"></script>
   <script src="./rulings-adoration-chaos-20261116.js"></script>
-  <script src="./rulings-laggia-gemini-tuner-20261116.js?v=310"></script>
+  <script src="./rulings-laggia-gemini-tuner-20261116.js?v=311"></script>
   <script src="./rulings-rivalry-gozen-20261116.js"></script>
   <script src="./rulings-rivalry-extra-qa-20261116.js"></script>
   <script src="./rulings-gozen-rivalry-followup-20261116.js"></script>
-  <script src="./rulings-gozen-zephyros-gorz-20261117.js?v=310"></script>
+  <script src="./rulings-gozen-zephyros-gorz-20261117.js?v=311"></script>
   <script src="./rulings-veiler-bls-backs-20261117.js"></script>
   <script src="./rulings-zero-watt-worm-ice-20261117.js"></script>
   <script src="./rulings-chaos-infinity-rivalry-20261117.js"></script>
@@ -350,37 +364,37 @@
   <script src="./rulings-rivalry-chaos-third-20261118.js"></script>
   <script src="./rulings-gallis-tanngnjostr-20261118.js"></script>
   <script src="./rulings-shining-darkend-20261118.js"></script>
-  <script src="./rulings-hero-ancient-overviews-20261118.js?v=310"></script>
+  <script src="./rulings-hero-ancient-overviews-20261118.js?v=311"></script>
   <script src="./rulings-rivalry-gozen-inline-20261118.js"></script>
   <script src="./rulings-guard-hedge-thor-20261119.js"></script>
   <script src="./rulings-earthbound-genex-20261119.js"></script>
   <script src="./rulings-ceasefire-20261119.js"></script>
   <script src="./rulings-nightmare-cross-future-20261120.js"></script>
   <script src="./rulings-gladiator-beasts-20261120.js"></script>
-  <script src="./rulings-gale-shrink-stat-fixing-20261121.js?v=310"></script>
+  <script src="./rulings-gale-shrink-stat-fixing-20261121.js?v=311"></script>
   <script src="./rulings-karakuri-watt-bicorn-20261122.js"></script>
   <script src="./rulings-ritua-zombie-merrow-20261122.js"></script>
-  <script src="./rulings-alien-mist-valley-20261127.js?v=310"></script>
-  <script src="./rulings-frogs-genex-20261128.js?v=310"></script>
-  <script src="./rulings-fortune-lady-20261128.js?v=310"></script>
-  <script src="./rulings-aliens-united-20261129.js?v=310"></script>
-  <script src="./rulings-megamorph-20261129.js?v=310"></script>
-  <script src="./qa-environments-20261104.js?v=310"></script>
-  <script src="./rulings-psychicker-rulings-20261123.js?v=310"></script>
+  <script src="./rulings-alien-mist-valley-20261127.js?v=311"></script>
+  <script src="./rulings-frogs-genex-20261128.js?v=311"></script>
+  <script src="./rulings-fortune-lady-20261128.js?v=311"></script>
+  <script src="./rulings-aliens-united-20261129.js?v=311"></script>
+  <script src="./rulings-megamorph-20261129.js?v=311"></script>
+  <script src="./qa-environments-20261104.js?v=311"></script>
+  <script src="./rulings-psychicker-rulings-20261123.js?v=311"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=310"></script>
-  <script src="./menu-content.js?v=310"></script>
-  <script src="./recent-updates.js?v=310"></script>
-  <script src="./management-ids.js?v=310"></script>
-  <script src="./contributors.js?v=310"></script>
-  <script src="./app.js?v=310"></script>
+  <script src="./site-release.js?v=311"></script>
+  <script src="./menu-content.js?v=311"></script>
+  <script src="./recent-updates.js?v=311"></script>
+  <script src="./management-ids.js?v=311"></script>
+  <script src="./contributors.js?v=311"></script>
+  <script src="./app.js?v=311"></script>
 
-<script src="./reference-library.js"></script>
-<script src="./menu-guide.js?v=310"></script>
+<script src="./reference-library.js?v=311"></script>
+<script src="./menu-guide.js?v=311"></script>
 <dialog id="noticeDialog" aria-labelledby="noticeTitle"><h2 id="noticeTitle">ご利用にあたって</h2><p>当サイトはファンメイドの非公式サイトです。掲載する遊戯王関連の画像・名称等の権利は各権利者に帰属します。裁定は参考資料としてご活用いただき、イベントでは当日の運営・ジャッジの指示に従ってください。</p><button type="button" id="noticeClose">閉じて戻る</button></dialog>
-<script src="./menu-update.js?v=310"></script>
+<script src="./menu-update.js?v=311"></script>
 
-<script src="./admin-config.js?v=310"></script>
-<script src="./admin-mode.js?v=310"></script>
+<script src="./admin-config.js?v=311"></script>
+<script src="./admin-mode.js?v=311"></script>
 </body>
 </html>

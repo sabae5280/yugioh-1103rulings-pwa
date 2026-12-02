@@ -1,6 +1,21 @@
 {
-  "sourceCommit": "d9a11108d88784e4b539ba290f840a858e70b0c6",
+  "sourceCommit": "5ac5bfc2e7884566eb714c583659bb6a0ebefca3",
   "entries": [
+    {
+      "sha": "5ac5bfc2e7884566eb714c583659bb6a0ebefca3",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-02T13:17:56+09:00",
+      "date": "2026-12-02T13:17:56+09:00",
+      "message": "v310：初回のロード画面と代行天使の新バナーを反映\n\n実装担当：Codex（さばえ氏の依頼）\r\n変更内容：黒とシアンのロード画面をタブの初回読み込み中に表示し、検索画面の初期化後に自動で閉じる。同じタブで再読み込みした場合は省略。協力者一覧と詳細で新バナーを参照し、オフライン用キャッシュも更新。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d9a11108d88784e4b539ba290f840a858e70b0c6",
       "author": "sabae5280",
