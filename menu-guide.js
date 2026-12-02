@@ -13,9 +13,13 @@
  host.innerHTML='<div class="menu-guide__bubble"><span aria-hidden="true" class="menu-guide__measure"></span><span aria-hidden="true" class="menu-guide__typed"></span><span class="visually-hidden"></span></div><div class="menu-guide__portrait"></div>';
  host.querySelector('.visually-hidden').textContent=messageForPage();
  const portrait=host.querySelector('.menu-guide__portrait');
- const images=paths.map((src,i)=>{const img=new Image(512,696);img.src=src;img.alt=i===0?'ガイドキャラクターのデスガイド':'';img.className=i===0?'is-current':'';portrait.append(img);return img;});
+ const images=paths.map((src,i)=>{const img=new Image(512,696);img.fetchPriority="low";img.alt=i===0?'ガイドキャラクターのデスガイド':'';img.className=i===0?'is-current':'';portrait.append(img);return img;});
  menu.querySelector('.site-menu__page').after(host);
- const ready=Promise.all(images.map(img=>img.decode().catch(()=>{})));
+ function loadFrame(index){
+  const img=images[index];
+  if(!img.hasAttribute('src')) img.src=paths[index];
+  return img;
+ }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');let generation=0,timers=new Set();
  const typed=host.querySelector('.menu-guide__typed');
  function frame(i){host.dataset.frame=String(i);images.forEach((img,n)=>img.classList.toggle('is-current',n===i));}
@@ -33,9 +37,13 @@
  }
  later(gesture,2300);later(gesture,5600);later(()=>randomSegment(page),8000);
  }
- async function start(){stop();if(menu.hidden||document.hidden)return;const token=generation;const currentPage=menu.querySelector('[data-menu-page].is-active')?.dataset.menuPage||'about';if(currentPage==='simulator'){host.dataset.expression='troubled';frame(10);}const message=messageForPage();host.querySelector('.menu-guide__measure').textContent=message;host.querySelector('.visually-hidden').textContent=message;typed.textContent=reduced.matches?message:'';if(reduced.matches)return;
+ async function start(){stop();if(menu.hidden||document.hidden)return;const token=generation;const currentPage=menu.querySelector('[data-menu-page].is-active')?.dataset.menuPage||'about';loadFrame(0);if(currentPage==='simulator'){loadFrame(10);host.dataset.expression='troubled';frame(10);}const message=messageForPage();host.querySelector('.menu-guide__measure').textContent=message;host.querySelector('.visually-hidden').textContent=message;typed.textContent=reduced.matches?message:'';if(reduced.matches)return;
  let count=0;function type(){typed.textContent=message.slice(0,++count);if(count<message.length)later(type,55);}later(type,200);
- await ready;if(token!==generation||menu.hidden||document.hidden)return;const page=menu.querySelector('[data-menu-page].is-active')?.dataset.menuPage||'about';
+ const base=pageVariants[currentPage] || 0;
+ const frames=currentPage==='simulator'?[10,11]:[0,1,2,3];
+ if(base>=4 && currentPage!=='simulator') frames.push(base,base+1);
+ await Promise.all(frames.map(i=>loadFrame(i).decode().catch(()=>{})));
+ if(token!==generation||menu.hidden||document.hidden)return;const page=menu.querySelector('[data-menu-page].is-active')?.dataset.menuPage||'about';
  if(page==='simulator'){host.dataset.expression='troubled';frame(10);function blink(){frame(11);later(()=>frame(10),140);later(blink,3000);}later(blink,3000);}else if(page==='about'){host.dataset.expression='normal';later(cycle,800+Math.random()*400);}else randomSegment(page);
  }
  menu.addEventListener('click',event=>{if(event.target.closest('[data-menu-page]'))start();});

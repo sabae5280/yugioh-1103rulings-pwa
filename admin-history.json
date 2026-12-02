@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "383402ea50defeff908663f173cec8e5dd8fe43f",
+  "sourceCommit": "8103e2e640bd723cadc6c6a812f2d29dd4358365",
   "entries": [
+    {
+      "sha": "8103e2e640bd723cadc6c6a812f2d29dd4358365",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-02T22:46:04+09:00",
+      "date": "2026-12-02T22:46:04+09:00",
+      "message": "v313：代行者関連の3枚を追加し、5枚の裁定と資料メニューを更新\n\n実装担当：Codex（さばえ氏の依頼）\r\n変更内容：指示書に沿って新規3枚、既存5枚を更新。新規Q&Aは計7件。裁定資料・早見表に提供バナーを使用し、管理者画面の簡易ロックに関する説明文を削除。",
+      "files": [
+        "admin-history.json",
+        "admin-mode.js",
+        "cards-from-the-sky-1103.webp",
+        "charcoal.css",
+        "index.html",
+        "recent-updates.js",
+        "reference-menu-banner.jpg",
+        "rulings-agents-sanctuary-20261202.js",
+        "rulings-m-row.js",
+        "rulings-s-row-remaining.js",
+        "rulings-s-row.js",
+        "rulings-samurai-end-phase-20261106.js",
+        "s-row-overview-fixes.js",
+        "site-release.js",
+        "sw.js",
+        "the-agent-of-miracles-jupiter-1103.webp",
+        "the-sanctuary-in-the-sky-1103.webp"
+      ]
+    },
     {
       "sha": "383402ea50defeff908663f173cec8e5dd8fe43f",
       "author": "sabae5280",

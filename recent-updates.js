@@ -1,5 +1,53 @@
 window.RECENT_UPDATES = [
   {
+    "date": "2026-12-03",
+    "batch": "2026-12-03-v314",
+    "card": "奇跡の代行者 ジュピター",
+    "change": "表記修正",
+    "implementer": "Codex",
+    "summary": "概要の箇条書き記号を「▷」に統一。"
+  },
+  {
+    "date": "2026-12-03",
+    "batch": "2026-12-03-v314",
+    "card": "天空の聖域",
+    "change": "表記修正",
+    "implementer": "Codex",
+    "summary": "概要の箇条書き記号を「▷」に統一。"
+  },
+  {
+    "date": "2026-12-03",
+    "batch": "2026-12-03-v314",
+    "card": "天空の宝札",
+    "change": "表記修正",
+    "implementer": "Codex",
+    "summary": "概要の箇条書き記号を「▷」に統一。"
+  },
+  {
+    "date": "2026-12-03",
+    "batch": "2026-12-03-v314",
+    "card": "神秘の代行者 アース",
+    "change": "表記修正",
+    "implementer": "Codex",
+    "summary": "概要の箇条書き記号を「▷」に統一。"
+  },
+  {
+    "date": "2026-12-03",
+    "batch": "2026-12-03-v314",
+    "card": "創造の代行者 ヴィーナス",
+    "change": "表記修正",
+    "implementer": "Codex",
+    "summary": "概要の箇条書き記号を「▷」に統一。"
+  },
+  {
+    "date": "2026-12-03",
+    "batch": "2026-12-03-v314",
+    "card": "ジェルエンデュオ",
+    "change": "表記修正",
+    "implementer": "Codex",
+    "summary": "概要の箇条書き記号を「▷」に統一。"
+  },
+  {
     "date": "2026-12-02",
     "batch": "2026-12-02-v313",
     "card": "奇跡の代行者 ジュピター",

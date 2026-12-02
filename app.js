@@ -601,9 +601,10 @@ function imagePanel(item) {
       </figure>`).join("")}</div>`;
   }
   if (item.image) {
+    const preview = window.CARD_IMAGE_PREVIEWS[item.image] || item.image;
     return `
       <button class="image-zoom-button" type="button" data-image-src="${escapeHtml(item.image)}" data-image-name="${escapeHtml(item.name)}" aria-label="《${escapeHtml(item.name)}》のカード画像を拡大表示">
-        <img class="card-image" src="${escapeHtml(item.image)}" alt="《${escapeHtml(item.name)}》のカード画像" loading="lazy">
+        <img class="card-image" src="${escapeHtml(preview)}" alt="《${escapeHtml(item.name)}》のカード画像" decoding="async">
         <span>クリックで拡大</span>
       </button>`;
   }
@@ -1469,6 +1470,19 @@ moreCards.addEventListener('click', () => {
 });
 window.addEventListener('beforeprint', () => { if (resultPage) appendCards(resultPage.total); });
 
+let lastSearchPreview = "";
+function warmSearchPreview(item) {
+  if (!item || document.hidden || navigator.connection?.saveData) return;
+  const original = item.imageVariants?.[0]?.src || item.image || item.cardImages?.[0];
+  if (!original) return;
+  const url = window.CARD_IMAGE_PREVIEWS[original] || original;
+  if (url === lastSearchPreview) return;
+  lastSearchPreview = url;
+  const image = new Image();
+  image.fetchPriority = "low";
+  image.src = url;
+}
+
 function render() {
   syncFilterSummary();
   clearButton.hidden = !searchInput.value;
@@ -1534,6 +1548,7 @@ function render() {
       if (aExact !== bExact) return bExact - aExact;
       return a.name.localeCompare(b.name, "ja");
     });
+  if (nameMatches.length && searchRecord(nameMatches[0]).name === query) warmSearchPreview(nameMatches[0]);
   const nameSet = new Set(nameMatches);
   const readingMatches = items.filter((item) =>
     !nameSet.has(item) && tokens.every(token => searchRecord(item).reading.includes(token))
@@ -1675,6 +1690,18 @@ function openLightbox(src, name) {
   document.body.classList.add("lightbox-open");
   lightboxClose.focus();
 }
+
+// Older offline installs may have only the original, or only the compact preview.
+document.querySelector(".result-section").addEventListener("error", event => {
+  const img = event.target;
+  if (!img.matches?.("img.card-image")) return;
+  const original = img.closest("[data-image-src]")?.dataset.imageSrc;
+  if (original && img.getAttribute("src") !== original) img.src = original;
+}, true);
+lightboxImage.addEventListener("error", () => {
+  const preview = window.CARD_IMAGE_PREVIEWS[lightboxImage.getAttribute("src")];
+  if (preview) lightboxImage.src = preview;
+});
 
 function closeLightbox() {
   imageLightbox.hidden = true;
