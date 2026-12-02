@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "420664eddb05de6c0ef34bdc94463acec5554202",
+  "sourceCommit": "383402ea50defeff908663f173cec8e5dd8fe43f",
   "entries": [
+    {
+      "sha": "383402ea50defeff908663f173cec8e5dd8fe43f",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-02T17:26:16+09:00",
+      "date": "2026-12-02T17:26:16+09:00",
+      "message": "v312：カード詳細のQ&Aジャンプと環境別回答の共有リンクを追加\n\n実装担当：Codex（さばえ氏の依頼）\r\n変更内容：カード詳細に表示中のQ&A件数と移動ボタンを追加し、個別裁定の共有先で環境・質問・時期別回答を復元。質問文のカードリンクを維持。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "charcoal.css",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "420664eddb05de6c0ef34bdc94463acec5554202",
       "author": "sabae5280",

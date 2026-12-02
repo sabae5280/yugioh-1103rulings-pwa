@@ -26,7 +26,7 @@
  }
  function render(){
   if(!active())return;
-  if(!unlocked){body.innerHTML='<div class="admin-panel"><p>管理者・主催者向けの更新履歴です。</p><form class="admin-login"><label>専用パスワード<input id="admin-password" type="password" autocomplete="current-password" required></label><button type="submit">開く</button><p id="admin-login-status" role="status"></p></form><p class="admin-note">簡易ロックです。機密情報の保管には使用しません。</p></div>';return;}
+  if(!unlocked){body.innerHTML='<div class="admin-panel"><p>管理者・主催者向けの更新履歴です。</p><form class="admin-login"><label>専用パスワード<input id="admin-password" type="password" autocomplete="current-password" required></label><button type="submit">開く</button><p id="admin-login-status" role="status"></p></form></div>';return;}
   body.innerHTML=`<div class="admin-panel"><div class="admin-toolbar"><button data-admin-tab="history" aria-pressed="${tab==='history'}">実装・更新履歴</button><button data-admin-tab="cards" aria-pressed="${tab==='cards'}">カード別の実装担当</button><button data-admin-lock>ロックする</button></div><div id="admin-content"></div></div>`;
   const host=body.querySelector('#admin-content');
   if(tab==='cards'){renderCardCredits(host);return;}
