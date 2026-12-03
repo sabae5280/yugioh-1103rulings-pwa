@@ -330,4 +330,13 @@
   if (!target) throw new Error("Missing card: " + patch.name);
   Object.assign(target, JSON.parse(JSON.stringify(patch)));
  }
+
+ const supportCards = new Set([
+  "紫炎の老中 エニシ", "六武の門", "六尺瓊勾玉", "究極・背水の陣", "諸刃の活人剣術"
+ ]);
+ for (const item of window.RULINGS) {
+  if (item.name.includes("六武衆") || supportCards.has(item.name)) {
+   item.specialTags = [...new Set([...(item.specialTags || []), "【六武衆】"])];
+  }
+ }
 })();

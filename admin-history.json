@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "0254a7ea28d42240995a75f76cf9210fe52b87cc",
+  "sourceCommit": "ac2d64182906845ff842149a50f643f8d1a16ca2",
   "entries": [
+    {
+      "sha": "ac2d64182906845ff842149a50f643f8d1a16ca2",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-03T22:03:19+09:00",
+      "date": "2026-12-03T22:03:19+09:00",
+      "message": "カ行1103整理おわり",
+      "files": [
+        "admin-history.json",
+        "card-readings.js",
+        "destiny-hero-doom-lord.jpg",
+        "index.html",
+        "recent-updates.js",
+        "rulings-attack-qa-20261110.js",
+        "rulings-h-row.js",
+        "rulings-instructions-20261009-2.js",
+        "rulings-k-row.js",
+        "rulings-laggia-gemini-tuner-20261116.js",
+        "rulings-rivalry-gozen-inline-20261118.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "0254a7ea28d42240995a75f76cf9210fe52b87cc",
       "author": "igaiundine",
