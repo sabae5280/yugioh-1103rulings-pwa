@@ -687,7 +687,8 @@ function qaAnswerKey(answer, item, answers) {
 function qaShareUrl(card, id, answer) {
   const url = new URL(location.href);
   url.search = "";
-  const params = new URLSearchParams({ card, qa: id, env: environmentMode });
+  const params = new URLSearchParams({ card });
+  if (id) { params.set("qa", id); params.set("env", environmentMode); }
   if (answer) params.set("answer", answer);
   url.hash = params.toString();
   return url.href;
@@ -698,10 +699,12 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
     return `
       <section class="card-section">
         <h3 class="qa-section-heading" tabindex="-1">Q&amp;A</h3>
-        <div class="qa-list">
-          ${entries.map(entry => {
+        ${item.qaIntro ? `<p>${escapeHtml(item.qaIntro)}</p>` : ""}
+        <div class="qa-list${item.qaIntro ? ' kaiser-questions' : ''}">
+          ${entries.map((entry, index) => {
             const answers = entry.answers?.length ? entry.answers : [entry];
             return `
+            ${entry.group && entry.group !== entries[index - 1]?.group ? `<h4 class="kaiser-sign">${escapeHtml(entry.group)}</h4>` : ""}
             <details class="qa-item" data-qa-id="${escapeHtml(entry.managementId || '')}"${activeQaSearchItem === item && activeQaSearchId ? " open" : ""}>
               <summary><span class="qa-marker">Q</span>${entry.difficult ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}<span class="qa-question">${linkedQaText(entry.question)}</span></summary>
               ${answers.map(answerEntry => {
@@ -829,10 +832,10 @@ function inquiryPanel(item) {
   if (item.type === "category") return "";
   return `
     <section class="card-section card-inquiry">
-      <button class="card-inquiry__button" type="button" data-card-inquiry="${escapeHtml(item.name)}" disabled>
+      <button class="card-inquiry__button" type="button" data-card-inquiry="${escapeHtml(item.name)}">
         このカードについて問い合わせる
       </button>
-      <span class="card-inquiry__status">問い合わせ先は準備中です</span>
+
     </section>`;
 }
 
@@ -1099,7 +1102,24 @@ function renderOverviewText(value, errataNotice = null) {
   return `${basic}${folded}`;
 }
 
+function kaiserOverview(item) {
+  const groups = item.overview.split(/^■\s*/m).filter(Boolean);
+  const sections = groups.map(group => {
+    const [heading, ...lines] = group.trimEnd().split("\n");
+    const content = lines.filter(Boolean).map(line => {
+      if (line.startsWith("一覧　")) {
+        const table = line.includes("発動コスト") ? 2 : 1;
+        return `<p><a href="./kaiser-table-${table}.html" target="_blank" rel="noopener">${escapeHtml(line)}</a></p>`;
+      }
+      const bullet = line.startsWith("▷");
+      return `<p class="${bullet ? 'kaiser-point' : ''}">${bullet ? '<span aria-hidden="true">▷</span>' : ''}<span>${linkedText(bullet ? line.slice(1).trimStart() : line, item.name, true)}</span></p>`;
+    }).join("");
+    return `<section class="kaiser-group"><h4 class="kaiser-sign">${escapeHtml(heading)}</h4>${content}</section>`;
+  }).join("");
+  return `<section class="card-section overview-section kaiser-overview"><h3 class="kaiser-sign">◇ 基本情報</h3>${sections}${overviewManagementIdLine(item)}</section>`;
+}
 function overviewPanel(item) {
+  if (item.qaIntro) return kaiserOverview(item);
   const text = item.overview || item.summary || "";
   if (!text) return "";
   return `
@@ -1582,6 +1602,17 @@ document.querySelector(".result-section").addEventListener("click", async (event
     heading.scrollIntoView({block: 'start'});
     return;
   }
+  const inquiry = event.target.closest('[data-card-inquiry]');
+  if (inquiry) {
+    const name = inquiry.dataset.cardInquiry;
+    const url = qaShareUrl(name);
+    openMenu("contact");
+    menuPageBody.insertAdjacentHTML("afterbegin", `<section class="card-contact-link"><h3>《${escapeHtml(name)}》のお問い合わせ</h3>
+      <p>下のカードリンクを問い合わせに添えてください。</p>
+      <a class="inquiry-share" href="${escapeHtml(url)}">カードリンクを共有・コピー</a>
+      <span role="status"></span></section>`);
+    return;
+  }
   const share = event.target.closest('.qa-share');
   if (share) {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -1889,6 +1920,12 @@ menuClose.addEventListener("click", closeMenu);
 siteMenu.addEventListener("click", (event) => {
   if (event.target.closest("[data-menu-close]")) {
     closeMenu();
+    return;
+  }
+  const cardLink = event.target.closest(".inquiry-share");
+  if (cardLink && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
+    event.preventDefault();
+    shareLink({ title: siteMenu.querySelector(".card-contact-link h3").textContent, url: cardLink.href }, cardLink.nextElementSibling);
     return;
   }
   const pageButton = event.target.closest("[data-menu-page]");

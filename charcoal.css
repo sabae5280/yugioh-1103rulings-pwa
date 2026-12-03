@@ -155,3 +155,20 @@ body { background: var(--paper); }
 
 #saveOfflineMedia[hidden] { display: none; }
 #offlineProgress:not(:empty) { display: block; margin: 5px 14px; font-size: .85rem; }
+
+/* Kaiser Colosseum: group headings and separate question/answer surfaces. */
+.kaiser-overview { min-width: 0; }
+.kaiser-group { border: 1px solid #40525c; border-radius: .5rem; margin: .75rem 0; overflow: hidden; }
+.kaiser-sign { margin: 0; padding: .55rem .8rem; color: #edf6f8; background: #293c46; border-inline-start: .24rem solid #85cbd1; line-height: 1.5; }
+.kaiser-group p { margin: .65rem .8rem; overflow-wrap: anywhere; }
+.kaiser-point { display: grid; grid-template-columns: 1em minmax(0,1fr); gap: .25rem; }
+.kaiser-point > span:first-child { color: #9fd6da; }
+.kaiser-group a:not(.card-reference), .card-contact-link a { color: var(--accent-link); }
+.kaiser-questions > .kaiser-sign { margin-top: .75rem; border-radius: .25rem; }
+.kaiser-questions > .qa-item { overflow: hidden; background: #171d22; }
+.kaiser-questions > .qa-item > summary { background: #2b3945; color: #f1f6fa; }
+.kaiser-questions > .qa-item[open] > summary { border-bottom: 1px solid #526571; }
+.kaiser-questions .qa-answer-part { background: #171d22; }
+.kaiser-questions .answer > span { color: #142124; background: #a5d1cc; }
+.card-contact-link { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .5rem; margin-bottom: 1rem; }
+.card-contact-link [role=status] { display: block; }

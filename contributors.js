@@ -32,7 +32,14 @@
     { deck: "ワーム", name: "以外", image: "igai-worm.webp", preview: "./preview-credit-53b1d3efc0.webp", newRow: true, links: igaiLinks },
     { deck: "D", name: "以外", image: "igai-d.webp", preview: "./preview-credit-6b89728b4a.webp", links: igaiLinks }
   ];
-  const byEnvironment = { "1103": profiles, "1209": [], "1402": [] };
+  const byEnvironment = {
+    "1103": profiles,
+    "1209": [{
+      deck: "ヴェルズ", name: "momo", preview: "./preview-credit-229857d295.webp", detail: "./preview-credit-full-3364fcf73f.webp",
+      links: { X: "https://x.com/momo_4u?s=20", blog: "https://ameblo.jp/momoleon4u/" }
+    }],
+    "1402": []
+  };
 
   const icons = {
     X: '<path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.5 5.4 22H2.2l8.3-9.5L1 2h6.5l5.8 8.7L18.9 2Zm-1 18h1.8L6.6 4H4.7L17.9 20Z"/>',
@@ -143,7 +150,7 @@
         const image = tile.querySelector("img");
         image.loading = position < 3 ? "eager" : "lazy";
         image.decoding = "async";
-        image.onerror = () => { image.onerror = null; image.src = "./images/links/" + person.image; };
+        image.onerror = () => { image.onerror = null; image.src = person.detail || "./images/links/" + person.image; };
         image.src = person.preview;
         tile.addEventListener("click", async () => {
           if (opener?.classList.contains("is-opening") || dialog.open) return;
