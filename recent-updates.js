@@ -1,6 +1,14 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-04",
+    "batch": "2026-12-04-v321",
+    "card": "速攻のかかし",
+    "change": "QA表記修正",
+    "implementer": "igaiundine",
+    "summary": "対象と発動順のQ&Aは「このカード」に統一。同名カード２枚と《月の書》のQ&Aはカード名で明示。"
+  },
+  {
+    "date": "2026-12-04",
     "batch": "2026-12-04-v320",
     "card": "ゼンマイジャグラー",
     "change": "裁定修正・概要・QA整理",

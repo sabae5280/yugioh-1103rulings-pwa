@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v320";
+const CACHE_NAME = "rulings-1103-v321";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./kaiser-table-1.html",
@@ -15,7 +15,7 @@ const CORE = [
   "./rulings-a-row-batch-05.js?v=319",
   "./rulings-k-row.js?v=320",
   "./rulings-s-row.js?v=319",
-  "./rulings-s-row-remaining.js?v=320",
+  "./rulings-s-row-remaining.js?v=321",
   "./s-row-overview-fixes.js?v=320",
   "./corrections-a-row.js",
   "./rulings-t-row.js?v=319",
@@ -149,9 +149,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=319",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=320",
+  "./site-release.js?v=321",
   "./menu-content.js?v=319",
-  "./recent-updates.js?v=320",
+  "./recent-updates.js?v=321",
   "./management-ids.js?v=319",
   "./contributors.js?v=319",
   "./card-image-previews.js?v=319",

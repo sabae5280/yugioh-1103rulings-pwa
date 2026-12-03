@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "21357c931a0bf6db4f8a09e65cdc5e453fef0008",
+  "sourceCommit": "4e99e34fdbf53c48013b774eab6c60cf1b273eb5",
   "entries": [
+    {
+      "sha": "4e99e34fdbf53c48013b774eab6c60cf1b273eb5",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-04T07:41:38+09:00",
+      "date": "2026-12-04T07:41:38+09:00",
+      "message": "サ行整理おわり",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-k-row.js",
+        "rulings-s-row-remaining.js",
+        "s-row-overview-fixes.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "21357c931a0bf6db4f8a09e65cdc5e453fef0008",
       "author": "sabae5280",
