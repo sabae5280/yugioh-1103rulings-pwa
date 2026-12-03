@@ -2051,3 +2051,7 @@ window.CARD_TITLE_READINGS["Ａ・ジェネクス・クラッシャー"] = "ア�
 
 window.CARD_TITLE_RUBY["粋カエル"] = [["粋", "いき"], ["カエル"]];
 window.CARD_TITLE_READINGS["粋カエル"] = "いきカエル";
+
+window.CARD_TITLE_RUBY["Ｅ－ＨＥＲＯ ダーク・ガイア"] = [["Ｅ－ＨＥＲＯ", "イービルヒーロー"], [" ダーク・ガイア"]];
+
+window.CARD_TITLE_RUBY["Ｄ－ＨＥＲＯ ダイヤモンドガイ"] = [["Ｄ－ＨＥＲＯ", "デステニーヒーロー"], [" ダイヤモンドガイ"]];

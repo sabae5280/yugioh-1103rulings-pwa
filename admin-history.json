@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "3dd48108ff6ef006db889cfc2cd28a866a3e8906",
+  "sourceCommit": "1ae22f285df804a04c8521589754661dbe6c3fb5",
   "entries": [
+    {
+      "sha": "1ae22f285df804a04c8521589754661dbe6c3fb5",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-03T19:46:00+09:00",
+      "date": "2026-12-03T19:46:00+09:00",
+      "message": "アスモ等整理",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-darkworld-grave-20261109.js",
+        "rulings-k-row.js",
+        "rulings-s-row.js",
+        "rulings-t-row.js",
+        "s-row-overview-fixes.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3dd48108ff6ef006db889cfc2cd28a866a3e8906",
       "author": "sabae5280",
