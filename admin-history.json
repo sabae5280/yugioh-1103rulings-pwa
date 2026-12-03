@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "1ae22f285df804a04c8521589754661dbe6c3fb5",
+  "sourceCommit": "0254a7ea28d42240995a75f76cf9210fe52b87cc",
   "entries": [
+    {
+      "sha": "0254a7ea28d42240995a75f76cf9210fe52b87cc",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-03T20:28:19+09:00",
+      "date": "2026-12-03T20:28:19+09:00",
+      "message": "ダイヤモンドガイ",
+      "files": [
+        "admin-history.json",
+        "card-readings.js",
+        "dark-calling.jpg",
+        "dark-fusion.jpg",
+        "destiny-hero-diamond-dude.jpg",
+        "evil-hero-dark-gaia.jpg",
+        "index.html",
+        "recent-updates.js",
+        "rulings-a-row-batch-04.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "1ae22f285df804a04c8521589754661dbe6c3fb5",
       "author": "igaiundine",
