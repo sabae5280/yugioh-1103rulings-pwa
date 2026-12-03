@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "d4d01ac01ea54b8d3ce4ec52ebbb82a43f7004c0",
+  "sourceCommit": "21357c931a0bf6db4f8a09e65cdc5e453fef0008",
   "entries": [
+    {
+      "sha": "21357c931a0bf6db4f8a09e65cdc5e453fef0008",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-04T02:22:17+09:00",
+      "date": "2026-12-04T02:22:17+09:00",
+      "message": "v319：《カイザーコロシアム》全改訂・1209【ヴェルズ】監修追加\n\n実装担当：Codex（さばえ氏の依頼）\r\n変更内容：添付原稿に基づき概要と全52問を置換し、46種・164種の付表、カード単位の問い合わせリンク、1209のmomo 氏監修バナーを追加。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "charcoal.css",
+        "contributors.js",
+        "index.html",
+        "kaiser-reference.css",
+        "kaiser-table-1.html",
+        "kaiser-table-2.html",
+        "preview-credit-229857d295.webp",
+        "preview-credit-full-3364fcf73f.webp",
+        "recent-updates.js",
+        "rulings-k-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d4d01ac01ea54b8d3ce4ec52ebbb82a43f7004c0",
       "author": "igaiundine",
