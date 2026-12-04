@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "1268bb4b1250694d3b9ca6b9a89d8723cb99206b",
+  "sourceCommit": "557349b82afeb34c97bebd5b1260ddb99acee2d6",
   "entries": [
+    {
+      "sha": "557349b82afeb34c97bebd5b1260ddb99acee2d6",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-04T10:04:26+09:00",
+      "date": "2026-12-04T10:04:26+09:00",
+      "message": "v322：監修バナーの開閉演出とウィスプの誤字修正\n\n実装担当：Codex（さばえ氏の依頼）\r\n変更内容：監修者一覧と詳細の開閉をアニメーション化。掲示板の初回周回を追加。《ヴェルズ・オ・ウィスプ》の概要とQ&Aの誤字2か所を修正。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "index.html",
+        "menu-update.css",
+        "recent-updates.js",
+        "rulings-a-o-j-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "1268bb4b1250694d3b9ca6b9a89d8723cb99206b",
       "author": "igaiundine",
