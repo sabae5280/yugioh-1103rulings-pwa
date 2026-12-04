@@ -1,6 +1,438 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "昇華する紋章",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "サイバー・ドラゴン・コア",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "サイバー・リペア・プラント",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "七星の宝刀",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "しっぺ返し",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "シャーク・フォートレス",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "獣神ヴァルカン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "深淵に潜む者",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "神樹の守護獣－牙王",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "迅雷の騎士ガイアドラグーン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "【森羅】共通効果",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "共通効果のカバー画像を再表示できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の隠蜜 スナッフ",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の影胞子 ストール",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の賢樹 シャーマン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の神芽 スプラウト",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の仙樹 レギア",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の鎮神 オレイア",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の施し",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の水先 リーフ",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の実張り ピース",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の守神 アルセイ",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "森羅の霊峰",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "侵略の侵喰感染",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "侵略の侵喰崩壊",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "侵略の汎発感染",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "スキル・プリズナー",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "神竜騎士フェルグラント",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "【聖刻】共通効果",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "共通効果のカバー画像を再表示できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "聖刻神龍－エネアード",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "聖刻龍－アセトドラゴン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "聖刻龍－シユウドラゴン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "聖刻龍－トフェニドラゴン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "聖刻龍－ネフテドラゴン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "聖刻龍王－アトゥムス",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "星態龍",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "セフェルの魔導書",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "閃珖竜 スターダスト",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "閃光を吸い込むマジック・ミラー",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "ゼンマイウォリアー",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "発条機雷ゼンマイン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "発条空母ゼンマイティ",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "ゼンマイシャーク",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "発条装攻ゼンマイオー",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "ゼンマイネズミ",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "ゼンマイハンター",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "ゼンマイマジシャン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "ゼンマイマニュファクチャ",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "ゼンマイラビット",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "蒼眼の銀龍",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "増草剤",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "ソウルドレイン",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "ソードブレイカー",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "速炎星－タイヒョウ",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
+    "batch": "2026-12-04-v324-images",
+    "card": "蘇生紋章",
+    "change": "画像修正",
+    "implementer": "Codex",
+    "summary": "カード画像を表示・拡大できるように修正。"
+  },
+  {
+    "date": "2026-12-04",
     "batch": "2026-12-04-v323",
     "card": "昇華する紋章",
     "change": "カード追加",
