@@ -96,6 +96,36 @@
     let environment = environments[0];
     let index = 0;
     let opener;
+    let closing = false;
+    let motion;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const art = dialog.querySelector(".credit-art img");
+
+    function moveBanner(tile, returning) {
+      if (reducedMotion.matches || !dialog.animate || !tile?.isConnected) return null;
+      const from = tile.querySelector("img").getBoundingClientRect();
+      const to = art.getBoundingClientRect();
+      if (!from.width || !to.width || from.bottom <= 0 || from.top >= window.innerHeight) return null;
+      const frame = dialog.getBoundingClientRect();
+      const scale = from.width / to.width;
+      const x = from.left - frame.left - (to.left - frame.left) * scale;
+      const y = from.top - frame.top - (to.top - frame.top) * scale;
+      const small = { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: .85 };
+      const full = { transform: "none", opacity: 1 };
+      return dialog.animate(returning ? [full, small] : [small, full], {
+        duration: returning ? 185 : 295, easing: "cubic-bezier(.22,.75,.22,1)"
+      });
+    }
+
+    async function closePerson() {
+      if (closing || !dialog.open) return;
+      closing = true;
+      motion?.cancel();
+      const tile = grid.children[index];
+      motion = moveBanner(tile, true);
+      if (motion) await motion.finished.catch(() => {});
+      dialog.close();
+    }
 
     function showPerson(position) {
       index = (position + current.length) % current.length;
@@ -103,6 +133,7 @@
       dialog.querySelector(".credit-era").textContent = environment + "環境";
       dialog.querySelector(".credit-spine").textContent = person.deck;
       const banner = dialog.querySelector("img");
+      banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
       banner.src = person.detail || "./images/links/" + person.image;
       banner.alt = person.deck + "　" + person.name + (person.members ? "" : " 氏") + "の監修バナー";
@@ -152,17 +183,12 @@
         image.decoding = "async";
         image.onerror = () => { image.onerror = null; image.src = person.detail || "./images/links/" + person.image; };
         image.src = person.preview;
-        tile.addEventListener("click", async () => {
-          if (opener?.classList.contains("is-opening") || dialog.open) return;
+        tile.addEventListener("click", () => {
+          if (dialog.open) return;
           opener = tile;
-          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            tile.classList.add("is-opening");
-            await new Promise(resolve => setTimeout(resolve, 180));
-            tile.classList.remove("is-opening");
-          }
-          if (!tile.isConnected || !tile.getClientRects().length || environment !== era) return;
           showPerson(position);
           dialog.showModal();
+          motion = moveBanner(tile, false);
         });
         return tile;
       });
@@ -189,10 +215,14 @@
       tabs.children[next].focus();
     });
 
-    dialog.querySelector(".credit-prev").onclick = () => showPerson(index - 1);
-    dialog.querySelector(".credit-next").onclick = () => showPerson(index + 1);
-    dialog.querySelector(".credit-close").onclick = () => dialog.close();
-    dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+    dialog.querySelector(".credit-prev").onclick = () => !closing && showPerson(index - 1);
+    dialog.querySelector(".credit-next").onclick = () => !closing && showPerson(index + 1);
+    dialog.querySelector(".credit-close").onclick = closePerson;
+    dialog.addEventListener("cancel", event => { event.preventDefault(); closePerson(); });
+    dialog.addEventListener("close", () => {
+      closing = false;
+      (grid.children[index] || opener)?.focus({ preventScroll: true });
+    });
     dialog.addEventListener("keydown", event => {
       // The parent menu also handles Escape and Tab. Leave these to the native dialog.
       if (event.key === "Escape" || event.key === "Tab") event.stopPropagation();

@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "4e99e34fdbf53c48013b774eab6c60cf1b273eb5",
+  "sourceCommit": "1268bb4b1250694d3b9ca6b9a89d8723cb99206b",
   "entries": [
+    {
+      "sha": "1268bb4b1250694d3b9ca6b9a89d8723cb99206b",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-04T07:48:56+09:00",
+      "date": "2026-12-04T07:48:56+09:00",
+      "message": "かかし修正",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-s-row-remaining.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4e99e34fdbf53c48013b774eab6c60cf1b273eb5",
       "author": "igaiundine",

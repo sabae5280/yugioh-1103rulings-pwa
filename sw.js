@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v321";
+const CACHE_NAME = "rulings-1103-v322";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./kaiser-table-1.html",
@@ -25,7 +25,7 @@ const CORE = [
   "./rulings-m-row.js?v=319",
   "./rulings-w-row.js?v=319",
   "./rulings-m-row-fixes.js?v=319",
-  "./rulings-a-o-j-row.js?v=319",
+  "./rulings-a-o-j-row.js?v=322",
   "./site-enhancements.js",
   "./rulings-update-20261004.js?v=319",
   "./rulings-instructions-20261004.js",
@@ -149,11 +149,11 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=319",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=321",
+  "./site-release.js?v=322",
   "./menu-content.js?v=319",
-  "./recent-updates.js?v=321",
+  "./recent-updates.js?v=322",
   "./management-ids.js?v=319",
-  "./contributors.js?v=319",
+  "./contributors.js?v=322",
   "./card-image-previews.js?v=319",
   "./app.js?v=319",
   "./offline-media.js?v=319",
@@ -165,7 +165,7 @@ const CORE = [
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./styles.css",
-  "./menu-update.css?v=319",
+  "./menu-update.css?v=322",
   "./charcoal.css?v=319",
   "./admin-mode.css?v=319",
   "./icons/icon-512.png",

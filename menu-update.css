@@ -87,7 +87,8 @@ body.menu-open .notice-track{animation-play-state:paused}
   filter: drop-shadow(0 0 2px #59bdc477);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .notice-frame rect { animation: notice-circuit 8s infinite; }
+  .archive-ready .notice-frame rect { animation: notice-arrival 1.4s ease-out, notice-circuit 8s 1.4s infinite; }
+  @keyframes notice-arrival { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 101; } }
   @keyframes notice-circuit {
     0%, 50% { stroke-dashoffset: 1; animation-timing-function: ease-in-out; }
     100% { stroke-dashoffset: 101; }
@@ -342,3 +343,10 @@ body.menu-open .notice-track{animation-play-state:paused}
 .credit-member { width: 100%; }
 #menuPageBody .credit-member h3 { margin: 8px 0 5px; }
 .credit-member > div { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.credit-dialog { transform-origin: top left; }
+.credit-art img { aspect-ratio: 16 / 9; object-fit: contain; background-position: center; background-size: contain; background-repeat: no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  .credit-dialog[open] :is(.credit-signature, .credit-links) { animation: credit-reveal .18s .17s ease-out backwards; }
+  @keyframes credit-reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
