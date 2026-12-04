@@ -1,6 +1,34 @@
 {
-  "sourceCommit": "d7b377c15552df1be9aa4d82e8284c69925cc5b6",
+  "sourceCommit": "3e2dc4ed77f5e63f258c74bbd02dad7666e7078e",
   "entries": [
+    {
+      "sha": "3e2dc4ed77f5e63f258c74bbd02dad7666e7078e",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-04T21:51:56+09:00",
+      "date": "2026-12-04T21:51:56+09:00",
+      "message": "サ行整理＋ヴォルカニック系追加",
+      "files": [
+        "admin-history.json",
+        "allure-of-darkness.jpg",
+        "blaze-accelerator.jpg",
+        "card-readings.js",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-1209-1402-20261204.js",
+        "rulings-instructions-20261007-04.js",
+        "rulings-s-row-remaining.js",
+        "rulings-s-row.js",
+        "rulings-t-row.js",
+        "rulings-volcanic-allure-20261204.js",
+        "site-release.js",
+        "sw.js",
+        "volcanic-rocket.jpg",
+        "volcanic-shell.jpg",
+        "xx-saber-gottoms.jpg"
+      ]
+    },
     {
       "sha": "d7b377c15552df1be9aa4d82e8284c69925cc5b6",
       "author": "igaiundine",

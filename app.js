@@ -490,20 +490,26 @@ function stripQaDates(value) {
   return String(value || '').replace(/[（(]\s*(?:(?:回答|確認|更新)日?[：:]?\s*)?\d{2,4}[\/．.]\d{1,2}[\/．.]\d{1,2}\s*[）)](?=\s*(?:$|※))/gm, '')
     .replace(/^(?:回答|確認|更新)日[：:]\s*\d{2,4}(?:年|[\/.-])\d{1,2}(?:月|[\/.-])\d{1,2}日?\s*$/gm, '');
 }
-function renderAnswer(value, currentCardName = null) {
+function renderAnswer(value, currentCardName = null, qaReference = null) {
+  function renderInline(line) {
+    if (!qaReference?.text || !line.includes(qaReference.text)) return linkedText(line, currentCardName);
+    const url = qaShareUrl(qaReference.card, qaReference.id, qaReference.answer, qaReference.environment);
+    const link = `<a class="card-reference" href="${escapeHtml(url)}">${escapeHtml(qaReference.text)}</a>`;
+    return line.split(qaReference.text).map(part => linkedText(part, currentCardName)).join(link);
+  }
   const text = String(value || "");
   const pattern = /\[\[補足:([^\]\n]+)\]\]([\s\S]*?)\[\[\/補足\]\]/g;
   let html = "", cursor = 0;
   for (const match of text.matchAll(pattern)) {
     const before = text.slice(cursor, match.index);
-    html += renderAnswerBody((cursor ? before.trimStart() : before).trimEnd(), currentCardName);
-    html += `<details class="answer-disclosure"><summary>${escapeHtml(match[1])}</summary><div class="answer-disclosure__body">${renderAnswerBody(match[2].trim(), currentCardName)}</div></details>`;
+    html += renderAnswerBody((cursor ? before.trimStart() : before).trimEnd(), renderInline);
+    html += `<details class="answer-disclosure"><summary>${escapeHtml(match[1])}</summary><div class="answer-disclosure__body">${renderAnswerBody(match[2].trim(), renderInline)}</div></details>`;
     cursor = match.index + match[0].length;
   }
-  return html + renderAnswerBody(cursor ? text.slice(cursor).trimStart() : text, currentCardName);
+  return html + renderAnswerBody(cursor ? text.slice(cursor).trimStart() : text, renderInline);
 }
 
-function renderAnswerBody(value, currentCardName = null) {
+function renderAnswerBody(value, renderInline) {
   const blocks = [];
   for (const line of cleanQaText(value).split('\n')) {
     const marked = line.match(/^\s*([①②③④⑤⑥⑦⑧⑨⑩▷■])\s*(.*)$/);
@@ -512,8 +518,8 @@ function renderAnswerBody(value, currentCardName = null) {
     else blocks.push({text:line});
   }
   return blocks.map(block => block.marker
-    ? `<div class="answer-point"><span>${block.marker}</span><div>${linkedText(block.text,currentCardName)}</div></div>`
-    : `<div class="answer-line">${linkedText(block.text,currentCardName) || '<br>'}</div>`).join('');
+    ? `<div class="answer-point"><span>${block.marker}</span><div>${renderInline(block.text)}</div></div>`
+    : `<div class="answer-line">${renderInline(block.text) || '<br>'}</div>`).join('');
 }
 function cleanQaText(value) {
   const cardNames = [];
@@ -686,11 +692,11 @@ function qaAnswerKey(answer, item, answers) {
   return same.length === 1 ? key : `${key}-${same.indexOf(answer) + 1}`;
 }
 
-function qaShareUrl(card, id, answer) {
+function qaShareUrl(card, id, answer, mode = environmentMode) {
   const url = new URL(location.href);
   url.search = "";
   const params = new URLSearchParams({ card });
-  if (id) { params.set("qa", id); params.set("env", environmentMode); }
+  if (id) { params.set("qa", id); params.set("env", mode); }
   if (answer) params.set("answer", answer);
   url.hash = params.toString();
   return url.href;
@@ -713,7 +719,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
                 const key = qaAnswerKey(answerEntry, item, answers);
                 const url = qaShareUrl(item.name, entry.managementId, key);
                 return `<div class="qa-answer-part" data-answer-key="${escapeHtml(key)}" tabindex="-1">
-                  <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer)}</div></div>
+                  <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer, null, answerEntry.qaReference)}</div></div>
                   <div class="qa-answer-footer"><p class="qa-environment">対応：${escapeHtml(environmentLabel(qaEnvironments(answerEntry, item)))}</p>
                     <a class="qa-share" href="${escapeHtml(url)}">この裁定を共有</a>
                     <span class="qa-share-status" role="status"></span></div>
@@ -1019,7 +1025,7 @@ function overviewSegments(value) {
   return segments;
 }
 
-function renderOverviewBody(value) {
+function renderOverviewBody(value, links = []) {
   const disclosures = [];
   const text = convertOverviewToPlainStyle(value).replace(/▶/g, "■")
     .replace(/\[\[補足:([^\]\n]+)\]\]([\s\S]*?)\[\[\/補足\]\]/g, (_match, title, body) => {
@@ -1050,10 +1056,17 @@ function renderOverviewBody(value) {
       flushPoint();
       flushProse();
       const disclosure = disclosures[Number(inline[1])];
-      output.push(`<details class="overview-disclosure"><summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(disclosure.title)}</span></summary><div class="overview-disclosure__body">${renderOverviewBody(disclosure.body)}</div></details>`);
+      output.push(`<details class="overview-disclosure"><summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(disclosure.title)}</span></summary><div class="overview-disclosure__body">${renderOverviewBody(disclosure.body, links)}</div></details>`);
       continue;
     }
     if (!trimmed) { flushPoint(); flushProse(); continue; }
+    const link = links.find(entry => entry.label === trimmed);
+    if (link) {
+      flushPoint();
+      flushProse();
+      output.push(`<p><a href="${escapeHtml(link.href)}" target="_blank" rel="noopener">${escapeHtml(link.label)}</a></p>`);
+      continue;
+    }
     const marker = trimmed.match(/^(■|▷|◆|○|●|★|▼|▽|※|①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩|→)\s*(.*)$/);
     if (marker) {
       flushProse();
@@ -1079,7 +1092,7 @@ function errataNoticePanel(notice) {
   </aside>`;
 }
 
-function renderOverviewText(value, errataNotice = null) {
+function renderOverviewText(value, errataNotice = null, links = []) {
   const segments = overviewSegments(value);
   const isBasicHeading = (title) => /^基本情報(?:\s*[＋+]\s*補足)?$/.test(String(title || "").trim());
   const basicIndex = segments.findIndex((segment) => isBasicHeading(segment.title));
@@ -1095,39 +1108,22 @@ function renderOverviewText(value, errataNotice = null) {
     details = segments;
   }
   if (!basicText && !errataNotice) basicText = "後日追加予定";
-  const basic = `<section class="overview-basic"><div class="overview-heading-row"><span class="overview-heading-label"><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">基本情報 ＋ 補足</span></span></div><div class="overview-basic__body">${errataNoticePanel(errataNotice)}${renderOverviewBody(basicText)}</div></section>`;
+  const basic = `<section class="overview-basic"><div class="overview-heading-row"><span class="overview-heading-label"><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">基本情報 ＋ 補足</span></span></div><div class="overview-basic__body">${errataNoticePanel(errataNotice)}${renderOverviewBody(basicText, links)}</div></section>`;
   const folded = details.filter((segment) => !isBasicHeading(segment.title)).map((segment) => `
     <details class="overview-disclosure">
       <summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(displayBfText(segment.title || "詳細"))}</span></summary>
-      <div class="overview-disclosure__body">${renderOverviewBody(segment.lines)}</div>
+      <div class="overview-disclosure__body">${renderOverviewBody(segment.lines, links)}</div>
     </details>`).join("");
   return `${basic}${folded}`;
 }
 
-function kaiserOverview(item) {
-  const groups = item.overview.split(/^■\s*/m).filter(Boolean);
-  const sections = groups.map(group => {
-    const [heading, ...lines] = group.trimEnd().split("\n");
-    const content = lines.filter(Boolean).map(line => {
-      if (line.startsWith("一覧　")) {
-        const table = line.includes("発動コスト") ? 2 : 1;
-        return `<p><a href="./kaiser-table-${table}.html" target="_blank" rel="noopener">${escapeHtml(line)}</a></p>`;
-      }
-      const bullet = line.startsWith("▷");
-      return `<p class="${bullet ? 'kaiser-point' : ''}">${bullet ? '<span aria-hidden="true">▷</span>' : ''}<span>${linkedText(bullet ? line.slice(1).trimStart() : line, item.name, true)}</span></p>`;
-    }).join("");
-    return `<section class="kaiser-group"><h4 class="kaiser-sign">${escapeHtml(heading)}</h4>${content}</section>`;
-  }).join("");
-  return `<section class="card-section overview-section kaiser-overview"><h3 class="kaiser-sign">◇ 基本情報</h3>${sections}${overviewManagementIdLine(item)}</section>`;
-}
 function overviewPanel(item) {
-  if (item.qaIntro) return kaiserOverview(item);
   const text = item.overview || item.summary || "";
   if (!text) return "";
   return `
     <section class="card-section overview-section">
       <h3>概要</h3>
-      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice)}</blockquote>
+      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks)}</blockquote>
       ${overviewManagementIdLine(item)}
       ${overviewImagesPanel(item)}
     </section>`;
