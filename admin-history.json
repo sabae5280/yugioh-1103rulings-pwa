@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "8c7000cddcf42e6ed2e23cd8a469ae2990286aee",
+  "sourceCommit": "d7b377c15552df1be9aa4d82e8284c69925cc5b6",
   "entries": [
+    {
+      "sha": "d7b377c15552df1be9aa4d82e8284c69925cc5b6",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-04T20:42:29+09:00",
+      "date": "2026-12-04T20:42:29+09:00",
+      "message": "1209/1402修正",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-a-o-j-row.js",
+        "rulings-fire-kings-20261116.js",
+        "rulings-galaxy-20261026.js",
+        "rulings-ha-20261022.js",
+        "rulings-instructions-20261009-2.js",
+        "rulings-psychicker-rulings-20261123.js",
+        "rulings-samurai-end-phase-20261106.js",
+        "rulings-update-20261004.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "8c7000cddcf42e6ed2e23cd8a469ae2990286aee",
       "author": "igaiundine",
