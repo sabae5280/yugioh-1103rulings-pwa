@@ -97,14 +97,14 @@ window.GALAXY_20261026_RULINGS = [
         ],
         "managementId": "R-BVKNF2UV"
       }
-    ],
-    "damageStepGuide": true
+    ]
   },
   {
     "name": "銀河騎士",
     "reading": "ギャラクシー・ナイト",
     "type": "monster",
     "environments": [
+      "1209",
       "1402"
     ],
     "specialTags": [
@@ -127,7 +127,7 @@ window.GALAXY_20261026_RULINGS = [
         "question": "効果の分類は何ですか？",
         "answer": "リリースなしで召喚できる効果は特定の分類を持たない効果（召喚ルール効果）であり、攻撃力ダウンと《銀河眼の光子竜》の特殊召喚を行う効果は誘発効果です。(13/06/07)",
         "environments": [
-          "1402"
+          "1209"
         ],
         "managementId": "R-OYD0WVKE"
       },
@@ -135,7 +135,7 @@ window.GALAXY_20261026_RULINGS = [
         "question": "自分フィールド上にフォトントークンのみが存在している場合、このカードをリリース無しで召喚することはできますか？",
         "answer": "はい、可能です。(12/09/17)",
         "environments": [
-          "1402"
+          "1209"
         ],
         "managementId": "R-VNSTCZE3"
       },
@@ -143,7 +143,7 @@ window.GALAXY_20261026_RULINGS = [
         "question": "《銀河眼の光子竜》が墓地に存在しない場合でも、リリース無しでこのカードを召喚できますか？",
         "answer": "はい、可能です。(12/09/15)",
         "environments": [
-          "1402"
+          "1209"
         ],
         "managementId": "R-419VSJUS"
       },
@@ -151,7 +151,7 @@ window.GALAXY_20261026_RULINGS = [
         "question": "《銀河眼の光子竜》が墓地に存在しない場合にリリース無しで召喚し《銀河眼の光子竜》が蘇生できない場合や対象に選択した《銀河眼の光子竜》が墓地に存在しなくなった場合でも、攻撃力は下がりますか？",
         "answer": "はい、その場合でも下がります。(12/09/15)",
         "environments": [
-          "1402"
+          "1209"
         ],
         "managementId": "R-N79SND9M"
       },
@@ -159,7 +159,7 @@ window.GALAXY_20261026_RULINGS = [
         "question": "特殊召喚する効果解決時にこのカードがフィールド上に表側表示で存在しなくなり攻撃力が1000ポイントダウンできなかった場合、対象に選択した《銀河眼の光子竜》は特殊召喚されますか？",
         "answer": "いいえ、特殊召喚されません。(12/09/15)",
         "environments": [
-          "1402"
+          "1209"
         ],
         "managementId": "R-LBRY4ID0"
       },
@@ -167,7 +167,7 @@ window.GALAXY_20261026_RULINGS = [
         "question": "特殊召喚する効果解決時にこのカードの攻撃力が他のカードの効果によって1000未満になった場合でも、対象に選択した《銀河眼の光子竜》は特殊召喚されますか？",
         "answer": "はい、特殊召喚されます。(12/09/16)",
         "environments": [
-          "1402"
+          "1209"
         ],
         "managementId": "R-FHDI7Z74"
       },
@@ -175,7 +175,7 @@ window.GALAXY_20261026_RULINGS = [
         "question": "墓地の《銀河眼の光子竜》を対象に取りますか？",
         "answer": "はい、取ります。(12/09/15)",
         "environments": [
-          "1402"
+          "1209"
         ],
         "managementId": "R-PDY2QRZB"
       }

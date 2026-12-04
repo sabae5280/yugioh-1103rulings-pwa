@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "e2ef774ddac897082e2109bb77851810ffb73407",
+  "sourceCommit": "8c7000cddcf42e6ed2e23cd8a469ae2990286aee",
   "entries": [
+    {
+      "sha": "8c7000cddcf42e6ed2e23cd8a469ae2990286aee",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-04T20:28:15+09:00",
+      "date": "2026-12-04T20:28:15+09:00",
+      "message": "サ行画像修正",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-1209-1402-20261204.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e2ef774ddac897082e2109bb77851810ffb73407",
       "author": "igaiundine",

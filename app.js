@@ -1054,7 +1054,7 @@ function renderOverviewBody(value) {
       continue;
     }
     if (!trimmed) { flushPoint(); flushProse(); continue; }
-    const marker = trimmed.match(/^(■|▷|◆|●|★|▼|▽|※|①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩|→)\s*(.*)$/);
+    const marker = trimmed.match(/^(■|▷|◆|○|●|★|▼|▽|※|①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩|→)\s*(.*)$/);
     if (marker) {
       flushProse();
       flushPoint();
