@@ -190,5 +190,5 @@ window.DAMAGE_STEP_GUIDE_CORRECTIONS = {
   "ワーム・ジェートリクプス": true,
   "ワーム・ヤガン": true,
   "ワーム・リンクス": true,
-  "ワンハンドレット・アイ・ドラゴン": true
+  "ワンハンドレッド・アイ・ドラゴン": true
 };

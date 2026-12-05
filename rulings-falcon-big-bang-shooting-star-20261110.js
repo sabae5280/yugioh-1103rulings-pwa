@@ -3,7 +3,7 @@
   const newCards = [
   {
     "name": "霞の谷のファルコン",
-    "reading": "ミストバレーノファルコン",
+    "reading": "ミスト・バレーのファルコン",
     "type": "monster",
     "cardClass": "effect",
     "monsterTags": [

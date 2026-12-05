@@ -12,7 +12,12 @@
     const raw = localStorage.getItem(storageKey);
     let records;
     try { records = JSON.parse(raw || '[]'); } catch { return []; }
-    return Array.isArray(records) ? records.filter(record => typeof record?.card === 'string' && typeof record.id === 'string') : [];
+    if (!Array.isArray(records)) return [];
+    return records
+      .filter(record => typeof record?.card === 'string' && typeof record.id === 'string')
+      .map(record => record.card === 'ワンハンドレット・アイ・ドラゴン'
+        ? { ...record, card: 'ワンハンドレッド・アイ・ドラゴン' }
+        : record);
   }
   let saved = [];
   try { saved = readSaved(); } catch { /* The archive is readable even when storage is blocked. */ }

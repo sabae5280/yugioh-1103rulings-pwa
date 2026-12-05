@@ -339,7 +339,8 @@ window.assignStandardManagementIds?.(
 window.applyRulingRevisions20261205?.(allRulings, [
   ...(window.H_ROW_REVISIONS_20261205 || []),
   ...(window.MERROW_TO_PUPPET_REVISIONS_20261205 || []),
-  ...(window.M_ROW_QA_REVISIONS_20261205 || [])
+  ...(window.M_ROW_QA_REVISIONS_20261205 || []),
+  ...(window.VIRUS_TO_ONE_FOR_ONE_REVISIONS_20261206 || [])
 ], previousManagementIds);
 
 // 《禁止令》では概要に案内があるため、個別QAへの追記は不要。
@@ -403,6 +404,8 @@ for (const item of allRulings) {
   const key = normalize(item.name);
   if (!cardsByNormalizedName.has(key)) cardsByNormalizedName.set(key, item);
 }
+// 訂正前のカード名を含む共有URL・履歴からも同じカードを開く。
+cardsByNormalizedName.set(normalize("ワンハンドレット・アイ・ドラゴン"), cardsByNormalizedName.get(normalize("ワンハンドレッド・アイ・ドラゴン")));
 function addRelatedPair(source, targetName) {
   const target = cardsByNormalizedName.get(normalize(targetName));
   if (!target || target === source) return;

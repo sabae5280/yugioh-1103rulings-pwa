@@ -288,8 +288,7 @@ window.RULINGS.push(
     ],
     "source": "ユーザー提供資料",
     "specialTags": [
-      "【霞の谷】",
-      "【ミスト・バレー】"
+      "ミスト・バレー"
     ]
   },
   {

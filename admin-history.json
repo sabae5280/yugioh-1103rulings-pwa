@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "cda46f40c1956a057a6a000409844262dc8813a1",
+  "sourceCommit": "e9f8e78832c1bbe7cf497fea89d1546151d6ca70",
   "entries": [
+    {
+      "sha": "e9f8e78832c1bbe7cf497fea89d1546151d6ca70",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T07:29:33+09:00",
+      "date": "2026-12-06T07:29:33+09:00",
+      "message": "v339：ミュージアムの登録枚数を表示し、すたーみー 氏のカバーを初期画像に固定\n\n実装担当：Codex\r\n変更内容：ミュージアム上部に登録カードの総枚数を表示し、格子を走る光を停止。1103【ラギア】の一覧・詳細を初期カバーに固定。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "gallery.css",
+        "gallery.js",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "cda46f40c1956a057a6a000409844262dc8813a1",
       "author": "sabae5280",

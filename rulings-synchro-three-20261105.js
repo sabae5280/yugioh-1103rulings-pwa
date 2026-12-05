@@ -3,7 +3,7 @@
  const cards = [
   {
     "name": "霞の谷の雷神鬼",
-    "reading": "ミストバレーのらいじんき",
+    "reading": "ミスト・バレーのらいじんき",
     "type": "monster",
     "cardClass": "synchro",
     "monsterTags": [
@@ -65,7 +65,7 @@
     "level": 7,
     "damageStepGuide": true,
     "specialTags": [
-      "【霞の谷】"
+      "ミスト・バレー"
     ]
   },
   {

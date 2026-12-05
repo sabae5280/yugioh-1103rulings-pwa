@@ -853,7 +853,7 @@ window.STANDARD_MANAGEMENT_IDS = {
     "ワーム・リンクス": "79457",
     "我が身を盾に": "65796",
     "惑星汚染ウイルス": "57226",
-    "ワンハンドレット・アイ・ドラゴン": "33473",
+    "ワンハンドレッド・アイ・ドラゴン": "33473",
     "ワン・フォー・ワン": "50757"
   },
   "qa": {
@@ -7160,7 +7160,7 @@ window.STANDARD_MANAGEMENT_IDS = {
         "R-7VKRAS81"
       ]
     },
-    "ワンハンドレット・アイ・ドラゴン": {
+    "ワンハンドレッド・アイ・ドラゴン": {
       "v17e85": [
         "R-P1H6V",
         "R-65CAVMNG"
@@ -7186,6 +7186,7 @@ window.managementIdHash = function idHash(text) {
 
 // 項目名を変更しても、発行済みの管理IDと旧IDには初回登録時の名前を使う。
 window.managementIdSeedName = function (name) {
+  if (name === "ワンハンドレッド・アイ・ドラゴン") return "ワンハンドレット・アイ・ドラゴン";
   return name.replace(/^《(アーティファクト|甲虫装機|森羅|聖刻|征竜|魔轟神|ユニオン)》共通効果$/, "【$1】共通効果");
 };
 
