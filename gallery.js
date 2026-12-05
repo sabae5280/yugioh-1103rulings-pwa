@@ -5,6 +5,44 @@
   let cards = [], selected = 0, eligible = false, listChosen = false;
   const tiles = new Map();
   const radius = 4;
+  let cursor = 0, destination = 0, motionFrame = 0, dragFrame = 0, drag = null;
+  let suppressClickUntil = 0;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const resultsHeading = results.querySelector('.result-heading');
+  const listToolbar = viewToolbar(false);
+  listToolbar.hidden = true;
+  resultsHeading.append(listToolbar);
+
+  function viewToolbar(inGallery) {
+    const bar = document.createElement('div');
+    bar.className = 'museum-views';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'カード一覧の表示形式');
+    for (const [gallery, label] of [[true, 'ギャラリー表示'], [false, 'リスト表示']]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = gallery ? 'museum-view-gallery' : 'museum-view-list';
+      button.title = label;
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-pressed', String(gallery === inGallery));
+      const icon = document.createElement('span');
+      icon.setAttribute('aria-hidden', 'true');
+      button.append(icon);
+      button.onclick = () => {
+        if (inGallery === gallery || !eligible) return;
+        listChosen = !gallery;
+        present(gallery);
+        const header = gallery ? section?.querySelector('.museum-head') : resultsHeading;
+        header?.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+        header?.scrollIntoView({block:'nearest'});
+      };
+      bar.append(button);
+    }
+    return bar;
+  }
+
+  const wrap = index => ((index % cards.length) + cards.length) % cards.length;
+  const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
 
   function collectCards() {
     const previews = window.CARD_IMAGE_PREVIEWS || {};
@@ -24,52 +62,173 @@
     selected = Math.min(radius, Math.max(0, featured.length - 1));
   }
 
-  function select(index) {
-    if (!cards.length) return;
-    selected = (index + cards.length) % cards.length;
-    clearTimeout(rangeTimer);
-    const active = cards[selected];
+  function buildTile(card, i) {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'museum-piece';
+    const image = document.createElement('img');
+    image.alt = card.name;
+    image.decoding = 'async';
+    image.fetchPriority = 'low';
+    image.addEventListener('error', () => {
+      if (image.getAttribute('src') !== card.original) image.src = card.original;
+      else { image.hidden = true; tile.textContent = card.name; }
+    });
+    image.src = card.src;
+    tile.append(image);
+    tile.onclick = () => {
+      if (selected === i) navigateToCard(card.name);
+      else stepTo(i);
+    };
+    stage.append(tile);
+    return tile;
+  }
+
+  function draw(value) {
+    cursor = value;
+    const center = Math.round(value);
+    const nextSelected = wrap(center);
+    const width = stage.clientWidth;
     const wanted = new Set();
     const extent = Math.min(radius, Math.floor((cards.length - 1) / 2));
     for (let offset = -extent; offset <= Math.min(radius, cards.length - extent - 1); offset++) {
-      const i = (selected + offset + cards.length) % cards.length;
-      const card = cards[i];
+      const i = wrap(center + offset);
       wanted.add(i);
       let tile = tiles.get(i);
       if (!tile) {
-        tile = document.createElement('button');
-        tile.type = 'button';
-        tile.className = 'museum-piece';
-        const image = document.createElement('img');
-        image.alt = card.name;
-        image.decoding = 'async';
-        image.fetchPriority = 'low';
-        image.addEventListener('error', () => {
-          if (image.getAttribute('src') !== card.original) image.src = card.original;
-          else { image.hidden = true; tile.textContent = card.name; }
-        });
-        image.src = card.src;
-        tile.append(image);
-        tile.addEventListener('click', () => {
-          if (selected === i) navigateToCard(card.name);
-          else { select(i); tile.focus({preventScroll:true}); }
-        });
-        stage.append(tile);
+        tile = buildTile(cards[i], i);
         tiles.set(i, tile);
       }
-      tile.style.setProperty('--direction', Math.sign(offset));
-      tile.dataset.distance = Math.abs(offset);
-      tile.tabIndex = offset === 0 ? 0 : -1;
-      tile.setAttribute('aria-label', offset === 0 ? card.name + 'の裁定を開く' : card.name + 'を中央に表示');
+      const distance = center + offset - value;
+      const depth = Math.abs(distance);
+      const x = width * .2 * distance / (1 + .17 * depth);
+      const dip = Math.min(45, 11 * depth);
+      const angle = -Math.atan(distance * .58) * 180 / Math.PI;
+      tile.style.transform = 'translate(-50%, ' + dip + 'px) translateX(' + x + 'px) scale(' + (1 / (1 + .17 * depth)) + ') rotateY(' + angle + 'deg)';
+      tile.style.zIndex = String(500 - Math.round(100 * depth));
+      tile.style.filter = 'brightness(' + (1 / (1 + .17 * depth)) + ')';
+      const isCenter = i === nextSelected;
+      if (tile.tabIndex !== (isCenter ? 0 : -1) || !tile.hasAttribute('aria-label')) {
+        tile.tabIndex = isCenter ? 0 : -1;
+        tile.setAttribute('aria-label', cards[i].name + (isCenter ? 'の裁定を開く' : 'を中央に表示'));
+        tile.classList.toggle('is-center', isCenter);
+      }
     }
     for (const [i, tile] of tiles) {
       if (!wanted.has(i)) { tile.remove(); tiles.delete(i); }
     }
-    title.textContent = active.name;
-    position.textContent = (selected + 1) + ' / ' + cards.length;
-    slider.value = selected;
-    slider.setAttribute('aria-valuetext', active.name);
-    openLink.href = '#card=' + encodeURIComponent(active.name);
+    if (selected !== nextSelected || !title.textContent) {
+      const active = cards[nextSelected];
+      selected = nextSelected;
+      title.textContent = active.name;
+      position.textContent = (selected + 1) + ' / ' + cards.length;
+      slider.value = selected;
+      slider.setAttribute('aria-valuetext', active.name);
+      openLink.href = '#card=' + encodeURIComponent(active.name);
+    }
+  }
+
+  function halt() {
+    cancelAnimationFrame(motionFrame);
+    cancelAnimationFrame(dragFrame);
+    motionFrame = dragFrame = 0;
+    clearTimeout(rangeTimer);
+  }
+
+  function settle(target, focusCard = false) {
+    halt();
+    destination = target;
+    const from = cursor;
+    const difference = target - from;
+    function finish() {
+      motionFrame = 0;
+      draw(target);
+      if (focusCard) tiles.get(selected)?.focus({preventScroll:true});
+    }
+    if (!difference || reduceMotion?.matches || Math.abs(difference) > radius + 1) {
+      finish();
+      return;
+    }
+    const start = performance.now();
+    const duration = 170 + Math.min(240, Math.abs(difference) * 65);
+    const animate = now => {
+      const t = clamp((now - start) / duration, 0, 1);
+      if (t >= 1) { finish(); return; }
+      draw(from + difference * (1 - Math.pow(1 - t, 3)));
+      motionFrame = requestAnimationFrame(animate);
+    };
+    motionFrame = requestAnimationFrame(animate);
+  }
+
+  function stepTo(index, focusCard = false) {
+    let diff = wrap(index - selected);
+    if (diff > cards.length / 2) diff -= cards.length;
+    settle(Math.round(cursor) + diff, focusCard);
+  }
+
+  function wireDrag() {
+    // Detect direction before capture, so vertical drags and pinch zoom remain native.
+    stage.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || drag) return;
+      halt();
+      drag = {id:e.pointerId, x:e.clientX, y:e.clientY, from:cursor, width:Math.max(32, stage.clientWidth * .2),
+        horizontal:false, samples:[{x:e.clientX,t:e.timeStamp}], latest:cursor};
+    });
+    function sample(e) {
+      drag.latest = drag.from - (e.clientX - drag.x) / drag.width;
+      drag.samples.push({x:e.clientX, t:e.timeStamp});
+      while (drag.samples.length > 1 && e.timeStamp - drag.samples[0].t > 110) drag.samples.shift();
+    }
+    stage.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      if (!drag.horizontal) {
+        const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+        if (Math.max(dx, dy) < 6) return;
+        if (dy >= dx) { drag = null; settle(Math.round(cursor)); return; }
+        drag.horizontal = true;
+        stage.setPointerCapture(e.pointerId);
+        stage.classList.add('is-dragging');
+      }
+      sample(e);
+      if (!dragFrame) dragFrame = requestAnimationFrame(() => {
+        dragFrame = 0;
+        if (drag) draw(drag.latest);
+      });
+    });
+    function release(e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      const gesture = drag;
+      const ended = e.type === 'pointerup';
+      if (gesture.horizontal && ended) sample(e);
+      drag = null;
+      stage.classList.remove('is-dragging');
+      halt();
+      if (!gesture.horizontal) {
+        settle(Math.round(cursor));
+        return;
+      }
+      suppressClickUntil = performance.now() + 350;
+      draw(gesture.latest);
+      const oldest = gesture.samples[0];
+      const velocity = ended ? (oldest.x - e.clientX) / (gesture.width * Math.max(15, e.timeStamp - oldest.t)) : 0;
+      const coast = reduceMotion?.matches ? 0 : clamp(velocity * 170, -2.5, 2.5);
+      settle(Math.round(cursor + coast));
+    }
+    // Mouse presses in the empty margins can end outside the shelf before capture.
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    stage.addEventListener('lostpointercapture', e => {
+      // Touch buttons initially hold implicit capture; their loss bubbles when
+      // the shelf takes over and must not end our horizontal gesture.
+      if (e.target === stage) release(e);
+    });
+    stage.addEventListener('click', event => {
+      if (event.detail && performance.now() < suppressClickUntil) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+    stage.addEventListener('dragstart', e => e.preventDefault());
   }
 
   function mount() {
@@ -78,13 +237,13 @@
     section = document.createElement('section');
     section.className = 'card-museum';
     section.setAttribute('aria-labelledby', 'museum-title');
-    section.innerHTML = `<header class="museum-head"><h2 id="museum-title">カード展示室</h2>
-      <button type="button" class="museum-list">五十音順で見る</button></header>
+    section.innerHTML = `<header class="museum-head"><h2 id="museum-title">登録カード一覧</h2></header>
       <div class="museum-room"><div class="museum-stage" role="group" aria-label="展示カード"></div></div>
       <div class="museum-caption"><button type="button" class="museum-prev" aria-label="前のカード">‹</button>
         <div><h3 aria-live="polite"></h3><a class="museum-open">裁定を開く</a></div>
         <button type="button" class="museum-next" aria-label="次のカード">›</button></div>
       <div class="museum-index"><input aria-label="展示カードを選択" type="range" min="0" step="1"><span></span></div>`;
+    section.querySelector('.museum-head').append(viewToolbar(true));
     results.before(section);
     stage = section.querySelector('.museum-stage');
     slider = section.querySelector('input');
@@ -94,47 +253,28 @@
     slider.max = cards.length - 1;
     slider.addEventListener('input', () => {
       clearTimeout(rangeTimer);
-      rangeTimer = setTimeout(() => select(Number(slider.value)), 100);
+      rangeTimer = setTimeout(() => stepTo(Number(slider.value)), 80);
     });
-    slider.addEventListener('change', () => select(Number(slider.value)));
+    slider.addEventListener('change', () => stepTo(Number(slider.value)));
     openLink.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       navigateToCard(cards[selected].name);
     });
-    section.querySelector('.museum-prev').onclick = () => select(selected - 1);
-    section.querySelector('.museum-next').onclick = () => select(selected + 1);
-    section.querySelector('.museum-list').onclick = () => {
-      window.showMuseumList();
-      const heading = results.querySelector('h2');
-      heading.tabIndex = -1;
-      heading.focus({preventScroll:true});
-      heading.scrollIntoView({block:'start'});
-    };
+    section.querySelector('.museum-prev').onclick = () => settle(destination - 1);
+    section.querySelector('.museum-next').onclick = () => settle(destination + 1);
     stage.addEventListener('keydown', event => {
       if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
       event.preventDefault();
-      select(selected + (event.key === 'ArrowLeft' ? -1 : 1));
-      tiles.get(selected).focus({preventScroll:true});
+      settle(destination + (event.key === 'ArrowLeft' ? -1 : 1), true);
     });
-    let start, suppressUntil = 0;
-    stage.addEventListener('touchstart', event => {
-      start = event.touches.length === 1 ? event.touches[0] : null;
-    }, {passive:true});
-    stage.addEventListener('touchcancel', () => { start = null; });
-    stage.addEventListener('touchend', event => {
-      if (!start) return;
-      const dx = event.changedTouches[0].clientX - start.clientX;
-      const dy = event.changedTouches[0].clientY - start.clientY;
-      start = null;
-      if (Math.abs(dx) < 34 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
-      suppressUntil = performance.now() + 350;
-      select(selected + (dx < 0 ? 1 : -1));
-    }, {passive:true});
-    stage.addEventListener('click', event => {
-      if (performance.now() < suppressUntil) { event.preventDefault(); event.stopPropagation(); }
-    }, true);
-    select(selected);
+    wireDrag();
+    destination = selected;
+    draw(selected);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => { if (!section.hidden) draw(cursor); }).observe(stage);
+    }
+
   }
 
   function present(show) {
@@ -142,7 +282,12 @@
     if (!section) return;
     section.hidden = !show;
     results.classList.toggle('museum-hides-list', show);
-    if (!show) clearTimeout(rangeTimer);
+    if (!show) {
+      halt();
+      drag = null;
+      stage.classList.remove('is-dragging');
+      cursor = destination = selected;
+    } else if (!motionFrame && !drag) draw(cursor);
   }
   function revealOnScroll() {
     if (!eligible || listChosen || (section && !section.hidden) || document.hidden || scrollY <= 0) return;
@@ -151,6 +296,8 @@
   }
   window.syncCardMuseum = allowed => {
     eligible = allowed && !location.hash.startsWith('#row-');
+    listToolbar.hidden = !eligible;
+    if (eligible) resultsHeading.querySelector('h2').textContent = '登録カード一覧';
     if (!eligible || listChosen) present(false);
     else revealOnScroll();
   };

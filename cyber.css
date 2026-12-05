@@ -38,15 +38,30 @@ body > .archive-field::after {
   72% { opacity: .72; transform: translateY(-2.5%); }
   83% { opacity: .3; transform: translateY(-1%); }
 }
-.archive-title-particles {
-  position: fixed;
-  pointer-events: none;
-  z-index: 20;
+/* A single pearl/mint highlight travels across the existing glyphs. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .hero .archive-title-reveal {
+      animation: archive-title-light .95s cubic-bezier(.22,.65,.35,1) 1;
+    }
+    @keyframes archive-title-light {
+      0%, 99.9% {
+        color: transparent;
+        text-shadow: none;
+        background-image: linear-gradient(100deg, #fff 0% 39%, #aff5e6 45%, #fff 48%, #8bc8e4 50%, transparent 58% 100%);
+        background-size: 280% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      from { background-position: 100% 0; }
+      to { background-position: 0% 0; }
+    }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   body > .archive-field::after { animation: none; }
-  .archive-title-particles { display: none; }
 }
 @media print, (forced-colors: active) {
-  body > .archive-field::before, body > .archive-field::after, .archive-title-particles { display: none; }
+  body > .archive-field::before, body > .archive-field::after { display: none; }
+  .hero .archive-title-reveal { animation: none; }
 }

@@ -12,7 +12,7 @@
       X: "https://x.com/adsoji3", blog: "https://oo-arashi.hatenablog.com/" } },
     { deck: "HERO", name: "くりすま", image: "xmas8787.webp", preview: "./preview-credit-03caa843b4.webp", links: {
       X: "https://x.com/xmas8787", note: "https://note.com/uenog" } },
-    { deck: "TGガジェット・０ガジェ", name: "みらーふぉーす", image: "ayumirrorforce.webp", preview: "./preview-credit-5c4b12382c.webp", links: {
+    { deck: "TGガジェット", uprightSpine: true, name: "みらーふぉーす", image: "ayumirrorforce.webp", preview: "./preview-credit-5c4b12382c.webp", links: {
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
     { deck: "剣闘獣", name: "あんだるぽ", image: "andal_po.png", preview: "./preview-credit-82c08d09f1.webp", detail: "./preview-credit-full-9c90590f14.webp", links: {
@@ -36,7 +36,7 @@
     "1103": profiles,
     "1209": [{
       deck: "ヴェルズ", name: "momo", preview: "./preview-credit-229857d295.webp", detail: "./preview-credit-full-3364fcf73f.webp",
-      links: { X: "https://x.com/momo_4u?s=20", blog: "https://ameblo.jp/momoleon4u/" }
+      links: { X: "https://x.com/momo_4u?s=20", note: "https://note.com/momo_4u", blog: "https://ameblo.jp/momoleon4u/" }
     }],
     "1402": []
   };
@@ -131,7 +131,9 @@
       index = (position + current.length) % current.length;
       const person = current[index];
       dialog.querySelector(".credit-era").textContent = environment + "環境";
-      dialog.querySelector(".credit-spine").textContent = person.deck;
+      const spine = dialog.querySelector(".credit-spine");
+      spine.textContent = person.deck;
+      spine.style.textOrientation = person.uprightSpine ? "upright" : "";
       const banner = dialog.querySelector("img");
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };

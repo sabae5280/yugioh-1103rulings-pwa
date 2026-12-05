@@ -727,7 +727,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
             const answers = entry.answers?.length ? entry.answers : [entry];
             return `
             ${entry.group && entry.group !== entries[index - 1]?.group ? `<h4 class="kaiser-sign">${escapeHtml(entry.group)}</h4>` : ""}
-            <details class="qa-item" data-qa-id="${escapeHtml(entry.managementId || '')}"${activeQaSearchItem === item && activeQaSearchId ? " open" : ""}>
+            <div class="favorite-ruling"><details class="qa-item" data-qa-id="${escapeHtml(entry.managementId || '')}"${activeQaSearchItem === item && activeQaSearchId ? " open" : ""}>
               <summary><span class="qa-marker">Q</span>${entry.difficult ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}<span class="qa-question">${linkedQaText(entry.question)}</span></summary>
               ${answers.map(answerEntry => {
                 const key = qaAnswerKey(answerEntry, item, answers);
@@ -742,7 +742,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
               ${entry.sharedAnswerNote ? renderAnswer(entry.answer) : ""}
               ${qaImagesPanel(entry, item)}
               ${entry.managementId ? `<p class="qa-management-id"><span>管理ID：${escapeHtml(entry.managementId)}</span>${copyIconButton(`ID: ${entry.managementId}`, "管理IDをコピー")}</p>` : ""}
-            </details>`;
+            </details>${window.RulingFavorites?.rulingStar(item, entry) || ''}</div>`;
           }).join("")}
         </div>
       </section>`;
@@ -1276,6 +1276,7 @@ function clearCardNavigation() {
 function goBackToCard() {
   const previous = cardNavigationStack.pop();
   if (!previous) return;
+  if (previous.favoriteOrigin) setEnvironmentMode(previous.favoriteOrigin.mode);
   currentFilter = previous.filter;
   referencedCardName = previous.reference;
   submittedQuery = previous.query;
@@ -1298,6 +1299,13 @@ function goBackToCard() {
       body.querySelectorAll('details').forEach((detail, index) => { detail.open = saved.details.includes(index); });
     }
     window.scrollTo({ top: previous.scrollY, behavior: "auto" });
+    if (previous.favoriteOrigin) {
+      openMenu('favorites');
+      const links = menuPageBody.querySelectorAll('[data-favorite-open]');
+      const origin = [...links].find(link => link.getAttribute('href') === previous.favoriteOrigin.href && link.className === previous.favoriteOrigin.className);
+      origin?.focus({preventScroll: true});
+      siteMenu.querySelector('.site-menu__drawer').scrollTop = previous.favoriteOrigin.scrollTop;
+    }
   });
 }
 
@@ -1365,6 +1373,7 @@ function openMenu(page = null) {
   menuPageTitle.parentElement.hidden = onHome;
   menuPageTitle.textContent = content?.title || '';
   menuPageBody.innerHTML = content?.html || '';
+  if (page === "favorites") window.RulingFavorites?.renderSaved();
   if (page === "credits") window.openContributorDirectory(menuPageBody.querySelector("#contributorDirectory"));
   siteMenu.hidden = false;
   siteMenu.setAttribute('aria-labelledby', onHome ? 'menuLabel' : 'menuPageTitle');
@@ -1883,11 +1892,35 @@ async function shareLink(shareData, status) {
 
 const searchHelp = document.querySelector('#searchHelp');
 const searchHelpBody = document.querySelector('#searchHelpBody');
+const searchHelpWrap = searchHelp.parentElement;
+let searchHelpPinned = false;
 function setSearchHelp(open) {
   searchHelpBody.hidden = !open;
   searchHelp.setAttribute('aria-expanded', String(open));
+  if (!open) searchHelpPinned = false;
 }
-searchHelp.addEventListener('click', () => setSearchHelp(searchHelpBody.hidden));
+searchHelp.addEventListener('click', () => {
+  searchHelpPinned = !searchHelpPinned;
+  setSearchHelp(searchHelpPinned);
+});
+searchHelpWrap.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') setSearchHelp(true);
+});
+searchHelpWrap.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse' && !searchHelpPinned && !searchHelpWrap.contains(document.activeElement)) setSearchHelp(false);
+});
+searchHelpWrap.addEventListener('focusin', () => setSearchHelp(true));
+searchHelpWrap.addEventListener('focusout', event => {
+  if (!searchHelpWrap.contains(event.relatedTarget)) setSearchHelp(false);
+});
+document.addEventListener('pointerdown', event => {
+  if (!searchHelpBody.hidden && !searchHelpWrap.contains(event.target)) setSearchHelp(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || searchHelpBody.hidden) return;
+  if (searchHelpBody.contains(document.activeElement)) searchHelp.focus({preventScroll:true});
+  setSearchHelp(false);
+});
 document.querySelector('#searchExample').addEventListener('click', () => {
   searchInput.value = 'スタダ　弾圧';
   searchInput.dispatchEvent(new Event('input'));
@@ -1982,6 +2015,20 @@ menuClose.addEventListener("click", closeMenu);
 siteMenu.addEventListener("click", (event) => {
   if (event.target.closest("[data-menu-close]")) {
     closeMenu();
+    return;
+  }
+  const favorite = event.target.closest('[data-favorite-open]');
+  if (favorite && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
+    event.preventDefault();
+    const url = new URL(favorite.href);
+    const target = new URLSearchParams(url.hash.slice(1));
+    const oldHash = location.hash;
+    const origin = {mode: environmentMode, href: favorite.getAttribute('href'), className: favorite.className, scrollTop: siteMenu.querySelector('.site-menu__drawer').scrollTop};
+    closeMenu();
+    setEnvironmentMode(target.get('env'));
+    navigateToCard(target.get('card'), '', target);
+    Object.assign(cardNavigationStack.at(-1), {favoriteOrigin: origin, linkedHash: oldHash});
+    history.replaceState(null, '', url);
     return;
   }
   const cardLink = event.target.closest(".inquiry-share");

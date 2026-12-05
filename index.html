@@ -59,7 +59,7 @@
       .archive-load-track::before { animation: none; }
     }
   </style>
-  <script defer src="./cyber.js?v=335"></script>
+  <script defer src="./cyber.js?v=336"></script>
 </head>
 <body>
   <dialog id="archive-loader" aria-labelledby="archive-load-title" aria-describedby="archive-load-status">
@@ -95,12 +95,13 @@
       window.addEventListener('pagehide', dismiss, { once: true });
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=335">
+  <link rel="stylesheet" href="./styles.css?v=336">
   <link rel="stylesheet" href="./menu-update.css?v=322">
   <link rel="stylesheet" href="./charcoal.css?v=319">
 <link rel="stylesheet" href="./admin-mode.css?v=319">
-  <link rel="stylesheet" href="./cyber.css?v=335">
-  <link rel="stylesheet" href="./gallery.css?v=335">
+  <link rel="stylesheet" href="./cyber.css?v=336">
+  <link rel="stylesheet" href="./favorites.css?v=336">
+  <link rel="stylesheet" href="./gallery.css?v=336">
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
         <rect pathLength="100" />
@@ -128,16 +129,18 @@
   <main class="container">
     <section class="search-panel" aria-label="裁定検索">
       <div class="search-label-line">
-        <label for="searchInput">カード名・ルビ・裁定内容を検索</label>
-        <button type="button" id="searchHelp" aria-expanded="false" aria-controls="searchHelpBody">？ 検索のコツ</button>
-      </div>
-      <div id="searchHelpBody" hidden>カード同士の裁定を探すには、2枚のカード名をスペースで区切って入力してください。登録された略称も使えます。
-        <button type="button" id="searchExample">例：スタダ　弾圧</button>
+        <label for="searchInput">カード名・ルビ・略称・裁定内容を検索</label>
+        <div class="search-help-wrap">
+          <button type="button" id="searchHelp" aria-label="検索のコツ" aria-expanded="false" aria-controls="searchHelpBody"><span aria-hidden="true">ⓘ</span></button>
+          <div id="searchHelpBody" class="term-tooltip" hidden>カード同士の裁定を探すには、2枚のカード名をスペースで区切って入力してください。登録された略称も使えます。
+            <button type="button" id="searchExample">例：スタダ　弾圧</button>
+          </div>
+        </div>
       </div>
       <form id="cardSearchForm" role="search">
         <div class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input id="searchInput" type="search" placeholder="例：ライオウ、ダメステ" enterkeyhint="search" autocomplete="off">
+          <input id="searchInput" type="search" placeholder="例　スタダ　弾圧　ダメステ" enterkeyhint="search" autocomplete="off">
           <button id="clearButton" hidden type="button" aria-label="検索文字を消去">×</button>
         </div>
         <button id="submitSearch" type="submit">検索</button>
@@ -174,7 +177,6 @@
         <div id="advancedFilters" class="advanced-filter-groups"></div>
         <div class="filter-actions"><button id="clearConditions" type="button">条件をクリア</button><button id="showResults" type="button">結果を見る</button></div>
       </div>
-      <button id="referenceOpen" class="reference-entry" type="button" data-open-library aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4.1 5.8 3.7 2 4.8v14c3.6-1 7-.7 10 1.2 3-1.9 6.4-2.2 10-1.2v-14C18.2 3.7 15 4.1 12 6Zm0 0v14"/></svg>裁定資料・早見表</button>
     </section>
 
     <section class="result-section">
@@ -230,6 +232,7 @@
       <div id="menuHome">
         <nav class="menu-shortcuts" aria-label="資料と監修者">
           <button type="button" data-open-library aria-haspopup="dialog" class="menu-feature menu-library"><img class="menu-library-art" src="./reference-menu-banner.jpg" width="782" height="269" alt="" loading="lazy" decoding="async"><span>裁定資料・早見表</span></button>
+          <button type="button" data-menu-page="favorites" class="menu-favorites"><span aria-hidden="true">☆</span> お気に入りカード</button>
           <button type="button" data-menu-page="credits" class="menu-feature menu-credits"><span class="menu-credits-art" aria-hidden="true"></span><span>監修者一覧</span></button>
         </nav>
         <section class="recent-updates" aria-labelledby="updatesTitle">
@@ -407,22 +410,23 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=333"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=335"></script>
+  <script src="./site-release.js?v=336"></script>
   <script src="./menu-content.js?v=319"></script>
   <script src="./recent-updates.js?v=334"></script>
   <script src="./management-ids.js?v=333"></script>
-  <script src="./contributors.js?v=322"></script>
+  <script src="./contributors.js?v=336"></script>
   <script src="./card-image-previews.js?v=319"></script>
   <script src="./rulings-drill-to-heralds-20261205.js?v=329"></script>
   <script src="./rulings-equites-to-night-assailant-20261205.js?v=329"></script>
   <script src="./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=330"></script>
   <script src="./rulings-scopen-monarchs-crystal-beasts-20261205.js?v=334"></script>
   <script src="./damage-step-guide-corrections.js?v=333"></script>
-  <script src="./gallery.js?v=335"></script>
-  <script src="./app.js?v=335"></script>
+  <script src="./gallery.js?v=336"></script>
+  <script src="./favorites.js?v=336"></script>
+  <script src="./app.js?v=336"></script>
   <script src="./offline-media.js?v=319"></script>
 
-<script src="./reference-library.js?v=319"></script>
+<script src="./reference-library.js?v=336"></script>
 <script src="./menu-guide.js?v=319"></script>
 <dialog id="noticeDialog" aria-labelledby="noticeTitle"><h2 id="noticeTitle">ご利用にあたって</h2><p>当サイトはファンメイドの非公式サイトです。掲載する遊戯王関連の画像・名称等の権利は各権利者に帰属します。裁定は参考資料としてご活用いただき、イベントでは当日の運営・ジャッジの指示に従ってください。</p><button type="button" id="noticeClose">閉じて戻る</button></dialog>
 <script src="./menu-update.js?v=319"></script>

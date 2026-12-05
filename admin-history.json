@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "e3f1a314af613ea40252d71ac9e5cc395837f6fb",
+  "sourceCommit": "7344e1b4a005115cd9c1f7eec0e40d7b82ce5dac",
   "entries": [
+    {
+      "sha": "7344e1b4a005115cd9c1f7eec0e40d7b82ce5dac",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T00:05:22+09:00",
+      "date": "2026-12-06T00:05:22+09:00",
+      "message": "v335：検索・略称対応とカード展示室を追加\n\n実装担当：Codex\r\n変更内容：検索実行時の結果移動、略称と2枚のQ&A検索、未検索時のカード展示室、ロード粒子と背景演出を追加。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "cyber.css",
+        "cyber.js",
+        "gallery.css",
+        "gallery.js",
+        "index.html",
+        "search-config.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e3f1a314af613ea40252d71ac9e5cc395837f6fb",
       "author": "igaiundine",

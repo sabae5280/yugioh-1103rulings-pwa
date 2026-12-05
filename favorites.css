@@ -1,0 +1,39 @@
+.menu-shortcuts > .menu-credits { grid-area: 1 / 2; }
+.menu-favorites {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: .55rem;
+  min-height: 44px; padding: .45rem .7rem; border: 1px solid #52606a;
+  border-radius: 8px; color: var(--ink); background: #242d33;
+  font: inherit; font-weight: 700; text-align: start; cursor: pointer;
+}
+.menu-favorites span { color: #ffdb7a; font-size: 1.3em; }
+.favorite-ruling { position: relative; min-width: 0; }
+.favorite-ruling > .qa-item > summary { min-height: 44px; padding-inline-end: 52px; }
+.favorite-ruling > .ruling-star { position: absolute; inset: 1px 2px auto auto; }
+.ruling-star {
+  display: inline-grid; place-items: center; width: 44px; height: 42px;
+  padding: 0; border: none; border-radius: 6px; background: transparent; color: #c7d0d7;
+  font: 1.45rem/1 system-ui, sans-serif; cursor: pointer;
+}
+.ruling-star:hover { background: #39454f; }
+.ruling-star[aria-pressed="true"] { color: #ffdb7a; }
+.kaiser-questions .favorite-ruling > .qa-item { overflow: hidden; background: #171d22; }
+.kaiser-questions .favorite-ruling > .qa-item > summary { background: #2b3945; color: #f1f6fa; }
+.kaiser-questions .favorite-ruling > .qa-item[open] > summary { border-bottom: 1px solid #526571; }
+#menuPageBody .favorites-note { margin: 0; }
+#menuPageBody .favorites-device { margin: .3rem 0 1rem; color: var(--muted); font-size: .83rem; }
+#favoriteRulings { display: grid; gap: 12px; }
+.favorite-card {
+  display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: #1c2228;
+}
+.favorite-cover { flex: 0 0 clamp(48px, 15vw, 76px); }
+.favorite-cover[hidden] { display: none; }
+.favorite-cover img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.favorite-card-body { min-width: 0; flex: 1; }
+#menuPageBody .favorite-card h3 { margin: 0 0 .35rem; }
+#menuPageBody .favorite-card ul { margin: 0; padding: 0; list-style: none; }
+.favorite-card li { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--line); }
+.favorite-question, .favorite-card li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; padding-block: .65rem; }
+.favorite-card .ruling-star { flex: none; }
+.favorites-empty, .favorite-error { color: var(--muted); }
+.favorite-error { display: block; padding: .5rem; font-size: .85rem; }

@@ -6,7 +6,7 @@
  const content=dialog.querySelector('#referenceContent'),back=dialog.querySelector('#referenceBack'),title=dialog.querySelector('h2');let selected=-1,previousOverflow='';
  function list(){title.textContent='裁定資料・早見表';back.hidden=true;content.innerHTML=entries.map((e,i)=>`<button class="reference-choice" data-reference-index="${i}">${e.name}<span aria-hidden="true">›</span></button>`).join('');}
  function show(i){selected=i;const e=entries[i];title.textContent=e.name;back.hidden=false;content.innerHTML=`<div class="reference-tools"><a href="./${e.file}.pdf" download="${e.name}.pdf" data-pdf-download>PDFをダウンロード</a><button id="referenceZoom" type="button" aria-pressed="false">拡大する</button></div><p class="reference-save-status" role="status" style="font-size:13px;line-height:1.6">iPhoneでPDFが開いた場合は、共有ボタンから「“ファイル”に保存」を選んでください。</p><div class="reference-image"><img src="./${e.image || e.file+'.png'}" alt="${e.name}"></div>`;}
- let returnTarget=document.querySelector('#referenceOpen');
+ let returnTarget;
  function openReference(target,index){returnTarget=target;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';if(index===undefined)list();else show(index);dialog.showModal();}
  document.querySelectorAll('[data-open-library]').forEach(button => {
   button.addEventListener('click', () => openReference(button));
@@ -21,7 +21,7 @@
   const wrap=document.createElement('div');wrap.className='reference-image';const img=document.createElement('img');img.src=url.href;img.alt=title.textContent;wrap.append(img);content.append(tools,wrap);dialog.showModal();
  });
  dialog.querySelector('#referenceClose').addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;(returnTarget?.isConnected?returnTarget:document.querySelector('#referenceOpen')).focus();});
+ dialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;(returnTarget?.isConnected?returnTarget:document.querySelector('#menuButton'))?.focus();});
  back.addEventListener('click',()=>{list();content.querySelectorAll('button')[selected]?.focus();});
  content.addEventListener('click',async event=>{
   const link=event.target.closest('[data-pdf-download]');if(!link)return;
