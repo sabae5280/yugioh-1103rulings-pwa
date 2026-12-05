@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v331";
+const CACHE_NAME = "rulings-1103-v332";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./rulings-volcanic-allure-20261204.js?v=327",
@@ -151,9 +151,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=325",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=331",
+  "./site-release.js?v=332",
   "./menu-content.js?v=319",
-  "./recent-updates.js?v=331",
+  "./recent-updates.js?v=332",
   "./management-ids.js?v=327",
   "./contributors.js?v=322",
   "./card-image-previews.js?v=319",
@@ -161,7 +161,8 @@ const CORE = [
   "./rulings-equites-to-night-assailant-20261205.js?v=329",
   "./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=330",
   "./rulings-scopen-monarchs-crystal-beasts-20261205.js?v=331",
-  "./app.js?v=331",
+  "./damage-step-guide-corrections.js?v=332",
+  "./app.js?v=332",
   "./offline-media.js?v=319",
   "./reference-library.js?v=319",
   "./menu-guide.js?v=319",

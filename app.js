@@ -853,8 +853,10 @@ function inquiryPanel(item) {
 }
 
 function damageStepReferencePanel(item) {
-  if (item.hideDamageStepReference) return '';
-  if (!item.damageStepGuide) return "";
+  if (item.trapType === "カウンター罠") return "";
+  const corrected = window.DAMAGE_STEP_GUIDE_CORRECTIONS?.[item.name];
+  const showGuide = corrected ?? (item.damageStepGuide && !item.hideDamageStepReference);
+  if (!showGuide) return "";
 
   return `
     <section class="card-section damage-step-reference">
