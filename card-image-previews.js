@@ -61,5 +61,6 @@ window.CARD_IMAGE_PREVIEWS = {
   "./s-59.png": "./preview-card-a8fd260e34.webp",
   "./the-agent-of-miracles-jupiter-1103.webp": "./preview-card-38602355b1.webp",
   "./the-sanctuary-in-the-sky-1103.webp": "./preview-card-e8e9fc1b5c.webp",
-  "./utopia-1103.jpg": "./preview-card-20c1408dcd.webp"
+  "./arcanite-magician.png": "./preview-card-d9d1643daf.webp",
+  "./utopia-dp12-jp012.jpg": "./preview-card-57b272d1c4.webp"
 };

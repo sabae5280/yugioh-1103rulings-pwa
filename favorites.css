@@ -22,15 +22,27 @@
 #menuPageBody .favorites-note { margin: 0; }
 #menuPageBody .favorites-device { margin: .3rem 0 1rem; color: var(--muted); font-size: .83rem; }
 #favoriteRulings { display: grid; gap: 12px; }
-.favorite-card {
-  display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 12px;
-  border: 1px solid var(--line); border-radius: 8px; background: #1c2228;
+.favorite-deck {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(3px, 1.1vw, 8px); max-width: 640px;
 }
-.favorite-cover { flex: 0 0 clamp(48px, 15vw, 76px); }
-.favorite-cover[hidden] { display: none; }
-.favorite-cover img { display: block; width: 100%; height: auto; border-radius: 3px; }
-.favorite-card-body { min-width: 0; flex: 1; }
-#menuPageBody .favorite-card h3 { margin: 0 0 .35rem; }
+.favorite-tile {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 59 / 86;
+  min-width: 0; overflow: hidden; padding: 0; border: 1px solid #52616a;
+  border-radius: 4px; background: #161c22; color: var(--ink); cursor: pointer;
+}
+.favorite-tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.favorite-tile img[hidden] { display: none; }
+.favorite-tile span { padding: 2px; overflow-wrap: anywhere; font-size: clamp(.62rem, 2.2vw, .85rem); }
+.favorite-tile:hover, .favorite-tile:focus-visible { border-color: #9bdce3; }
+.favorite-tile:active { transform: scale(.97); }
+.favorite-pages { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.favorite-pages button, .favorite-card [data-favorite-back] {
+  min-height: 44px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: #242d33; color: var(--ink); font: inherit; cursor: pointer;
+}
+.favorite-pages button:disabled { opacity: .45; cursor: default; }
+#menuPageBody .favorite-card h3 { margin: .8rem 0 .35rem; }
 #menuPageBody .favorite-card ul { margin: 0; padding: 0; list-style: none; }
 .favorite-card li { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--line); }
 .favorite-question, .favorite-card li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; padding-block: .65rem; }

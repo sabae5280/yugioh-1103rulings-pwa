@@ -267,7 +267,7 @@ const N_ROW_RULINGS = [
   },
   {
     "name": "No.39 希望皇ホープ",
-    "image": "./utopia-1103.jpg",
+    "image": "./utopia-dp12-jp012.jpg",
     "reading": "ナンバーズ３９ きぼうおうホープ",
     "type": "monster",
     "cardClass": "xyz",

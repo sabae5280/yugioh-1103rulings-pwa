@@ -55,11 +55,11 @@
     // The first shelf uses compact, locally hosted preview images. Remaining cards
     // retain their Japanese reading order, and new card records join automatically.
     const firstShelf = ['カードガンナー', 'ブラック・ガーデン', '創造の代行者 ヴィーナス',
-      '銀河眼の光子竜', 'No.39 希望皇ホープ', 'マスター・ヒュペリオン',
+      '銀河眼の光子竜', 'アーカナイト・マジシャン', 'No.39 希望皇ホープ', 'マスター・ヒュペリオン',
       'クイーンマドルチェ・ティアラミス', '禁じられた聖槍', '六武衆－ザンジ'];
     const featured = firstShelf.flatMap(name => imaged.filter(card => card.name === name));
     cards = [...featured, ...imaged.filter(card => !firstShelf.includes(card.name))];
-    selected = Math.min(radius, Math.max(0, featured.length - 1));
+    selected = Math.max(0, cards.findIndex(card => card.name === 'アーカナイト・マジシャン'));
   }
 
   function buildTile(card, i) {
@@ -135,7 +135,7 @@
     clearTimeout(rangeTimer);
   }
 
-  function settle(target, focusCard = false) {
+  function settle(target, focusCard = false, glide = false) {
     halt();
     destination = target;
     const from = cursor;
@@ -150,7 +150,9 @@
       return;
     }
     const start = performance.now();
-    const duration = 170 + Math.min(240, Math.abs(difference) * 65);
+    const duration = glide
+      ? 290 + Math.min(490, Math.abs(difference) * 108)
+      : 170 + Math.min(240, Math.abs(difference) * 65);
     const animate = now => {
       const t = clamp((now - start) / duration, 0, 1);
       if (t >= 1) { finish(); return; }
@@ -211,8 +213,8 @@
       draw(gesture.latest);
       const oldest = gesture.samples[0];
       const velocity = ended ? (oldest.x - e.clientX) / (gesture.width * Math.max(15, e.timeStamp - oldest.t)) : 0;
-      const coast = reduceMotion?.matches ? 0 : clamp(velocity * 170, -2.5, 2.5);
-      settle(Math.round(cursor + coast));
+      const coast = reduceMotion?.matches ? 0 : clamp(velocity * 245, -4, 4);
+      settle(Math.round(cursor + coast), false, Math.abs(coast) > .35);
     }
     // Mouse presses in the empty margins can end outside the shelf before capture.
     window.addEventListener('pointerup', release);

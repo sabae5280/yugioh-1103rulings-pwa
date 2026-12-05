@@ -1300,7 +1300,7 @@ function goBackToCard() {
     }
     window.scrollTo({ top: previous.scrollY, behavior: "auto" });
     if (previous.favoriteOrigin) {
-      openMenu('favorites');
+      openMenu('favorites', previous.favoriteOrigin.card);
       const links = menuPageBody.querySelectorAll('[data-favorite-open]');
       const origin = [...links].find(link => link.getAttribute('href') === previous.favoriteOrigin.href && link.className === previous.favoriteOrigin.className);
       origin?.focus({preventScroll: true});
@@ -1362,7 +1362,7 @@ function goHome() {
 const menuHome = document.querySelector('#menuHome');
 const menuReturn = document.querySelector('#menuReturn');
 let menuOrigin;
-function openMenu(page = null) {
+function openMenu(page = null, favoriteCard = null) {
   if (page === "ai") page = "admin";
   window.AdminMode?.leave();
   const content = sitePages[page];
@@ -1373,7 +1373,7 @@ function openMenu(page = null) {
   menuPageTitle.parentElement.hidden = onHome;
   menuPageTitle.textContent = content?.title || '';
   menuPageBody.innerHTML = content?.html || '';
-  if (page === "favorites") window.RulingFavorites?.renderSaved();
+  if (page === "favorites") window.RulingFavorites?.openSaved(favoriteCard);
   if (page === "credits") window.openContributorDirectory(menuPageBody.querySelector("#contributorDirectory"));
   siteMenu.hidden = false;
   siteMenu.setAttribute('aria-labelledby', onHome ? 'menuLabel' : 'menuPageTitle');
@@ -2023,7 +2023,7 @@ siteMenu.addEventListener("click", (event) => {
     const url = new URL(favorite.href);
     const target = new URLSearchParams(url.hash.slice(1));
     const oldHash = location.hash;
-    const origin = {mode: environmentMode, href: favorite.getAttribute('href'), className: favorite.className, scrollTop: siteMenu.querySelector('.site-menu__drawer').scrollTop};
+    const origin = {mode: environmentMode, card: target.get('card'), href: favorite.getAttribute('href'), className: favorite.className, scrollTop: siteMenu.querySelector('.site-menu__drawer').scrollTop};
     closeMenu();
     setEnvironmentMode(target.get('env'));
     navigateToCard(target.get('card'), '', target);

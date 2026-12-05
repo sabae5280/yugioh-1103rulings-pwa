@@ -6,6 +6,8 @@
     { deck: "代行天使", name: "きょろろ", image: "kyororo.webp?v=310", preview: "./preview-credit-9da532e527.webp", links: {
       X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
       主催: organizer("MW8fT") } },
+    { deck: "ラギア", name: "すたーみー", preview: "./preview-credit-30d996af91.webp", detail: "./preview-credit-full-23c837d71d.webp", links: {
+      X: "https://x.com/starlink5?s=11", YouTube: "https://youtu.be/CmZhC-brsGg?si=gsjnnVk3AZaxAO-z" } },
     { newRow: true, deck: "暗黒界", name: "ふぉる", image: "T_Morikawa_F.webp", preview: "./preview-credit-bca38730f2.webp", links: {
       X: "https://x.com/T_Morikawa_F", note: "https://note.com/t_fort_morikawa", 主催: organizer("9W04L") } },
     { deck: "六武衆", name: "大嵐", image: "adsoji3.webp", preview: "./preview-credit-3f703a9e7a.webp", links: {

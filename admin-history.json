@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "7344e1b4a005115cd9c1f7eec0e40d7b82ce5dac",
+  "sourceCommit": "f18cd91617823beb63f97ac238d0d99adba81041",
   "entries": [
+    {
+      "sha": "f18cd91617823beb63f97ac238d0d99adba81041",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T00:52:06+09:00",
+      "date": "2026-12-06T00:52:06+09:00",
+      "message": "v336：裁定のお気に入りと登録カード一覧の操作を改善\n\n実装担当：Codex\r\n変更内容：裁定のお気に入り保存とカード別一覧、ギャラリーの慣性と表示切替、検索ヘルプ、タイトル演出、監修者情報を更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "contributors.js",
+        "cyber.css",
+        "cyber.js",
+        "favorites.css",
+        "favorites.js",
+        "gallery.css",
+        "gallery.js",
+        "index.html",
+        "reference-library.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "7344e1b4a005115cd9c1f7eec0e40d7b82ce5dac",
       "author": "sabae5280",

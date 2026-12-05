@@ -1,5 +1,13 @@
 window.RECENT_UPDATES = [
   {
+    "date": "2026-12-06",
+    "batch": "2026-12-06-v337",
+    "card": "No.39 希望皇ホープ",
+    "change": "カード画像更新",
+    "implementer": "Codex",
+    "summary": "カード画像をDP12-JP012版に差し替え。"
+  },
+  {
     "date": "2026-12-05",
     "batch": "2026-12-05-v334",
     "card": "マスター・ヒュペリオン",

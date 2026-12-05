@@ -1,8 +1,11 @@
 (() => {
   const storageKey = 'gb-archive.favorite-rulings.v1';
+  const pageSize = 25;
+  let pageIndex = 0;
+  let selectedCard = null;
   window.SITE_MENU_PAGES.favorites = {
     title: 'お気に入りカード',
-    html: '<p class="favorites-note">対戦中によく聞かれる裁定は、質問の横にある☆で保存できます。質問をタップすると、その裁定を開けます。カード画像からは、そのカードで最後に保存した裁定を開けます。</p><p class="favorites-device">このブラウザに保存されます。</p><div id="favoriteRulings"></div>'
+    html: '<p class="favorites-note">対戦中によく聞かれる裁定は、質問の横にある☆で保存できます。カード画像をタップすると、そのカードに保存した裁定の一覧が開きます。</p><p class="favorites-device">このブラウザに保存されます。</p><div id="favoriteRulings"></div>'
   };
 
   function readSaved() {
@@ -31,35 +34,79 @@
     return id ? starButton(item.name, id, saved.some(record => sameRuling(record, item.name, id))) : '';
   }
 
-  function favoriteLink(item, entry, mode, content, className, label = '') {
-    const href = qaShareUrl(item.name, entry.managementId, '', mode || 'all');
-    return `<a class="${className}" href="${escapeHtml(href)}" data-favorite-open="${escapeHtml(entry.managementId)}"${label ? ` aria-label="${escapeHtml(label)}"` : ''}>${content}</a>`;
+  function cardTile(name) {
+    const item = findCard(name);
+    const original = item?.imageVariants?.[0]?.src || item?.image || item?.cardImages?.[0] || item?.coverImage;
+    const preview = original && (window.CARD_IMAGE_PREVIEWS?.[original] || original);
+    const image = preview ? `<img src="${escapeHtml(preview)}" data-original="${escapeHtml(original)}" alt="" loading="lazy" decoding="async">` : '';
+    const label = escapeHtml(displayBfText(name));
+    return `<button type="button" class="favorite-tile" data-favorite-select="${escapeHtml(name)}" aria-label="${label}の保存した裁定" title="${label}">${image}<span${image ? ' hidden' : ''}>${label}</span></button>`;
   }
 
-  function cardGroup(name, records) {
+  function savedQuestions(name, records) {
     const item = findCard(name);
-    const rows = records.map(record => ({record, entry: item?.qa?.find(qa => qaMatchesId(qa, normalizedManagementId(record.id)))}));
-    const first = rows.find(row => row.entry);
-    const original = item?.imageVariants?.[0]?.src || item?.image || item?.cardImages?.[0] || item?.coverImage;
-    const thumbnail = original ? `<img src="${escapeHtml(window.CARD_IMAGE_PREVIEWS?.[original] || original)}" data-original="${escapeHtml(original)}" alt="" loading="lazy" decoding="async">` : '';
-    const cover = thumbnail && first ? favoriteLink(item, first.entry, first.record.mode, thumbnail, 'favorite-cover', `${name}の裁定を開く：${cleanQaText(first.entry.question)}`) : '';
-    return `<section class="favorite-card">${cover}<div class="favorite-card-body"><h3>${escapeHtml(displayBfText(name))}</h3>
-      <ul>${rows.map(({record, entry}) => {
-        const question = entry ? favoriteLink(item, entry, record.mode, escapeHtml(cleanQaText(entry.question).replaceAll('**', '')), 'favorite-question') : `<span>掲載終了の裁定（${escapeHtml(record.id)}）</span>`;
-        return `<li>${question}${starButton(name, entry?.managementId || record.id, true)}</li>`;
-      }).join('')}</ul></div></section>`;
+    const rows = records.map(record => {
+      const entry = item?.qa?.find(qa => qaMatchesId(qa, normalizedManagementId(record.id)));
+      const id = entry?.managementId || record.id;
+      let question = `<span>掲載終了の裁定（${escapeHtml(id)}）</span>`;
+      if (entry) {
+        const href = qaShareUrl(name, id, '', record.mode || 'all');
+        question = `<a class="favorite-question" href="${escapeHtml(href)}" data-favorite-open="${escapeHtml(id)}">${escapeHtml(cleanQaText(entry.question).replaceAll('**', ''))}</a>`;
+      }
+      return `<li>${question}${starButton(name, id, true)}</li>`;
+    });
+    return `<section class="favorite-card"><button type="button" data-favorite-back>‹ カード一覧に戻る</button><h3 tabindex="-1">${escapeHtml(displayBfText(name))}</h3><ul>${rows.join('')}</ul></section>`;
   }
 
   function renderSaved() {
     const host = document.getElementById('favoriteRulings');
     if (!host) return;
-    const groups = new Map();
-    for (const record of saved) {
-      if (!groups.has(record.card)) groups.set(record.card, []);
-      groups.get(record.card).push(record);
+    const names = [...new Set(saved.map(record => record.card))];
+    const pageCount = Math.ceil(names.length / pageSize);
+    const selectedIndex = names.indexOf(selectedCard);
+    if (selectedIndex >= 0) {
+      pageIndex = Math.floor(selectedIndex / pageSize);
+      host.innerHTML = savedQuestions(selectedCard, saved.filter(record => record.card === selectedCard));
+      return;
     }
-    host.innerHTML = [...groups].map(([name, records]) => cardGroup(name, records)).join('') || '<p class="favorites-empty">まだ保存した裁定はありません。</p>';
+    selectedCard = null;
+    pageIndex = Math.max(0, Math.min(pageIndex, pageCount - 1));
+    if (!pageCount) {
+      host.innerHTML = '<p class="favorites-empty">まだ保存した裁定はありません。</p>';
+      return;
+    }
+    const start = pageIndex * pageSize;
+    const tiles = names.slice(start, start + pageSize).map(cardTile).join('');
+    const pages = pageCount > 1 ? `<nav class="favorite-pages" aria-label="お気に入りのページ"><button type="button" data-favorite-page="-1"${pageIndex === 0 ? ' disabled' : ''}>‹ 前へ</button><span>${pageIndex + 1} / ${pageCount}</span><button type="button" data-favorite-page="1"${pageIndex === pageCount - 1 ? ' disabled' : ''}>次へ ›</button></nav>` : '';
+    host.innerHTML = `<div class="favorite-deck">${tiles}</div>${pages}`;
   }
+
+  function openSaved(name = null) {
+    selectedCard = name;
+    pageIndex = 0;
+    renderSaved();
+  }
+
+  document.addEventListener('click', event => {
+    const host = event.target.closest('#favoriteRulings');
+    if (!host) return;
+    const tile = event.target.closest('[data-favorite-select]');
+    if (tile) {
+      selectedCard = tile.dataset.favoriteSelect;
+      renderSaved();
+      host.querySelector('h3')?.focus();
+      return;
+    }
+    const back = event.target.closest('[data-favorite-back]');
+    const page = event.target.closest('[data-favorite-page]');
+    if (!back && !page) return;
+    const previous = selectedCard;
+    selectedCard = null;
+    if (page) pageIndex += Number(page.dataset.favoritePage);
+    renderSaved();
+    const tiles = [...host.querySelectorAll('[data-favorite-select]')];
+    (tiles.find(t => t.dataset.favoriteSelect === previous) || tiles[0])?.focus();
+  });
 
   function refresh() {
     for (const button of document.querySelectorAll('.result-section .ruling-star')) {
@@ -99,15 +146,18 @@
     refresh();
     if (inMenu) {
       const remaining = inMenu.querySelectorAll('.ruling-star');
-      (remaining[Math.min(index, remaining.length - 1)] || menuPageTitle).focus();
+      (remaining[Math.min(index, remaining.length - 1)] || inMenu.querySelector('[data-favorite-select]') || menuPageTitle).focus();
     }
   });
 
   document.addEventListener('error', event => {
     const img = event.target;
-    if (!img.matches?.('.favorite-cover img')) return;
+    if (!img.matches?.('.favorite-tile img')) return;
     if (img.getAttribute('src') !== img.dataset.original) img.src = img.dataset.original;
-    else img.closest('.favorite-cover').hidden = true;
+    else {
+      img.hidden = true;
+      img.nextElementSibling.hidden = false;
+    }
   }, true);
 
   window.addEventListener('storage', event => {
@@ -116,5 +166,5 @@
     refresh();
   });
 
-  window.RulingFavorites = {rulingStar, renderSaved};
+  window.RulingFavorites = {rulingStar, openSaved};
 })();
