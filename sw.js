@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v330";
+const CACHE_NAME = "rulings-1103-v331";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./rulings-volcanic-allure-20261204.js?v=327",
@@ -151,16 +151,17 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=325",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=330",
+  "./site-release.js?v=331",
   "./menu-content.js?v=319",
-  "./recent-updates.js?v=330",
+  "./recent-updates.js?v=331",
   "./management-ids.js?v=327",
   "./contributors.js?v=322",
   "./card-image-previews.js?v=319",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=329",
   "./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=330",
-  "./app.js?v=330",
+  "./rulings-scopen-monarchs-crystal-beasts-20261205.js?v=331",
+  "./app.js?v=331",
   "./offline-media.js?v=319",
   "./reference-library.js?v=319",
   "./menu-guide.js?v=319",
@@ -178,6 +179,13 @@ const CORE = [
   "./fonts/DotGothic16-Regular.ttf"
 ];
 const OFFLINE_MEDIA = [
+  "./morphtronic-scopen.jpg",
+  "./raiza-the-storm-monarch.jpg",
+  "./mobius-the-frost-monarch.jpg",
+  "./thestalos-the-firestorm-monarch.jpg",
+  "./crystal-beast-common-cover.jpg",
+  "./crystal-beast-sapphire-pegasus.jpg",
+  "./rare-value.jpg",
   "./junk-box.jpg",
   "./volcanic-shell.jpg",
   "./blaze-accelerator.jpg",
