@@ -332,7 +332,7 @@ window.assignStandardManagementIds?.(
   normalizedManagementId
 );
 
-window.applyRulingRevisions20261205?.(allRulings);
+window.applyRulingRevisions20261205?.(allRulings, window.H_ROW_REVISIONS_20261205, previousManagementIds);
 
 // 《禁止令》では概要に案内があるため、個別QAへの追記は不要。
 const difficultRulingNotice = "※この裁定は難解なルールを含むため、大会当日のジャッジの判断を優先してください。";

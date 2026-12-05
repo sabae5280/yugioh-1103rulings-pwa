@@ -1,5 +1,5 @@
 // 公開用の管理IDで既存Q&Aを照合し、環境・補足などの情報を引き継ぐ。
-window.applyRulingRevisions20261205 = function (items) {
+window.applyRulingRevisions20261205 = function (items, additionalRevisions = [], previousIds) {
   const revisions = [
     {
       "name": "ドリル・ウォリアー",
@@ -257,13 +257,21 @@ window.applyRulingRevisions20261205 = function (items) {
     }
   ];
 
-  for (const revision of revisions) {
+  for (const revision of [...revisions, ...additionalRevisions]) {
     const card = items.find(item => item.name === revision.name);
     if (!card) continue;
     if (revision.overview) card.overview = revision.overview;
     if (!revision.qa) continue;
 
     const remaining = new Map(card.qa.map(entry => [entry.managementId, entry]));
+    for (const [retiredId, keptId] of Object.entries(revision.mergedQaIds || {})) {
+      const retired = remaining.get(retiredId);
+      const kept = remaining.get(keptId);
+      if (!retired || !kept) continue;
+      const aliases = [retiredId, previousIds?.get(retired), ...(retired.managementIdAliases || [])];
+      kept.managementIdAliases = [...new Set([...(kept.managementIdAliases || []), ...aliases.filter(Boolean)])];
+      remaining.delete(retiredId);
+    }
     const ordered = [];
     for (const change of revision.qa) {
       const entry = remaining.get(change.managementId);

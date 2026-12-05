@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v328";
+const CACHE_NAME = "rulings-1103-v329";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./rulings-volcanic-allure-20261204.js?v=327",
@@ -107,7 +107,7 @@ const CORE = [
   "./rulings-merrowgeist-20261113.js",
   "./rulings-roach-dad-custom-20261113.js",
   "./rulings-instant-dd-style-20261114.js?v=319",
-  "./rulings-wind-decree-merrow-20261114.js?v=319",
+  "./rulings-wind-decree-merrow-20261114.js?v=329",
   "./rulings-minefield-merrow-20261115.js",
   "./rulings-dragon-ice-gem-knights-20261116.js",
   "./rulings-aoi-madira-20261116.js",
@@ -151,14 +151,15 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=325",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=328",
+  "./site-release.js?v=329",
   "./menu-content.js?v=319",
-  "./recent-updates.js?v=328",
+  "./recent-updates.js?v=329",
   "./management-ids.js?v=327",
   "./contributors.js?v=322",
   "./card-image-previews.js?v=319",
-  "./rulings-drill-to-heralds-20261205.js?v=328",
-  "./app.js?v=328",
+  "./rulings-drill-to-heralds-20261205.js?v=329",
+  "./rulings-equites-to-night-assailant-20261205.js?v=329",
+  "./app.js?v=329",
   "./offline-media.js?v=319",
   "./reference-library.js?v=319",
   "./menu-guide.js?v=319",
