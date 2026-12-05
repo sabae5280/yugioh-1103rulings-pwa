@@ -1058,3 +1058,15 @@ button:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visibl
 .answer-disclosure { margin: 4px 0; border: 1px solid var(--line); border-radius: 8px; background: #f7f8fa; }
 .qa-item .answer-disclosure > summary { display: list-item; padding: 10px 12px; font-size: .9em; font-weight: 700; line-height: 1.6; cursor: pointer; }
 .answer-disclosure__body { padding: 4px 12px 12px; border-top: 1px solid var(--line); }
+
+.search-label-line, #cardSearchForm { display:flex; align-items:center; gap:.55rem }
+.search-label-line { justify-content:space-between; margin-bottom:6px; font-size:.88rem; font-weight:700 }
+#cardSearchForm .search-box { flex:1; min-width:0; grid-template-columns:auto minmax(0,1fr) auto }
+#submitSearch, #searchHelp, #searchExample { font:inherit; cursor:pointer; border-radius:8px }
+#submitSearch { align-self:stretch; border:1px solid #79c8cd; padding:0 1.1rem; font-weight:750; color:#081c20; background:#9adce0 }
+#searchHelp, #searchExample { color:var(--ink); background:transparent; border:1px solid currentColor; padding:.25rem .5rem; font-size:.85rem }
+#searchHelpBody { padding:.7rem; margin-bottom:.6rem; border-inline-start:2px solid #79c8cd; font-size:.9rem }
+#queryNotice, #pairNotice { padding:.6rem 0; margin:0; overflow-wrap:anywhere }
+#pairNotice p { margin:0 0 .35rem }
+.result-heading { scroll-margin-top:12px; overflow-wrap:anywhere }
+@media(max-width:420px){#submitSearch{padding:0 .65rem} .search-label-line{font-size:.78rem}}

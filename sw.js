@@ -1,6 +1,10 @@
-const CACHE_NAME = "rulings-1103-v334";
+const CACHE_NAME = "rulings-1103-v335";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
+  "./cyber.css?v=335",
+  "./cyber.js?v=335",
+  "./gallery.css?v=335",
+  "./gallery.js?v=335",
   "./rulings-volcanic-allure-20261204.js?v=327",
   "./rulings-1209-1402-20261204.js?v=333",
   "./kaiser-table-1.html",
@@ -36,7 +40,7 @@ const CORE = [
   "./rulings-instructions-20261007-05.js?v=319",
   "./rulings-instructions-20261009.js?v=327",
   "./rulings-instructions-20261009-2.js?v=325",
-  "./search-config.js?v=319",
+  "./search-config.js?v=335",
   "./rulings-update-20261012.js",
   "./rulings-ta-20261012.js?v=327",
   "./rulings-na-20261021.js",
@@ -151,7 +155,7 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=333",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=334",
+  "./site-release.js?v=335",
   "./menu-content.js?v=319",
   "./recent-updates.js?v=334",
   "./management-ids.js?v=333",
@@ -162,7 +166,7 @@ const CORE = [
   "./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=330",
   "./rulings-scopen-monarchs-crystal-beasts-20261205.js?v=334",
   "./damage-step-guide-corrections.js?v=333",
-  "./app.js?v=334",
+  "./app.js?v=335",
   "./offline-media.js?v=319",
   "./reference-library.js?v=319",
   "./menu-guide.js?v=319",
@@ -171,7 +175,7 @@ const CORE = [
   "./admin-mode.js?v=319",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./styles.css",
+  "./styles.css?v=335",
   "./menu-update.css?v=322",
   "./charcoal.css?v=319",
   "./admin-mode.css?v=319",

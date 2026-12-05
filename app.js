@@ -24,6 +24,10 @@ const rowNavigation = document.querySelector("#rowNavigation");
 const shareButton = document.querySelector("#shareButton");
 const shareStatus = document.querySelector("#shareStatus");
 
+let submittedQuery = "";
+let pairSearch = null;
+const cardSearchAliases = new Map(Object.entries(window.RULING_SEARCH_CONFIG?.cardAliases || {})
+  .map(([alias, name]) => [normalize(alias), normalize(name)]));
 let currentFilter = "all";
 let activeQaSearchItem = null;
 let activeQaSearchId = null;
@@ -1185,15 +1189,11 @@ function prepareSearchIndex() {
   else setTimeout(warm, 45);
 }
 
-let searchRenderTimer = 0;
 let searchIsComposing = false;
-function scheduleSearchRender(delay = 220) {
-  window.clearTimeout(searchRenderTimer);
-  searchRenderTimer = window.setTimeout(() => {
-    searchRenderTimer = 0;
-    if (searchIsComposing) return;
-    render();
-  }, delay);
+function syncSearchGallery() {
+  window.syncCardMuseum?.(!submittedQuery && !searchInput.value.trim() && !referencedCardName &&
+    currentFilter === 'all' && environmentMode === 'all' && advancedPanel.hidden &&
+    ![...advancedSelections.values()].some(values => values.size));
 }
 
 function renderCardBody(item, sharedEntry = null) {
@@ -1229,8 +1229,8 @@ function renderCardBody(item, sharedEntry = null) {
 }
 
 function qaSearchPreviews(item) {
-  const tokens = searchTokens(searchInput.value);
-  if (referencedCardName || !tokens.length || nameMatchesTokens(item, tokens)) return '';
+  const tokens = searchTokens(submittedQuery);
+  if (referencedCardName || !tokens.length || (!pairSearch && nameMatchesTokens(item, tokens))) return '';
   const matches = matchingQa(item, tokens);
   if (!matches.length) return '';
   return `<div class="qa-search-previews" aria-label="検索に該当するQ&A">${matches.map(entry => `<button class="qa-search-preview" type="button" data-qa-jump="${escapeHtml(entry.managementId)}"><span>Q ${searchSnippet(cleanQaText(entry.question), tokens)}</span><small>回答：${searchSnippet(cleanQaText(entry.answer), tokens)}</small><strong>このQ&Aを開く →</strong></button>`).join('')}</div>`;
@@ -1278,7 +1278,8 @@ function goBackToCard() {
   if (!previous) return;
   currentFilter = previous.filter;
   referencedCardName = previous.reference;
-  searchInput.value = previous.query;
+  submittedQuery = previous.query;
+  searchInput.value = previous.draft ?? submittedQuery;
   filters.querySelectorAll(".filter").forEach((item) => item.classList.toggle("is-active", item.dataset.filter === currentFilter));
   render();
   appendCards(previous.shown);
@@ -1334,6 +1335,7 @@ function resetAdvancedFilters() {
 
 function goHome() {
   clearCardNavigation();
+  submittedQuery = "";
   searchInput.value = "";
   currentFilter = "all";
   resetAdvancedFilters();
@@ -1411,6 +1413,7 @@ function existingNewRulingGroups(tokens, directIdMatch) {
       if (directIdMatch?.entry && directIdMatch.entry !== entry) return false;
       if (activeDifficultSearch && !entry.difficult) return false;
       if (!tokens.length) return true;
+      if (pairSearch) return pairMatchesEntry(item, entry);
       const text = expandSearchText([item.name, ...cardSearchReadings(item), entry.question, entry.answer, entry.managementId, entry.difficult ? '難解' : ''].join(' '));
       return tokens.every(token => text.includes(token));
     });
@@ -1521,8 +1524,13 @@ function render() {
   resultPage = null;
   moreCards.hidden = true;
   extraRulings.replaceChildren();
-  window.clearTimeout(searchRenderTimer);
-  searchRenderTimer = 0;
+  pairSearch = null;
+  const pairNotice = document.querySelector('#pairNotice');
+  const queryNotice = document.querySelector('#queryNotice');
+  pairNotice.hidden = queryNotice.hidden = true;
+  pairNotice.replaceChildren();
+  document.querySelector('.result-heading h2').textContent = submittedQuery && !referencedCardName ? `「${submittedQuery}」の検索結果` : '裁定一覧';
+  syncSearchGallery();
   if (referencedCardName) {
     activeQaSearchItem = null;
     activeQaSearchId = null;
@@ -1535,9 +1543,10 @@ function render() {
     list.innerHTML = `<div class="reference-notice" role="status">${outside ? `このカードは選択中の${escapeHtml(environmentMode.split('-')[0])}環境${environmentMode.endsWith('-only') ? '（新規のみ）' : ''}の表示対象外です。参考として表示しています。` : '選択中の環境を維持してカードを参照しています。'}<button type="button" data-reference-back>元の裁定へ戻る</button></div>` + (target ? renderCard(target, 'reference') : '<p>このカードは未掲載です。</p>');
     return;
   }
-  const tokens = searchTokens(searchInput.value);
+  const tokens = searchTokens(submittedQuery);
+  pairSearch = resolveCardPair(submittedQuery);
   const query = tokens.join('');
-  const directIdMatch = directManagementIdQuery(searchInput.value);
+  const directIdMatch = directManagementIdQuery(submittedQuery);
   activeDifficultSearch = query === normalize("難解");
   activeQaSearchItem = directIdMatch?.entry ? directIdMatch.item : null;
   activeQaSearchId = directIdMatch?.entry ? normalizedManagementId(directIdMatch.entry.managementId) : null;
@@ -1559,6 +1568,25 @@ function render() {
   document.querySelector('#showResults').textContent = `${items.length + existingCount}件の結果を見る`;
   emptyState.hidden = items.length + existingCount !== 0;
 
+  if (pairSearch) {
+    rowNavigation.hidden = true;
+    const qaItems = items.filter(item => matchingQa(item, tokens).length);
+    const total = qaItems.reduce((sum, item) => sum + matchingQa(item, tokens).length, existingCount);
+    pairNotice.innerHTML = pairSearch.map(card => cardReference(card.name)).join(' ／ ');
+    pairNotice.hidden = false;
+    count.textContent = `Q&A ${total}件`;
+    if (!total) {
+      pairNotice.insertAdjacentHTML('afterbegin','<p>この組み合わせのQ&Aは見つかりませんでした。</p>');
+    }
+    emptyState.hidden = true;
+    document.querySelector('#showResults').textContent = `${total}件の結果を見る`;
+    showCardGroups([{title:'この組み合わせのQ&A', items:qaItems}]);
+    return;
+  }
+  if (submittedQuery && !emptyState.hidden) {
+    queryNotice.textContent = '該当するカード・裁定がありません。カード名や検索条件を変えてお試しください。';
+    queryNotice.hidden = false;
+  }
   if (!query) {
     const rows = new Map(kanaRows.map(row => [row.id, {row: row.id, title: row.label, items: []}]));
     for (const item of items) rows.get(kanaRowFor(item)?.id)?.items.push(item);
@@ -1780,7 +1808,8 @@ function navigateToCard(name, sourceCardName = "", shared = null) {
       shown: resultPage?.shown || 0,
       openCards: [...document.querySelectorAll('.result-section .ruling-card')].filter(article => !article.querySelector('.ruling-body').hidden).map(article => ({name: article.dataset.cardName, details: [...article.querySelectorAll('.ruling-body details')].flatMap((el,i) => el.open ? [i] : [])})),
       cardName: sourceCardName,
-      query: searchInput.value,
+      query: submittedQuery,
+      draft: searchInput.value,
       filter: currentFilter,
       scrollY: window.scrollY
     });
@@ -1852,27 +1881,48 @@ async function shareLink(shareData, status) {
   }
 }
 
-searchInput.addEventListener("compositionstart", () => {
-  searchIsComposing = true;
-  window.clearTimeout(searchRenderTimer);
-  searchRenderTimer = 0;
+const searchHelp = document.querySelector('#searchHelp');
+const searchHelpBody = document.querySelector('#searchHelpBody');
+function setSearchHelp(open) {
+  searchHelpBody.hidden = !open;
+  searchHelp.setAttribute('aria-expanded', String(open));
+}
+searchHelp.addEventListener('click', () => setSearchHelp(searchHelpBody.hidden));
+document.querySelector('#searchExample').addEventListener('click', () => {
+  searchInput.value = 'スタダ　弾圧';
+  searchInput.dispatchEvent(new Event('input'));
+  setSearchHelp(false);
+  searchInput.focus();
 });
-searchInput.addEventListener("input", (event) => {
+searchInput.addEventListener('compositionstart', () => { searchIsComposing = true; });
+searchInput.addEventListener('compositionend', () => { searchIsComposing = false; });
+searchInput.addEventListener('input', () => {
   clearButton.hidden = !searchInput.value;
+  document.querySelector('#queryNotice').hidden = true;
+  syncSearchGallery();
+});
+function submitCardSearch() {
+  submittedQuery = searchInput.value.trim();
   clearCardNavigation();
-  if (event.isComposing || searchIsComposing) {
-    window.clearTimeout(searchRenderTimer);
-    searchRenderTimer = 0;
+  setSearchHelp(false);
+  searchInput.blur();
+  render();
+  if (!submittedQuery) window.showMuseumList?.();
+  if (!document.querySelector('#queryNotice').hidden) {
+    document.querySelector('#cardSearchForm').scrollIntoView({block:'nearest'});
     return;
   }
-  scheduleSearchRender();
-});
-searchInput.addEventListener("compositionend", () => {
-  searchIsComposing = false;
-  scheduleSearchRender();
+  const heading = document.querySelector('.result-heading');
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start'});
+}
+document.querySelector('#cardSearchForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!searchIsComposing) submitCardSearch();
 });
 clearButton.addEventListener("click", () => {
   clearCardNavigation();
+  submittedQuery = "";
   searchInput.value = "";
   searchInput.focus();
   render();
@@ -1889,6 +1939,7 @@ filters.addEventListener("click", (event) => {
 
 resetButton.addEventListener("click", () => {
   clearCardNavigation();
+  submittedQuery = "";
   searchInput.value = "";
   currentFilter = "all";
   resetAdvancedFilters();
@@ -1900,6 +1951,7 @@ advancedToggle.addEventListener("click", () => {
   const open = advancedToggle.getAttribute("aria-expanded") === "true";
   advancedToggle.setAttribute("aria-expanded", String(!open));
   advancedPanel.hidden = open;
+  syncSearchGallery();
 });
 
 document.querySelector(".search-panel").addEventListener("change", (event) => {
@@ -1979,8 +2031,35 @@ function searchTokens(value) {
     .map(match => {
       let token = normalize(match[1] || match[2]);
       for (const [alias, full] of Object.entries(searchConfig.aliases)) token = token.replaceAll(normalize(alias), normalize(full));
-      return token;
+      return cardSearchAliases.get(token) || token;
     }).filter(Boolean);
+}
+
+function resolveCardPair(value) {
+  // Official names can contain spaces (e.g. E・HERO). Resolve whole names
+  // first and accept a split only if it identifies two distinct cards.
+  const words = value.trim().normalize('NFKC').match(/"[^"]+"|[^\s]+/g) || [];
+  if (words.length < 2 || words.length > 12 || findCard(value)) return null;
+  function resolve(words) {
+    const key = normalize(words.join('').replaceAll('"', ''));
+    if (!key) return null;
+    const exact = cardsByNormalizedName.get(cardSearchAliases.get(key) || key);
+    if (exact) return exact;
+    const candidates = allRulings.filter(card => normalize(card.name).includes(key));
+    return candidates.length === 1 ? candidates[0] : null;
+  }
+  const pairs = new Map();
+  for (let i = 1; i < words.length; i++) {
+    const a = resolve(words.slice(0, i)), b = resolve(words.slice(i));
+    if (a && b && a !== b) pairs.set([a.name,b.name].sort().join('|'),[a,b]);
+  }
+  return pairs.size === 1 ? [...pairs.values()][0] : null;
+}
+
+function pairMatchesEntry(item, entry) {
+  const body = entry.question + ' ' + entry.answer;
+  const plain = normalize(body.replace(referencePattern, ' '));
+  return pairSearch.every(card => item === card || containsCardReference(body, card) || plain.includes(normalize(card.name)));
 }
 
 function expandSearchText(value) {
@@ -2008,6 +2087,7 @@ function nameMatchesTokens(item, tokens) {
 }
 
 function matchingQa(item, tokens) {
+  if (pairSearch) return orderedQa(item).filter(entry => pairMatchesEntry(item, entry));
   const indexed = searchRecord(item);
   return orderedQa(item).filter(entry => {
     const text = indexed?.qaEntries.get(entry) || expandSearchText([item.name, ...cardSearchReadings(item), entry.question, entry.answer].join(' '));
@@ -2016,6 +2096,7 @@ function matchingQa(item, tokens) {
 }
 
 function matchesSearch(item, tokens) {
+  if (pairSearch) return matchingQa(item, tokens).length > 0;
   const indexed = searchRecord(item);
   if (nameMatchesTokens(item, tokens)) return true;
   // Multiple terms must occur in one Q&A (including its owning card) or overview.
@@ -2122,8 +2203,7 @@ document.querySelector('#clearConditions').addEventListener('click', clearCondit
 document.querySelector('#showResults').addEventListener('click', () => {
   advancedPanel.hidden = true;
   advancedToggle.setAttribute('aria-expanded', 'false');
-  document.querySelector('.result-heading').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  advancedToggle.focus({ preventScroll: true });
+  submitCardSearch();
 });
 document.querySelector('#activeConditions').addEventListener('click', event => {
   const button = event.target.closest('button');

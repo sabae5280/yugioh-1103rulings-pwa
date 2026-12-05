@@ -1,6 +1,172 @@
 {
-  "sourceCommit": "3e2dc4ed77f5e63f258c74bbd02dad7666e7078e",
+  "sourceCommit": "e3f1a314af613ea40252d71ac9e5cc395837f6fb",
   "entries": [
+    {
+      "sha": "e3f1a314af613ea40252d71ac9e5cc395837f6fb",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-05T23:52:08+09:00",
+      "date": "2026-12-05T23:52:08+09:00",
+      "message": "マ整理",
+      "files": [
+        "AGENTS.md",
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-m-row.js",
+        "rulings-scopen-monarchs-crystal-beasts-20261205.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "394f40647972327037317af8dd2200f426967fec",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-05T23:07:44+09:00",
+      "date": "2026-12-05T23:07:44+09:00",
+      "message": "共通効果の表記統一",
+      "files": [
+        "AGENTS.md",
+        "app.js",
+        "card-readings.js",
+        "damage-step-guide-corrections.js",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-1209-1402-20261204.js",
+        "rulings-a-o-j-row.js",
+        "rulings-instructions-20261007.js",
+        "rulings-m-row.js",
+        "rulings-psychicker-rulings-20261123.js",
+        "rulings-s-row-remaining.js",
+        "rulings-samurai-r-row-20261105.js",
+        "rulings-samurai-snipe-20261106.js",
+        "rulings-update-20261004.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "d9daf9de591f21b428a7608fe8aa6bec683f01e5",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-05T22:56:26+09:00",
+      "date": "2026-12-05T22:56:26+09:00",
+      "message": "ダメステ表表示カード修正",
+      "files": [
+        "AGENTS.md",
+        "app.js",
+        "damage-step-guide-corrections.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "c1ce0151f0a27857f2a4d4d2d6a8bfbe3e03f4bd",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-05T22:23:07+09:00",
+      "date": "2026-12-05T22:23:07+09:00",
+      "message": "宝玉獣、スコープン、帝",
+      "files": [
+        "crystal-beast-common-cover.jpg",
+        "crystal-beast-sapphire-pegasus.jpg",
+        "index.html",
+        "mobius-the-frost-monarch.jpg",
+        "morphtronic-scopen.jpg",
+        "raiza-the-storm-monarch.jpg",
+        "rare-value.jpg",
+        "recent-updates.js",
+        "rulings-scopen-monarchs-crystal-beasts-20261205.js",
+        "site-release.js",
+        "sw.js",
+        "thestalos-the-firestorm-monarch.jpg"
+      ]
+    },
+    {
+      "sha": "3c94c04bef916d80f73befbae95c70568d12f5db",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-05T21:37:24+09:00",
+      "date": "2026-12-05T21:37:24+09:00",
+      "message": "ハ行おわり",
+      "files": [
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-merrow-fitzgerald-to-puppet-plant-20261205.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "fd9307a1c4cf2a108363f4a5a39407a100e308a1",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-05T20:57:41+09:00",
+      "date": "2026-12-05T20:57:41+09:00",
+      "message": "ハ行整理",
+      "files": [
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-drill-to-heralds-20261205.js",
+        "rulings-equites-to-night-assailant-20261205.js",
+        "rulings-wind-decree-merrow-20261114.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "5ab2e9c783bb4e6d6eeeb1ef9b7a741c32678a87",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-05T06:48:19+09:00",
+      "date": "2026-12-05T06:48:19+09:00",
+      "message": "ナ行",
+      "files": [
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-drill-to-heralds-20261205.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "1c1dc6217c738cd48ee5d73f1896f7fb8ae910e6",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-04T23:17:56+09:00",
+      "date": "2026-12-04T23:17:56+09:00",
+      "message": "カイコロ概要戻し、タ行整理、ジャンクBOX追加",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-readings.js",
+        "index.html",
+        "junk-box.jpg",
+        "kaiser-table-1.html",
+        "kaiser-table-2.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-agents-sanctuary-20261202.js",
+        "rulings-convulsion-20261028.js",
+        "rulings-instructions-20261009.js",
+        "rulings-k-row.js",
+        "rulings-radion-20261107.js",
+        "rulings-shuffle-20261110.js",
+        "rulings-staplen-worms-20261113.js",
+        "rulings-t-row.js",
+        "rulings-ta-20261012.js",
+        "rulings-volcanic-allure-20261204.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3e2dc4ed77f5e63f258c74bbd02dad7666e7078e",
       "author": "igaiundine",

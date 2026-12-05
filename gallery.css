@@ -1,0 +1,80 @@
+.card-museum {
+  --museum-line: #354b5b;
+  margin: 20px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--museum-line);
+  border-radius: 14px;
+  color: #e9f5fb;
+  background: #0c131c;
+}
+.card-museum[hidden], .museum-hides-list { display: none !important; }
+.museum-head, .museum-index {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem clamp(14px, 4vw, 34px);
+}
+.museum-head { background: #121d29; border-bottom: 1px solid var(--museum-line); }
+.museum-head h2 { margin: 0; font-size: clamp(1.05rem, 2.3vw, 1.38rem); letter-spacing: .08em; }
+.card-museum button { cursor: pointer; font-family: inherit; }
+.museum-list {
+  min-height: 36px; border: 1px solid #536473; border-radius: 6px;
+  background: #0d1925; color: #c8dce6; padding: .25rem .7rem; font-size: .87rem;
+}
+.card-museum :is(button,a,input):focus-visible { outline: 3px solid #abf8ff; outline-offset: 3px; }
+.museum-room {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 82%, #183e49 0%, transparent 53%),
+    linear-gradient(107deg, #141429 0%, #111e2d 48%, #141829 100%);
+}
+.museum-room::before {
+  content: ''; position: absolute; inset: 50% -40% -65%; transform: perspective(210px) rotateX(65deg);
+  transform-origin: top center; pointer-events: none;
+  background-image: linear-gradient(0deg, #65d7d830 1px, transparent 1px),
+    linear-gradient(90deg, #68bade2b 1px, transparent 1px); background-size: 40px 30px;
+  mask-image: linear-gradient(transparent 2%, #000 60%);
+}
+.museum-room::after {
+  content: ''; position: absolute; pointer-events: none; bottom: 8%; left: 14%; right: 14%; height: 15%;
+  border-radius: 50%; border-bottom: 1px solid #75cbe2a8;
+  background: radial-gradient(ellipse, #6ce6eb37 0%, transparent 68%);
+}
+.museum-stage {
+  --piece-w: clamp(98px, 22vw, 155px);
+  position: relative; z-index: 1; height: calc(var(--piece-w) * 1.53 + 62px);
+  perspective: 850px; touch-action: pan-y pinch-zoom;
+}
+.museum-piece {
+  --spread: 0%; --scale: 1; --angle: 0deg; --dip: 0px; --z: 8;
+  position: absolute; top: 18px; left: calc(50% + var(--spread) * var(--direction));
+  width: var(--piece-w); aspect-ratio: 59 / 86;
+  border-radius: 5px; padding: 0; overflow: hidden;
+  border: 1px solid #8bd5da70; background: #171c22; color: #fff;
+  transform: translate(-50%, var(--dip)) scale(var(--scale)) rotateY(calc(-1 * var(--angle) * var(--direction)));
+  box-shadow: 0 10px 18px -6px #02090fd1;
+  z-index: var(--z);
+  transition: left .24s ease-out, transform .24s ease-out, filter .24s ease-out, border-color .24s;
+}
+.museum-piece img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; }
+.museum-piece[data-distance="1"] { --spread: 18%; --scale: .88; --dip: 12px; --angle: 28deg; --z: 7; filter: brightness(.88); }
+.museum-piece[data-distance="2"] { --spread: 30%; --scale: .74; --dip: 23px; --angle: 41deg; --z: 6; filter: brightness(.73); }
+.museum-piece[data-distance="3"] { --spread: 39%; --scale: .63; --dip: 33px; --angle: 51deg; --z: 5; filter: brightness(.66); }
+.museum-piece[data-distance="4"] { --spread: 46%; --scale: .55; --dip: 40px; --angle: 59deg; --z: 4; filter: brightness(.59); }
+.museum-piece[data-distance="0"] { border-color: #9ce9ef; box-shadow: 0 10px 32px #040a12b3, 0 0 13px #6ee8ff4d; }
+.museum-piece:hover { border-color: #bdf9ff; filter: brightness(1); }
+.museum-caption {
+  display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center;
+  width: min(94%, 530px); gap: .5rem; margin: 10px auto 12px; text-align: center;
+}
+.museum-caption h3 { margin: 0; color: #effaff; font-size: clamp(1rem, 3vw, 1.45rem); line-height: 1.4; overflow-wrap: anywhere; }
+.museum-caption button {
+  height: 44px; border: 1px solid #435967; color: #b9edf2; background: #15232f;
+  border-radius: 50%; font: 26px/1 system-ui, sans-serif;
+}
+.museum-open { display: inline-block; color: #93dee5; padding: .35rem; text-underline-offset: .2em; }
+.museum-index { border-top: 1px solid var(--museum-line); padding-top: .4rem; padding-bottom: .4rem; }
+.museum-index input { flex: 1; min-width: 40px; accent-color: #94e0e5; cursor: pointer; height: 32px; }
+.museum-index span { color: #b1ccd7; white-space: nowrap; font-size: .85rem; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .museum-piece { transition: none; } }
+@media print { .card-museum { display:none !important; } .result-section.museum-hides-list { display:block !important; } }

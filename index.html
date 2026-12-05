@@ -59,6 +59,7 @@
       .archive-load-track::before { animation: none; }
     }
   </style>
+  <script defer src="./cyber.js?v=335"></script>
 </head>
 <body>
   <dialog id="archive-loader" aria-labelledby="archive-load-title" aria-describedby="archive-load-status">
@@ -94,10 +95,12 @@
       window.addEventListener('pagehide', dismiss, { once: true });
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=335">
   <link rel="stylesheet" href="./menu-update.css?v=322">
   <link rel="stylesheet" href="./charcoal.css?v=319">
 <link rel="stylesheet" href="./admin-mode.css?v=319">
+  <link rel="stylesheet" href="./cyber.css?v=335">
+  <link rel="stylesheet" href="./gallery.css?v=335">
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
         <rect pathLength="100" />
@@ -124,12 +127,22 @@
 
   <main class="container">
     <section class="search-panel" aria-label="裁定検索">
-      <label for="searchInput">カード名・ルビ・裁定内容を検索</label>
-      <div class="search-box">
-        <span aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="例：ライオウ、禁じられた、ダメステ" autocomplete="off">
-        <button id="clearButton" hidden type="button" aria-label="検索文字を消去">×</button>
+      <div class="search-label-line">
+        <label for="searchInput">カード名・ルビ・裁定内容を検索</label>
+        <button type="button" id="searchHelp" aria-expanded="false" aria-controls="searchHelpBody">？ 検索のコツ</button>
       </div>
+      <div id="searchHelpBody" hidden>カード同士の裁定を探すには、2枚のカード名をスペースで区切って入力してください。登録された略称も使えます。
+        <button type="button" id="searchExample">例：スタダ　弾圧</button>
+      </div>
+      <form id="cardSearchForm" role="search">
+        <div class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="例：ライオウ、ダメステ" enterkeyhint="search" autocomplete="off">
+          <button id="clearButton" hidden type="button" aria-label="検索文字を消去">×</button>
+        </div>
+        <button id="submitSearch" type="submit">検索</button>
+      </form>
+      <p id="queryNotice" role="status" hidden></p>
       <div class="search-options">
         <details id="formatPicker" class="filter-section environment-section">
           <summary>環境　<span id="environmentSummary" class="selection-summary">すべての掲載カード</span></summary>
@@ -165,10 +178,11 @@
     </section>
 
     <section class="result-section">
-      <div class="result-heading">
+      <div class="result-heading" tabindex="-1">
         <h2>裁定一覧</h2>
         <p id="resultCount" role="status"></p>
       </div>
+      <div id="pairNotice" hidden></div>
       <div id="rulingList" class="ruling-list"></div>
       <button id="moreCards" type="button" hidden>続きを表示</button>
       <div id="environmentAdditions"></div>
@@ -276,7 +290,7 @@
   <script src="./rulings-instructions-20261007-05.js?v=319"></script>
   <script src="./rulings-instructions-20261009.js?v=327"></script>
   <script src="./rulings-instructions-20261009-2.js?v=325"></script>
-  <script src="./search-config.js?v=319"></script>
+  <script src="./search-config.js?v=335"></script>
   <script src="./rulings-update-20261012.js"></script>
   <script src="./rulings-ta-20261012.js?v=327"></script>
   <script src="./rulings-na-20261021.js"></script>
@@ -393,7 +407,7 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=333"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=334"></script>
+  <script src="./site-release.js?v=335"></script>
   <script src="./menu-content.js?v=319"></script>
   <script src="./recent-updates.js?v=334"></script>
   <script src="./management-ids.js?v=333"></script>
@@ -404,7 +418,8 @@
   <script src="./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=330"></script>
   <script src="./rulings-scopen-monarchs-crystal-beasts-20261205.js?v=334"></script>
   <script src="./damage-step-guide-corrections.js?v=333"></script>
-  <script src="./app.js?v=334"></script>
+  <script src="./gallery.js?v=335"></script>
+  <script src="./app.js?v=335"></script>
   <script src="./offline-media.js?v=319"></script>
 
 <script src="./reference-library.js?v=319"></script>

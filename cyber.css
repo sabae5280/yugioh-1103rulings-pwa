@@ -1,0 +1,52 @@
+/* The page keeps its opaque reading panels above this projected archive floor. */
+body {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 6rem, #13232b, transparent 68rem), #0b1017;
+}
+body > .archive-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.archive-field::before,
+.archive-field::after {
+  content: "";
+  position: absolute;
+}
+body > .archive-field::before {
+  inset: 30% -18% -20%;
+  background:
+    linear-gradient(90deg, transparent 49.8%, #649ea428 50%, transparent 50.2%),
+    repeating-linear-gradient(0deg, #6dc4c125 0 1px, transparent 1px 45px),
+    repeating-linear-gradient(90deg, #50869235 0 1px, transparent 1px 64px);
+  transform: perspective(520px) rotateX(51deg);
+  transform-origin: 50% 80%;
+  mask-image: linear-gradient(transparent, #000 44%, #000 90%, transparent);
+}
+body > .archive-field::after {
+  inset: 25% 0 0;
+  background:
+    radial-gradient(ellipse at 12% 70%, #3ea69b38, transparent 23%),
+    radial-gradient(ellipse at 90% 40%, #6261a13b, transparent 26%);
+  opacity: .3;
+  animation: archive-field-drift 19s ease-in-out infinite;
+}
+@keyframes archive-field-drift {
+  0%, 55%, 100% { opacity: .15; transform: translateY(0); }
+  72% { opacity: .72; transform: translateY(-2.5%); }
+  83% { opacity: .3; transform: translateY(-1%); }
+}
+.archive-title-particles {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+}
+@media (prefers-reduced-motion: reduce) {
+  body > .archive-field::after { animation: none; }
+  .archive-title-particles { display: none; }
+}
+@media print, (forced-colors: active) {
+  body > .archive-field::before, body > .archive-field::after, .archive-title-particles { display: none; }
+}
