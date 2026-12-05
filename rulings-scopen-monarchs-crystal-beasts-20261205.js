@@ -224,8 +224,7 @@ window.RULINGS.push(
         "1103",
         "1209",
         "1402"
-      ],
-      "group": "同時に破壊された場合"
+      ]
     },
     {
       "managementId": "R-2969C393",
@@ -238,8 +237,7 @@ window.RULINGS.push(
         "1103",
         "1209",
         "1402"
-      ],
-      "group": "除外・デッキに戻す効果"
+      ]
     },
     {
       "managementId": "R-287D9367",
@@ -252,8 +250,7 @@ window.RULINGS.push(
         "1103",
         "1209",
         "1402"
-      ],
-      "group": "除外・デッキに戻す効果"
+      ]
     },
     {
       "managementId": "R-468B4003",
@@ -266,8 +263,7 @@ window.RULINGS.push(
         "1103",
         "1209",
         "1402"
-      ],
-      "group": "モンスター効果を無効にする効果"
+      ]
     },
     {
       "managementId": "R-3BF7CBDB",
@@ -280,8 +276,7 @@ window.RULINGS.push(
         "1103",
         "1209",
         "1402"
-      ],
-      "group": "モンスター効果を無効にする効果"
+      ]
     },
     {
       "managementId": "R-9ABA7ABE",
@@ -294,8 +289,7 @@ window.RULINGS.push(
         "1103",
         "1209",
         "1402"
-      ],
-      "group": "モンスター効果を無効にする効果"
+      ]
     }
   ]
 },

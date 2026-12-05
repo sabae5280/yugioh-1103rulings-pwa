@@ -334,7 +334,8 @@ window.assignStandardManagementIds?.(
 
 window.applyRulingRevisions20261205?.(allRulings, [
   ...(window.H_ROW_REVISIONS_20261205 || []),
-  ...(window.MERROW_TO_PUPPET_REVISIONS_20261205 || [])
+  ...(window.MERROW_TO_PUPPET_REVISIONS_20261205 || []),
+  ...(window.M_ROW_QA_REVISIONS_20261205 || [])
 ], previousManagementIds);
 
 // 《禁止令》では概要に案内があるため、個別QAへの追記は不要。
