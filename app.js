@@ -215,13 +215,13 @@ function qaManagementIdFor(key) {
 }
 
 const missingQaIds = allRulings.flatMap((item) => (item.qa || [])
-  .map((entry, index) => ({ entry, key: `qa:${item.name}:${index + 1}` }))
+  .map((entry, index) => ({ entry, key: `qa:${window.managementIdSeedName(item.name)}:${index + 1}` }))
   .filter(({ entry }) => !entry.managementId))
   .sort((a, b) => a.key.localeCompare(b.key, "ja"));
 for (const { entry, key } of missingQaIds) entry.managementId = qaManagementIdFor(key);
 
-for (const item of [...allRulings].sort((a, b) => a.name.localeCompare(b.name, "ja"))) {
-  item.overviewManagementId = item.overviewManagementId || managementIdFor(`overview:${item.name}`);
+for (const item of [...allRulings].sort((a, b) => window.managementIdSeedName(a.name).localeCompare(window.managementIdSeedName(b.name), "ja"))) {
+  item.overviewManagementId = item.overviewManagementId || managementIdFor(`overview:${window.managementIdSeedName(item.name)}`);
 }
 
 function normalizedManagementId(value) {
@@ -351,12 +351,22 @@ for (const item of allRulings) {
   }
 }
 
+const commonEffectTitles = new Set(allRulings
+  .filter(item => item.type === "category" && /^《[^》]+》共通効果$/.test(item.name))
+  .map(item => item.name));
+const referencePattern = /《([^《》]+)》(の?共通効果)?/g;
+
+function referencedName(name, suffix) {
+  const title = `《${name}》共通効果`;
+  return suffix && commonEffectTitles.has(title) ? title : name;
+}
+
 const referencePopularity = new Map();
 
 for (const item of allRulings) {
   const text = [item.overview, item.summary, ...(item.details || []), ...(item.qa || []).flatMap((entry) => [entry.question, entry.answer])].filter(Boolean).join(" ");
-  for (const match of text.matchAll(/《([^》]+)》/g)) {
-    const key = normalize(match[1]);
+  for (const match of text.matchAll(referencePattern)) {
+    const key = normalize(referencedName(match[1], match[2]));
     referencePopularity.set(key, (referencePopularity.get(key) || 0) + 1);
   }
 }
@@ -399,7 +409,7 @@ for (const item of allRulings) {
     item.overview, item.summary, ...(item.details || []),
     ...(item.qa || []).flatMap((entry) => [entry.question, entry.answer])
   ].filter(Boolean).join(" ");
-  for (const match of text.matchAll(/《([^》]+)》/g)) addRelatedPair(item, match[1]);
+  for (const match of text.matchAll(referencePattern)) addRelatedPair(item, referencedName(match[1], match[2]));
   for (const relatedName of item.related || []) addRelatedPair(item, relatedName);
 }
 
@@ -457,9 +467,14 @@ function displayBfText(text) {
   return String(text ?? "").replace(/ＢＦ(?=[－-]|」)/g, "BF");
 }
 
-function cardReference(name, displayName = `《${name}》`, highlightCurrent = false) {
+function referenceLabel(name) {
+  return /^《[^》]+》共通効果/.test(name) ? name : `《${name}》`;
+}
+
+function cardReference(name, displayName, highlightCurrent = false) {
   const target = findCard(name);
-  const label = escapeHtml(displayBfText(displayName));
+  const defaultLabel = commonEffectTitles.has(target?.name) ? target.name : referenceLabel(name);
+  const label = escapeHtml(displayBfText(displayName ?? defaultLabel));
   if (!target) return `<span class="card-reference is-pending" title="カードページ準備中">${label}</span>`;
   const modifier = highlightCurrent ? " card-reference--current" : "";
   return `<a class="card-reference${modifier}" href="#card=${encodeURIComponent(target.name)}" data-card="${escapeHtml(target.name)}">${label}</a>`;
@@ -472,22 +487,11 @@ function linkedText(value, currentCardName = null, preserveSingleLines = false) 
     /(?<!\n)\n(?!\n)(?=(?:▶|■|◆|●|★|①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩|※|・))/g,
     "\n\n"
   );
-  const categoryReferences = new Map([
-    ["《甲虫装機》の共通効果", "【甲虫装機】共通効果"],
-    ["《アーティファクト》の共通効果", "【アーティファクト】共通効果"],
-    ["《森羅》の共通効果", "【森羅】共通効果"],
-    ["《聖刻》の共通効果", "【聖刻】共通効果"],
-    ["《征竜》の共通効果", "【征竜】共通効果"],
-    ["《剣闘獣》共通効果", "《剣闘獣》共通効果"],
-    ["《カラクリ》共通効果", "《カラクリ》共通効果"],
-    ["《スクラップ》共通効果", "《スクラップ》共通効果"],
-    ["《Sin》共通効果", "《Sin》共通効果"]
-  ]);
-  return escapeHtml(displayBfText(readable)).replace(/《甲虫装機》の共通効果|《アーティファクト》の共通効果|《征竜》の共通効果|《森羅》の共通効果|《聖刻》の共通効果|《剣闘獣》共通効果|《カラクリ》共通効果|《スクラップ》共通効果|《Sin》共通効果|《([^》]+)》/g, (match, name) => {
-    const category = categoryReferences.get(match);
-    if (category) return cardReference(category, match);
-    const isCurrentCard = Boolean(currentCardName && normalize(name) === normalize(currentCardName));
-    return cardReference(name, undefined, isCurrentCard);
+  return escapeHtml(displayBfText(readable)).replace(referencePattern, (match, name, suffix) => {
+    const target = referencedName(name, suffix);
+    const isCurrentCard = Boolean(currentCardName && normalize(target) === normalize(currentCardName));
+    if (target !== name) return cardReference(target, match, isCurrentCard);
+    return cardReference(name, undefined, isCurrentCard) + (suffix || "");
   }).replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
 }
 
@@ -616,8 +620,8 @@ function imagePanel(item) {
   if (item.image) {
     const preview = window.CARD_IMAGE_PREVIEWS[item.image] || item.image;
     return `
-      <button class="image-zoom-button" type="button" data-image-src="${escapeHtml(item.image)}" data-image-name="${escapeHtml(item.name)}" aria-label="《${escapeHtml(item.name)}》のカード画像を拡大表示">
-        <img class="card-image" src="${escapeHtml(preview)}" alt="《${escapeHtml(item.name)}》のカード画像" decoding="async">
+      <button class="image-zoom-button" type="button" data-image-src="${escapeHtml(item.image)}" data-image-name="${escapeHtml(item.name)}" aria-label="${escapeHtml(referenceLabel(item.name))}のカード画像を拡大表示">
+        <img class="card-image" src="${escapeHtml(preview)}" alt="${escapeHtml(referenceLabel(item.name))}のカード画像" decoding="async">
         <span>クリックで拡大</span>
       </button>`;
   }
@@ -637,8 +641,8 @@ function qaEnvironments(entry, item) {
 function qaBasePriority(entry, item) {
   const question = entry.question || "";
   const rulingText = `${question} ${entry.answer || ""}`;
-  const references = [...rulingText.matchAll(/《([^》]+)》/g)]
-    .map((match) => match[1])
+  const references = [...rulingText.matchAll(referencePattern)]
+    .map((match) => referencedName(match[1], match[2]))
     .filter((name) => normalize(name) !== normalize(item.name));
 
   if (references.length) {
@@ -748,7 +752,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
 
 function containsCardReference(text, card) {
   const target = normalize(card.name);
-  return [...String(text || "").matchAll(/《([^》]+)》/g)].some((match) => normalize(match[1]) === target);
+  return [...String(text || "").matchAll(referencePattern)].some((match) => normalize(referencedName(match[1], match[2])) === target);
 }
 
 function relatedRulings(source, target) {
@@ -1623,7 +1627,7 @@ document.querySelector(".result-section").addEventListener("click", async (event
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     const card = share.closest('.ruling-card').dataset.cardName;
-    await shareLink({title: `《${card}》の裁定`, url: share.href}, share.nextElementSibling);
+    await shareLink({title: `${referenceLabel(card)}の裁定`, url: share.href}, share.nextElementSibling);
     return;
   }
   const qaJump = event.target.closest('[data-qa-jump]');
@@ -1721,7 +1725,7 @@ rowNavigation.addEventListener("click", (event) => {
 
 function openLightbox(src, name) {
   lightboxImage.src = src;
-  lightboxImage.alt = `《${name}》の拡大カード画像`;
+  lightboxImage.alt = `${referenceLabel(name)}の拡大カード画像`;
   imageLightbox.hidden = false;
   document.body.classList.add("lightbox-open");
   lightboxClose.focus();
@@ -1784,7 +1788,7 @@ function navigateToCard(name, sourceCardName = "", shared = null) {
   const target = findCard(name);
   referencedCardName = target?.name || name;
   render();
-  if (!shared) history.replaceState(null, "", `#card=${encodeURIComponent(name)}`);
+  if (!shared) history.replaceState(null, "", `#card=${encodeURIComponent(referencedCardName)}`);
   requestAnimationFrame(() => {
     if (referencedCardName !== (target?.name || name)) return;
     const article = [...document.querySelectorAll('.result-section .ruling-card')].find(el => el.dataset.cardName === target?.name);

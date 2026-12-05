@@ -276,7 +276,7 @@ window.A_O_J_RULINGS = [
     ]
   },
   {
-    "name": "【甲虫装機】共通効果",
+    "name": "《甲虫装機》共通効果",
     "reading": "いんぜくたー",
     "type": "category",
     "environments": [
@@ -309,7 +309,7 @@ window.A_O_J_RULINGS = [
     ],
     "cardClass": null,
     "related": [
-      "【甲虫装機】共通効果",
+      "《甲虫装機》共通効果",
       "甲虫装機 エクサスタッグ",
       "甲虫装機 エクサビートル",
       "甲虫装機 ギガウィービル",
@@ -1523,7 +1523,7 @@ window.A_O_J_RULINGS = [
       if (source[key] !== undefined) existing[key] = source[key];
     }
     if (!existing.image && source.image) existing.image = source.image;
-    if (source.overview && (source.name === "【甲虫装機】共通効果" || !existing.overview)) existing.overview = source.overview;
+    if (source.overview && (source.name === "《甲虫装機》共通効果" || !existing.overview)) existing.overview = source.overview;
     if (source.related?.length) existing.related = [...new Set([...(existing.related || []), ...source.related])];
     existing.qa ||= [];
     for (const qa of source.qa || []) {

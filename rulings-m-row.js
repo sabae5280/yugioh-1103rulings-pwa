@@ -63,7 +63,7 @@ window.M_ROW_RULINGS = [
     ]
   },
   {
-    "name": "【魔轟神】共通効果",
+    "name": "《魔轟神》共通効果",
     "reading": "まごうしん",
     "type": "category",
     "environments": [
@@ -337,7 +337,7 @@ window.M_ROW_RULINGS = [
       "1402"
     ],
     "related": [
-      "【魔轟神】共通効果",
+      "《魔轟神》共通効果",
       "ライトニング・ボルテックス",
       "D.D.クロウ",
       "転生の予言",

@@ -1,6 +1,62 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-05",
+    "batch": "2026-12-05-v333",
+    "card": "《アーティファクト》共通効果",
+    "change": "表記統一",
+    "implementer": "Codex",
+    "summary": "共通効果の項目名で、テーマ名を《》で囲む表記に統一。"
+  },
+  {
+    "date": "2026-12-05",
+    "batch": "2026-12-05-v333",
+    "card": "《甲虫装機》共通効果",
+    "change": "表記統一",
+    "implementer": "Codex",
+    "summary": "共通効果の項目名で、テーマ名を《》で囲む表記に統一。"
+  },
+  {
+    "date": "2026-12-05",
+    "batch": "2026-12-05-v333",
+    "card": "《森羅》共通効果",
+    "change": "表記統一",
+    "implementer": "Codex",
+    "summary": "共通効果の項目名で、テーマ名を《》で囲む表記に統一。"
+  },
+  {
+    "date": "2026-12-05",
+    "batch": "2026-12-05-v333",
+    "card": "《聖刻》共通効果",
+    "change": "表記統一",
+    "implementer": "Codex",
+    "summary": "共通効果の項目名で、テーマ名を《》で囲む表記に統一。"
+  },
+  {
+    "date": "2026-12-05",
+    "batch": "2026-12-05-v333",
+    "card": "《征竜》共通効果",
+    "change": "表記統一",
+    "implementer": "Codex",
+    "summary": "共通効果の項目名で、テーマ名を《》で囲む表記に統一。"
+  },
+  {
+    "date": "2026-12-05",
+    "batch": "2026-12-05-v333",
+    "card": "《魔轟神》共通効果",
+    "change": "表記統一",
+    "implementer": "Codex",
+    "summary": "共通効果の項目名で、テーマ名を《》で囲む表記に統一。"
+  },
+  {
+    "date": "2026-12-05",
+    "batch": "2026-12-05-v333",
+    "card": "《ユニオン》共通効果",
+    "change": "表記統一",
+    "implementer": "Codex",
+    "summary": "共通効果の項目名で、テーマ名を《》で囲む表記に統一。"
+  },
+  {
+    "date": "2026-12-05",
     "batch": "2026-12-05-v332",
     "card": "アーティファクト－カドケウス",
     "change": "資料追加",
@@ -10,7 +66,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-05",
     "batch": "2026-12-05-v332",
-    "card": "【アーティファクト】共通効果",
+    "card": "《アーティファクト》共通効果",
     "change": "資料追加",
     "implementer": "Codex",
     "summary": "ダメージステップ早見表を掲載。相手ターンにセット状態から破壊されて墓地へ送られた場合に、自身を特殊召喚する効果が発動する。"
@@ -106,7 +162,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-05",
     "batch": "2026-12-05-v332",
-    "card": "【甲虫装機】共通効果",
+    "card": "《甲虫装機》共通効果",
     "change": "資料追加",
     "implementer": "Codex",
     "summary": "ダメージステップ早見表を掲載。装備カード扱いのギガマンティスやギガウィービルが墓地へ送られた場合に、墓地で蘇生効果を発動できる。"
@@ -778,7 +834,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-05",
     "batch": "2026-12-05-v332",
-    "card": "【征竜】共通効果",
+    "card": "《征竜》共通効果",
     "change": "資料追加",
     "implementer": "Codex",
     "summary": "ダメージステップ早見表を掲載。このカードが除外された場合、同じ属性のドラゴン族を手札に加える効果を発動できる。"
@@ -1234,7 +1290,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-05",
     "batch": "2026-12-05-v332",
-    "card": "【魔轟神】共通効果",
+    "card": "《魔轟神》共通効果",
     "change": "資料追加",
     "implementer": "Codex",
     "summary": "ダメージステップ早見表を掲載。手札から墓地へ捨てられた場合に発動する誘発効果がある。"
@@ -2195,7 +2251,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-04",
     "batch": "2026-12-04-v325",
-    "card": "【甲虫装機】共通効果",
+    "card": "《甲虫装機》共通効果",
     "change": "裁定修正",
     "implementer": "Codex",
     "summary": "装備する側と装備される側の運用別に、概要の3つの見出しを白丸に変更。"
@@ -2399,7 +2455,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-04",
     "batch": "2026-12-04-v325",
-    "card": "【征竜】共通効果",
+    "card": "《征竜》共通効果",
     "change": "Q&A追加",
     "implementer": "Codex",
     "summary": "効果名ごとに概要を整理し、墓地から自身を特殊召喚する効果に《D.D.クロウ》を使われた場合のQ&Aを追加。",
@@ -2491,7 +2547,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-04",
     "batch": "2026-12-04-v324-images",
-    "card": "【森羅】共通効果",
+    "card": "《森羅》共通効果",
     "change": "画像修正",
     "implementer": "Codex",
     "summary": "共通効果のカバー画像を再表示できるように修正。"
@@ -2627,7 +2683,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-04",
     "batch": "2026-12-04-v324-images",
-    "card": "【聖刻】共通効果",
+    "card": "《聖刻》共通効果",
     "change": "画像修正",
     "implementer": "Codex",
     "summary": "共通効果のカバー画像を再表示できるように修正。"
@@ -2923,7 +2979,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-04",
     "batch": "2026-12-04-v323",
-    "card": "【森羅】共通効果",
+    "card": "《森羅》共通効果",
     "change": "共通効果追加",
     "implementer": "Codex",
     "summary": "デッキの上からめくる処理と関連するQ&Aを掲載。"
@@ -3067,7 +3123,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-12-04",
     "batch": "2026-12-04-v323",
-    "card": "【聖刻】共通効果",
+    "card": "《聖刻》共通効果",
     "change": "共通効果追加",
     "implementer": "Codex",
     "summary": "リリースされた場合に発動する共通効果と関連するQ&Aを掲載。"
@@ -5895,7 +5951,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-11-24",
     "batch": "2026-11-24-graveyard-mandatory-and-rulings",
-    "card": "【魔轟神】共通効果",
+    "card": "《魔轟神》共通効果",
     "change": "裁定修正",
     "implementer": "igaiundine",
     "summary": "墓地から移動した場合の裁定を新しい共通項目へ統合"
@@ -6505,7 +6561,7 @@ window.RECENT_UPDATES = [
   {
     "date": "2026-11-22",
     "batch": "2026-11-22-materials",
-    "card": "【ユニオン】共通効果",
+    "card": "《ユニオン》共通効果",
     "change": "画像更新",
     "summary": "共通効果の画像を提供されたイラストへ差し替え",
     "qaIds": []

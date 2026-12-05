@@ -50,7 +50,7 @@ window.STANDARD_MANAGEMENT_IDS = {
     "レアル・ジェネクス・クロキシアン": "35301",
     "アーカナイト・マジシャン": "35518",
     "アーティファクト－カドケウス": "36361",
-    "【アーティファクト】共通効果": "97441",
+    "《アーティファクト》共通効果": "97441",
     "アーティファクト－デュランダル": "62248",
     "アーティファクトの神智": "87034",
     "アーティファクト－ベガルタ": "52754",
@@ -108,7 +108,7 @@ window.STANDARD_MANAGEMENT_IDS = {
     "甲虫装機 エクサビートル": "95643",
     "甲虫装機 ギガウィービル": "80764",
     "甲虫装機 ギガマンティス": "37607",
-    "【甲虫装機】共通効果": "81432",
+    "《甲虫装機》共通効果": "81432",
     "甲虫装機 グルフ": "75706",
     "甲虫装機 センチピード": "34142",
     "甲虫装機 ダンセル": "42831",
@@ -452,7 +452,7 @@ window.STANDARD_MANAGEMENT_IDS = {
     "精神操作": "25915",
     "聖鳥クレイン": "12195",
     "聖なるあかり": "68287",
-    "【征竜】共通効果": "75038",
+    "《征竜》共通効果": "75038",
     "精霊の鏡": "35666",
     "ZERO-MAX": "41115",
     "先史遺産クリスタル・スカル": "49496",
@@ -720,7 +720,7 @@ window.STANDARD_MANAGEMENT_IDS = {
     "魔界闘士バルムンク": "55753",
     "魔界発現世行きデスガイド": "87433",
     "マクロコスモス": "97118",
-    "【魔轟神】共通効果": "96024",
+    "《魔轟神》共通効果": "96024",
     "魔轟神クシャノ": "79709",
     "魔轟神グリムロ": "86469",
     "魔轟神クルス": "75553",
@@ -788,7 +788,7 @@ window.STANDARD_MANAGEMENT_IDS = {
     "紋章獣レオ": "36657",
     "闇のデッキ破壊ウイルス": "95609",
     "勇炎星－エンショウ": "88801",
-    "【ユニオン】共通効果": "29960",
+    "《ユニオン》共通効果": "29960",
     "溶岩魔神ラヴァ・ゴーレム": "76911",
     "妖精王アルヴェルド": "39528",
     "妖精の風": "84081",
@@ -7184,6 +7184,11 @@ window.managementIdHash = function idHash(text) {
   return (hash >>> 0).toString(36);
 };
 
+// 項目名を変更しても、発行済みの管理IDと旧IDには初回登録時の名前を使う。
+window.managementIdSeedName = function (name) {
+  return name.replace(/^《(アーティファクト|甲虫装機|森羅|聖刻|征竜|魔轟神|ユニオン)》共通効果$/, "【$1】共通効果");
+};
+
 // 既存の裁定補正を適用した後に、公開用の管理IDを割り当てる。
 window.assignStandardManagementIds = function (items, generatedEntries, previousIds, normalizeId) {
   const { cards, qa, generated } = window.STANDARD_MANAGEMENT_IDS;
@@ -7222,7 +7227,8 @@ window.assignStandardManagementIds = function (items, generatedEntries, previous
   }
 
   for (const item of items) {
-    assign(item, "overviewManagementId", cards[item.name], item.name);
+    const seedName = window.managementIdSeedName(item.name);
+    assign(item, "overviewManagementId", cards[item.name], seedName);
     const entries = item.qa || [];
     const formerRows = generated[item.name] || {};
     const byLegacyId = new Map(Object.values(formerRows));
@@ -7235,7 +7241,7 @@ window.assignStandardManagementIds = function (items, generatedEntries, previous
       let preset = byQuestion(entry);
       if (!generatedEntries.has(entry)) preset = qa[oldId] || preset;
       if (!preset && positionMatch && !questionMatches.has(positionMatch)) preset = positionMatch;
-      assign(entry, "managementId", preset, item.name + "\n" + (entry.question || ""));
+      assign(entry, "managementId", preset, seedName + "\n" + (entry.question || ""));
     }
   }
 };

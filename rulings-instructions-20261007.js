@@ -41,7 +41,7 @@
   for (const item of items) {
     if (String(item.name || "").includes("甲虫装機") && typeof item.reading === "string") {
       item.reading = item.reading.replace(/^いんぜくたー/, "インゼクター");
-      if (item.name === "【甲虫装機】共通効果") item.reading = "インゼクターきょうつうこうか";
+      if (item.name === "《甲虫装機》共通効果") item.reading = "インゼクターきょうつうこうか";
     }
   }
 

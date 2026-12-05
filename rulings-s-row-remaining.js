@@ -2420,7 +2420,7 @@ const S_ROW_RULINGS_REMAINING = [
     ]
   },
   {
-    "name": "【ユニオン】共通効果",
+    "name": "《ユニオン》共通効果",
     "reading": "ユニオン",
     "type": "category",
     "environments": [
