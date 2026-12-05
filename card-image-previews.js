@@ -1,4 +1,12 @@
 window.CARD_IMAGE_PREVIEWS = {
+  "./images/w-row/w-01.png": "./preview-card-8e16fd4e0a.webp",
+  "./planet-pollutant-virus-1103.jpg": "./preview-card-d6056fd1d9.webp",
+  "./images/w-row/w-02.png": "./preview-card-a3f8e78a94.webp",
+  "./images/w-row/w-03.png": "./preview-card-68838004e1.webp",
+  "./images/additional-20261004/18.png": "./preview-card-9c2dc957af.webp",
+  "./images/additional-20261004/19.png": "./preview-card-a31d5ffba4.webp",
+  "./images/additional-20261004/23.png": "./preview-card-04a5a4b0e5.webp",
+  "./images/additional-20261004/20.png": "./preview-card-bab8223b7e.webp",
   "./cards-from-the-sky-1103.webp": "./preview-card-17595b3fad.webp",
   "./galaxy-20261026-05.png": "./preview-card-4ddf7e92a9.webp",
   "./galaxy-20261026-15.png": "./preview-card-9658ea69ed.webp",

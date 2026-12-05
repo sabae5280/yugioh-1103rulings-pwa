@@ -1,4 +1,4 @@
-// The museum is only mounted when the unfiltered homepage is browsed by scrolling.
+// The gallery is the default view on the unfiltered homepage.
 (() => {
   const results = document.querySelector('.result-section');
   let section, stage, slider, title, position, openLink, rangeTimer;
@@ -6,7 +6,7 @@
   const tiles = new Map();
   const radius = 4;
   let cursor = 0, destination = 0, motionFrame = 0, dragFrame = 0, drag = null;
-  let suppressClickUntil = 0;
+  let suppressClickUntil = 0, coasting = false;
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const resultsHeading = results.querySelector('.result-heading');
   const listToolbar = viewToolbar(false);
@@ -46,19 +46,12 @@
 
   function collectCards() {
     const previews = window.CARD_IMAGE_PREVIEWS || {};
-    const imaged = allRulings.filter(card => card.type !== 'category').flatMap(card => {
+    cards = allRulings.filter(card => card.type !== 'category').flatMap(card => {
       const original = card.imageVariants?.[0]?.src || card.image || card.cardImages?.[0];
       const src = previews[original] || original;
       if (typeof src !== 'string' || !(src.startsWith('./') || src.startsWith('https://'))) return [];
       return [{name: card.name, src, original}];
     });
-    // The first shelf uses compact, locally hosted preview images. Remaining cards
-    // retain their Japanese reading order, and new card records join automatically.
-    const firstShelf = ['カードガンナー', 'ブラック・ガーデン', '創造の代行者 ヴィーナス',
-      '銀河眼の光子竜', 'アーカナイト・マジシャン', 'No.39 希望皇ホープ', 'マスター・ヒュペリオン',
-      'クイーンマドルチェ・ティアラミス', '禁じられた聖槍', '六武衆－ザンジ'];
-    const featured = firstShelf.flatMap(name => imaged.filter(card => card.name === name));
-    cards = [...featured, ...imaged.filter(card => !firstShelf.includes(card.name))];
     selected = Math.max(0, cards.findIndex(card => card.name === 'アーカナイト・マジシャン'));
   }
 
@@ -132,26 +125,30 @@
     cancelAnimationFrame(motionFrame);
     cancelAnimationFrame(dragFrame);
     motionFrame = dragFrame = 0;
+    coasting = false;
     clearTimeout(rangeTimer);
   }
 
-  function settle(target, focusCard = false, glide = false) {
+  function settle(target, focusCard = false, releaseSpeed = 0) {
     halt();
     destination = target;
     const from = cursor;
     const difference = target - from;
     function finish() {
       motionFrame = 0;
+      coasting = false;
       draw(target);
       if (focusCard) tiles.get(selected)?.focus({preventScroll:true});
     }
-    if (!difference || reduceMotion?.matches || Math.abs(difference) > radius + 1) {
+    if (!difference || reduceMotion?.matches || (!releaseSpeed && Math.abs(difference) > radius + 1)) {
       finish();
       return;
     }
     const start = performance.now();
-    const duration = glide
-      ? 290 + Math.min(490, Math.abs(difference) * 108)
+    coasting = releaseSpeed > 0;
+    // Cubic easing starts at 3 × distance / duration. Match the finger's release speed.
+    const duration = coasting
+      ? clamp(3 * Math.abs(difference) / releaseSpeed, 320, 3100)
       : 170 + Math.min(240, Math.abs(difference) * 65);
     const animate = now => {
       const t = clamp((now - start) / duration, 0, 1);
@@ -172,14 +169,17 @@
     // Detect direction before capture, so vertical drags and pinch zoom remain native.
     stage.addEventListener('pointerdown', e => {
       if (!e.isPrimary || e.button !== 0 || drag) return;
+      const interrupted = coasting;
       halt();
-      drag = {id:e.pointerId, x:e.clientX, y:e.clientY, from:cursor, width:Math.max(32, stage.clientWidth * .2),
+      drag = {interrupted, id:e.pointerId, x:e.clientX, y:e.clientY, from:cursor, width:Math.max(32, stage.clientWidth * .2),
         horizontal:false, samples:[{x:e.clientX,t:e.timeStamp}], latest:cursor};
     });
     function sample(e) {
       drag.latest = drag.from - (e.clientX - drag.x) / drag.width;
-      drag.samples.push({x:e.clientX, t:e.timeStamp});
-      while (drag.samples.length > 1 && e.timeStamp - drag.samples[0].t > 110) drag.samples.shift();
+      const samples = drag.samples;
+      if (samples[samples.length - 1].x === e.clientX) return;
+      samples.push({x:e.clientX, t:e.timeStamp});
+      while (samples.length > 2 && e.timeStamp - samples[1].t >= 100) samples.shift();
     }
     stage.addEventListener('pointermove', e => {
       if (!drag || drag.id !== e.pointerId) return;
@@ -206,15 +206,26 @@
       stage.classList.remove('is-dragging');
       halt();
       if (!gesture.horizontal) {
+        if (gesture.interrupted) suppressClickUntil = performance.now() + 180;
         settle(Math.round(cursor));
         return;
       }
       suppressClickUntil = performance.now() + 350;
       draw(gesture.latest);
       const oldest = gesture.samples[0];
-      const velocity = ended ? (oldest.x - e.clientX) / (gesture.width * Math.max(15, e.timeStamp - oldest.t)) : 0;
-      const coast = reduceMotion?.matches ? 0 : clamp(velocity * 245, -4, 4);
-      settle(Math.round(cursor + coast), false, Math.abs(coast) > .35);
+      const last = gesture.samples[gesture.samples.length - 1];
+      const elapsed = Math.max(15, last.t - oldest.t);
+      // A stationary pointerup is common on touchscreens. Only fade speed if the finger actually pauses.
+      const freshness = clamp(1 - (e.timeStamp - last.t - 60) / 120, 0, 1);
+      const measured = (oldest.x - last.x) / (gesture.width * elapsed);
+      const velocity = ended ? clamp(measured * freshness, -.032, .032) : 0;
+      const speed = Math.abs(velocity);
+      if (reduceMotion?.matches || speed < .0012) {
+        settle(Math.round(cursor));
+        return;
+      }
+      const coast = velocity * (680 + Math.min(340, speed * 19500));
+      settle(Math.round(cursor + coast), false, speed);
     }
     // Mouse presses in the empty margins can end outside the shelf before capture.
     window.addEventListener('pointerup', release);
@@ -240,7 +251,10 @@
     section.className = 'card-museum';
     section.setAttribute('aria-labelledby', 'museum-title');
     section.innerHTML = `<header class="museum-head"><h2 id="museum-title">登録カード一覧</h2></header>
-      <div class="museum-room"><div class="museum-stage" role="group" aria-label="展示カード"></div></div>
+      <div class="museum-room"><div class="museum-space" aria-hidden="true">
+        <div class="museum-plane museum-floor"><i class="museum-signal"></i><i class="museum-signal"></i></div>
+        <div class="museum-plane museum-ceiling"><i class="museum-signal"></i></div>
+      </div><div class="museum-stage" role="group" aria-label="展示カード"></div></div>
       <div class="museum-caption"><button type="button" class="museum-prev" aria-label="前のカード">‹</button>
         <div><h3 aria-live="polite"></h3><a class="museum-open">裁定を開く</a></div>
         <button type="button" class="museum-next" aria-label="次のカード">›</button></div>
@@ -263,13 +277,20 @@
       event.preventDefault();
       navigateToCard(cards[selected].name);
     });
-    section.querySelector('.museum-prev').onclick = () => settle(destination - 1);
-    section.querySelector('.museum-next').onclick = () => settle(destination + 1);
+    const stepOrigin = () => coasting ? Math.round(cursor) : destination;
+    section.querySelector('.museum-prev').onclick = () => settle(stepOrigin() - 1);
+    section.querySelector('.museum-next').onclick = () => settle(stepOrigin() + 1);
     stage.addEventListener('keydown', event => {
       if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
       event.preventDefault();
-      settle(destination + (event.key === 'ArrowLeft' ? -1 : 1), true);
+      settle(stepOrigin() + (event.key === 'ArrowLeft' ? -1 : 1), true);
     });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        section.classList.toggle('museum-in-view', entry.isIntersecting);
+      });
+      observer.observe(section);
+    } else section.classList.add('museum-in-view');
     wireDrag();
     destination = selected;
     draw(selected);
@@ -291,19 +312,12 @@
       cursor = destination = selected;
     } else if (!motionFrame && !drag) draw(cursor);
   }
-  function revealOnScroll() {
-    if (!eligible || listChosen || (section && !section.hidden) || document.hidden || scrollY <= 0) return;
-    if (results.contains(document.activeElement) || results.querySelector('.ruling-toggle[aria-expanded="true"]')) return;
-    if (results.getBoundingClientRect().top < innerHeight) present(true);
-  }
   window.syncCardMuseum = allowed => {
-    eligible = allowed && !location.hash.startsWith('#row-');
+    eligible = allowed && !/^#(?:row-|card=)/.test(location.hash);
     listToolbar.hidden = !eligible;
     if (eligible) resultsHeading.querySelector('h2').textContent = '登録カード一覧';
-    if (!eligible || listChosen) present(false);
-    else revealOnScroll();
+    present(eligible && !listChosen);
   };
   window.showMuseumList = () => { listChosen = true; present(false); };
-  window.addEventListener('scroll', revealOnScroll, {passive:true});
   document.querySelector('#homeButton').addEventListener('click', () => { listChosen = false; }, true);
 })();

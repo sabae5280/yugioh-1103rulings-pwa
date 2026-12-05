@@ -1282,10 +1282,10 @@ function goBackToCard() {
   submittedQuery = previous.query;
   searchInput.value = previous.draft ?? submittedQuery;
   filters.querySelectorAll(".filter").forEach((item) => item.classList.toggle("is-active", item.dataset.filter === currentFilter));
-  render();
-  appendCards(previous.shown);
   const hash = previous.linkedHash || (previous.cardName ? `#card=${encodeURIComponent(previous.cardName)}` : "");
   history.replaceState(null, "", `${location.pathname}${location.search}${hash}`);
+  render();
+  appendCards(previous.shown);
   syncBackToCardButton();
   requestAnimationFrame(() => {
     for (const saved of previous.openCards || []) {
@@ -1746,6 +1746,8 @@ function materializeRow(hash) {
   return group.section;
 }
 function scrollToLinkedRow() {
+  if (!location.hash.startsWith('#row-')) return;
+  window.showMuseumList?.();
   materializeRow(location.hash)?.scrollIntoView({block: 'start'});
 }
 window.addEventListener('hashchange', openLinkedLocation);
@@ -1758,6 +1760,7 @@ rowNavigation.addEventListener("click", (event) => {
   event.preventDefault();
   advancedPanel.hidden = true;
   advancedToggle.setAttribute('aria-expanded', 'false');
+  window.showMuseumList?.();
   target.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 

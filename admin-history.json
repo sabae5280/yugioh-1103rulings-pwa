@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "f18cd91617823beb63f97ac238d0d99adba81041",
+  "sourceCommit": "7777b02551e82d704103b7b1c1f90eb731e13922",
   "entries": [
+    {
+      "sha": "7777b02551e82d704103b7b1c1f90eb731e13922",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T06:21:28+09:00",
+      "date": "2026-12-06T06:21:28+09:00",
+      "message": "v337：お気に入りのデッキ表示とギャラリー・監修者画像を更新\n\n実装担当：Codex\r\n変更内容：お気に入りを最大5列×5段の画像一覧に変更。スワイプの慣性と初期カードを調整し、希望皇ホープの画像と1103【ラギア】すたーみー 氏の監修バナー・リンクを更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-image-previews.js",
+        "contributors.js",
+        "favorites.css",
+        "favorites.js",
+        "gallery.js",
+        "index.html",
+        "preview-card-57b272d1c4.webp",
+        "preview-card-d9d1643daf.webp",
+        "preview-credit-30d996af91.webp",
+        "preview-credit-full-23c837d71d.webp",
+        "recent-updates.js",
+        "rulings-n-row.js",
+        "site-release.js",
+        "sw.js",
+        "utopia-dp12-jp012.jpg"
+      ]
+    },
     {
       "sha": "f18cd91617823beb63f97ac238d0d99adba81041",
       "author": "sabae5280",

@@ -46,21 +46,54 @@
 .card-museum :is(button,a,input):focus-visible { outline: 3px solid #abf8ff; outline-offset: 3px; }
 .museum-room {
   position: relative; isolation: isolate; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 82%, #183e49 0%, transparent 53%),
-    linear-gradient(107deg, #141429 0%, #111e2d 48%, #141829 100%);
+  background: radial-gradient(ellipse at 51% 47%, #174751 0%, #102533 34%, #0c1424 75%);
 }
-.museum-room::before {
-  content: ''; position: absolute; inset: 50% -40% -65%; transform: perspective(210px) rotateX(65deg);
-  transform-origin: top center; pointer-events: none;
-  background-image: linear-gradient(0deg, #65d7d830 1px, transparent 1px),
-    linear-gradient(90deg, #68bade2b 1px, transparent 1px); background-size: 40px 30px;
-  mask-image: linear-gradient(transparent 2%, #000 60%);
+.museum-space { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.museum-space::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 62% 7% at 50% 51%, #6de5f22b, transparent 82%),
+    repeating-linear-gradient(90deg, transparent 0 27px, #7daaef0c 27px 28px);
+  mask-image: linear-gradient(transparent, #000 45%, #000 58%, transparent);
 }
-.museum-room::after {
-  content: ''; position: absolute; pointer-events: none; bottom: 8%; left: 14%; right: 14%; height: 15%;
-  border-radius: 50%; border-bottom: 1px solid #75cbe2a8;
-  background: radial-gradient(ellipse, #6ce6eb37 0%, transparent 68%);
+.museum-plane {
+  --cell: clamp(24px, 3.5vw, 45px);
+  --distance: clamp(290px, 42vw, 405px);
+  position: absolute; left: -80%; width: 260%; height: 1400px;
+  background-image: linear-gradient(90deg, #66dbef50 1px, transparent 1px),
+    linear-gradient(0deg, #67d9ed4f 1px, transparent 1px),
+    linear-gradient(90deg, #70cde81f 1px, transparent 1px),
+    linear-gradient(0deg, #70cde81f 1px, transparent 1px);
+  background-size: calc(4 * var(--cell)) calc(4 * var(--cell)), calc(4 * var(--cell)) calc(4 * var(--cell)),
+    var(--cell) var(--cell), var(--cell) var(--cell);
+  background-position: center bottom;
 }
+.museum-floor { bottom: 0; transform-origin: center bottom; transform: perspective(var(--distance)) rotateX(68deg); }
+.museum-ceiling {
+  top: 0; opacity: .65; transform-origin: center top; transform: perspective(var(--distance)) rotateX(-70deg);
+  mask-image: linear-gradient(#000 52%, transparent);
+}
+.museum-floor { mask-image: linear-gradient(transparent, #000 43%); }
+.museum-signal {
+  --lane: -6; --travel: -1360px;
+  position: absolute; left: calc(50% + var(--lane) * var(--cell)); bottom: -75px;
+  width: 2px; height: 105px; opacity: 0; border-radius: 3px;
+  background: linear-gradient(#e5ffff, #60f2ff 12%, #4aeef855 65%, transparent);
+  box-shadow: 0 0 5px #60edfb77;
+  animation: museum-transmit 7.6s cubic-bezier(.18,.48,.4,1) infinite paused;
+}
+.museum-floor .museum-signal + .museum-signal { --lane: 8; animation-duration: 10.4s; animation-delay: -3.7s; }
+.museum-ceiling .museum-signal {
+  --lane: 6; --travel: 1360px; top: -75px; bottom: auto;
+  background: linear-gradient(to top, #f1ffff, #7bcfff 12%, #83aaff55 65%, transparent);
+  animation-duration: 9.3s; animation-delay: -6s;
+}
+.museum-in-view .museum-signal { animation-play-state: running; }
+@keyframes museum-transmit {
+  0%, 82% { opacity: 0; transform: translateY(0); }
+  83% { opacity: 1; }
+  93%, 100% { opacity: 0; transform: translateY(var(--travel)); }
+}
+@media (prefers-reduced-motion: reduce) { .museum-signal { animation: none; } }
 .museum-stage {
   --piece-w: clamp(98px, 22vw, 155px);
   position: relative; z-index: 1; height: calc(var(--piece-w) * 1.53 + 62px);
