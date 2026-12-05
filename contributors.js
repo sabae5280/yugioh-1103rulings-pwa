@@ -6,14 +6,7 @@
     { deck: "代行天使", name: "きょろろ", image: "kyororo.webp?v=310", preview: "./preview-credit-9da532e527.webp", links: {
       X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
       主催: organizer("MW8fT") } },
-    { deck: "ラギア", name: "すたーみー", preview: "./preview-credit-30d996af91.webp", detail: "./preview-credit-full-23c837d71d.webp", alternativeCovers: [
-      { preview: "./preview-credit-9a89928064.webp", detail: "./preview-credit-full-bab33f409d.webp" },
-      { preview: "./preview-credit-d6284d59f0.webp", detail: "./preview-credit-full-d176447daa.webp" },
-      { preview: "./preview-credit-6ee379315e.webp", detail: "./preview-credit-full-030c998179.webp" },
-      { preview: "./preview-credit-53645d37f8.webp", detail: "./preview-credit-full-c699cf6f27.webp" },
-      { preview: "./preview-credit-d8141cff09.webp", detail: "./preview-credit-full-eecd397053.webp" },
-      { preview: "./preview-credit-cbb1f82435.webp", detail: "./preview-credit-full-e2ce5c6a79.webp" }
-    ], links: {
+    { deck: "ラギア", name: "すたーみー", preview: "./preview-credit-30d996af91.webp", detail: "./preview-credit-full-23c837d71d.webp", links: {
       X: "https://x.com/starlink5?s=11", YouTube: "https://youtu.be/CmZhC-brsGg?si=gsjnnVk3AZaxAO-z" } },
     { newRow: true, deck: "暗黒界", name: "ふぉる", image: "T_Morikawa_F.webp", preview: "./preview-credit-bca38730f2.webp", links: {
       X: "https://x.com/T_Morikawa_F", note: "https://note.com/t_fort_morikawa", 主催: organizer("9W04L") } },
@@ -101,12 +94,6 @@
     const panel = root.querySelector("#creditPanel");
     const grid = root.querySelector(".credit-grid");
     const dialog = root.querySelector("dialog");
-    // Draw once per directory visit so its thumbnail and detail always match.
-    const directoryProfiles = profiles.map(person => {
-      if (!person.alternativeCovers || Math.random() < .5) return person;
-      const covers = person.alternativeCovers;
-      return { ...person, ...covers[Math.floor(Math.random() * covers.length)] };
-    });
     let current = [];
     let environment = environments[0];
     let index = 0;
@@ -177,7 +164,7 @@
 
     function selectEnvironment(era) {
       environment = era;
-      current = era === "1103" ? directoryProfiles : byEnvironment[era];
+      current = byEnvironment[era];
       for (const tab of tabs.children) {
         const selected = tab.textContent === era;
         tab.setAttribute("aria-selected", String(selected));

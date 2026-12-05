@@ -44,9 +44,9 @@
   const wrap = index => ((index % cards.length) + cards.length) % cards.length;
   const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
 
-  function collectCards() {
+  function collectCards(registeredCards) {
     const previews = window.CARD_IMAGE_PREVIEWS || {};
-    cards = allRulings.filter(card => card.type !== 'category').flatMap(card => {
+    cards = registeredCards.flatMap(card => {
       const original = card.imageVariants?.[0]?.src || card.image || card.cardImages?.[0];
       const src = previews[original] || original;
       if (typeof src !== 'string' || !(src.startsWith('./') || src.startsWith('https://'))) return [];
@@ -245,15 +245,16 @@
   }
 
   function mount() {
-    collectCards();
+    const registeredCards = allRulings.filter(card => card.type !== 'category');
+    collectCards(registeredCards);
     if (!cards.length) return;
     section = document.createElement('section');
     section.className = 'card-museum';
     section.setAttribute('aria-labelledby', 'museum-title');
-    section.innerHTML = `<header class="museum-head"><h2 id="museum-title">登録カード一覧</h2></header>
+    section.innerHTML = `<header class="museum-head"><h2 id="museum-title">登録カード一覧 <span class="museum-count">全${registeredCards.length.toLocaleString('ja-JP')}枚</span></h2></header>
       <div class="museum-room"><div class="museum-space" aria-hidden="true">
-        <div class="museum-plane museum-floor"><i class="museum-signal"></i><i class="museum-signal"></i></div>
-        <div class="museum-plane museum-ceiling"><i class="museum-signal"></i></div>
+        <div class="museum-plane museum-floor"></div>
+        <div class="museum-plane museum-ceiling"></div>
       </div><div class="museum-stage" role="group" aria-label="展示カード"></div></div>
       <div class="museum-caption"><button type="button" class="museum-prev" aria-label="前のカード">‹</button>
         <div><h3 aria-live="polite"></h3><a class="museum-open">裁定を開く</a></div>
@@ -285,12 +286,6 @@
       event.preventDefault();
       settle(stepOrigin() + (event.key === 'ArrowLeft' ? -1 : 1), true);
     });
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry]) => {
-        section.classList.toggle('museum-in-view', entry.isIntersecting);
-      });
-      observer.observe(section);
-    } else section.classList.add('museum-in-view');
     wireDrag();
     destination = selected;
     draw(selected);

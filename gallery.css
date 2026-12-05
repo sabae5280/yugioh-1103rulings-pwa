@@ -16,7 +16,8 @@
   padding: .75rem clamp(14px, 4vw, 34px);
 }
 .museum-head { background: #121d29; border-bottom: 1px solid var(--museum-line); }
-.museum-head h2 { margin: 0; font-size: clamp(1.05rem, 2.3vw, 1.38rem); letter-spacing: .08em; }
+.museum-head h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .12em .6em; margin: 0; font-size: clamp(1.05rem, 2.3vw, 1.38rem); letter-spacing: .08em; }
+.museum-count { color: #b1ccd7; font-size: .8rem; font-weight: 500; letter-spacing: .02em; white-space: nowrap; }
 .card-museum button { cursor: pointer; font-family: inherit; }
 .museum-views {
   display: inline-flex; flex: 0 0 auto; gap: 2px; padding: 2px;
@@ -73,27 +74,6 @@
   mask-image: linear-gradient(#000 52%, transparent);
 }
 .museum-floor { mask-image: linear-gradient(transparent, #000 43%); }
-.museum-signal {
-  --lane: -6; --travel: -1360px;
-  position: absolute; left: calc(50% + var(--lane) * var(--cell)); bottom: -75px;
-  width: 2px; height: 105px; opacity: 0; border-radius: 3px;
-  background: linear-gradient(#e5ffff, #60f2ff 12%, #4aeef855 65%, transparent);
-  box-shadow: 0 0 5px #60edfb77;
-  animation: museum-transmit 7.6s cubic-bezier(.18,.48,.4,1) infinite paused;
-}
-.museum-floor .museum-signal + .museum-signal { --lane: 8; animation-duration: 10.4s; animation-delay: -3.7s; }
-.museum-ceiling .museum-signal {
-  --lane: 6; --travel: 1360px; top: -75px; bottom: auto;
-  background: linear-gradient(to top, #f1ffff, #7bcfff 12%, #83aaff55 65%, transparent);
-  animation-duration: 9.3s; animation-delay: -6s;
-}
-.museum-in-view .museum-signal { animation-play-state: running; }
-@keyframes museum-transmit {
-  0%, 82% { opacity: 0; transform: translateY(0); }
-  83% { opacity: 1; }
-  93%, 100% { opacity: 0; transform: translateY(var(--travel)); }
-}
-@media (prefers-reduced-motion: reduce) { .museum-signal { animation: none; } }
 .museum-stage {
   --piece-w: clamp(98px, 22vw, 155px);
   position: relative; z-index: 1; height: calc(var(--piece-w) * 1.53 + 62px);
