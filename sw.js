@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v344";
+const CACHE_NAME = "rulings-1103-v345";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -75,7 +75,7 @@ const CORE = [
   "./rulings-magical-hats-20261105.js",
   "./rulings-battle-trap-interactions-20261105.js",
   "./rulings-amazoness-20261105.js",
-  "./rulings-phantom-alien-and-more-20261105.js?v=319",
+  "./rulings-phantom-alien-and-more-20261105.js?v=345",
   "./rulings-synchro-three-20261105.js?v=340",
   "./rulings-fairy-relinquished-20261105.js",
   "./rulings-cloudian-starlight-20261105.js",
@@ -155,12 +155,13 @@ const CORE = [
   "./rulings-aliens-united-20261129.js?v=319",
   "./rulings-megamorph-20261129.js?v=319",
   "./rulings-agents-sanctuary-20261202.js?v=327",
+  "./rulings-berserk-dragon-and-deal-20261206.js?v=345",
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=333",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=344",
+  "./site-release.js?v=345",
   "./menu-content.js?v=319",
-  "./recent-updates.js?v=342",
+  "./recent-updates.js?v=345",
   "./management-ids.js?v=340",
   "./contributors.js?v=343",
   "./card-image-previews.js?v=338",
@@ -188,6 +189,8 @@ const CORE = [
   "./fonts/DotGothic16-Regular.ttf"
 ];
 const OFFLINE_MEDIA = [
+  "./berserk-dragon-304-019.jpg",
+  "./a-deal-with-dark-ruler-304-030.jpg",
   "./preview-card-8e16fd4e0a.webp",
   "./preview-card-d6056fd1d9.webp",
   "./preview-card-a3f8e78a94.webp",

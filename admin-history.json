@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "f182ba6522be96dd626f1fe15b52d94ec203917f",
+  "sourceCommit": "060c1f3a662cd7d28539153222169c39f59e9d03",
   "entries": [
+    {
+      "sha": "060c1f3a662cd7d28539153222169c39f59e9d03",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T09:40:29+09:00",
+      "date": "2026-12-06T09:40:29+09:00",
+      "message": "v344：ミュージアムのカード回転・床反射と検索・Q&Aの操作案内を更新\n\n実装担当：Codex\r\n変更内容：中央カードのタップ案内、裏面を使った回転と光の円、手前5枚の床反射とスポットライトを追加。未送信時の検索ボタン案内を繰り返し、Q&Aに開閉状態の＋／−を表示。",
+      "files": [
+        "admin-history.json",
+        "gallery.css",
+        "gallery.js",
+        "index.html",
+        "museum-card-back.webp",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f182ba6522be96dd626f1fe15b52d94ec203917f",
       "author": "sabae5280",
