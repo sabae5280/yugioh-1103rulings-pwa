@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "1c89c70259be7a03859d5dac1f259ba47684a77f",
+  "sourceCommit": "e74623e9901ba83246a751751b2c49bd1ef8828d",
   "entries": [
+    {
+      "sha": "e74623e9901ba83246a751751b2c49bd1ef8828d",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T08:12:18+09:00",
+      "date": "2026-12-07T08:12:18+09:00",
+      "message": "フラムナイトをグアイバ族として追加",
+      "files": [
+        "admin-history.json",
+        "card-readings.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-psychicker-rulings-20261123.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "sw.js",
+        "xx-saber-fulhelmknight-exp3-jp012.jpg"
+      ]
+    },
     {
       "sha": "1c89c70259be7a03859d5dac1f259ba47684a77f",
       "author": "igaiundine",

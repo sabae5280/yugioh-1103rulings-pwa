@@ -1,6 +1,10 @@
 (() => {
   const storageKey = 'gb-archive.favorite-rulings.v1';
   const pageSize = 25;
+  const renamedCards = new Map([
+    ['ワンハンドレット・アイ・ドラゴン', 'ワンハンドレッド・アイ・ドラゴン'],
+    ['XX-セイバー ガトムズ', 'XX－セイバー ガトムズ']
+  ]);
   let pageIndex = 0;
   let selectedCard = null;
   window.SITE_MENU_PAGES.favorites = {
@@ -15,9 +19,7 @@
     if (!Array.isArray(records)) return [];
     return records
       .filter(record => typeof record?.card === 'string' && typeof record.id === 'string')
-      .map(record => record.card === 'ワンハンドレット・アイ・ドラゴン'
-        ? { ...record, card: 'ワンハンドレッド・アイ・ドラゴン' }
-        : record);
+      .map(record => ({ ...record, card: renamedCards.get(record.card) || record.card }));
   }
   let saved = [];
   try { saved = readSaved(); } catch { /* The archive is readable even when storage is blocked. */ }
@@ -50,9 +52,12 @@
 
   function savedQuestions(name, records) {
     const item = findCard(name);
+    const shownIds = new Set();
     const rows = records.map(record => {
       const entry = item?.qa?.find(qa => qaMatchesId(qa, normalizedManagementId(record.id)));
       const id = entry?.managementId || record.id;
+      if (shownIds.has(id)) return '';
+      shownIds.add(id);
       let question = `<span>掲載終了の裁定（${escapeHtml(id)}）</span>`;
       if (entry) {
         const href = qaShareUrl(name, id, '', record.mode || 'all');
