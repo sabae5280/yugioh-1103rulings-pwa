@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "060c1f3a662cd7d28539153222169c39f59e9d03",
+  "sourceCommit": "beef354f4c7e1e73868785fddab93402f857954b",
   "entries": [
+    {
+      "sha": "beef354f4c7e1e73868785fddab93402f857954b",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T22:27:24+09:00",
+      "date": "2026-12-06T22:27:24+09:00",
+      "message": "バーサークデッドドラゴン、デーモンとの駆け引き",
+      "files": [
+        "a-deal-with-dark-ruler-304-030.jpg",
+        "admin-history.json",
+        "berserk-dragon-304-019.jpg",
+        "index.html",
+        "recent-updates.js",
+        "rulings-berserk-dragon-and-deal-20261206.js",
+        "rulings-phantom-alien-and-more-20261105.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "060c1f3a662cd7d28539153222169c39f59e9d03",
       "author": "sabae5280",

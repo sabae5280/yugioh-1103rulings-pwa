@@ -1085,7 +1085,9 @@ function renderOverviewBody(value, links = []) {
     if (link) {
       flushPoint();
       flushProse();
-      output.push(`<p><a href="${escapeHtml(link.href)}" target="_blank" rel="noopener">${escapeHtml(link.label)}</a></p>`);
+      const anchor = link.card ? cardReference(link.card, link.label)
+        : `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener">${escapeHtml(link.label)}</a>`;
+      output.push(`<p>${anchor}</p>`);
       continue;
     }
     const marker = trimmed.match(/^(■|▷|◆|○|●|★|▼|▽|※|①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩|→)\s*(.*)$/);

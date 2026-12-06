@@ -106,6 +106,13 @@
     ]
   },
   {
+    "externalArticles": [
+      {
+        "title": "遊戯王考古学｜《収縮》で《突進》の700が消えなくなったのはいつ？",
+        "url": "https://note.com/lovely_minnow640/n/n4100cb5ff286",
+        "siteName": "よんふ｜note"
+      }
+    ],
     "name": "収縮",
     "reading": "しゅうしゅく",
     "type": "spell",
