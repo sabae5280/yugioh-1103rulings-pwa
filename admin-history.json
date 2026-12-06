@@ -1,6 +1,20 @@
 {
-  "sourceCommit": "7fe16229b1736216acc5046f7eae6ca2425261be",
+  "sourceCommit": "f182ba6522be96dd626f1fe15b52d94ec203917f",
   "entries": [
+    {
+      "sha": "f182ba6522be96dd626f1fe15b52d94ec203917f",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T09:11:27+09:00",
+      "date": "2026-12-06T09:11:27+09:00",
+      "message": "v343：ワーム画像の修正と表示・操作の更新を統合\n\n実装担当：Codex\r\n変更内容：ワーム画像の参照先とカードの更新履歴を維持し、検索・Q&A・監修者一覧・ミュージアムの最新ファイルをホーム画面とオフライン版から読み込むよう更新。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "7fe16229b1736216acc5046f7eae6ca2425261be",
       "author": "igaiundine",

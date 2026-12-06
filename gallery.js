@@ -3,7 +3,7 @@
   const results = document.querySelector('.result-section');
   let section, stage, slider, title, position, rangeTimer;
   let cards = [], selected = 0, eligible = false, listChosen = false;
-  let startIndex = 0;
+  let startIndex = 0, opening = null;
   const tiles = new Map();
   const radius = 4;
   let cursor = 0, destination = 0, motionFrame = 0, dragFrame = 0, drag = null;
@@ -57,22 +57,64 @@
     selected = startIndex;
   }
 
+  function cancelOpening() {
+    if (!opening) return;
+    opening.cancel();
+    opening = null;
+    stage.classList.remove('is-opening');
+  }
+
+  function openCard(tile, card) {
+    if (opening) return;
+    halt();
+    destination = Math.round(cursor);
+    draw(destination);
+    const faces = tile.querySelector('.museum-faces');
+    if (reduceMotion?.matches || !faces?.animate) {
+      navigateToCard(card.name);
+      return;
+    }
+    stage.classList.add('is-opening');
+    const spin = faces.animate([
+      { transform: 'rotateY(0deg) scale(1)', offset: 0 },
+      { transform: 'rotateY(162deg) scale(1.07)', offset: .31 },
+      { transform: 'rotateY(202deg) scale(1.08)', offset: .47 },
+      { transform: 'rotateY(360deg) scale(1.03)', offset: .85 },
+      { transform: 'rotateY(360deg) scale(1)', offset: 1 }
+    ], { duration: 760, easing: 'ease-in-out' });
+    opening = spin;
+    spin.finished.then(() => {
+      if (opening !== spin) return;
+      opening = null;
+      stage.classList.remove('is-opening');
+      navigateToCard(card.name);
+    }, () => {}); // A home, search or list action superseded this tap.
+  }
+
   function buildTile(card, i) {
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'museum-piece';
+    const faces = document.createElement('span');
+    faces.className = 'museum-faces';
     const image = document.createElement('img');
+    const setArt = src => {
+      image.src = src;
+      tile.style.setProperty('--museum-art', 'url(' + JSON.stringify(image.src) + ')');
+    };
     image.alt = card.name;
     image.decoding = 'async';
     image.fetchPriority = 'low';
     image.addEventListener('error', () => {
-      if (image.getAttribute('src') !== card.original) image.src = card.original;
-      else { image.hidden = true; tile.textContent = card.name; }
+      if (image.getAttribute('src') !== card.original) setArt(card.original);
+      else { faces.textContent = card.name; tile.style.removeProperty('--museum-art'); }
     });
-    image.src = card.src;
-    tile.append(image);
+    setArt(card.src);
+    faces.append(image);
+    tile.append(faces);
     tile.onclick = () => {
-      if (selected === i) navigateToCard(card.name);
+      if (opening) return;
+      if (selected === i) openCard(tile, card);
       else stepTo(i);
     };
     stage.append(tile);
@@ -102,6 +144,9 @@
       tile.style.transform = 'translate(-50%, ' + dip + 'px) translateX(' + x + 'px) scale(' + (1 / (1 + .17 * depth)) + ') rotateY(' + angle + 'deg)';
       tile.style.zIndex = String(500 - Math.round(100 * depth));
       tile.style.filter = 'brightness(' + (1 / (1 + .17 * depth)) + ')';
+      const near = Math.abs(offset) <= 2;
+      tile.classList.toggle('casts-reflection', near);
+      if (near) tile.style.setProperty('--reflection-opacity', String(Math.max(0, .26 - .10 * depth)));
       const isCenter = i === nextSelected;
       if (tile.tabIndex !== (isCenter ? 0 : -1) || !tile.hasAttribute('aria-label')) {
         tile.tabIndex = isCenter ? 0 : -1;
@@ -123,6 +168,7 @@
   }
 
   function halt() {
+    cancelOpening();
     cancelAnimationFrame(motionFrame);
     cancelAnimationFrame(dragFrame);
     motionFrame = dragFrame = 0;
@@ -172,7 +218,7 @@
   function wireDrag() {
     // Detect direction before capture, so vertical drags and pinch zoom remain native.
     stage.addEventListener('pointerdown', e => {
-      if (!e.isPrimary || e.button !== 0 || drag) return;
+      if (!e.isPrimary || e.button !== 0 || drag || opening) return;
       const interrupted = coasting;
       halt();
       drag = {interrupted, id:e.pointerId, x:e.clientX, y:e.clientY, from:cursor, width:Math.max(32, stage.clientWidth * .2),
@@ -312,6 +358,9 @@
     present(eligible && !listChosen);
   };
   window.showMuseumList = () => { listChosen = true; present(false); };
+  document.querySelector('#menuButton').addEventListener('click', cancelOpening);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelOpening(); });
+  window.addEventListener('pagehide', cancelOpening);
   document.querySelector('#homeButton').addEventListener('click', () => {
     listChosen = false;
     if (!stage) return;
