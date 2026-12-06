@@ -1,6 +1,42 @@
 {
-  "sourceCommit": "8c67c38bffa5712a1b5ec6b04075e7c8768b4739",
+  "sourceCommit": "7fe16229b1736216acc5046f7eae6ca2425261be",
   "entries": [
+    {
+      "sha": "7fe16229b1736216acc5046f7eae6ca2425261be",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T09:08:24+09:00",
+      "date": "2026-12-06T09:08:24+09:00",
+      "message": "ワーム画像差し替えその２",
+      "files": [
+        "index.html",
+        "recent-updates.js",
+        "rulings-w-row.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "df12eb867decba98490bdcee4b0ad5f06115140a",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T09:07:46+09:00",
+      "date": "2026-12-06T09:07:46+09:00",
+      "message": "v342：検索操作とQ&Aの視認性、監修者一覧、ミュージアムを改善\n\n実装担当：Codex\r\n変更内容：検索ボタンの入力待ちと実行後の反応、Qアイコンの配色、監修者のデッキ名・バナー一覧を調整。ミュージアムの中央タップ案内、タイトルでの先頭復帰、床の影、背景の低頻度の光を実装。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "charcoal.css",
+        "contributors.js",
+        "cyber.css",
+        "cyber.js",
+        "gallery.css",
+        "gallery.js",
+        "index.html",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "8c67c38bffa5712a1b5ec6b04075e7c8768b4739",
       "author": "igaiundine",
