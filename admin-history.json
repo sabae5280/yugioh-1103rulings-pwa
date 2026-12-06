@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "f0df7b515a2b1f5ad2d4a46bca439e05487d1571",
+  "sourceCommit": "1c89c70259be7a03859d5dac1f259ba47684a77f",
   "entries": [
+    {
+      "sha": "1c89c70259be7a03859d5dac1f259ba47684a77f",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T00:20:51+09:00",
+      "date": "2026-12-07T00:20:51+09:00",
+      "message": "裁定ルール保存、ルビーカーバンクル追加",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "crystal-beast-ruby-carbuncle-fotb-jp001.jpg",
+        "index.html",
+        "recent-updates.js",
+        "rulings-ha-20261022.js",
+        "rulings-ra-bk-20261022.js",
+        "rulings-scopen-monarchs-crystal-beasts-20261205.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f0df7b515a2b1f5ad2d4a46bca439e05487d1571",
       "author": "igaiundine",

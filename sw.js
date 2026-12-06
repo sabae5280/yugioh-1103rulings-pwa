@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v347";
+const CACHE_NAME = "rulings-1103-v348";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -18,7 +18,7 @@ const CORE = [
   "./card-metadata.js",
   "./card-metadata-a-row-batch-04.js",
   "./card-metadata-a-row-batch-05.js",
-  "./card-readings.js?v=340",
+  "./card-readings.js?v=348",
   "./rulings.js?v=319",
   "./rulings-a-row-batch-04.js?v=319",
   "./rulings-a-row-batch-05.js?v=346",
@@ -27,7 +27,7 @@ const CORE = [
   "./rulings-s-row-remaining.js?v=333",
   "./s-row-overview-fixes.js?v=320",
   "./corrections-a-row.js",
-  "./rulings-t-row.js?v=327",
+  "./rulings-t-row.js?v=348",
   "./rulings-h-row.js?v=319",
   "./rulings-n-row.js?v=337",
   "./rulings-r-row.js?v=319",
@@ -157,11 +157,11 @@ const CORE = [
   "./rulings-agents-sanctuary-20261202.js?v=327",
   "./rulings-berserk-dragon-and-deal-20261206.js?v=345",
   "./qa-environments-20261104.js?v=319",
-  "./rulings-psychicker-rulings-20261123.js?v=333",
+  "./rulings-psychicker-rulings-20261123.js?v=348",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=347",
+  "./site-release.js?v=348",
   "./menu-content.js?v=319",
-  "./recent-updates.js?v=347",
+  "./recent-updates.js?v=348",
   "./management-ids.js?v=340",
   "./contributors.js?v=343",
   "./card-image-previews.js?v=338",
@@ -212,6 +212,7 @@ const OFFLINE_MEDIA = [
   "./blaze-accelerator.jpg",
   "./volcanic-rocket.jpg",
   "./xx-saber-gottoms.jpg",
+  "./xx-saber-fulhelmknight-exp3-jp012.jpg",
   "./allure-of-darkness.jpg",
   "./card-01.webp",
   "./card-02.webp",
