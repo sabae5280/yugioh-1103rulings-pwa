@@ -1,6 +1,30 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-06",
+    "batch": "2026-12-06-v341",
+    "card": "ワーム・キング",
+    "change": "カード画像更新",
+    "implementer": "Codex",
+    "summary": "カード画像をDT02-JP035版に差し替え。"
+  },
+  {
+    "date": "2026-12-06",
+    "batch": "2026-12-06-v341",
+    "card": "ワーム・ゼロ",
+    "change": "カード画像更新",
+    "implementer": "Codex",
+    "summary": "カード画像をDT06-JP034版に差し替え。"
+  },
+  {
+    "date": "2026-12-06",
+    "batch": "2026-12-06-v341",
+    "card": "ワーム・ヤガン",
+    "change": "カード画像更新",
+    "implementer": "Codex",
+    "summary": "カード画像をDT06-JP033版に差し替え。"
+  },
+  {
+    "date": "2026-12-06",
     "batch": "2026-12-06-v340",
     "card": "魔のデッキ破壊ウイルス",
     "change": "裁定整理",

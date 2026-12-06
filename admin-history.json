@@ -1,6 +1,32 @@
 {
-  "sourceCommit": "e9f8e78832c1bbe7cf497fea89d1546151d6ca70",
+  "sourceCommit": "8b8160f132774873b62b11fcc0d3766f48b142e5",
   "entries": [
+    {
+      "sha": "8b8160f132774873b62b11fcc0d3766f48b142e5",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T08:35:58+09:00",
+      "date": "2026-12-06T08:35:58+09:00",
+      "message": "マ～ワ行整理",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-readings.js",
+        "damage-step-guide-corrections.js",
+        "favorites.js",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-alien-mist-valley-20261127.js",
+        "rulings-crane-assault-mirror-20261110.js",
+        "rulings-falcon-big-bang-shooting-star-20261110.js",
+        "rulings-synchro-three-20261105.js",
+        "rulings-virus-to-one-for-one-20261206.js",
+        "rulings-w-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e9f8e78832c1bbe7cf497fea89d1546151d6ca70",
       "author": "sabae5280",

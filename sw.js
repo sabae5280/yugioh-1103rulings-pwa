@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v340";
+const CACHE_NAME = "rulings-1103-v341";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -31,7 +31,7 @@ const CORE = [
   "./rulings-n-row.js?v=337",
   "./rulings-r-row.js?v=319",
   "./rulings-m-row.js?v=334",
-  "./rulings-w-row.js?v=340",
+  "./rulings-w-row.js?v=341",
   "./rulings-m-row-fixes.js?v=319",
   "./rulings-a-o-j-row.js?v=333",
   "./site-enhancements.js",
@@ -157,9 +157,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=333",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=340",
+  "./site-release.js?v=341",
   "./menu-content.js?v=319",
-  "./recent-updates.js?v=340",
+  "./recent-updates.js?v=341",
   "./management-ids.js?v=340",
   "./contributors.js?v=339",
   "./card-image-previews.js?v=338",
@@ -891,9 +891,9 @@ const OFFLINE_MEDIA = [
   "./images/w-row/w-01.png",
   "./images/w-row/w-02.png",
   "./images/w-row/w-03.png",
-  "./images/w-row/w-04.png",
-  "./images/w-row/w-05.png",
-  "./images/w-row/w-06.png",
+  "./images/w-row/worm-king-dt02-jp035.jpg",
+  "./images/w-row/worm-zero-dt06-jp034.jpg",
+  "./images/w-row/worm-yagan-dt06-jp033.jpg",
   "./images/yugioh-gb-logo.png",
   "./imperial-custom-1103.jpg",
   "./imperial-iron-wall-1103.jpg",
