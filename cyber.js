@@ -3,7 +3,49 @@
   const field = document.createElement('div');
   field.className = 'archive-field';
   field.setAttribute('aria-hidden', 'true');
+  const pageFloor = document.createElement('div');
+  pageFloor.className = 'archive-grid';
+  field.append(pageFloor);
   document.body.prepend(field);
+
+  const quiet = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print');
+  let timer, trace;
+  function scheduleTrace() {
+    clearTimeout(timer);
+    trace?.remove();
+    trace = null;
+    if (quiet.matches || document.hidden || navigator.connection?.saveData) return;
+    timer = setTimeout(drawTrace, 18000 + Math.random() * 14000);
+  }
+  function drawTrace() {
+    const room = document.querySelector('.card-museum:not([hidden]) .museum-room');
+    const bounds = room?.getBoundingClientRect();
+    const floor = bounds && bounds.top < innerHeight && bounds.bottom > 0 ? room.querySelector('.archive-grid') : pageFloor;
+    const style = getComputedStyle(floor);
+    const cellX = parseFloat(style.getPropertyValue('--grid-x'));
+    const cellY = parseFloat(style.getPropertyValue('--grid-y'));
+    const columns = Math.floor(floor.clientWidth / cellX);
+    const rows = Math.floor(floor.clientHeight / cellY);
+    if (!(columns >= 4 && rows >= 3)) { scheduleTrace(); return; }
+    const lane = Math.max(1, Math.floor(columns * (.22 + .56 * Math.random())));
+    const turn = lane <= columns / 2 ? 1 : -1;
+    const bend = Math.ceil(rows * (.48 + Math.random() * .18));
+    const end = Math.max(0, bend - 2 - Math.floor(Math.random() * 3));
+    const ns = 'http://www.w3.org/2000/svg';
+    trace = document.createElementNS(ns, 'svg');
+    trace.classList.add('grid-trace');
+    const duration = 4900 + Math.random() * 1500;
+    trace.style.setProperty('--trace-duration', duration + 'ms');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', `M ${lane * cellX} ${rows * cellY} V ${bend * cellY} h ${turn * cellX} V ${end * cellY}`);
+    path.setAttribute('pathLength', '100');
+    trace.append(path);
+    floor.append(trace);
+    timer = setTimeout(scheduleTrace, duration);
+  }
+  scheduleTrace();
+  document.addEventListener('visibilitychange', scheduleTrace);
+  quiet.addEventListener('change', scheduleTrace);
 
   const loader = document.getElementById('archive-loader');
   const title = document.querySelector('.hero .archive-title');

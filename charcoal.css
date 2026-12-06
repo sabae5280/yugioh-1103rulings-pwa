@@ -62,7 +62,13 @@ body { background: var(--paper); }
 .ios-tip, .reference-notice, .supplemental-image, .category-cover, .external-article-card {
   background: var(--surface-raised); color: var(--ink); border-color: var(--line);
 }
-.qa-item summary .qa-marker { background: #42505b; }
+/* One question badge for card details, related rulings and search previews. */
+.qa-item summary .qa-marker, .related-ruling .qa-marker, .qa-search-preview .qa-marker {
+  display: inline-grid; place-items: center; border-radius: 50%;
+  background: #bfe9ff; color: #102536; font-weight: 850; line-height: 1;
+}
+.qa-search-preview .qa-marker { width: 1.5em; height: 1.5em; margin-inline-end: .4em; }
+@media (forced-colors: active) { .qa-marker { outline: 1px solid currentColor; } }
 .card-inquiry__button, .related-list .card-reference, .related-list .card-reference.is-pending,
 .related-ruling-card__items .card-reference.card-reference--current, .damage-step-reference__link {
   background: var(--surface-raised); color: var(--accent-link); border-color: var(--line);

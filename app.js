@@ -1,6 +1,8 @@
 const list = document.querySelector("#rulingList");
 const count = document.querySelector("#resultCount");
 const searchInput = document.querySelector("#searchInput");
+const searchButton = document.querySelector("#submitSearch");
+let searchCueTimer;
 const clearButton = document.querySelector("#clearButton");
 const resetButton = document.querySelector("#resetButton");
 const emptyState = document.querySelector("#emptyState");
@@ -1236,7 +1238,7 @@ function qaSearchPreviews(item) {
   if (referencedCardName || !tokens.length || (!pairSearch && nameMatchesTokens(item, tokens))) return '';
   const matches = matchingQa(item, tokens);
   if (!matches.length) return '';
-  return `<div class="qa-search-previews" aria-label="検索に該当するQ&A">${matches.map(entry => `<button class="qa-search-preview" type="button" data-qa-jump="${escapeHtml(entry.managementId)}"><span>Q ${searchSnippet(cleanQaText(entry.question), tokens)}</span><small>回答：${searchSnippet(cleanQaText(entry.answer), tokens)}</small><strong>このQ&Aを開く →</strong></button>`).join('')}</div>`;
+  return `<div class="qa-search-previews" aria-label="検索に該当するQ&A">${matches.map(entry => `<button class="qa-search-preview" type="button" data-qa-jump="${escapeHtml(entry.managementId)}"><span><b class="qa-marker">Q</b>${searchSnippet(cleanQaText(entry.question), tokens)}</span><small>回答：${searchSnippet(cleanQaText(entry.answer), tokens)}</small><strong>このQ&Aを開く →</strong></button>`).join('')}</div>`;
 }
 
 function renderCard(item, index) {
@@ -1530,6 +1532,7 @@ function warmSearchPreview(item) {
 
 function render() {
   syncFilterSummary();
+  if (!searchInput.value.trim()) resetSearchFeedback();
   clearButton.hidden = !searchInput.value;
   prepareSearchIndex();
   pageObserver?.disconnect();
@@ -1933,15 +1936,36 @@ document.querySelector('#searchExample').addEventListener('click', () => {
   setSearchHelp(false);
   searchInput.focus();
 });
-searchInput.addEventListener('compositionstart', () => { searchIsComposing = true; });
-searchInput.addEventListener('compositionend', () => { searchIsComposing = false; });
+function resetSearchFeedback() {
+  clearTimeout(searchCueTimer);
+  delete searchButton.dataset.feedback;
+  searchButton.textContent = "検索";
+}
+function scheduleSearchCue() {
+  resetSearchFeedback();
+  const draft = searchInput.value.trim();
+  if (!draft || searchIsComposing || draft === submittedQuery) return;
+  searchCueTimer = setTimeout(() => {
+    if (!document.hidden && !searchIsComposing && searchInput.value.trim() === draft && draft !== submittedQuery) {
+      searchButton.dataset.feedback = 'ready';
+    }
+  }, 2600);
+}
+searchInput.addEventListener('compositionstart', () => { searchIsComposing = true; resetSearchFeedback(); });
+searchInput.addEventListener('compositionend', () => { searchIsComposing = false; scheduleSearchCue(); });
 searchInput.addEventListener('input', () => {
+  scheduleSearchCue();
   clearButton.hidden = !searchInput.value;
   document.querySelector('#queryNotice').hidden = true;
   syncSearchGallery();
 });
 function submitCardSearch() {
+  resetSearchFeedback();
   submittedQuery = searchInput.value.trim();
+  if (submittedQuery) {
+    searchButton.dataset.feedback = 'sent';
+    searchButton.textContent = '検索済';
+  }
   clearCardNavigation();
   setSearchHelp(false);
   searchInput.blur();

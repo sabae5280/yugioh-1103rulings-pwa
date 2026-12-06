@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "8b8160f132774873b62b11fcc0d3766f48b142e5",
+  "sourceCommit": "8c67c38bffa5712a1b5ec6b04075e7c8768b4739",
   "entries": [
+    {
+      "sha": "8c67c38bffa5712a1b5ec6b04075e7c8768b4739",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-06T09:02:32+09:00",
+      "date": "2026-12-06T09:02:32+09:00",
+      "message": "ワーム画像差し替え",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-w-row.js",
+        "site-release.js",
+        "sw.js",
+        "worm-king-dt02-jp035.jpg",
+        "worm-yagan-dt06-jp033.jpg",
+        "worm-zero-dt06-jp034.jpg"
+      ]
+    },
     {
       "sha": "8b8160f132774873b62b11fcc0d3766f48b142e5",
       "author": "igaiundine",

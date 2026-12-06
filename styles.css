@@ -1063,7 +1063,26 @@ button:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visibl
 .search-label-line { justify-content:space-between; margin-bottom:6px; font-size:.88rem; font-weight:700 }
 #cardSearchForm .search-box { flex:1; min-width:0; grid-template-columns:auto minmax(0,1fr) auto }
 #submitSearch, #searchHelp, #searchExample { font:inherit; cursor:pointer; border-radius:8px }
-#submitSearch { align-self:stretch; border:1px solid #79c8cd; padding:0 1.1rem; font-weight:750; color:#081c20; background:#9adce0 }
+#submitSearch {
+  position: relative; align-self: stretch; min-width: 4.7em; min-height: 44px;
+  border: 1px solid #9edfe0; padding: 0 .7em; font-weight: 750; color: #081c20;
+  background: #9adce0; box-shadow: 0 3px 0 #38656b;
+  transition: transform .14s ease-out, background-color .14s, box-shadow .14s;
+}
+#submitSearch:focus-visible { outline: 2px solid #d9fcff; outline-offset: 4px; }
+#submitSearch[data-feedback="ready"] { border-color: #e0ffff; }
+#submitSearch[data-feedback="sent"] { background: #bfe4d3; color: #133123; box-shadow: 0 1px 0 #46776b; }
+#submitSearch:active { transform: translateY(2px); box-shadow: 0 1px 0 #38656b; background: #c4eff0; }
+@media (prefers-reduced-motion: no-preference) {
+  #submitSearch[data-feedback="ready"]:not(:active) { animation: search-nudge .8s ease-in-out 1; }
+  #submitSearch[data-feedback="ready"]::after {
+    content: ""; position: absolute; inset: -1px; border: 1.5px solid #b8eff1;
+    border-radius: inherit; pointer-events: none; opacity: 0; animation: search-ring 1.15s ease-out 1;
+  }
+  @keyframes search-nudge { 45% { transform: translateY(1.5px); box-shadow: 0 1px 0 #38656b; } }
+  @keyframes search-ring { 10% { opacity: .68; } 90%, 100% { transform: scale(1.13, 1.21); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { #submitSearch { transition: none; } }
 #searchHelp { display:grid; place-items:center; width:44px; min-height:44px; border:0; background:transparent; color:var(--ink); font-size:1.15rem }
 .search-help-wrap { position:relative; flex:none }
 #searchHelpBody { position:absolute; top:100%; right:0; width:min(300px,80vw); font-weight:400 }

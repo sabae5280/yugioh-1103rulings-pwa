@@ -10,20 +10,33 @@ body > .archive-field {
   overflow: hidden;
   pointer-events: none;
 }
-.archive-field::before,
 .archive-field::after {
   content: "";
   position: absolute;
 }
-body > .archive-field::before {
-  inset: 30% -18% -20%;
+.archive-field .archive-grid { inset: 30% -18% -20%; }
+.archive-grid {
+  /* The trace uses the same unprojected cell dimensions as the floor. */
+  --grid-x: 64px; --grid-y: 45px;
+  position: absolute; overflow: hidden; pointer-events: none;
   background:
     linear-gradient(90deg, transparent 49.8%, #649ea428 50%, transparent 50.2%),
-    repeating-linear-gradient(0deg, #6dc4c125 0 1px, transparent 1px 45px),
-    repeating-linear-gradient(90deg, #50869235 0 1px, transparent 1px 64px);
+    repeating-linear-gradient(to bottom, #6dc4c125 0 1px, transparent 1px var(--grid-y)),
+    repeating-linear-gradient(90deg, #50869235 0 1px, transparent 1px var(--grid-x));
   transform: perspective(520px) rotateX(51deg);
   transform-origin: 50% 80%;
   mask-image: linear-gradient(transparent, #000 44%, #000 90%, transparent);
+}
+.grid-trace { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.grid-trace path {
+  fill: none; stroke: #8ad3cf; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 8 110; opacity: 0;
+  animation: grid-trace-pass var(--trace-duration) linear 1;
+}
+@keyframes grid-trace-pass {
+  from { stroke-dashoffset: 8; opacity: 0; }
+  16%, 74% { opacity: .42; }
+  to { stroke-dashoffset: -100; opacity: 0; }
 }
 body > .archive-field::after {
   inset: 25% 0 0;
@@ -60,8 +73,9 @@ body > .archive-field::after {
 }
 @media (prefers-reduced-motion: reduce) {
   body > .archive-field::after { animation: none; }
+  .grid-trace { display: none; }
 }
 @media print, (forced-colors: active) {
-  body > .archive-field::before, body > .archive-field::after { display: none; }
+  .archive-grid, body > .archive-field::after { display: none; }
   .hero .archive-title-reveal { animation: none; }
 }

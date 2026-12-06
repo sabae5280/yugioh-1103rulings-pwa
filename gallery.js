@@ -1,8 +1,9 @@
 // The gallery is the default view on the unfiltered homepage.
 (() => {
   const results = document.querySelector('.result-section');
-  let section, stage, slider, title, position, openLink, rangeTimer;
+  let section, stage, slider, title, position, rangeTimer;
   let cards = [], selected = 0, eligible = false, listChosen = false;
+  let startIndex = 0;
   const tiles = new Map();
   const radius = 4;
   let cursor = 0, destination = 0, motionFrame = 0, dragFrame = 0, drag = null;
@@ -52,7 +53,8 @@
       if (typeof src !== 'string' || !(src.startsWith('./') || src.startsWith('https://'))) return [];
       return [{name: card.name, src, original}];
     });
-    selected = Math.max(0, cards.findIndex(card => card.name === 'アーカナイト・マジシャン'));
+    startIndex = Math.max(0, cards.findIndex(card => card.name === 'アーカナイト・マジシャン'));
+    selected = startIndex;
   }
 
   function buildTile(card, i) {
@@ -117,7 +119,6 @@
       position.textContent = (selected + 1) + ' / ' + cards.length;
       slider.value = selected;
       slider.setAttribute('aria-valuetext', active.name);
-      openLink.href = '#card=' + encodeURIComponent(active.name);
     }
   }
 
@@ -126,6 +127,7 @@
     cancelAnimationFrame(dragFrame);
     motionFrame = dragFrame = 0;
     coasting = false;
+    stage.classList.remove('is-moving');
     clearTimeout(rangeTimer);
   }
 
@@ -137,6 +139,7 @@
     function finish() {
       motionFrame = 0;
       coasting = false;
+      stage.classList.remove('is-moving');
       draw(target);
       if (focusCard) tiles.get(selected)?.focus({preventScroll:true});
     }
@@ -144,6 +147,7 @@
       finish();
       return;
     }
+    stage.classList.add('is-moving');
     const start = performance.now();
     coasting = releaseSpeed > 0;
     // Cubic easing starts at 3 × distance / duration. Match the finger's release speed.
@@ -252,12 +256,12 @@
     section.className = 'card-museum';
     section.setAttribute('aria-labelledby', 'museum-title');
     section.innerHTML = `<header class="museum-head"><h2 id="museum-title">登録カード一覧 <span class="museum-count">全${registeredCards.length.toLocaleString('ja-JP')}枚</span></h2></header>
-      <div class="museum-room"><div class="museum-space" aria-hidden="true">
-        <div class="museum-plane museum-floor"></div>
-        <div class="museum-plane museum-ceiling"></div>
-      </div><div class="museum-stage" role="group" aria-label="展示カード"></div></div>
+      <div class="museum-room"><div class="museum-space" aria-hidden="true"><div class="archive-grid"></div></div>
+        <div class="museum-stage" role="group" aria-label="展示カード">
+          <span class="museum-tap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 12.5V5a1.6 1.6 0 0 1 3.2 0v6.2l1.3-.8a1.6 1.6 0 0 1 1.9.2l.8-.3a1.7 1.7 0 0 1 1.8.6l.6-.1a1.9 1.9 0 0 1 2.1 1.8v3.1c0 2.4-1 4.2-2.4 5.5h-6.7l-5.5-7.1a1.5 1.5 0 0 1 2.1-2.1l1.5 1.4"/><path d="M5.6 6.1a4.7 4.7 0 0 1 6.7-4.4"/></svg>TAP</span>
+        </div></div>
       <div class="museum-caption"><button type="button" class="museum-prev" aria-label="前のカード">‹</button>
-        <div><h3 aria-live="polite"></h3><a class="museum-open">裁定を開く</a></div>
+        <h3 aria-live="polite"></h3>
         <button type="button" class="museum-next" aria-label="次のカード">›</button></div>
       <div class="museum-index"><input aria-label="展示カードを選択" type="range" min="0" step="1"><span></span></div>`;
     section.querySelector('.museum-head').append(viewToolbar(true));
@@ -266,18 +270,12 @@
     slider = section.querySelector('input');
     title = section.querySelector('h3');
     position = section.querySelector('.museum-index span');
-    openLink = section.querySelector('.museum-open');
     slider.max = cards.length - 1;
     slider.addEventListener('input', () => {
       clearTimeout(rangeTimer);
       rangeTimer = setTimeout(() => stepTo(Number(slider.value)), 80);
     });
     slider.addEventListener('change', () => stepTo(Number(slider.value)));
-    openLink.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      navigateToCard(cards[selected].name);
-    });
     const stepOrigin = () => coasting ? Math.round(cursor) : destination;
     section.querySelector('.museum-prev').onclick = () => settle(stepOrigin() - 1);
     section.querySelector('.museum-next').onclick = () => settle(stepOrigin() + 1);
@@ -314,5 +312,14 @@
     present(eligible && !listChosen);
   };
   window.showMuseumList = () => { listChosen = true; present(false); };
-  document.querySelector('#homeButton').addEventListener('click', () => { listChosen = false; }, true);
+  document.querySelector('#homeButton').addEventListener('click', () => {
+    listChosen = false;
+    if (!stage) return;
+    halt();
+    drag = null;
+    suppressClickUntil = 0;
+    stage.classList.remove('is-dragging');
+    destination = startIndex;
+    draw(startIndex);
+  }, true);
 })();

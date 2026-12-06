@@ -70,7 +70,6 @@
     root.innerHTML = `
       <div class="credit-tabs" role="tablist" aria-label="監修環境"></div>
       <section id="creditPanel" role="tabpanel">
-        <p class="credit-hint">画像をタップすると、監修者の詳細が開きます。</p>
         <div class="credit-grid"></div>
         <p class="credit-empty" hidden>後日追加予定です。</p>
       </section>
@@ -171,7 +170,6 @@
         tab.tabIndex = selected ? 0 : -1;
         if (selected) panel.setAttribute("aria-labelledby", tab.id);
       }
-      panel.querySelector(".credit-hint").hidden = !current.length;
       panel.querySelector(".credit-empty").hidden = Boolean(current.length);
       const tiles = current.map((person, position) => {
         const tile = document.createElement("button");
@@ -179,9 +177,9 @@
         tile.className = "credit-tile";
         if (person.newRow) tile.classList.add("credit-row-start");
         tile.setAttribute("aria-haspopup", "dialog");
-        tile.innerHTML = '<span class="credit-caption"><strong></strong> <span></span></span><img alt="" loading="lazy" width="960" height="540">';
+        tile.innerHTML = '<span class="credit-caption"><strong></strong></span><img alt="" loading="lazy" width="960" height="540">';
         tile.querySelector("strong").textContent = "【" + person.deck + "】";
-        tile.querySelector(".credit-caption span").textContent = "監修：" + person.name + (person.members ? "" : " 氏");
+        tile.setAttribute("aria-label", "【" + person.deck + "】" + person.name + (person.members ? "" : " 氏") + "の詳細を開く");
         const image = tile.querySelector("img");
         image.loading = position < 3 ? "eager" : "lazy";
         image.decoding = "async";
