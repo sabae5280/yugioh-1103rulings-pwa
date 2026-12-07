@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "ea56c56401359e1c5a158c298d4d6694c42d2df2",
+  "sourceCommit": "4061a2eb59736e1ad8ff4146f24664cd2cd2cd6c",
   "entries": [
+    {
+      "sha": "4061a2eb59736e1ad8ff4146f24664cd2cd2cd6c",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-08T00:01:58+09:00",
+      "date": "2026-12-08T00:01:58+09:00",
+      "message": "エンドフェイズの破壊・除外の残存効果項目追加、難解移設統合",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "decision-flow.js",
+        "end-phase-residual-effects.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-end-phase-residual-effects.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ea56c56401359e1c5a158c298d4d6694c42d2df2",
       "author": "sabae5280",
