@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "b7980da4d7005ac7eea6dd6694bc0ae5933b1b3a",
+  "sourceCommit": "7ca61c7fe9575dbed0dabdda38146930e3f194a4",
   "entries": [
+    {
+      "sha": "7ca61c7fe9575dbed0dabdda38146930e3f194a4",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T14:21:51+09:00",
+      "date": "2026-12-07T14:21:51+09:00",
+      "message": "v352：Ｄ・クリーナンと表示形式に関するQ&Aを追加\n\n実装担当：Codex\r\n変更内容：Ｄ・クリーナンの概要・Q&A 2件とカード画像を追加。画像の白い余白を調整し、今後の追加画像の掲載ルールをAGENTS.mdに追記。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-margins.js",
+        "index.html",
+        "morphtronic-vacuumen-tshd-jp017.webp",
+        "recent-updates.js",
+        "rulings-scopen-monarchs-crystal-beasts-20261205.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "b7980da4d7005ac7eea6dd6694bc0ae5933b1b3a",
       "author": "sabae5280",

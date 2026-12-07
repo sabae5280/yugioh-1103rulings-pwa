@@ -2,8 +2,10 @@
  const notice=document.querySelector('.site-notice');
  const release=window.SITE_RELEASE;
  const history=window.RECENT_UPDATES||[];
- const latest=history[0];
- const latestBatch=latest?history.filter(entry=>latest.batch?entry.batch===latest.batch:entry.date===latest.date):[];
+ // 資料を公開したときも、掲示板には直近のカード・テーマ更新件数を表示する。
+ const cardHistory=history.filter(entry=>!entry.menuPage);
+ const latest=cardHistory[0];
+ const latestBatch=latest?cardHistory.filter(entry=>latest.batch?entry.batch===latest.batch:entry.date===latest.date):[];
  const updatedCount=new Set(latestBatch.map(entry=>entry.card)).size;
  const track=notice.querySelector('.notice-track');
  const original=track.textContent;
@@ -23,8 +25,18 @@
   const li=document.createElement('li'),button=document.createElement('button'),time=document.createElement('time'),heading=document.createElement('a'),detail=document.createElement('span');
   time.dateTime=entry.date;time.textContent=entry.date.replaceAll('-','/');
   heading.className='update-heading';heading.textContent=`${displayBfText(entry.card)}　${entry.change||`Q&A ${entry.added}件追加`}`;heading.title=heading.textContent;
-  heading.href='#card='+encodeURIComponent(entry.card);
-  heading.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();closeMenu();navigateToCard(entry.card);});
+  heading.href=entry.menuPage?'#'+entry.menuPage:'#card='+encodeURIComponent(entry.card);
+  heading.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   if(entry.menuPage){
+    menuOrigin=heading;
+    openMenu(entry.menuPage);
+    return;
+   }
+   closeMenu();
+   navigateToCard(entry.card);
+  });
   detail.className='update-detail';detail.textContent=displayBfText(entry.summary);detail.title=detail.textContent;
   button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',entry.card+'の更新内容を展開');button.append(detail);li.append(time,heading,button);updates.append(li);
   button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(expanded));li.classList.toggle('is-expanded',expanded);});

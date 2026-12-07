@@ -1270,7 +1270,11 @@ function populateCardBody(body, sharedEntry = null) {
 }
 
 function syncBackToCardButton() {
-  if (backToCardButton) backToCardButton.hidden = cardNavigationStack.length === 0;
+  if (!backToCardButton) return;
+  backToCardButton.hidden = cardNavigationStack.length === 0;
+  const label = cardNavigationStack.at(-1)?.flowOrigin ? 'フローチャートに戻る' : '前のカードに戻る';
+  backToCardButton.title = label;
+  backToCardButton.setAttribute('aria-label', label);
 }
 
 function clearCardNavigation() {
@@ -1283,6 +1287,7 @@ function clearCardNavigation() {
 function goBackToCard() {
   const previous = cardNavigationStack.pop();
   if (!previous) return;
+  if (previous.flowOrigin) setEnvironmentMode(previous.flowOrigin.mode);
   if (previous.favoriteOrigin) setEnvironmentMode(previous.favoriteOrigin.mode);
   currentFilter = previous.filter;
   referencedCardName = previous.reference;
@@ -1306,6 +1311,10 @@ function goBackToCard() {
       body.querySelectorAll('details').forEach((detail, index) => { detail.open = saved.details.includes(index); });
     }
     window.scrollTo({ top: previous.scrollY, behavior: "auto" });
+    if (previous.flowOrigin) {
+      openMenu('decision');
+      window.DecisionFlow.restore(previous.flowOrigin);
+    }
     if (previous.favoriteOrigin) {
       openMenu('favorites', previous.favoriteOrigin.card);
       const links = menuPageBody.querySelectorAll('[data-favorite-open]');
@@ -1380,6 +1389,7 @@ function openMenu(page = null, favoriteCard = null) {
   menuPageTitle.parentElement.hidden = onHome;
   menuPageTitle.textContent = content?.title || '';
   menuPageBody.innerHTML = content?.html || '';
+  if (page === "decision") window.DecisionFlow.render(menuPageBody.querySelector('#decisionFlow'));
   if (page === "favorites") window.RulingFavorites?.openSaved(favoriteCard);
   if (page === "credits") window.openContributorDirectory(menuPageBody.querySelector("#contributorDirectory"));
   siteMenu.hidden = false;
@@ -1401,6 +1411,7 @@ menuReturn.addEventListener('click', () => {
 });
 
 function closeMenu() {
+  if (location.hash === '#decision') history.replaceState(null, '', location.pathname + location.search);
   siteMenu.hidden = true;
   document.body.classList.remove("menu-open");
   menuButton.focus();
@@ -1808,6 +1819,11 @@ document.addEventListener("keydown", (event) => {
 });
 
 function openLinkedLocation() {
+  if (location.hash === '#decision') {
+    // decision-flow.js loads immediately after app.js on initial navigation.
+    if (window.DecisionFlow) openMenu('decision');
+    return;
+  }
   if (!location.hash.startsWith('#card=')) {
     scrollToLinkedRow();
     return;
@@ -1870,7 +1886,7 @@ function navigateToCard(name, sourceCardName = "", shared = null) {
 async function shareSite() {
   const siteUrl = new URL(location.href);
   siteUrl.search = "";
-  siteUrl.hash = "";
+  siteUrl.hash = !siteMenu.hidden && menuPageBody.querySelector("#decisionFlow") ? "decision" : "";
   const url = siteUrl.toString();
   const shareData = { title: document.title, text: "遊戯王 GB 裁定アーカイブ", url };
   return shareLink(shareData, shareStatus);
@@ -2047,6 +2063,23 @@ menuClose.addEventListener("click", closeMenu);
 siteMenu.addEventListener("click", (event) => {
   if (event.target.closest("[data-menu-close]")) {
     closeMenu();
+    return;
+  }
+  const flowLink = event.target.closest('[data-flow-qa]');
+  if (flowLink && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
+    event.preventDefault();
+    const url = new URL(flowLink.href);
+    const target = new URLSearchParams(url.hash.slice(1));
+    const origin = window.DecisionFlow.save(flowLink);
+    const oldHash = location.hash;
+    closeMenu();
+    setEnvironmentMode('all');
+    navigateToCard(target.get('card'), '', target);
+    Object.assign(cardNavigationStack.at(-1), {flowOrigin: origin, linkedHash: oldHash});
+    syncBackToCardButton();
+    const back = list.querySelector('[data-reference-back]');
+    if (back) back.textContent = 'フローチャートに戻る';
+    history.replaceState(null, '', url);
     return;
   }
   const favorite = event.target.closest('[data-favorite-open]');
