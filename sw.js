@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v360";
+const CACHE_NAME = "rulings-1103-v361";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -148,7 +148,7 @@ const CORE = [
   "./rulings-gladiator-beasts-20261120.js",
   "./rulings-gale-shrink-stat-fixing-20261121.js?v=346",
   "./rulings-karakuri-watt-bicorn-20261122.js?v=319",
-  "./rulings-ritua-zombie-merrow-20261122.js",
+  "./rulings-ritua-zombie-merrow-20261122.js?v=361",
   "./rulings-alien-mist-valley-20261127.js?v=340",
   "./rulings-frogs-genex-20261128.js?v=319",
   "./rulings-fortune-lady-20261128.js?v=319",
@@ -159,9 +159,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=349",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=360",
+  "./site-release.js?v=361",
   "./menu-content.js?v=355",
-  "./recent-updates.js?v=360",
+  "./recent-updates.js?v=361",
   "./management-ids.js?v=349",
   "./contributors.js?v=358",
   "./card-margins.js?v=356",
@@ -173,7 +173,7 @@ const CORE = [
   "./rulings-virus-to-one-for-one-20261206.js?v=340",
   "./rulings-infernity-general-20261207.js?v=356",
   "./damage-step-guide-corrections.js?v=340",
-  "./rulings-end-phase-residual-effects.js?v=360",
+  "./rulings-end-phase-residual-effects.js?v=361",
   "./end-phase-residual-effects.webp",
   "./app.js?v=359",
   "./decision-flow.js?v=360",

@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "4061a2eb59736e1ad8ff4146f24664cd2cd2cd6c",
+  "sourceCommit": "9bdaff78dbb03ca5380a5422c4e148d3406de17e",
   "entries": [
+    {
+      "sha": "9bdaff78dbb03ca5380a5422c4e148d3406de17e",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-08T00:39:22+09:00",
+      "date": "2026-12-08T00:39:22+09:00",
+      "message": "エンドファイズ破壊除外項目の整理",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-end-phase-residual-effects.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4061a2eb59736e1ad8ff4146f24664cd2cd2cd6c",
       "author": "igaiundine",
