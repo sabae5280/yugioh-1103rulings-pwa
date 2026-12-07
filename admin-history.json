@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "e8acb726ece4ab6e12513689f6fe4ef88a69f56f",
+  "sourceCommit": "acb50d1ddb27487a7aaba65e42e67afb0ab89a52",
   "entries": [
+    {
+      "sha": "acb50d1ddb27487a7aaba65e42e67afb0ab89a52",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T21:50:52+09:00",
+      "date": "2026-12-07T21:50:52+09:00",
+      "message": "v356：ヘルウェイ・パトロールの画像、略称検索、基本情報とQ&A全12件を反映\n\n実装担当：Codex\r\n変更内容：1103・1209・1402に対応。戦闘時のダメージと墓地で発動する効果の概要を更新。エクシーズに関する裁定のIDを維持し、11件を追加。ヘルパトでの検索と画像の余白調整に対応。",
+      "files": [
+        "admin-history.json",
+        "card-margins.js",
+        "hellway-patrol-wc10-jpb01.jpg",
+        "index.html",
+        "recent-updates.js",
+        "rulings-infernity-general-20261207.js",
+        "search-config.js",
+        "site-release.js",
+        "site.html",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e8acb726ece4ab6e12513689f6fe4ef88a69f56f",
       "author": "sabae5280",

@@ -2,6 +2,10 @@
   const environments = ["1103", "1209", "1402"];
   const igaiLinks = { X: "https://x.com/igaiundine", note: "https://note.com/igaiundine", blog: "https://igaiundine.hatenablog.com/" };
   const organizer = id => "https://tonamel.com/organization/" + id + "?game=yugioh_ocg";
+  const hebiichigoLinks = {
+    X: "https://x.com/hebiichigossb?s=11",
+    YouTube: "https://youtube.com/channel/UCHm5T4ujlxGwrgYktUCl2Mw?si=lo6BUTE-EvL0Zy4S"
+  };
   const powagucho = { deck: "インフェルニティ", name: "ぽわぐちょ", accent: "#69e1eb", links: {
       X: "https://x.com/utopia0225_sin?s=11", note: "https://note.com/utopia0225",
       Discord: "https://discord.com/invite/AuehuyDdSR" } };
@@ -36,7 +40,12 @@
     ] },
     powagucho,
     { deck: "ワーム", name: "以外", image: "igai-worm.webp", preview: "./preview-credit-53b1d3efc0.webp", newRow: true, links: igaiLinks },
-    { deck: "D", name: "以外", image: "igai-d.webp", preview: "./preview-credit-6b89728b4a.webp", links: igaiLinks }
+    { deck: "D", name: "以外", image: "igai-d.webp", preview: "./preview-credit-6b89728b4a.webp", links: igaiLinks },
+    { deck: "スクラップ", name: "へびいちご", accent: "#94cced", newRow: true, links: hebiichigoLinks },
+    { deck: "ラヴァル", name: "へびいちご", accent: "#ff9263", links: hebiichigoLinks },
+    { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
+    { deck: "天変地異", name: "へびいちご", accent: "#ffcf69", links: hebiichigoLinks },
+    { deck: "インヴェルズ", name: "へびいちご", accent: "#c39bff", links: hebiichigoLinks }
   ];
   const byEnvironment = {
     "1103": profiles,

@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v356";
+const CACHE_NAME = "rulings-1103-v357";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -159,11 +159,11 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=349",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=356",
+  "./site-release.js?v=357",
   "./menu-content.js?v=355",
-  "./recent-updates.js?v=356",
+  "./recent-updates.js?v=357",
   "./management-ids.js?v=349",
-  "./contributors.js?v=355",
+  "./contributors.js?v=357",
   "./card-margins.js?v=356",
   "./card-image-previews.js?v=338",
   "./rulings-drill-to-heralds-20261205.js?v=329",
