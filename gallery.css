@@ -72,7 +72,7 @@
 .museum-stage.is-dragging, .museum-stage.is-dragging .museum-piece { cursor: grabbing; }
 .museum-piece.casts-reflection::after {
   content: ""; position: absolute; inset: calc(100% + 3px) 0 auto; height: 22%;
-  background: var(--museum-art, none) center bottom / 100% 330% no-repeat;
+  background: var(--museum-art, none) var(--mirror-position, center bottom) / var(--mirror-size, 100% 330%) no-repeat;
   transform: scaleY(-1); opacity: var(--reflection-opacity);
   mask-image: linear-gradient(to top, #000, transparent); pointer-events: none;
 }

@@ -390,6 +390,15 @@ h1 {
 .card-profile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-top: 10px; }
 .image-column { width: 140px; max-width: 100%; min-width: 0; justify-self: center; }
 .card-image { display: block; width: 100%; height: auto; border-radius: 7px; box-shadow: 0 7px 16px rgba(16,26,50,.2); }
+/* Keep the original layout box while aligning each scan to its printed frame. */
+img.trim-card, .favorite-tile img.trim-card, .museum-faces img.trim-card {
+  object-fit: fill;
+  border: 0;
+  border-radius: 0;
+  clip-path: inset(var(--card-inset) round 2.7% / 1.85%);
+  transform-origin: top left;
+  transform: var(--card-fit);
+}
 .image-zoom-button {
   display: grid;
   gap: 7px;

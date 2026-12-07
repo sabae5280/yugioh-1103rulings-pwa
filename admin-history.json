@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "e74623e9901ba83246a751751b2c49bd1ef8828d",
+  "sourceCommit": "a357598e79b20cf4abd4e2a66875d966143422fe",
   "entries": [
+    {
+      "sha": "a357598e79b20cf4abd4e2a66875d966143422fe",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T08:36:24+09:00",
+      "date": "2026-12-07T08:36:24+09:00",
+      "message": "Add files via upload",
+      "files": [
+        "admin-history.json",
+        "card-readings.js",
+        "favorites.js",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-psychicker-rulings-20261123.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e74623e9901ba83246a751751b2c49bd1ef8828d",
       "author": "igaiundine",

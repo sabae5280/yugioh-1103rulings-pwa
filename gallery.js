@@ -146,7 +146,7 @@
       tile.style.filter = 'brightness(' + (1 / (1 + .17 * depth)) + ')';
       const near = Math.abs(offset) <= 2;
       tile.classList.toggle('casts-reflection', near);
-      if (near) tile.style.setProperty('--reflection-opacity', String(Math.max(0, .26 - .10 * depth)));
+      if (near) tile.style.setProperty('--reflection-opacity', String(Math.max(0, .36 - .13 * depth)));
       const isCenter = i === nextSelected;
       if (tile.tabIndex !== (isCenter ? 0 : -1) || !tile.hasAttribute('aria-label')) {
         tile.tabIndex = isCenter ? 0 : -1;
