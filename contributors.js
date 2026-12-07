@@ -31,6 +31,9 @@
       { name: "ななき", links: { X: "https://x.com/nanaki14", note: "https://note.com/nanaki14_1103" } },
       { name: "ひふみ", links: { X: "https://x.com/hifumi_justine", blog: "https://hifumijus.hatenablog.com/" } }
     ] },
+    { deck: "インフェルニティ", name: "ぽわぐちょ", accent: "#69e1eb", links: {
+      X: "https://x.com/utopia0225_sin?s=11", note: "https://note.com/utopia0225",
+      Discord: "https://discord.com/invite/AuehuyDdSR" } },
     { deck: "ワーム", name: "以外", image: "igai-worm.webp", preview: "./preview-credit-53b1d3efc0.webp", newRow: true, links: igaiLinks },
     { deck: "D", name: "以外", image: "igai-d.webp", preview: "./preview-credit-6b89728b4a.webp", links: igaiLinks }
   ];
@@ -39,11 +42,52 @@
     "1209": [{
       deck: "ヴェルズ", name: "momo", preview: "./preview-credit-229857d295.webp", detail: "./preview-credit-full-3364fcf73f.webp",
       links: { X: "https://x.com/momo_4u?s=20", note: "https://note.com/momo_4u", blog: "https://ameblo.jp/momoleon4u/" }
+    }, {
+      deck: "S・F・X", name: "AXL", uprightSpine: true, accent: "#ffca65",
+      links: { X: "https://x.com/axl_yugioh?s=11", note: "https://note.com/axl_yugioh" }
     }],
-    "1402": []
+    "1402": [{
+      deck: "マドルチェ", name: "ohkami", accent: "#ff9ec7",
+      links: {
+        X: ["https://x.com/ohkami12?s=11", "https://x.com/sekki_0103?s=11"],
+        note: "https://note.com/ohkami12", blog: "https://okami-no.hatenablog.com/",
+        YouTube: "https://www.youtube.com/channel/UCgt3VFaI4kfhLKmt0NE4JYA"
+      }
+    }]
   };
 
+  // Use the same responsive banner in the directory and the detail dialog.
+  function pendingBanner(person) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+      <defs>
+        <linearGradient id="ink" x2="1" y2="1">
+          <stop stop-color="#273142"/><stop offset=".65" stop-color="#0c111d"/><stop offset="1" stop-color="#191e2f"/>
+        </linearGradient>
+        <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="3" fill="${person.accent}" opacity=".23"/>
+        </pattern>
+      </defs>
+      <rect width="960" height="540" fill="url(#ink)"/>
+      <path d="M0 0H450L0 446ZM960 540H430L960 64Z" fill="url(#dots)"/>
+      <g fill="${person.accent}">
+        <path d="M0 0H740L175 52 259 30 0 87ZM960 540H210L796 490 693 515 960 453Z"/>
+        <path d="M0 100 548 15 0 176ZM960 418 472 516 960 354Z" opacity=".32"/>
+        <g transform="rotate(19 817 216)" stroke="${person.accent}" stroke-width="7" fill="#121925" opacity=".33">
+          <rect x="689" y="74" width="202" height="294" rx="14" transform="rotate(-15 790 368)"/>
+          <rect x="708" y="66" width="202" height="294" rx="14"/>
+          <path d="M809 148 853 213 809 278 765 213Z"/>
+        </g>
+        <g text-anchor="middle" font-family="sans-serif" font-weight="900">
+          <text x="480" y="274" font-size="128" fill="#fff" transform="translate(38) skewX(-8)">${escapeHtml(person.name)}</text>
+          <text x="480" y="378" font-size="62" letter-spacing="4">画像準備中です</text>
+        </g>
+      </g>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
   const icons = {
+    Discord: '<path fill="currentColor" fill-rule="evenodd" d="M5 5a17 17 0 0 1 4.2-1.4l.7 1.5a16 16 0 0 1 4.2 0l.7-1.5A17 17 0 0 1 19 5c2.5 3.7 3.6 7.5 3.3 11.9a17 17 0 0 1-5.4 2.7l-1.2-1.9 2.2-1.2-.5-.4a13.7 13.7 0 0 1-10.8 0l-.5.4 2.2 1.2-1.2 1.9a17 17 0 0 1-5.4-2.7C1.4 12.5 2.5 8.7 5 5Zm3.5 5a1.9 2.2 0 1 0 0 4.4 1.9 2.2 0 1 0 0-4.4Zm7 0a1.9 2.2 0 1 0 0 4.4 1.9 2.2 0 1 0 0-4.4Z"/>',
     X: '<path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.5 5.4 22H2.2l8.3-9.5L1 2h6.5l5.8 8.7L18.9 2Zm-1 18h1.8L6.6 4H4.7L17.9 20Z"/>',
     note: '<path fill="currentColor" d="M4 4.3h4.4v1.3c1.3-1 2.8-1.6 4.5-1.6 4.9 0 7.1 2.8 7.1 7.4v8.3h-4.6v-7.8c0-2.8-.9-4-3.3-4-2.2 0-3.4 1.5-3.4 4v7.8H4Z"/>',
     blog: '<path d="M3 5c3.6-.9 6.2-.3 9 1.5 2.8-1.8 5.4-2.4 9-1.5v13c-3.6-.9-6.2-.3-9 1.5-2.8-1.8-5.4-2.4-9-1.5ZM12 7v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
@@ -52,13 +96,18 @@
   };
 
   function linkButtons(person) {
-    return Object.entries(person.links).map(([label, url]) => {
+    const entries = Object.entries(person.links).flatMap(([service, value]) => {
+      if (!Array.isArray(value)) return [[service, value, service]];
+      return value.map(url => [service, url, "@" + new URL(url).pathname.slice(1)]);
+    });
+    return entries.map(([service, url, label]) => {
       const link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.setAttribute("aria-label", person.name + " 氏の" + label + "（新しいタブで開く）");
-      link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[label] + '</svg>';
+      const title = label === service ? service : service + " " + label;
+      link.setAttribute("aria-label", person.name + " 氏の" + title + "（新しいタブで開く）");
+      link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[service] + '</svg>';
       const caption = document.createElement("span");
       caption.textContent = label;
       link.append(caption);
@@ -139,7 +188,7 @@
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
       banner.src = person.detail || "./images/links/" + person.image;
-      banner.alt = person.deck + "　" + person.name + (person.members ? "" : " 氏") + "の監修バナー";
+      banner.alt = person.deck + "　" + person.name + (person.members ? "" : " 氏") + "の監修バナー" + (person.accent ? "（画像準備中です）" : "");
       dialog.querySelector("#creditName").textContent = person.name;
       dialog.querySelector("#creditHonorific").hidden = Boolean(person.members);
       const links = dialog.querySelector(".credit-links");
@@ -172,6 +221,10 @@
       }
       panel.querySelector(".credit-empty").hidden = Boolean(current.length);
       const tiles = current.map((person, position) => {
+        if (!person.preview) {
+          person.preview = pendingBanner(person);
+          person.detail = person.preview;
+        }
         const tile = document.createElement("button");
         tile.type = "button";
         tile.className = "credit-tile";

@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "a357598e79b20cf4abd4e2a66875d966143422fe",
+  "sourceCommit": "2a508cea8c6df7904bc4c5d1e81085b077ca54e9",
   "entries": [
+    {
+      "sha": "2a508cea8c6df7904bc4c5d1e81085b077ca54e9",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T11:14:13+09:00",
+      "date": "2026-12-07T11:14:13+09:00",
+      "message": "v350：カード画像ごとに外周の白い余白を隠し、床の反射を強める\n\n実装担当：Codex\r\n変更内容：原画像と縮小版の余白を個別に測定し、ミュージアム、詳細、拡大表示、お気に入りで表示範囲を調整。手前5枚の床反射にも同じ範囲を適用し、中央から36%、23%、10%の濃さに変更。",
+      "files": [
+        "admin-history.json",
+        "card-margins.js",
+        "gallery.css",
+        "gallery.js",
+        "index.html",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "a357598e79b20cf4abd4e2a66875d966143422fe",
       "author": "igaiundine",
