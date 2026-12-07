@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "445c154baf6313e1c36d16f82bb46a5ec5ec412c",
+  "sourceCommit": "e8acb726ece4ab6e12513689f6fe4ef88a69f56f",
   "entries": [
+    {
+      "sha": "e8acb726ece4ab6e12513689f6fe4ef88a69f56f",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T21:42:43+09:00",
+      "date": "2026-12-07T21:42:43+09:00",
+      "message": "v355：1209の監修者にぽわぐちょ氏を追加し、フローチャートを独立、カード2枚を掲載\n\n実装担当：Codex\r\n変更内容：1103と1209でインフェルニティの監修者情報を共通化。裁定決定のフローチャートをメニュー直下に移動。インフェルニティ・ジェネラルに画像とQ&A 11件、ヘルウェイ・パトロールにQ&A 1件を追加。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-margins.js",
+        "contributors.js",
+        "index.html",
+        "infernity-general-yt03-jp001.jpg",
+        "menu-content.js",
+        "recent-updates.js",
+        "rulings-infernity-general-20261207.js",
+        "site-release.js",
+        "site.html",
+        "sw.js"
+      ]
+    },
     {
       "sha": "445c154baf6313e1c36d16f82bb46a5ec5ec412c",
       "author": "sabae5280",

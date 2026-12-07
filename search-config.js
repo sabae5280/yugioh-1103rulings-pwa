@@ -3,6 +3,7 @@ window.RULING_SEARCH_CONFIG = {
   aliases: { 'ダメステ': 'ダメージステップ', 'DDアサイラント': 'D.D.アサイラント' },
   // Whole search terms only. Partial card names already match without an alias.
   cardAliases: {
+    'ヘルパト': 'ヘルウェイ・パトロール',
     'スタダ': 'スターダスト・ドラゴン', 'ダムド': 'ダーク・アームド・ドラゴン',
     '魔デッキ': '魔のデッキ破壊ウイルス', '闇デッキ': '闇のデッキ破壊ウイルス',
     '強謙': '強欲で謙虚な壺', '剛健': '強欲で謙虚な壺',
