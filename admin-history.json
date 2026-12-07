@@ -1,6 +1,32 @@
 {
-  "sourceCommit": "7ca61c7fe9575dbed0dabdda38146930e3f194a4",
+  "sourceCommit": "7346f0521f769205416377341ffa8e3a1293eace",
   "entries": [
+    {
+      "sha": "7346f0521f769205416377341ffa8e3a1293eace",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T18:07:59+09:00",
+      "date": "2026-12-07T18:07:59+09:00",
+      "message": "v353：裁定決定のフローチャートと難解Q&Aの資料別索引を追加\n\n実装担当：Codex\r\n変更内容：7段階の採用基準、ヒアリングの位置付け、4作品の検証方法を掲載。難解Q&A全111件の索引と複数項目から個別の裁定を開いて戻る機能を追加。既存の裁定本文・難解指定は変更なし。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "decision-flow.css",
+        "decision-flow.js",
+        "flow-md.jpg",
+        "flow-tf6.jpg",
+        "flow-wc2011.jpg",
+        "flow-ygopro.jpg",
+        "index.html",
+        "menu-content.js",
+        "menu-guide.js",
+        "menu-update.js",
+        "recent-updates.js",
+        "site-release.js",
+        "site.html",
+        "sw.js"
+      ]
+    },
     {
       "sha": "7ca61c7fe9575dbed0dabdda38146930e3f194a4",
       "author": "igaiundine",

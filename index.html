@@ -97,12 +97,12 @@
   </script>
   <link rel="stylesheet" href="./styles.css?v=350">
   <link rel="stylesheet" href="./menu-update.css?v=322">
-  <link rel="stylesheet" href="./charcoal.css?v=343">
+  <link rel="stylesheet" href="./charcoal.css?v=354">
 <link rel="stylesheet" href="./admin-mode.css?v=319">
   <link rel="stylesheet" href="./cyber.css?v=343">
   <link rel="stylesheet" href="./favorites.css?v=337">
   <link rel="stylesheet" href="./gallery.css?v=350">
-  <link rel="stylesheet" href="./decision-flow.css?v=353">
+  <link rel="stylesheet" href="./decision-flow.css?v=354">
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
         <rect pathLength="100" />
@@ -166,6 +166,14 @@
       <p id="shareStatus" class="visually-hidden" aria-live="polite"></p>
       <div id="activeConditions" class="active-conditions" aria-label="適用中の絞り込み条件"></div>
       <div id="advancedPanel" class="advanced-panel" hidden>
+        <div class="filter-toolbar">
+          <strong>絞り込み条件 <span id="filterSelectionCount" role="status">指定なし</span></strong>
+          <button type="button" id="resetFilters" aria-describedby="resetFiltersHelp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+            リセット
+          </button>
+          <span class="visually-hidden" id="resetFiltersHelp">検索語を残して、環境・カード種別・詳細検索の選択をすべて解除します。</span>
+        </div>
       <nav id="rowNavigation" class="row-navigation" aria-label="五十音順の行へ移動"></nav>
       <div id="filters" class="filters" aria-label="カード種別">
         <button class="filter is-active" type="button" data-filter="all">すべて</button>
@@ -412,9 +420,9 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=349"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=353"></script>
+  <script src="./site-release.js?v=354"></script>
   <script src="./menu-content.js?v=353"></script>
-  <script src="./recent-updates.js?v=353"></script>
+  <script src="./recent-updates.js?v=354"></script>
   <script src="./management-ids.js?v=349"></script>
   <script src="./contributors.js?v=351"></script>
   <script src="./card-margins.js?v=352"></script>
@@ -427,8 +435,8 @@
   <script src="./damage-step-guide-corrections.js?v=340"></script>
   <script src="./gallery.js?v=350"></script>
   <script src="./favorites.js?v=349"></script>
-  <script src="./app.js?v=353"></script>
-  <script src="./decision-flow.js?v=353"></script>
+  <script src="./app.js?v=354"></script>
+  <script src="./decision-flow.js?v=354"></script>
   <script src="./offline-media.js?v=319"></script>
 
 <script src="./reference-library.js?v=336"></script>

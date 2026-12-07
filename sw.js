@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v353";
+const CACHE_NAME = "rulings-1103-v354";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -159,9 +159,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=349",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=353",
+  "./site-release.js?v=354",
   "./menu-content.js?v=353",
-  "./recent-updates.js?v=353",
+  "./recent-updates.js?v=354",
   "./management-ids.js?v=349",
   "./contributors.js?v=351",
   "./card-margins.js?v=352",
@@ -172,9 +172,9 @@ const CORE = [
   "./rulings-scopen-monarchs-crystal-beasts-20261205.js?v=352",
   "./rulings-virus-to-one-for-one-20261206.js?v=340",
   "./damage-step-guide-corrections.js?v=340",
-  "./app.js?v=353",
-  "./decision-flow.js?v=353",
-  "./decision-flow.css?v=353",
+  "./app.js?v=354",
+  "./decision-flow.js?v=354",
+  "./decision-flow.css?v=354",
   "./flow-wc2011.jpg",
   "./flow-tf6.jpg",
   "./flow-ygopro.jpg",
@@ -189,7 +189,7 @@ const CORE = [
   "./icons/icon-192.png",
   "./styles.css?v=350",
   "./menu-update.css?v=322",
-  "./charcoal.css?v=343",
+  "./charcoal.css?v=354",
   "./admin-mode.css?v=319",
   "./icons/icon-512.png",
   "./fonts/gb-title.woff2",

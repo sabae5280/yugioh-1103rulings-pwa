@@ -95,6 +95,16 @@ body { background: var(--paper); }
   font: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
 }
 .search-options #advancedToggle { padding: 8px 10px; margin: 0; white-space: nowrap; }
+.filter-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.filter-toolbar strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; }
+#filterSelectionCount { color: var(--muted); font-size: 12px; font-weight: 500; }
+#resetFilters {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none;
+  min-height: 44px; padding: 8px 14px; border: 1px solid #65b7bf; border-radius: 8px;
+  background: #1b343d; color: #baf6f7; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+#resetFilters:hover { background: #274852; }
+#resetFilters:active { background: #10252d; box-shadow: inset 0 2px 5px #0005; }
 #referenceOpen {
   display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%;
   margin: 12px 0 0; padding: 8px 12px; background: #252d34; font-size: 16px;

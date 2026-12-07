@@ -2302,6 +2302,7 @@ function syncFilterSummary() {
   const active = document.querySelector('#activeConditions');
   active.innerHTML = chips.join('');
   active.hidden = !chips.length;
+  document.querySelector('#filterSelectionCount').textContent = chips.length ? `${chips.length}件選択` : '指定なし';
 }
 
 function clearConditions() {
@@ -2311,6 +2312,7 @@ function clearConditions() {
   render();
 }
 
+document.querySelector('#resetFilters').addEventListener('click', clearConditions);
 document.querySelector('#clearConditions').addEventListener('click', clearConditions);
 document.querySelector('#showResults').addEventListener('click', () => {
   advancedPanel.hidden = true;
