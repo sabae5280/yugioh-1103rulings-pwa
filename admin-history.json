@@ -1,6 +1,21 @@
 {
-  "sourceCommit": "2a508cea8c6df7904bc4c5d1e81085b077ca54e9",
+  "sourceCommit": "b7980da4d7005ac7eea6dd6694bc0ae5933b1b3a",
   "entries": [
+    {
+      "sha": "b7980da4d7005ac7eea6dd6694bc0ae5933b1b3a",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T13:56:34+09:00",
+      "date": "2026-12-07T13:56:34+09:00",
+      "message": "v351：監修者一覧にぽわぐちょ氏、AXL氏、ohkami氏を追加\n\n実装担当：Codex\r\n変更内容：1103のインフェルニティ、1209のS・F・X、1402のマドルチェに監修者と画像準備中バナーを追加。Discordアイコンと複数のXアカウントに対応。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "2a508cea8c6df7904bc4c5d1e81085b077ca54e9",
       "author": "sabae5280",

@@ -678,6 +678,7 @@
     "./morphtronic-celfon-1103.jpg": [6, 6, 5, 6],
     "./morphtronic-radion-1103.jpg": [5, 9, 8, 5],
     "./morphtronic-remoten-1103.jpg": [5, 10, 8, 5],
+    "./morphtronic-vacuumen-tshd-jp017.webp": [7, 16, 4, 3],
     "./morphtronic-scopen.jpg": [5, 7, 5, 5],
     "./morphtronic-staplen-1103.jpg": [0, 5, 0, 2],
     "./mystic-box-1103.jpg": [6, 8, 7, 8],

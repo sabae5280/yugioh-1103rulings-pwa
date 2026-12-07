@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v351";
+const CACHE_NAME = "rulings-1103-v352";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -159,17 +159,17 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=349",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=351",
+  "./site-release.js?v=352",
   "./menu-content.js?v=319",
-  "./recent-updates.js?v=349",
+  "./recent-updates.js?v=352",
   "./management-ids.js?v=349",
   "./contributors.js?v=351",
-  "./card-margins.js?v=350",
+  "./card-margins.js?v=352",
   "./card-image-previews.js?v=338",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=329",
   "./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=330",
-  "./rulings-scopen-monarchs-crystal-beasts-20261205.js?v=347",
+  "./rulings-scopen-monarchs-crystal-beasts-20261205.js?v=352",
   "./rulings-virus-to-one-for-one-20261206.js?v=340",
   "./damage-step-guide-corrections.js?v=340",
   "./app.js?v=346",
@@ -201,6 +201,7 @@ const OFFLINE_MEDIA = [
   "./preview-card-04a5a4b0e5.webp",
   "./preview-card-bab8223b7e.webp",
   "./morphtronic-scopen.jpg",
+  "./morphtronic-vacuumen-tshd-jp017.webp",
   "./raiza-the-storm-monarch.jpg",
   "./mobius-the-frost-monarch.jpg",
   "./thestalos-the-firestorm-monarch.jpg",
