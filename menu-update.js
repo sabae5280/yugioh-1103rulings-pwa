@@ -25,9 +25,11 @@
   const li=document.createElement('li'),button=document.createElement('button'),time=document.createElement('time'),heading=document.createElement('a'),detail=document.createElement('span');
   time.dateTime=entry.date;time.textContent=entry.date.replaceAll('-','/');
   heading.className='update-heading';heading.textContent=`${displayBfText(entry.card)}　${entry.change||`Q&A ${entry.added}件追加`}`;heading.title=heading.textContent;
-  heading.href=entry.menuPage?'#'+entry.menuPage:'#card='+encodeURIComponent(entry.card);
+  if(entry.menuPage==='damageStep'){
+   heading.href=document.getElementById('damageStepLink').href;
+  }else heading.href=entry.menuPage?'#'+entry.menuPage:'#card='+encodeURIComponent(entry.card);
   heading.addEventListener('click',event=>{
-   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   if(entry.menuPage==='damageStep'||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
    event.preventDefault();
    if(entry.menuPage){
     menuOrigin=heading;
@@ -55,6 +57,12 @@
  toggleUpdates.addEventListener('click',()=>showUpdates(toggleUpdates.getAttribute('aria-expanded')==='false'));
  // Trap keyboard focus within the existing menu without changing guide behavior.
  const menu=document.querySelector('#siteMenu');
+ // The standalone damage-step sheet has a direct return link, including in installed apps.
+ if(location.hash==='#menu'){
+  window.history.replaceState(window.history.state,'',location.pathname+location.search);
+  openMenu();
+  document.getElementById('damageStepLink').focus({preventScroll:true});
+ }
  menu.addEventListener('keydown',event=>{
   if(event.key!=='Tab')return;
   const items=[...menu.querySelectorAll('button,a[href],summary,[tabindex="0"]')].filter(el=>el.getClientRects().length&&!el.disabled);

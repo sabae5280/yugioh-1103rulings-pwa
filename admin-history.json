@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "acb50d1ddb27487a7aaba65e42e67afb0ab89a52",
+  "sourceCommit": "a4efdd14b78f5e00afcdb6da5ab6cdf4bcfcd39d",
   "entries": [
+    {
+      "sha": "a4efdd14b78f5e00afcdb6da5ab6cdf4bcfcd39d",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T21:56:28+09:00",
+      "date": "2026-12-07T21:56:28+09:00",
+      "message": "v357：1103の監修者一覧にへびいちご氏の5デッキを追加\n\n実装担当：Codex\r\n変更内容：1103の末尾にスクラップ、ラヴァル、エーリアン、天変地異、インヴェルズの各枠を追加。各詳細にへびいちご氏のX・YouTubeを設定。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "site.html",
+        "sw.js"
+      ]
+    },
     {
       "sha": "acb50d1ddb27487a7aaba65e42e67afb0ab89a52",
       "author": "sabae5280",

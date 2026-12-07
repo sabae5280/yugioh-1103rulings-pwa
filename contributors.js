@@ -24,6 +24,8 @@
     { deck: "TGガジェット", uprightSpine: true, name: "みらーふぉーす", image: "ayumirrorforce.webp", preview: "./preview-credit-5c4b12382c.webp", links: {
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
+    { deck: "デブリ・ジャンド", name: "冥府", accent: "#6edbc8",
+      links: { X: "https://x.com/meihu_arrows_xx?s=11" } },
     { deck: "カラクリ", name: "キャリア", image: "PZFace.webp", preview: "./preview-credit-7a16f6b8cd.webp", links: {
       X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") } },
     { deck: "BF", name: "みんまや", image: "minmaya_.webp", preview: "./preview-credit-b06471ef36.webp", links: {
@@ -63,6 +65,9 @@
         note: "https://note.com/ohkami12", blog: "https://okami-no.hatenablog.com/",
         YouTube: "https://www.youtube.com/channel/UCgt3VFaI4kfhLKmt0NE4JYA"
       }
+    }, {
+      deck: "征竜", name: "よんふ", accent: "#ffb864",
+      links: { X: "https://x.com/4betkm?s=11", note: "https://note.com/lovely_minnow640" }
     }]
   };
 
