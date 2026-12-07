@@ -1115,7 +1115,7 @@ function errataNoticePanel(notice) {
   </aside>`;
 }
 
-function renderOverviewText(value, errataNotice = null, links = []) {
+function renderOverviewText(value, errataNotice = null, links = [], basicHeading = "基本情報 ＋ 補足") {
   const segments = overviewSegments(value);
   const isBasicHeading = (title) => /^基本情報(?:\s*[＋+]\s*補足)?$/.test(String(title || "").trim());
   const basicIndex = segments.findIndex((segment) => isBasicHeading(segment.title));
@@ -1131,7 +1131,7 @@ function renderOverviewText(value, errataNotice = null, links = []) {
     details = segments;
   }
   if (!basicText && !errataNotice) basicText = "後日追加予定";
-  const basic = `<section class="overview-basic"><div class="overview-heading-row"><span class="overview-heading-label"><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">基本情報 ＋ 補足</span></span></div><div class="overview-basic__body">${errataNoticePanel(errataNotice)}${renderOverviewBody(basicText, links)}</div></section>`;
+  const basic = `<section class="overview-basic"><div class="overview-heading-row"><span class="overview-heading-label"><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(basicHeading)}</span></span></div><div class="overview-basic__body">${errataNoticePanel(errataNotice)}${renderOverviewBody(basicText, links)}</div></section>`;
   const folded = details.filter((segment) => !isBasicHeading(segment.title)).map((segment) => `
     <details class="overview-disclosure">
       <summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(displayBfText(segment.title || "詳細"))}</span></summary>
@@ -1146,7 +1146,7 @@ function overviewPanel(item) {
   return `
     <section class="card-section overview-section">
       <h3>概要</h3>
-      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks)}</blockquote>
+      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks, item.basicHeading)}</blockquote>
       ${overviewManagementIdLine(item)}
       ${overviewImagesPanel(item)}
     </section>`;

@@ -2,6 +2,9 @@
   const environments = ["1103", "1209", "1402"];
   const igaiLinks = { X: "https://x.com/igaiundine", note: "https://note.com/igaiundine", blog: "https://igaiundine.hatenablog.com/" };
   const organizer = id => "https://tonamel.com/organization/" + id + "?game=yugioh_ocg";
+  const powagucho = { deck: "インフェルニティ", name: "ぽわぐちょ", accent: "#69e1eb", links: {
+      X: "https://x.com/utopia0225_sin?s=11", note: "https://note.com/utopia0225",
+      Discord: "https://discord.com/invite/AuehuyDdSR" } };
   const profiles = [
     { deck: "代行天使", name: "きょろろ", image: "kyororo.webp?v=310", preview: "./preview-credit-9da532e527.webp", links: {
       X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
@@ -31,9 +34,7 @@
       { name: "ななき", links: { X: "https://x.com/nanaki14", note: "https://note.com/nanaki14_1103" } },
       { name: "ひふみ", links: { X: "https://x.com/hifumi_justine", blog: "https://hifumijus.hatenablog.com/" } }
     ] },
-    { deck: "インフェルニティ", name: "ぽわぐちょ", accent: "#69e1eb", links: {
-      X: "https://x.com/utopia0225_sin?s=11", note: "https://note.com/utopia0225",
-      Discord: "https://discord.com/invite/AuehuyDdSR" } },
+    powagucho,
     { deck: "ワーム", name: "以外", image: "igai-worm.webp", preview: "./preview-credit-53b1d3efc0.webp", newRow: true, links: igaiLinks },
     { deck: "D", name: "以外", image: "igai-d.webp", preview: "./preview-credit-6b89728b4a.webp", links: igaiLinks }
   ];
@@ -45,7 +46,7 @@
     }, {
       deck: "S・F・X", name: "AXL", uprightSpine: true, accent: "#ffca65",
       links: { X: "https://x.com/axl_yugioh?s=11", note: "https://note.com/axl_yugioh" }
-    }],
+    }, powagucho],
     "1402": [{
       deck: "マドルチェ", name: "ohkami", accent: "#ff9ec7",
       links: {

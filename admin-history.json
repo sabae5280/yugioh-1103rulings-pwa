@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "7346f0521f769205416377341ffa8e3a1293eace",
+  "sourceCommit": "445c154baf6313e1c36d16f82bb46a5ec5ec412c",
   "entries": [
+    {
+      "sha": "445c154baf6313e1c36d16f82bb46a5ec5ec412c",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T18:46:23+09:00",
+      "date": "2026-12-07T18:46:23+09:00",
+      "message": "v354：裁定フローの国内記録を①に統合し、カードイラストと詳細検索リセットを追加\n\n実装担当：Codex\r\n変更内容：当該カードのWikiと国内記録を統合して6段階に整理。難解Q&Aの関連付けを更新し、カード名の左にイラストを表示。詳細検索の上部に検索語を残したまま環境と全選択条件を解除できるボタンを追加。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "charcoal.css",
+        "decision-flow.css",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "site.html",
+        "sw.js"
+      ]
+    },
     {
       "sha": "7346f0521f769205416377341ffa8e3a1293eace",
       "author": "sabae5280",
