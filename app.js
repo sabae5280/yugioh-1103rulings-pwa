@@ -345,6 +345,8 @@ window.applyRulingRevisions20261205?.(allRulings, [
   ...(window.VIRUS_TO_ONE_FOR_ONE_REVISIONS_20261206 || [])
 ], previousManagementIds);
 
+window.applyEndPhaseResidualEffects(allRulings);
+
 // 《禁止令》では概要に案内があるため、個別QAへの追記は不要。
 const difficultRulingNotice = "※この裁定は難解なルールを含むため、大会当日のジャッジの判断を優先してください。";
 for (const item of allRulings) {

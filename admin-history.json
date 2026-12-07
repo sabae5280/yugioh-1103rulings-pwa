@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "a4efdd14b78f5e00afcdb6da5ab6cdf4bcfcd39d",
+  "sourceCommit": "ea56c56401359e1c5a158c298d4d6694c42d2df2",
   "entries": [
+    {
+      "sha": "ea56c56401359e1c5a158c298d4d6694c42d2df2",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-07T23:43:42+09:00",
+      "date": "2026-12-07T23:43:42+09:00",
+      "message": "v358：ダメージステップ表（仮）をメニューに追加し、冥府氏・よんふ氏を監修者に追加\n\n実装担当：Codex\r\n変更内容：全画面で閲覧できるダメージステップ表（仮）を追加。1103のカラクリ直前に冥府 氏【デブリ・ジャンド】、1402によんふ 氏【征竜】を追加し、各リンクを設定。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "damage-step.html",
+        "index.html",
+        "menu-update.js",
+        "recent-updates.js",
+        "site-release.js",
+        "site.html",
+        "sw.js"
+      ]
+    },
     {
       "sha": "a4efdd14b78f5e00afcdb6da5ab6cdf4bcfcd39d",
       "author": "sabae5280",
