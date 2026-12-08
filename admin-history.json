@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "b9c01a2e85e06057476717baad440a34ddec656d",
+  "sourceCommit": "9f205e63b8d9d07a66123fc3f964a9cacc614bd4",
   "entries": [
+    {
+      "sha": "9f205e63b8d9d07a66123fc3f964a9cacc614bd4",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-08T21:33:57+09:00",
+      "date": "2026-12-08T21:33:57+09:00",
+      "message": "v365：インフェルニティ・ビートルとQ&A11件を追加\n\n実装担当：Codex（さばえ氏の依頼）\r\n変更内容：3環境の基本情報・カード画像・収録履歴、共通10件と1209・1402限定1件、難解裁定の根拠を追加。",
+      "files": [
+        "admin-history.json",
+        "card-margins.js",
+        "decision-flow.js",
+        "index.html",
+        "infernity-beetle-tshd-jp014.jpg",
+        "recent-updates.js",
+        "rulings-infernity-beetle.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "b9c01a2e85e06057476717baad440a34ddec656d",
       "author": "igaiundine",
