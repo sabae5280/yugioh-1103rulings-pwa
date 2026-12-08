@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "c998a3dc5b57c2c950f662b163dd28859791ef17",
+  "sourceCommit": "8c1058bc68135d6bf8f6a20111512361d4b9b80e",
   "entries": [
+    {
+      "sha": "8c1058bc68135d6bf8f6a20111512361d4b9b80e",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-09T00:13:03+09:00",
+      "date": "2026-12-09T00:13:03+09:00",
+      "message": "イービルソーン、カゲキ",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-margins.js",
+        "card-readings.js",
+        "card-records.js",
+        "damage-step.html",
+        "decision-flow.js",
+        "evil-thorn-rgbt-jp009.jpg",
+        "favorites.js",
+        "index.html",
+        "legendary-six-samurai-kageki-stor-jp022.jpg",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-amazoness-20261105.js",
+        "rulings-evil-thorn-kageki.js",
+        "rulings-infernity-beetle.js",
+        "rulings-s-row-remaining.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "c998a3dc5b57c2c950f662b163dd28859791ef17",
       "author": "igaiundine",

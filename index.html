@@ -104,6 +104,33 @@
   <link rel="stylesheet" href="./favorites.css?v=337">
   <link rel="stylesheet" href="./gallery.css?v=350">
   <link rel="stylesheet" href="./decision-flow.css?v=354">
+  <style>
+.menu-header-actions .format-switch {
+  display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:6px 10px;
+  color:#b1f0ee;background:#17323a;border:1px solid #47747b;border-radius:22px;
+  font:650 13px/1.25 system-ui,sans-serif;white-space:nowrap;text-decoration:none
+}
+.format-switch:is(:focus-visible,:hover){background:#24464d;border-color:#94e0e5}
+.format-switch:active{transform:translateY(1px)}
+.site-menu__header:has(#menuReturn:not([hidden])) .format-switch{display:none}
+@media(max-width:480px){
+  .site-menu .menu-header-actions{gap:5px}
+  .site-menu .site-menu__drawer{padding-inline:12px}
+  .site-menu .site-menu__header{gap:4px}
+  .site-menu .menu-header-actions .format-switch{padding-inline:8px;font-size:12px}
+  .site-menu #menuLabel{font-size:15px;white-space:nowrap}
+}
+@media(max-width:385px){
+  .site-menu .menu-header-actions #shareButton{min-width:40px;width:40px;justify-content:center;padding:0}
+  .menu-header-actions #shareButton span{display:none}
+}
+@media(max-width:345px){
+  .site-menu .site-menu__drawer{padding-inline:8px}
+  .site-menu .menu-header-actions{gap:3px}
+  .site-menu #menuLabel{font-size:13px}
+  .site-menu .menu-header-actions .format-switch{padding-inline:6px;gap:3px;font-size:11px}
+}
+  </style>
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
         <rect pathLength="100" />
@@ -233,6 +260,10 @@
         <strong id="menuLabel">メニュー</strong>
         <button id="menuReturn" type="button" hidden>‹ メニューに戻る</button>
         <div class="menu-header-actions">
+      <a class="format-switch" href="https://sabae5280.github.io/goatformat-rulings-ja/" aria-label="GoatFormatに切り替える">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>
+          <span>GoatFormat</span>
+        </a>
       <button id="shareButton" class="menu-share-button" type="button" aria-label="このサイトを共有">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.83-4H15a3 3 0 0 0 .16 1l-7.1 4.14a3.5 3.5 0 1 0 0 5.72l7.1 4.14A3 3 0 1 0 16 17.2l-7.1-4.14a3.5 3.5 0 0 0 0-2.12L16 6.8A3 3 0 0 0 18 8Z"/></svg>
         <span>共有</span>
@@ -425,7 +456,7 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=363"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=368"></script>
+  <script src="./site-release.js?v=369"></script>
   <script src="./menu-content.js?v=355"></script>
   <script src="./recent-updates.js?v=368"></script>
   <script src="./management-ids.js?v=368"></script>
