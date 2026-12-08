@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "0b0872d2ac710f8883e3fa505947da13eac20f34",
+  "sourceCommit": "2af46e61a69aad3307ef6d484e7d47d3706abe3d",
   "entries": [
+    {
+      "sha": "2af46e61a69aad3307ef6d484e7d47d3706abe3d",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-08T20:11:02+09:00",
+      "date": "2026-12-08T20:11:02+09:00",
+      "message": "v363：リバース・六武衆の処理を修正し、ドラゴン・アイスのQ&Aを追加\n\n実装担当：Codex\r\n保存者：igaiundine\r\n変更内容：リバース時の効果を⑤戦闘結果解決時、六武衆の身代わりによる破壊を⑥ダメージステップ終了時として、カード本文と表を統一。素早いビッグハムスターと神の警告の該当Q&Aから難解指定を外し、当時のWikiの裁定記録を綴じ込みに掲載。ドラゴン・アイスにマインドクラッシュで墓地へ送られた場合のQ&Aを追加。",
+      "files": [
+        "admin-history.json",
+        "damage-step.html",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-dragon-ice-gem-knights-20261116.js",
+        "rulings-maya-20261022.js",
+        "rulings-phantom-alien-and-more-20261105.js",
+        "rulings-psychicker-rulings-20261123.js",
+        "rulings-s-row-remaining.js",
+        "rulings-samurai-snipe-20261106.js",
+        "rulings-spirit-safety-20261109.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "0b0872d2ac710f8883e3fa505947da13eac20f34",
       "author": "sabae5280",

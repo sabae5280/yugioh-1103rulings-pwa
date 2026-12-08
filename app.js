@@ -342,7 +342,8 @@ window.applyRulingRevisions20261205?.(allRulings, [
   ...(window.H_ROW_REVISIONS_20261205 || []),
   ...(window.MERROW_TO_PUPPET_REVISIONS_20261205 || []),
   ...(window.M_ROW_QA_REVISIONS_20261205 || []),
-  ...(window.VIRUS_TO_ONE_FOR_ONE_REVISIONS_20261206 || [])
+  ...(window.VIRUS_TO_ONE_FOR_ONE_REVISIONS_20261206 || []),
+  ...(window.NEGATION_OVERLAP_REVISIONS || [])
 ], previousManagementIds);
 
 window.applyEndPhaseResidualEffects(allRulings);
