@@ -1213,17 +1213,14 @@ function renderCardBody(item, sharedEntry = null) {
   // A ruling listed under an existing card's new rulings can have separate environment metadata.
   if (sharedEntry && !entries.includes(sharedEntry)) entries.push(sharedEntry);
   const jump = entries.length ? `<button type="button" class="qa-section-jump">Q&amp;A ${entries.length}件 ↓</button>` : "";
-  const content = item.type === "category"
-    ? `
-        <div class="category-overview">
-          ${categoryCoverPanel(item)}
-          ${overviewPanel(item)}
-        </div>`
-    : `
-        <div class="card-profile">
-          <div class="image-column${item.imageVariants?.length ? " image-column--variants" : ""}">${imagePanel(item)}</div>
-          ${overviewPanel(item)}
-        </div>`;
+  const category = item.type === "category";
+  const art = (category ? categoryCoverPanel(item) : imagePanel(item)).replaceAll("クリックで拡大", "拡大表示");
+  const profile = window.GBProfile?.render(item, art, environmentMode);
+  const cover = profile || (category ? art :
+    `<div class="image-column${item.imageVariants?.length ? " image-column--variants" : ""}">${art}</div>`);
+  const content = `<div class="${category ? 'category-overview' : 'card-profile'}">
+    ${cover}${overviewPanel(item)}
+  </div>`;
 
   return `${jump}${content}
     <div class="full-width-content">

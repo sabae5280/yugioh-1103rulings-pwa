@@ -3,7 +3,7 @@
  const release=window.SITE_RELEASE;
  const history=window.RECENT_UPDATES||[];
  // 資料を公開したときも、掲示板には直近のカード・テーマ更新件数を表示する。
- const cardHistory=history.filter(entry=>!entry.menuPage);
+ const cardHistory=history.filter(entry=>!entry.menuPage&&!entry.referenceOnly);
  const latest=cardHistory[0];
  const latestBatch=latest?cardHistory.filter(entry=>latest.batch?entry.batch===latest.batch:entry.date===latest.date):[];
  const updatedCount=new Set(latestBatch.map(entry=>entry.card)).size;

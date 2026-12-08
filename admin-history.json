@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "9bdaff78dbb03ca5380a5422c4e148d3406de17e",
+  "sourceCommit": "8d643bccf8448e500c5e33243efeb2a02b27f1e4",
   "entries": [
+    {
+      "sha": "8d643bccf8448e500c5e33243efeb2a02b27f1e4",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-08T07:42:34+09:00",
+      "date": "2026-12-08T07:42:34+09:00",
+      "message": "エンドフェイズ残存効果補足、メロウサーキュレーターTF6結果",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-end-phase-residual-effects.js",
+        "rulings-ritua-zombie-merrow-20261122.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9bdaff78dbb03ca5380a5422c4e148d3406de17e",
       "author": "igaiundine",
