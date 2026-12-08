@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "9f205e63b8d9d07a66123fc3f964a9cacc614bd4",
+  "sourceCommit": "81fac1350646b45e061a1550a61e6612d6006a0b",
   "entries": [
+    {
+      "sha": "81fac1350646b45e061a1550a61e6612d6006a0b",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-08T22:44:36+09:00",
+      "date": "2026-12-08T22:44:36+09:00",
+      "message": "難解整理",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-macro-trap-eater-20261106.js",
+        "rulings-pachy-vanity-zephyros-20261116.js",
+        "rulings-s-row-remaining.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9f205e63b8d9d07a66123fc3f964a9cacc614bd4",
       "author": "sabae5280",
