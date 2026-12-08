@@ -1,6 +1,20 @@
 {
-  "sourceCommit": "8c1058bc68135d6bf8f6a20111512361d4b9b80e",
+  "sourceCommit": "e2069001589b78aa2b59f6e1dfbda81ce4bbfe95",
   "entries": [
+    {
+      "sha": "e2069001589b78aa2b59f6e1dfbda81ce4bbfe95",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-09T07:14:26+09:00",
+      "date": "2026-12-09T07:14:26+09:00",
+      "message": "v369：メニューの共有ボタン横にGoatFormatへの切り替えを追加\n\n実装担当：Codex\r\n変更内容：相互矢印アイコン付きのリンクを追加。小さい画面でも操作できるように調整し、公開情報・キャッシュ番号・管理履歴を更新。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "8c1058bc68135d6bf8f6a20111512361d4b9b80e",
       "author": "igaiundine",

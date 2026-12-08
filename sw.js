@@ -1,13 +1,13 @@
-const CACHE_NAME = "rulings-1103-v369";
+const CACHE_NAME = "rulings-1103-v370";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
   "./favorites.js?v=368",
   "./cyber.css?v=343",
   "./cyber.js?v=343",
-  "./gallery.css?v=350",
+  "./gallery.css?v=370",
   "./museum-card-back.webp",
-  "./gallery.js?v=350",
+  "./gallery.js?v=370",
   "./rulings-volcanic-allure-20261204.js?v=327",
   "./rulings-1209-1402-20261204.js?v=346",
   "./kaiser-table-1.html",
@@ -160,7 +160,7 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=369",
+  "./site-release.js?v=370",
   "./menu-content.js?v=355",
   "./recent-updates.js?v=368",
   "./management-ids.js?v=368",

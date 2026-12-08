@@ -134,3 +134,8 @@
 .museum-index span { color: #b1ccd7; white-space: nowrap; font-size: .85rem; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .museum-piece { transition: none; } }
 @media print { .museum-views, .card-museum { display:none !important; } .result-section.museum-hides-list { display:block !important; } }
+
+.museum-caption .museum-en {
+  display: block; margin-top: 3px; font-size: clamp(.78rem, 1.8vw, 1rem);
+  font-weight: 500; line-height: 1.35; color: #b1ccd7; overflow-wrap: anywhere;
+}

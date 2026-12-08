@@ -51,7 +51,9 @@
       const original = card.imageVariants?.[0]?.src || card.image || card.cardImages?.[0];
       const src = previews[original] || original;
       if (typeof src !== 'string' || !(src.startsWith('./') || src.startsWith('https://'))) return [];
-      return [{name: card.name, src, original}];
+      const en = window.GBCardRecords?.[card.name]?.[0]?.en ||
+        (card.name === '冥府の使者カイエントークン' ? 'Emissary of Darkness Token' : '');
+      return [{name: card.name, en, src, original}];
     });
     startIndex = Math.max(0, cards.findIndex(card => card.name === 'アーカナイト・マジシャン'));
     selected = startIndex;
@@ -161,6 +163,13 @@
       const active = cards[nextSelected];
       selected = nextSelected;
       title.textContent = active.name;
+      if (active.en) {
+        const english = document.createElement('span');
+        english.className = 'museum-en';
+        english.lang = 'en';
+        english.textContent = active.en;
+        title.append(english);
+      }
       position.textContent = (selected + 1) + ' / ' + cards.length;
       slider.value = selected;
       slider.setAttribute('aria-valuetext', active.name);
