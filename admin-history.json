@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "8d643bccf8448e500c5e33243efeb2a02b27f1e4",
+  "sourceCommit": "0b0872d2ac710f8883e3fa505947da13eac20f34",
   "entries": [
+    {
+      "sha": "0b0872d2ac710f8883e3fa505947da13eac20f34",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-08T12:19:56+09:00",
+      "date": "2026-12-08T12:19:56+09:00",
+      "message": "v362：全カードに当時のテキスト・ステータス・初出と収録履歴を追加\n\n実装担当：Codex（さばえ氏の依頼）\r\n変更内容：登録910件のカード情報、ガジェット3色と環境別テキストの切替に対応。既存の裁定・Q&Aは維持。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-profile.css",
+        "card-profile.js",
+        "card-records.js",
+        "index.html",
+        "menu-update.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "8d643bccf8448e500c5e33243efeb2a02b27f1e4",
       "author": "igaiundine",
