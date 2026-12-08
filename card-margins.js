@@ -564,6 +564,7 @@
     "./imperial-custom-1103.jpg": [6, 7, 4, 5],
     "./imperial-iron-wall-1103.jpg": [5, 7, 7, 6],
     "./indomitable-gladiator-beast-1103.jpg": [5, 11, 7, 3],
+    "./infernity-beetle-tshd-jp014.jpg": [0, 6, 0, 0],
     "./infernity-general-yt03-jp001.jpg": [0, 0, 0, 4],
     "./hellway-patrol-wc10-jpb01.jpg": [1, 5, 0, 0],
     "./infernity-archfiend.png": [10, 13, 12, 11],

@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "2af46e61a69aad3307ef6d484e7d47d3706abe3d",
+  "sourceCommit": "b9c01a2e85e06057476717baad440a34ddec656d",
   "entries": [
+    {
+      "sha": "b9c01a2e85e06057476717baad440a34ddec656d",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-08T21:16:32+09:00",
+      "date": "2026-12-08T21:16:32+09:00",
+      "message": "無効化の重ね掛けについて",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-k-row.js",
+        "rulings-negation-overlap.js",
+        "rulings-t-row.js",
+        "rulings-veiler-bls-backs-20261117.js",
+        "s-row-overview-fixes.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "2af46e61a69aad3307ef6d484e7d47d3706abe3d",
       "author": "igaiundine",

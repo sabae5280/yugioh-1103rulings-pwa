@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v364";
+const CACHE_NAME = "rulings-1103-v365";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -160,12 +160,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=364",
+  "./site-release.js?v=365",
   "./menu-content.js?v=355",
-  "./recent-updates.js?v=364",
+  "./recent-updates.js?v=365",
   "./management-ids.js?v=349",
   "./contributors.js?v=358",
-  "./card-margins.js?v=356",
+  "./card-margins.js?v=365",
   "./card-image-previews.js?v=338",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=329",
@@ -180,8 +180,9 @@ const CORE = [
   "./card-records.js?v=362",
   "./card-profile.js?v=362",
   "./rulings-negation-overlap.js?v=364",
+  "./rulings-infernity-beetle.js?v=365",
   "./app.js?v=364",
-  "./decision-flow.js?v=364",
+  "./decision-flow.js?v=365",
   "./decision-flow.css?v=354",
   "./flow-wc2011.jpg",
   "./flow-tf6.jpg",
@@ -922,6 +923,7 @@ const OFFLINE_MEDIA = [
   "./indomitable-gladiator-beast-1103.jpg",
   "./hellway-patrol-wc10-jpb01.jpg",
   "./infernity-archfiend.png",
+  "./infernity-beetle-tshd-jp014.jpg",
   "./infernity-general-yt03-jp001.jpg",
   "./infernity-avenger.png",
   "./infernity-break.png",
