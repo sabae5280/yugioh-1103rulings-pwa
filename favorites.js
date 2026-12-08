@@ -2,6 +2,7 @@
   const storageKey = 'gb-archive.favorite-rulings.v1';
   const pageSize = 25;
   const renamedCards = new Map([
+    ['真六武衆-シエン', '真六武衆－シエン'],
     ['ワンハンドレット・アイ・ドラゴン', 'ワンハンドレッド・アイ・ドラゴン'],
     ['XX-セイバー ガトムズ', 'XX－セイバー ガトムズ']
   ]);

@@ -3,14 +3,13 @@
 // with the adopted ruling. Entries are checked against the current difficult flag.
 (() => {
   const evidence = {
-    "R-00ZDJES1": ["2twy", "《プチトマボー》との比較、TF6・WC2011・YGOProの挙動、2016年10月の公式補足を踏まえ、特殊召喚できる場合は1体以上と判断"],
     "R-UIL9MVPD": ["2", "《禁じられた聖杯》等の類似裁定と照合し、無効化のみを行う《エフェクト・ヴェーラー》は発動不可と判断"],
     "R-CPEURXRN": ["2", "《エフェクト・ヴェーラー》《禁じられた聖杯》との比較から、攻撃を封じる効果も持つ《デモンズ・チェーン》は発動可能と判断"],
     "R-673858B9": ["2", "《異次元からの帰還》《真炎の爆発》の当時のWiki記録から、同様にエンドフェイズに破壊・除外するカードの処理を類推"],
     "R-91115A0F": ["2", "《リミッター解除》の2010年12月のWiki記録を基に、効果処理時にエンドフェイズの破壊まで適用する類似カードの扱いを判断"],
     "R-0536F650": ["X", "《幻想召喚師》の当時の記録、テキストと《レスキューラビット》の裁定・TF6の相違を踏まえた判断"],
     "R-HXXTQOGN": ["2t", "類例だけでは決められず、TF6の検証結果を採用"],
-    "R-PKGKHY73": ["2", "《イビリチュア・メロウガイスト》などの類例を比べ、発動しない扱いに統一"],
+    "R-PKGKHY73": ["2t", "《イビリチュア・メロウガイスト》の裁定記録とTF6の検証結果から、メインデッキに戻った場合の処理を類推"],
     "R-S710RGR7": ["2t", "《イビリチュア・メロウガイスト》の2012年9月の記録とTF6から類推"],
     "R-43NY4I0Z": ["2", "《強欲で謙虚な壺》の裁定から特殊召喚の回数を判断"],
     "R-37K9XG91": ["2", "類例を踏まえ、2012年7月の回答を1103にも採用"],
@@ -131,14 +130,14 @@
       'この欄には、資料の相違や不足を踏まえた当サイト独自の判断例を掲載しています。個別の協議の有無を示す一覧ではありません。']
   ];
   const games = [
-    ['w','WC2011','2011年世界大会公式ソフト','wc2011',300,270,
+    ['WC2011','2011年世界大会公式ソフト','wc2011',300,270,
       '『遊戯王5D’s WORLD CHAMPIONSHIP 2011 OVER THE NEXUS』は、マスタールール2への移行前の作品です。当時に近い処理を確認し、両作品で再現できる組み合わせはTF6と比較します。エクシーズ召喚など、未対応の処理は検証できません。'],
-    ['t','TF6','1103環境に近い時期の検証','tf6',329,392,
+    ['TF6','1103環境に近い時期の検証','tf6',329,392,
       '『遊戯王5D’s タッグフォース6』はマスタールール2に対応し、ＴＧやエクシーズモンスターも扱えます。1103環境に近い時期の挙動を調べ、回答が揺れていた処理を当時の記録と照合します。収録範囲やゲーム固有の仕様も考慮します。'],
-    ['y','YGOPro','海外資料の補足・非公式','ygopro',554,554,
+    ['YGOPro','海外資料の補足・非公式','ygopro',554,554,
       'YGOProは非公式の対戦シミュレーターです。当サイトでは、プログラム上で再現できない処理も含めて裁定情報が丁寧に整理・管理されている点を評価し、TCG圏の裁定を調べるうえで一定の信頼を置ける補助資料と考えています。',
       '版や派生ソフトによってはOCGの処理が基準です。使用した版や時期を確かめ、TCGの公式裁定と実装上の挙動を区別します。'],
-    ['m','マスターデュエル','MD ／ 現行の処理を確認','md',800,450,
+    ['マスターデュエル','MD ／ 現行の処理を確認','md',800,450,
       '現行のルールにおける挙動を手動で確認します。カードのテキストや関連ルールに変更がないかを確認し、過去の環境でも同じ処理が成立するかを検討します。']
   ];
 
@@ -150,13 +149,14 @@
     for (const item of allRulings) {
       for (const entry of item.qa || []) {
         if (!entry.difficult) continue;
-        const [codes, reason] = evidence[entry.managementId] || ['?', '分類を確認中です。'];
-        for (const code of new Set('*' + codes)) {
-          if (!groups.has(code)) groups.set(code, new Map());
-          const cards = groups.get(code);
-          if (!cards.has(item.name)) cards.set(item.name, []);
-          cards.get(item.name).push({entry, reason});
-        }
+        const record = evidence[entry.managementId];
+        if (!record) continue;
+        const [codes, reason] = record;
+        const step = codes[0];
+        if (!groups.has(step)) groups.set(step, new Map());
+        const cards = groups.get(step);
+        if (!cards.has(item.name)) cards.set(item.name, []);
+        cards.get(item.name).push({entry, reason});
       }
     }
     return groups;
@@ -174,14 +174,10 @@
 
   function render(root) {
     const groups = buildIndex();
-    function examples(key, title = '関連する難解Q&A', showCount = false) {
-      let badge = '';
-      if (showCount) {
-        const cards = groups.get(key) || new Map();
-        const count = [...cards.values()].reduce((sum, rows) => sum + rows.length, 0);
-        badge = `<b>${count}件</b>`;
-      }
-      return `<details class="df-list" data-group="${key}"><summary><span>${title}</span>${badge}</summary><div class="df-results"></div></details>`;
+    function examples(key) {
+      const cards = groups.get(key) || new Map();
+      const count = [...cards.values()].reduce((sum, rows) => sum + rows.length, 0);
+      return `<details class="df-list" data-group="${key}"><summary><span>関連する難解Q&A</span><b>${count}件</b></summary><div class="df-results"></div></details>`;
     }
     function populate(detail) {
       const results = detail.querySelector('.df-results');
@@ -209,30 +205,26 @@
         <div class="df-key"><span>＋ 詳しい基準</span><span>↓ 次の資料へ</span><span>✓ 採用決定</span></div>
       </div>
       <div class="df-caption">難解Q&amp;Aの分類 <b>試行版</b></div>
-      <p class="df-explain">難解Q&Aは、採用した裁定の根拠に応じて、②・③・④・⑤・Xのいずれかに掲載しています。カード名を開くと、質問と分類理由を確認できます。TF6などで検証したQ&Aは、下の資料別一覧からも確認できます。</p>
+      <p class="df-explain">難解Q&Aは、採用した裁定の根拠に応じて、②・③・④・⑤・Xのいずれかに掲載しています。カード名を開くと、質問と分類理由を確認できます。</p>
       <ol class="df-path">${steps.map(([code, title, condition, ...lines]) => `
         <li><span class="df-n">${code}</span><div class="df-stage">
           <details class="df-main"><summary>${title}</summary>${paragraphs(lines)}</details>
           <div class="df-outcome"><span>${condition}</span><i aria-hidden="true"></i><b>✓ 採用</b></div>
-          ${code === '1' ? '' : examples(code, '関連する難解Q&A', true)}
+          ${code === '1' ? '' : examples(code)}
         </div></li>`).join('')}</ol>
       <h3>記録の調べ方と補足</h3>
       ${fold('当時の記録をたどる方法','閉鎖・削除・更新により、通常の検索では読めなくなった国内外のページがあります。Wayback Machineなどで対象時期まで遡り、可能な限り記録を一覧にまとめて照合します。','アーカイブに保存された日と、質問・回答や記事の公開日は異なることがあります。前後の記録も調べ、時期を特定できない情報は区別します。')}
       <details class="df-note"><summary>当時のプレイヤーへのヒアリング</summary>
         <p>当時、実際に対戦していたプレイヤーに、大会での処理や当時の運用を伺います。聞き取った内容は、資料を探す手がかりや、記録の内容を確かめるための補足情報として扱います。</p>
         <p>発言者の知名度や実績にかかわらず、特定の方の証言だけで採用する裁定を決めることはありません。記憶の違いや地域差も考慮し、同時期の資料や他の記録と照合します。</p>
-        ${examples('h')}
       </details>
       ${fold('「！」マークと裁定の見直し','「！」は、調整中のままの処理や記録が食い違う事例、当該カードの回答より類例を優先した事例など、特に判断に注意が必要なQ&Aの目印です。段階の番号だけで一律に決まるものではありません。','掲載内容には当サイトの判断を含みます。大会では当日の運営・ジャッジの判断を優先してください。新しい資料や検証結果が見つかった場合は、掲載済みの裁定も再検討し、必要に応じて修正します。')}
       <h3>検証に使うゲーム・ツール</h3>
       <p class="df-explain">ゲーム内の挙動は判断を補う資料です。画像や名称をタップすると、検証方法が開きます。</p>
-      ${games.map(([key, title, label, file, w, h, ...lines]) => `
+      ${games.map(([title, label, file, w, h, ...lines]) => `
         <details class="df-game"><summary><img src="./flow-${file}.jpg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"><span>${title}<small>${label}</small></span></summary>
-          ${paragraphs(lines)}${examples(key)}
+          ${paragraphs(lines)}
         </details>`).join('')}
-      <h3>難解Q&amp;A 索引</h3>
-      <p class="df-explain">カード・テーマ別に難解Q&Aを確認できます。</p>
-      ${examples('*','すべての難解Q&A')}${examples('?','根拠の確認待ち')}
     `;
     for (const list of root.querySelectorAll('.df-list')) {
       list.addEventListener('toggle', () => { if (list.open) populate(list); });

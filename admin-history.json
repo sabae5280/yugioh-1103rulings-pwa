@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "81fac1350646b45e061a1550a61e6612d6006a0b",
+  "sourceCommit": "c998a3dc5b57c2c950f662b163dd28859791ef17",
   "entries": [
+    {
+      "sha": "c998a3dc5b57c2c950f662b163dd28859791ef17",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-08T23:23:19+09:00",
+      "date": "2026-12-08T23:23:19+09:00",
+      "message": "フロチャ修正、デモチェデモチェ追加、メロウガイストQA追加",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-merrow-fitzgerald-to-puppet-plant-20261205.js",
+        "rulings-negation-overlap.js",
+        "rulings-samurai-snipe-20261106.js",
+        "rulings-t-row.js",
+        "rulings-wind-decree-merrow-20261114.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "81fac1350646b45e061a1550a61e6612d6006a0b",
       "author": "igaiundine",

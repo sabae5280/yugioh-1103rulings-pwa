@@ -408,7 +408,7 @@ window.STANDARD_MANAGEMENT_IDS = {
     "Sin スターダスト・ドラゴン": "67933",
     "神秘の代行者 アース": "67832",
     "真六武衆－エニシ": "57914",
-    "真六武衆-シエン": "10809",
+    "真六武衆－シエン": "10809",
     "水晶の占い師": "31387",
     "水霊術－「葵」": "98834",
     "スーペルヴィス": "42915",
@@ -7186,6 +7186,7 @@ window.managementIdHash = function idHash(text) {
 
 // 項目名を変更しても、発行済みの管理IDと旧IDには初回登録時の名前を使う。
 window.managementIdSeedName = function (name) {
+  if (name === "真六武衆－シエン") return "真六武衆-シエン";
   if (name === "XX－セイバー ガトムズ") return "XX-セイバー ガトムズ";
   if (name === "ワンハンドレッド・アイ・ドラゴン") return "ワンハンドレット・アイ・ドラゴン";
   return name.replace(/^《(アーティファクト|甲虫装機|森羅|聖刻|征竜|魔轟神|ユニオン)》共通効果$/, "【$1】共通効果");

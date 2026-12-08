@@ -143,7 +143,7 @@ const S_ROW_RULINGS_REMAINING = [
     "source": "note『さ行まとめ』"
   },
   {
-    "name": "真六武衆-シエン",
+    "name": "真六武衆－シエン",
     "reading": "シンロクブシュウシエン",
     "type": "monster",
     "cardClass": "synchro",
