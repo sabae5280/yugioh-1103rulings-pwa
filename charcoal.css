@@ -169,8 +169,6 @@ body { background: var(--paper); }
 .qa-section-heading, .qa-answer-part { scroll-margin-top: 12px; }
 .qa-answer-part.is-shared-answer { box-shadow: inset 3px 0 var(--accent-frame); }
 
-#saveOfflineMedia[hidden] { display: none; }
-#offlineProgress:not(:empty) { display: block; margin: 5px 14px; font-size: .85rem; }
 
 /* Kaiser Colosseum: group headings and separate question/answer surfaces. */
 .kaiser-overview { min-width: 0; }

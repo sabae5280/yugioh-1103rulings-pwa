@@ -55,7 +55,7 @@ body.menu-open .notice-track{animation-play-state:paused}
 @media(max-width:400px){.hero .hero-actions #shareButton,.hero .hero-actions #menuButton{font-size:12px}.site-menu__drawer{padding-left:12px;padding-right:12px}.reference-dialog header{gap:6px;padding:10px 8px}}
 
 /* v241: LED sign sits above, not over, the artwork. */
-@font-face{font-family:'Notice Dot';src:url('./fonts/DotGothic16-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Notice Dot';src:url('./notice-376.ttf') format('truetype');font-weight:400;font-display:swap}
 /* Amber marquee with two restrained cyan corner lights. */
 .site-notice {
   padding: calc(5px + env(safe-area-inset-top, 0px)) 10px 5px;

@@ -156,9 +156,18 @@ window.GBProfile = (() => {
     });
   }
 
+  // Keep the source records and comparison view available for future use.
+  const showProfileExtras = false;
   function firstPrint(d) {
-    return d.sets.filter(p=>p[0]===d.sets[0][0]).map(([day,code,title,route])=>
-      `<div class="gbp-origin"><div><b>初出</b>${date(day)}<strong>${esc(code || '型番なし')}</strong></div><p>${esc(title)}</p><small>${esc(route)}</small></div>`).join('');
+    return d.sets.filter(p=>p[0]===d.sets[0][0]).map(([day,code,title,,version,slug])=>{
+      // A future pack image can be registered by product slug, shared by all cards.
+      const cover=window.GBPackImages?.[slug];
+      return `<details class="gbp-origin">
+        <summary><b>初出</b>${date(day)}<strong>${esc(code || '型番なし')}</strong><span class="visually-hidden">収録商品名</span></summary>
+        <p>${esc(title)}</p>
+        ${cover?`<img loading="lazy" decoding="async" src="${esc(cover)}" alt="${esc(title)}のパッケージ">`:''}
+      </details>`;
+    }).join('');
   }
   function effects(item) {
     // Use existing site wording without inferring rulings from printed text.
@@ -187,7 +196,7 @@ window.GBProfile = (() => {
       <div class="gbp-copy"><div class="gbp-caption"><span>${token?'生成条件・ステータス':'カードテキスト'}</span>${!token && effectTags[d.cid] && printView(d,index).tagged ? effectSwitch() : ''}</div>
       ${token?`<p>${esc(d.note)}</p>`:bodyText(d,index)}</div>
       ${token?'':firstPrint(d)}
-      <div class="gbp-folds">${effects(item)}${token?`<p class="gbp-links">${link(db(d.parent),'生成元の公式DBを見る ↗')}</p>`:historyList(d,index)}</div></div>`;
+      ${token || showProfileExtras ? `<div class="gbp-folds">${showProfileExtras ? effects(item) : ''}${token?`<p class="gbp-links">${link(db(d.parent),'生成元の公式DBを見る ↗')}</p>`:historyList(d,index)}</div>` : ''}</div>`;
   }
   function render(item,art,mode) {
     const records=window.GBCardRecords?.[item.name];

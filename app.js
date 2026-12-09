@@ -879,7 +879,7 @@ function damageStepReferencePanel(item) {
     <section class="card-section damage-step-reference">
       <h3>ダメージステップ早見表</h3>
       <a class="damage-step-reference__link" href="./damage-step-reference.png" target="_blank" rel="noopener" aria-label="ダメージステップ早見表を拡大表示">
-        <img src="./damage-step-reference.png" alt="1103・1209環境 ダメージステップ完全解説マニュアル" loading="lazy">
+        <img src="./ds-reference-preview.webp" alt="1103・1209環境 ダメージステップ完全解説マニュアル" loading="lazy">
         <span>タップして拡大表示</span>
       </a>
     </section>`;
