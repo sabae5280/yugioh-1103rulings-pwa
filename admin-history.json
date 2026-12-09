@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "35b8b2254bbc552d996418f91e11661ef6b84944",
+  "sourceCommit": "4602402f69615e55b0ca4a9a53260f7bceed9aae",
   "entries": [
+    {
+      "sha": "4602402f69615e55b0ca4a9a53260f7bceed9aae",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-09T11:04:50+09:00",
+      "date": "2026-12-09T11:04:50+09:00",
+      "message": "六武衆カード追加",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-margins.js",
+        "card-readings.js",
+        "card-records.js",
+        "index.html",
+        "legendary-six-samurai-kizan-stor-jp020.jpg",
+        "recent-updates.js",
+        "rulings-kizan-shiens-dojo.js",
+        "rulings-samurai-r-row-20261105.js",
+        "shiens-dojo-exvc-jp057.jpg",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "35b8b2254bbc552d996418f91e11661ef6b84944",
       "author": "igaiundine",
