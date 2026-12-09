@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "fa014ce4518070cbbf80ed2cdb9d836f5657973f",
+  "sourceCommit": "d40d8f6ee5c0c4082eeeb314da2b1949bcb4b0ce",
   "entries": [
+    {
+      "sha": "d40d8f6ee5c0c4082eeeb314da2b1949bcb4b0ce",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T07:35:18+09:00",
+      "date": "2026-12-10T07:35:18+09:00",
+      "message": "v381：ダメステの発動タイミングと用語解説を表示し、起動直後の検索を修正\n\n実装担当：Codex\r\n変更内容：早見表に合わせて効果ごとのタイミングを追記。タグから短い用語解説と早見表を開けるよう変更。データ読み込み中の検索を保持し、準備完了時に実行。\r\n保存者：sabae5280（GitHub）",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-profile.css",
+        "card-profile.js",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "fa014ce4518070cbbf80ed2cdb9d836f5657973f",
       "author": "sabae5280",

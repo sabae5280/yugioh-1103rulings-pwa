@@ -46,10 +46,6 @@
       font-weight: 750; line-height: 1.45; letter-spacing: .015em;
     }
     .archive-load-status { margin: 8px 0 21px; font-size: 14px; color: #a8c8cf; }
-    #earlySearch {
-      margin-top:20px;min-height:42px;padding:7px 18px;border-radius:8px;
-      font:inherit;font-size:14px;color:#a2eee8;background:#112831;border:1px solid #426972;cursor:pointer
-    }
     .archive-load-track { position: relative; overflow: hidden; height: 4px; background: #253e49; }
     .archive-load-track::before {
       content: ""; position: absolute; inset: 0 auto 0 0; width: 35%;
@@ -74,7 +70,6 @@
       <p id="archive-load-title">遊戯王 GB 裁定アーカイブ</p>
       <p id="archive-load-status" class="archive-load-status" role="status">裁定データを読み込み中…</p>
       <div class="archive-load-track" aria-hidden="true"></div>
-      <button id="earlySearch" type="button" hidden>先に検索語を入力</button>
     </div>
   </dialog>
   <script>
@@ -189,8 +184,6 @@
           const input = document.getElementById('searchInput');
           const clear = document.getElementById('clearButton');
           const notice = document.getElementById('queryNotice');
-          const loader = document.getElementById('archive-loader');
-          const early = document.getElementById('earlySearch');
           const controls = new AbortController();
           const opts = {signal:controls.signal};
           let failed = false;
@@ -213,14 +206,8 @@
             form.dataset.pending = '1';
             message('裁定データを読み込み中です。準備ができ次第、検索します。');
           }, opts);
-          early.hidden = false;
-          early.addEventListener('click', () => {
-            loader.close();
-            input.focus();
-          }, opts);
           form.addEventListener('gb-search-ready', () => {
             controls.abort();
-            early.hidden = true;
             message('');
           }, opts);
           document.addEventListener('DOMContentLoaded', () => {
@@ -508,7 +495,7 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=363"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=381"></script>
+  <script src="./site-release.js?v=382"></script>
   <script src="./menu-content.js?v=355"></script>
   <script src="./recent-updates.js?v=379"></script>
   <script src="./management-ids.js?v=368"></script>
