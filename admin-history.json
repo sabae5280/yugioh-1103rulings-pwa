@@ -1,6 +1,20 @@
 {
-  "sourceCommit": "d40d8f6ee5c0c4082eeeb314da2b1949bcb4b0ce",
+  "sourceCommit": "7c6f20709709e52b92e63668ce100936cd7365f9",
   "entries": [
+    {
+      "sha": "7c6f20709709e52b92e63668ce100936cd7365f9",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T07:47:03+09:00",
+      "date": "2026-12-10T07:47:03+09:00",
+      "message": "v382：ローディング画面の「先に検索語を入力」を削除\n\n実装担当：Codex\r\n変更内容：初回の読み込み画面から検索ボタンと専用処理を削除。通常の検索窓と読み込み中の入力保持は維持。\r\n保存者：sabae5280（GitHub）",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d40d8f6ee5c0c4082eeeb314da2b1949bcb4b0ce",
       "author": "sabae5280",

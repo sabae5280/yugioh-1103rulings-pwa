@@ -159,6 +159,10 @@ window.GBProfile = (() => {
     '効果の発動': '効果を使うためにチェーンブロックを作ることです。すでに表側の魔法・罠が効果だけを発動する場合もあります。',
     '効果の適用': '効果の影響が実際に及ぶことです。発動を伴わずに適用される効果もあります。',
     '効果処理': '発動した効果の内容を実際に行うことです。チェーンは最後に発動したものから順に処理します。',
+    '追加処理を行う場合のみ対象を取る': '相手の効果で捨てられ、追加処理を行う場合にだけ、発動時に対象を選びます。',
+    '破壊する場合のみ対象を取る': 'リバースした場合は必ず発動し、破壊するかどうかをその時に決めます。破壊する場合は対象を１枚選びます。',
+    'カードの発動時に対象を取る': '装備魔法の発動時に装備先を選びます。装備中の効果を適用するたびに選び直す必要はありません。',
+    '処理によって対象の有無が異なる': '適用する効果によって、対象を取るかどうかが変わります。各項目のタグを確認してください。',
     '対象を取る': '発動する時に、効果を及ぼすカードなどを指定します。',
     '対象を取らない': '発動する時に対象を指定しません。効果の処理時にカードを選ぶ場合もあります。',
     'コスト': '発動する時に先に支払うものです。発動や効果を無効にされても戻りません。',
@@ -202,6 +206,9 @@ window.GBProfile = (() => {
   function explanation(term, timing) {
     if (timing) return damageSteps[timing][1];
     if (term === '手札または墓地で発動') return '発動する時に、このカードが手札か墓地にある必要があります。';
+    if (term === '墓地または除外状態で発動') return '墓地へ送られた場合は墓地で、表側で除外された場合は除外状態で発動します。';
+    if (term === '移動先で発動') return 'フィールドを離れた後、発動条件を満たした場所で発動します。移動先によっては発動できない場合もあります。';
+    if (term === '戦闘結果に応じた場所で発動') return '戦闘後も残ればフィールドで、戦闘破壊されれば墓地や除外状態など移動先で発動します。';
     if (term === '除外状態で発動') return 'このカードが除外されている状態で発動する効果です。';
     if (term.endsWith('で発動')) return 'この効果の発動場所は' + term.slice(0, -3) + 'です。コストでカードが移動しても発動場所は変わりません。';
     return termNotes[term === '注意：名称ターン1' ? '名称ターン1' : term];
@@ -228,10 +235,19 @@ window.GBProfile = (() => {
       <ul>${entries.join('')}</ul>
     </details>`;
   }
+  const targetLabels = {
+    optional: '追加処理を行う場合のみ対象を取る',
+    destroy: '破壊する場合のみ対象を取る',
+    varies: '処理によって対象の有無が異なる'
+  };
   function effectPassage(text, row, version, name) {
     const tags = [badge(row.type, row.tone || 'active', row.icon)];
     if (row.location) tags.push(badge(row.location + 'で発動', 'place', row.location === 'フィールド' ? 'board' : 'zone'));
-    if (row.targets != null) tags.push(badge(row.targets ? '対象を取る' : '対象を取らない', 'target', row.targets ? 'target' : 'noTarget'));
+    if (row.targets != null) {
+      const label = row.activation ? 'カードの発動時に対象を取る' :
+        targetLabels[row.targets] || (row.targets ? '対象を取る' : '対象を取らない');
+      tags.push(badge(label, 'target', row.targets ? 'target' : 'noTarget'));
+    }
     if (row.chain != null) tags.push(badge(row.chain ? 'チェーンブロックを作る' : 'チェーンブロックを作らない', 'rule', 'chain'));
     if (row.damageStep) {
       const step = damageSteps[row.damageStep] ? row.damageStep : '';
@@ -251,7 +267,8 @@ window.GBProfile = (() => {
       const start = text.indexOf(cost);
       // Keep the last word and its marker together even across mobile line breaks.
       const tail = cost.slice(-2);
-      body = esc(text.slice(0, start)) + `<span class="gbp-cost">${esc(cost.slice(0, -tail.length))}<span class="gbp-cost-end">${esc(tail)}<button ${termAttrs('コスト')} class="gbp-cost-label">${icon('cost')}コスト</button></span></span>` + esc(text.slice(start + cost.length));
+      const costLabel = row.type === '維持コスト' ? '維持コスト' : 'コスト';
+      body = esc(text.slice(0, start)) + `<span class="gbp-cost">${esc(cost.slice(0, -tail.length))}<span class="gbp-cost-end">${esc(tail)}<button ${termAttrs(costLabel)} class="gbp-cost-label">${icon('cost')}${costLabel}</button></span></span>` + esc(text.slice(start + cost.length));
     }
     const caution = row.cardActivationQa
       ? `<div class="gbp-activation-note">${qaTag(name, row.cardActivationQa, 'カードの発動のみならLP不要')}<small>${esc(row.warning)}</small></div>`
@@ -298,10 +315,16 @@ window.GBProfile = (() => {
     }
     for (const [type, refs, options = {}] of entry[2]) {
       const source = lines[line];
-      if (!source || refs.some(i => !notes[i])) return '';
+      // Numeric references always point into this printing's verified overview.
+      // Standalone notes cover rules explained only in a theme's shared entry.
+      const details = refs.map(ref => {
+        if (Array.isArray(ref)) return ref.map(i => notes[i]);
+        return typeof ref === 'string' ? ref : notes[ref];
+      });
+      if (!source || details.some(note => Array.isArray(note) ? !note[0] || !note[1] : !note)) return '';
       const part = source.slice(offset, options.length ? offset + options.length : undefined);
       if (!part || (options.length && part.length !== options.length)) return '';
-      const row = {type, ...appearance(type), ...options, notes:refs.map(i => notes[i])};
+      const row = {type, ...appearance(type), ...options, notes:details};
       const passage = effectPassage(part, row, version, d.name);
       if (!passage) return '';
       html.push(passage);

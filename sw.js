@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v382";
+const CACHE_NAME = "rulings-1103-v383";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -159,7 +159,7 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=382",
+  "./site-release.js?v=383",
   "./menu-content.js?v=355",
   "./recent-updates.js?v=379",
   "./management-ids.js?v=368",
@@ -176,8 +176,8 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=361",
   "./card-profile.css?v=381",
   "./card-records.js?v=373",
-  "./card-effect-rows.js?v=381",
-  "./card-profile.js?v=381",
+  "./card-effect-rows.js?v=383",
+  "./card-profile.js?v=383",
   "./rulings-negation-overlap.js?v=367",
   "./rulings-infernity-beetle.js?v=368",
   "./rulings-evil-thorn-kageki.js?v=368",
