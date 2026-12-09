@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "4602402f69615e55b0ca4a9a53260f7bceed9aae",
+  "sourceCommit": "0a022d2092eaa579438075b86fcc95adc164f3ca",
   "entries": [
+    {
+      "sha": "0a022d2092eaa579438075b86fcc95adc164f3ca",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-09T14:42:54+09:00",
+      "date": "2026-12-09T14:42:54+09:00",
+      "message": "墓守追加",
+      "files": [
+        "admin-history.json",
+        "card-margins.js",
+        "card-readings.js",
+        "card-records.js",
+        "gravekeepers-commandant-fotb-jp015.jpg",
+        "gravekeepers-descendant-abpf-jp028.jpg",
+        "gravekeepers-recruiter-exp4-jp026.jpg",
+        "index.html",
+        "recent-updates.js",
+        "rulings-gravekeepers.js",
+        "rulings-samurai-r-row-20261105.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4602402f69615e55b0ca4a9a53260f7bceed9aae",
       "author": "igaiundine",

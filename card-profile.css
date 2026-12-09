@@ -32,6 +32,34 @@
 .gbp .gbp-copy p{font-size:15px;line-break:strict;color:#f4f7fa}
 .gbp .gbp-copy p+p{margin-top:3px}
 .gbp .gbp-copy p.gbp-material{color:#c1cfda;font-size:13px}
+.gbp .gbp-passage + .gbp-passage {
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px solid #ffffff14;
+}
+.gbp .gbp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  margin-bottom: 5px;
+}
+.gbp .gbp-tag {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 10px;
+  border: 1px solid var(--tag-border);
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+.gbp-tag-active { --tag-text: #94f1db; --tag-border: #31776d; --tag-bg: #12332f; }
+.gbp-tag-place { --tag-text: #acd9ff; --tag-border: #3e6c95; --tag-bg: #152c42; }
+.gbp-tag-rule { --tag-text: #d2dce6; --tag-border: #546273; --tag-bg: #222e39; }
+.gbp-tag-residual { --tag-text: #e0c4ff; --tag-border: #775694; --tag-bg: #30243e; }
 .gbp .gbp-origin>div,.gbp .gbp-folds li>div{font-size:12px;letter-spacing:.03em;line-height:1.55;font-variant-numeric:tabular-nums}
 .gbp .gbp-origin em{font-style:normal;font-weight:650;color:#f4d794}
 .gbp .gbp-origin p{font-weight:600;font-size:13px;margin-top:4px}

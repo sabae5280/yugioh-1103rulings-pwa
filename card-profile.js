@@ -20,8 +20,51 @@ window.GBProfile = (() => {
       <div class="gbp-kind"><b>${esc(kind[0])}</b>${kind.slice(1).map(x=>`<span>${esc(x)}</span>`).join('')}</div>${values}${limits}</div>`;
   }
 
+  // Each row describes one passage in the archived printing, in reading order.
+  const effectTags = {
+    9755: { // レスキュー・ラビット
+      versions: ['v1'],
+      breakBefore: 'この効果で特殊召喚したモンスターは',
+      rows: [
+        {type: '効果外テキスト', tone: 'rule'},
+        {type: '起動効果', location: 'フィールド'},
+        {type: '残存効果（非公式）', tone: 'residual'},
+        {type: '効果外テキスト', tone: 'rule'}
+      ]
+    },
+    8469: { // 鬼ガエル
+      versions: ['v1', 'v2'],
+      rows: [
+        {type: '分類されない効果（召喚ルール）', tone: 'rule'},
+        {type: '誘発効果（任意）', location: 'フィールド'},
+        {type: '起動効果', location: 'フィールド'}
+      ]
+    }
+  };
+
+  function effectPassage(text, {type, tone = 'active', location}) {
+    const place = location
+      ? `<span class="gbp-tag gbp-tag-place">${esc(location)}で発動</span>`
+      : '';
+    return `<div class="gbp-passage">
+      <div class="gbp-tags"><span class="gbp-tag gbp-tag-${tone}">${esc(type)}</span>${place}</div>
+      <p>${esc(text)}</p>
+    </div>`;
+  }
+
   function bodyText(d,index) {
-    const lines=d.texts[d.sets[index][4]].split('\n');
+    const version = d.sets[index][4];
+    const text = d.texts[version];
+    const tags = effectTags[d.cid];
+    if (tags?.versions.includes(version)) {
+      const passages = tags.breakBefore
+        ? text.replace(tags.breakBefore, '\n' + tags.breakBefore).split('\n')
+        : text.split('\n');
+      if (passages.length === tags.rows.length && passages.every(Boolean)) {
+        return passages.map((part, i) => effectPassage(part, tags.rows[i])).join('');
+      }
+    }
+    const lines = text.split('\n');
     const material=lines.length>1 && /シンクロ|エクシーズ|融合/.test(d.stats.kind);
     return lines.map((p,i)=>`<p${!i && material?' class="gbp-material"':''}>${esc(p)}</p>`).join('');
   }
