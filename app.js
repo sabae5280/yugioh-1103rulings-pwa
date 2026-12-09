@@ -1222,7 +1222,8 @@ function prepareSearchIndex() {
   else setTimeout(warm, 45);
 }
 
-let searchIsComposing = false;
+const cardSearchForm = document.querySelector('#cardSearchForm');
+let searchIsComposing = cardSearchForm.dataset.composing === '1';
 function syncSearchGallery() {
   window.syncCardMuseum?.(!submittedQuery && !searchInput.value.trim() && !referencedCardName &&
     currentFilter === 'all' && environmentMode === 'all' && advancedPanel.hidden &&
@@ -2022,7 +2023,7 @@ function submitCardSearch() {
   heading.focus({preventScroll:true});
   heading.scrollIntoView({block:'start'});
 }
-document.querySelector('#cardSearchForm').addEventListener('submit', event => {
+cardSearchForm.addEventListener('submit', event => {
   event.preventDefault();
   if (!searchIsComposing) submitCardSearch();
 });
@@ -2410,8 +2411,16 @@ window.addEventListener('scroll', closeTermHelp, { passive: true });
 
 setEnvironmentMode(environmentMode);
 buildAdvancedFilters();
-render();
-openLinkedLocation();
+cardSearchForm.dispatchEvent(new Event('gb-search-ready'));
+delete cardSearchForm.dataset.composing;
+if (cardSearchForm.dataset.pending) {
+  delete cardSearchForm.dataset.pending;
+  submitCardSearch();
+} else {
+  render();
+  if (searchInput.value.trim()) scheduleSearchCue();
+  if (document.activeElement !== searchInput) openLinkedLocation();
+}
 
 // Keep sharing available in browsers and installed PWAs alike.
 shareButton.hidden = false;

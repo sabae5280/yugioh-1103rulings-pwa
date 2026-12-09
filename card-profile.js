@@ -130,8 +130,88 @@ window.GBProfile = (() => {
   function icon(key) {
     return `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="gbp-icon"><path d="${glyphs[key]}"/></svg>`;
   }
-  function badge(text, tone, symbol, title = '') {
-    return `<span class="gbp-tag gbp-tag-${tone}"${title ? ` title="${esc(title)}"` : ''}>${icon(symbol)}${esc(text)}</span>`;
+  // The archive's MR2 reference chart has six steps. A boolean true has
+  // no fixed step. Only the matching printed effect receives a timing code.
+  const damageSteps = {
+    1: ['①開始時', 'ダメージステップに入った時です。裏側守備表示の攻撃対象はまだ裏側です。'],
+    2: ['②計算前', 'ダメージ計算の前です。裏側守備表示の攻撃対象を表側にする段階です。'],
+    3: ['③計算時', '攻撃力・守備力を比べ、戦闘ダメージや戦闘破壊を決める段階です。発動できる場面は効果ごとに異なります。'],
+    4: ['④計算後', '戦闘ダメージや戦闘破壊が決まった直後です。戦闘ダメージを受けた時などの効果を処理します。'],
+    5: ['⑤戦闘結果解決時', '戦闘でリバースした時などの効果を処理します。戦闘破壊が決まったモンスターはまだ墓地へ送られていません。'],
+    6: ['⑥終了時', '戦闘で破壊されたモンスターを墓地へ送り、戦闘で破壊した時などの効果を処理します。'],
+    12: ['①開始時～②計算前', '開始時からダメージ計算前まで発動できます。③計算時には発動できません。'],
+    13: ['①開始時～③計算時', '開始時からダメージ計算時まで発動できます。③では攻撃力・守備力を確定する前に発動します。'],
+    battle: ['戦闘は④計算後', '戦闘ダメージなら④計算後です。効果ダメージなら、そのダメージを受けたタイミングで発動できます。']
+  };
+  // Short explanations of the badges, not extra rulings for an individual card.
+  const termNotes = {
+    '起動効果': '原則として自分のメインフェイズに、自分から発動を宣言して使うモンスター効果です。',
+    '誘発効果': '召喚に成功した時など、決められた条件を満たすと発動するモンスター効果です。',
+    '誘発効果（強制）': '条件を満たし、発動できる状態なら必ず発動します。',
+    '誘発効果（任意）': '条件を満たした時に、発動するかどうかを選べます。',
+    '誘発即時効果': '相手ターンにも発動できるスペルスピード２のモンスター効果です。他の効果にチェーンすることもできます。',
+    '永続効果': 'モンスターが表側表示で存在し、条件を満たす間、発動せずに適用され続けます。',
+    '分類されない効果': '起動・誘発・誘発即時・永続のどれにも当てはまらないモンスター効果です。',
+    '分類されない効果（召喚ルール）': 'チェーンを作らずに召喚の手順を変えたり、特殊召喚を可能にしたりする効果です。「召喚ルール効果」は通称です。',
+    '効果外テキスト': 'カードの効果として扱わない記述です。カードの効果が無効になっても、この条件や制限は残ります。',
+    '残存効果（付与）': '効果の処理が終わった後も影響が残り、後で別の処理を行うことがある効果の通称です。',
+    'カードの発動': '魔法・罠カードを手札から表側で出すか、セットした状態から表側にして使うことです。',
+    '効果の発動': '効果を使うためにチェーンブロックを作ることです。すでに表側の魔法・罠が効果だけを発動する場合もあります。',
+    '効果の適用': '効果の影響が実際に及ぶことです。発動を伴わずに適用される効果もあります。',
+    '効果処理': '発動した効果の内容を実際に行うことです。チェーンは最後に発動したものから順に処理します。',
+    '対象を取る': '発動する時に、効果を及ぼすカードなどを指定します。',
+    '対象を取らない': '発動する時に対象を指定しません。効果の処理時にカードを選ぶ場合もあります。',
+    'コスト': '発動する時に先に支払うものです。発動や効果を無効にされても戻りません。',
+    '維持コスト': 'カードをフィールドに残すため、決められたタイミングで支払うものです。',
+    'チェーンブロックを作る': '１回の発動としてチェーンに加わります。条件を満たすカードや効果を続けて発動できます。',
+    'チェーンブロックを作らない': '発動を伴わない処理です。この処理そのものにチェーンすることはできません。',
+    '時の任意（タイミングを逃す場合あり）': '「～した時」に発動を選べる効果です。直後に別の処理が続くと、発動する機会を逃します。',
+    '名称ターン1': '同じカード名の別のカードも含めて、１ターンに１度の制限を共有します。「発動」と「使用」で無効時の扱いが異なります。',
+    '回数制限': '効果を使える回数や、同じ方法で特殊召喚できる回数などに上限があります。',
+    '発動条件': '発動を宣言するために満たしておく必要がある条件です。',
+    '適用条件': '実際に効果を受けたり、処理を行ったりするために必要な条件です。',
+    '発動の制限': '発動できるタイミングや、発動できるカード・効果の範囲を制限します。',
+    '効果を使えるプレイヤー': 'どちらのプレイヤーが効果を発動できるかを示します。',
+    '選択する効果': '複数の選択肢のうち、どの効果を使うかを決めて発動します。',
+    '召喚条件': 'そのモンスターをどのような場合に召喚・特殊召喚できるかを定めています。',
+    '召喚の手順': 'リリースの数など、そのモンスターを召喚するために行う手順です。',
+    '特殊召喚の手順': 'そのモンスターを、カードや効果を発動せずに特殊召喚するための手順です。',
+    '特殊召喚の制限': '特殊召喚できる方法や、特殊召喚できるモンスターを制限します。',
+    '素材の指定': '融合・シンクロ・エクシーズ召喚などで、素材に必要な条件です。',
+    '素材の制限': 'そのカードを素材にできる場合や、素材にして出せるモンスターを制限します。',
+    '素材の代用': '指定された素材の代わりとして、このカードを使える場合があります。',
+    '生成条件': 'どの効果でトークンが特殊召喚され、攻撃力などがどう決まるかを示します。',
+    '効果なし': 'このモンスター自身はモンスター効果を持ちません。',
+    '効果を得る条件': 'このカードに別の効果が加わるために必要な条件です。',
+    '効果の付与': '指定されたカードに、書かれている効果を持たせます。',
+    '破壊の身代わり': '破壊される代わりに、別のカードを破壊するなどの処理を行います。',
+    '存在できる枚数': '指定された場所に同時に存在できる枚数の上限です。',
+    '装備条件': 'どのモンスターに装備できるかを示します。',
+    '装備・装備解除': 'モンスターを装備カードとして扱ったり、装備を解除して特殊召喚したりします。',
+    '装備中の効果': '装備カードとして装備されている間に使える、または適用される効果です。',
+    '装備時のルール': 'このカードを装備する際の条件や枚数などの決まりです。',
+    'コントロールの変更': 'フィールドのカードを扱うプレイヤーが入れ替わります。元々の持ち主は変わりません。',
+    'ステータスの変更': '攻撃力・守備力やレベルなど、モンスターの数値や性質を変えます。',
+    'フィールドでの効果': 'そのカードがフィールドに存在する時に働く効果です。',
+    '攻撃制限': '攻撃できる条件や回数、直接攻撃の可否などを定めます。',
+    '攻撃対象の制限': '攻撃対象に選べるカードを制限します。',
+    '勝利条件': '記載された条件を満たすと、相手のライフが残っていてもデュエルに勝利します。',
+    'ダメステ発動可': 'ダメージステップ中も、発動条件を満たしたタイミングで発動できます。',
+    'ダメステ発動不可': 'ダメージステップに入ってから終了するまで、このカードや効果を発動できません。'
+  };
+  function explanation(term, timing) {
+    if (timing) return damageSteps[timing][1];
+    if (term === '手札または墓地で発動') return '発動する時に、このカードが手札か墓地にある必要があります。';
+    if (term === '除外状態で発動') return 'このカードが除外されている状態で発動する効果です。';
+    if (term.endsWith('で発動')) return 'この効果の発動場所は' + term.slice(0, -3) + 'です。コストでカードが移動しても発動場所は変わりません。';
+    return termNotes[term === '注意：名称ターン1' ? '名称ターン1' : term];
+  }
+
+  function termAttrs(term, step) {
+    return `type="button" data-gbp-term="${esc(term)}" aria-expanded="false" aria-controls="gbp-term-tip"${step ? ' data-gbp-step="'+esc(step)+'"' : ''}`;
+  }
+  function badge(text, tone, symbol, step) {
+    return `<button ${termAttrs(text,step)} class="gbp-tag gbp-tag-${tone}">${icon(symbol)}${esc(text)}</button>`;
   }
   function qaTag(name, id, label) {
     const hash = new URLSearchParams({card: name, qa: id, env: 'all'});
@@ -149,12 +229,14 @@ window.GBProfile = (() => {
     </details>`;
   }
   function effectPassage(text, row, version, name) {
-    const tags = [badge(row.type, row.tone || 'active', row.icon, row.unofficial ? '非公式用語' : '')];
+    const tags = [badge(row.type, row.tone || 'active', row.icon)];
     if (row.location) tags.push(badge(row.location + 'で発動', 'place', row.location === 'フィールド' ? 'board' : 'zone'));
     if (row.targets != null) tags.push(badge(row.targets ? '対象を取る' : '対象を取らない', 'target', row.targets ? 'target' : 'noTarget'));
     if (row.chain != null) tags.push(badge(row.chain ? 'チェーンブロックを作る' : 'チェーンブロックを作らない', 'rule', 'chain'));
-    if (row.damageStep === true) {
-      tags.push(`<a class="gbp-tag gbp-tag-ds gbp-tag-link" href="./damage-step-reference.png" data-gbp-ds aria-label="ダメステ発動可。ダメージステップ早見表へ">${icon('damage')}ダメステ発動可<span aria-hidden="true">↘</span></a>`);
+    if (row.damageStep) {
+      const step = damageSteps[row.damageStep] ? row.damageStep : '';
+      const label = 'ダメステ発動可' + (step ? '：' + damageSteps[step][0] : '');
+      tags.push(badge(label, 'ds', 'damage', step));
     } else if (row.damageStep === false) {
       tags.push(badge('ダメステ発動不可', 'rule', 'noDamage'));
     }
@@ -169,7 +251,7 @@ window.GBProfile = (() => {
       const start = text.indexOf(cost);
       // Keep the last word and its marker together even across mobile line breaks.
       const tail = cost.slice(-2);
-      body = esc(text.slice(0, start)) + `<span class="gbp-cost">${esc(cost.slice(0, -tail.length))}<span class="gbp-cost-end">${esc(tail)}<span class="gbp-cost-label">${icon('cost')}コスト</span></span></span>` + esc(text.slice(start + cost.length));
+      body = esc(text.slice(0, start)) + `<span class="gbp-cost">${esc(cost.slice(0, -tail.length))}<span class="gbp-cost-end">${esc(tail)}<button ${termAttrs('コスト')} class="gbp-cost-label">${icon('cost')}コスト</button></span></span>` + esc(text.slice(start + cost.length));
     }
     const caution = row.cardActivationQa
       ? `<div class="gbp-activation-note">${qaTag(name, row.cardActivationQa, 'カードの発動のみならLP不要')}<small>${esc(row.warning)}</small></div>`
@@ -336,12 +418,77 @@ window.GBProfile = (() => {
     }).join('');
     return `<section class="gbp${multi?' gbp-multi':''}" aria-label="カード情報">${controls}${sheets}</section>`;
   }
+  const tip = document.createElement('div');
+  tip.className = 'term-tooltip gbp-tip';
+  tip.id = 'gbp-term-tip';
+  tip.hidden = true;
+  tip.setAttribute('role','region');
+  tip.setAttribute('aria-labelledby','gbp-tip-title');
+  tip.innerHTML = '<strong id="gbp-tip-title"></strong><button type="button" aria-label="用語解説を閉じる">×</button><p id="gbp-tip-text"></p><a href="./damage-step-reference.png" data-gbp-ds>ダメージステップ早見表へ ↓</a>';
+  document.body.append(tip);
+  const tipLink = tip.querySelector('a');
+  let activeTerm, openedAtY;
+  function hideNote(restore = false) {
+    if (!activeTerm) return;
+    const old = activeTerm;
+    activeTerm = null;
+    old.setAttribute('aria-expanded','false');
+    old.removeAttribute('aria-describedby');
+    tip.hidden = true;
+    if (restore && old.isConnected) old.focus({preventScroll:true});
+  }
+  function showNote(button, keyboard) {
+    const same = activeTerm === button;
+    hideNote();
+    if (same) return;
+    const term = button.dataset.gbpTerm;
+    const message = explanation(term, button.dataset.gbpStep);
+    if (!message) return;
+    activeTerm = button;
+    openedAtY = window.scrollY;
+    tip.querySelector('strong').textContent = term;
+    tip.querySelector('p').textContent = message;
+    tipLink.hidden = !term.startsWith('ダメステ発動可');
+    button.setAttribute('aria-expanded','true');
+    button.setAttribute('aria-describedby','gbp-tip-text');
+    tip.hidden = false;
+    const box = button.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const height = window.innerHeight;
+    const x = (box.left + box.right - tip.offsetWidth) / 2;
+    const y = box.bottom + 8 + tip.offsetHeight <= height - 10 ? box.bottom + 8 : box.top - tip.offsetHeight - 8;
+    tip.style.left = Math.max(10,Math.min(x,width-tip.offsetWidth-10)) + 'px';
+    tip.style.top = Math.max(10,y) + 'px';
+    tip.style.setProperty('--pointer', Math.max(18, Math.min(tip.offsetWidth-18, (box.left+box.right)/2-tip.offsetLeft)) + 'px');
+    tip.classList.toggle('gbp-tip-above',y < box.top);
+    if (keyboard) tip.querySelector('button').focus({preventScroll:true});
+  }
+  tip.querySelector('button').addEventListener('click',()=>hideNote(true));
+  document.addEventListener('keydown', e => {
+    if (activeTerm && e.key === 'Escape') { e.preventDefault(); hideNote(true); }
+  });
+  document.addEventListener('focusin', e => {
+    if (activeTerm && !activeTerm.contains(e.target) && !tip.contains(e.target)) hideNote();
+  });
+  document.addEventListener('pointerdown', e => {
+    if (activeTerm && !activeTerm.contains(e.target) && !tip.contains(e.target)) hideNote();
+  }, true);
+  // A scroll event from bringing the badge into view can arrive after the tap.
+  window.addEventListener('scroll', () => {
+    if (activeTerm && Math.abs(window.scrollY - openedAtY) > 1) hideNote();
+  }, {passive:true});
+  window.addEventListener('resize',()=>hideNote());
+  window.addEventListener('hashchange',()=>hideNote());
   document.addEventListener('click',e=>{
+    const term = e.target.closest('[data-gbp-term]');
+    if (term) { showNote(term, e.detail === 0); return; }
+    const origin = activeTerm;
+    if (!tip.contains(e.target) || e.target.closest('a')) hideNote();
     const toggle = e.target.closest('.gbp-effect-switch');
     if (toggle) { setTags(!tagsOn); return; }
     const jump = e.target.closest('[data-gbp-qa], [data-gbp-ds]');
     if (jump && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-      const body = jump.closest('.ruling-body');
+      const body = (jump === tipLink ? origin : jump)?.closest('.ruling-body');
       const qa = jump.dataset.gbpQa;
       const dest = body?.querySelector(qa ? `.qa-item[data-qa-id="${qa}"]` : '.damage-step-reference__link');
       // The link itself still works when a search filter hides the target Q&A.

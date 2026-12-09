@@ -254,3 +254,36 @@
 .gbp .gbp-origin>p{margin:0;padding:0 0 12px;color:#e1eaf1}
 .gbp .gbp-origin>img{display:block;max-width:min(100%,180px);height:auto;margin:0 0 12px}
 @container (max-width:370px){.gbp .gbp-origin>summary{letter-spacing:0;gap:4px 8px}}
+
+/* Tap a term without moving the card text underneath it. */
+.gbp button[data-gbp-term] {
+  font-family:inherit;cursor:pointer;touch-action:manipulation;
+  text-align:left;min-width:0;min-height:0;appearance:none;
+}
+.gbp button.gbp-tag { min-height:25px }
+.gbp button[data-gbp-term]:is(:focus-visible,[aria-expanded=true]) {
+  outline:2px solid #a3fff0;outline-offset:2px
+}
+@media(hover:hover){
+  .gbp button[data-gbp-term]:hover { filter:brightness(1.08);text-decoration:underline dotted;text-underline-offset:3px }
+}
+.gbp-tip.term-tooltip {
+  box-sizing:border-box;width:min(306px,calc(100vw - 20px));z-index:1510;
+  padding:12px 15px 13px;overflow:visible;max-height:none;
+  border:1px solid #55728b;background:#17243d;color:#f2f8ff;
+  box-shadow:0 8px 26px #0009;font-size:14px;line-height:1.6;
+}
+.gbp-tip::before {
+  content:"";position:absolute;left:var(--pointer);top:-6px;width:10px;height:10px;
+  background:inherit;border:solid #55728b;border-width:1px 0 0 1px;transform:translateX(-50%) rotate(45deg)
+}
+.gbp-tip.gbp-tip-above::before { top:auto;bottom:-6px;transform:translateX(-50%) rotate(225deg) }
+.gbp-tip strong { display:block;color:#98f0e2;margin-right:25px;font-size:13px }
+.gbp-tip p {margin:5px 0 0}
+.gbp-tip button {
+  position:absolute;right:0;top:0;border:0;background:transparent;
+  color:#d9eaf7;font:20px/1 system-ui;width:38px;height:38px;cursor:pointer;
+}
+.gbp-tip a:not([hidden]) {display:inline-block;margin-top:8px;padding:4px 0;color:#9adfff;font-weight:700;font-size:13px}
+.gbp-tip a[hidden]{display:none}
+@media(max-height:310px){.gbp-tip.term-tooltip{overflow:auto;max-height:calc(100vh - 20px)}}

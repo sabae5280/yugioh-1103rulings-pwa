@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "c0d5056b0da075579ab3347245cdf0e7e70181ca",
+  "sourceCommit": "fa014ce4518070cbbf80ed2cdb9d836f5657973f",
   "entries": [
+    {
+      "sha": "fa014ce4518070cbbf80ed2cdb9d836f5657973f",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T05:22:02+09:00",
+      "date": "2026-12-10T05:22:02+09:00",
+      "message": "v380：全915枚に「補足・効果タグ表示」を拡張し、効果間の区切り線を強調\n\n実装担当：Codex\r\n変更内容：効果ごとに既存の基本情報を対応付け、ガジェット3色とエラッタ前後の表示にも対応。既存3枚の専用補足、概要、Q&A、表示設定を維持。\r\n保存者：sabae5280（GitHub）",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-profile.css",
+        "card-profile.js",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "c0d5056b0da075579ab3347245cdf0e7e70181ca",
       "author": "sabae5280",

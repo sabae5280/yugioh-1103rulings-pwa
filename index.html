@@ -46,6 +46,10 @@
       font-weight: 750; line-height: 1.45; letter-spacing: .015em;
     }
     .archive-load-status { margin: 8px 0 21px; font-size: 14px; color: #a8c8cf; }
+    #earlySearch {
+      margin-top:20px;min-height:42px;padding:7px 18px;border-radius:8px;
+      font:inherit;font-size:14px;color:#a2eee8;background:#112831;border:1px solid #426972;cursor:pointer
+    }
     .archive-load-track { position: relative; overflow: hidden; height: 4px; background: #253e49; }
     .archive-load-track::before {
       content: ""; position: absolute; inset: 0 auto 0 0; width: 35%;
@@ -60,7 +64,7 @@
     }
   </style>
   <script defer src="./cyber.js?v=343"></script>
-  <link rel="stylesheet" href="./card-profile.css?v=380">
+  <link rel="stylesheet" href="./card-profile.css?v=381">
 <script defer src="./image-guard.js?v=376"></script>
 </head>
 <body>
@@ -70,6 +74,7 @@
       <p id="archive-load-title">遊戯王 GB 裁定アーカイブ</p>
       <p id="archive-load-status" class="archive-load-status" role="status">裁定データを読み込み中…</p>
       <div class="archive-load-track" aria-hidden="true"></div>
+      <button id="earlySearch" type="button" hidden>先に検索語を入力</button>
     </div>
   </dialog>
   <script>
@@ -176,6 +181,54 @@
         <button id="submitSearch" type="submit">検索</button>
       </form>
       <p id="queryNotice" role="status" hidden></p>
+      <script>
+        // The form can be used before the card scripts and app.js have arrived.
+        // Never allow the native GET submission to reload the page and erase the draft.
+        (() => {
+          const form = document.getElementById('cardSearchForm');
+          const input = document.getElementById('searchInput');
+          const clear = document.getElementById('clearButton');
+          const notice = document.getElementById('queryNotice');
+          const loader = document.getElementById('archive-loader');
+          const early = document.getElementById('earlySearch');
+          const controls = new AbortController();
+          const opts = {signal:controls.signal};
+          let failed = false;
+          function message(text) {
+            notice.textContent = text;
+            notice.hidden = !text;
+          }
+          function edit() {
+            delete form.dataset.pending;
+            clear.hidden = !input.value;
+            if (!failed) message('');
+          }
+          input.addEventListener('compositionstart', () => { form.dataset.composing = '1'; }, opts);
+          input.addEventListener('compositionend', () => { delete form.dataset.composing; }, opts);
+          input.addEventListener('input', edit, opts);
+          clear.addEventListener('click', () => { input.value = ''; edit(); input.focus(); }, opts);
+          form.addEventListener('submit', event => {
+            event.preventDefault();
+            if (failed || form.dataset.composing) return;
+            form.dataset.pending = '1';
+            message('裁定データを読み込み中です。準備ができ次第、検索します。');
+          }, opts);
+          early.hidden = false;
+          early.addEventListener('click', () => {
+            loader.close();
+            input.focus();
+          }, opts);
+          form.addEventListener('gb-search-ready', () => {
+            controls.abort();
+            early.hidden = true;
+            message('');
+          }, opts);
+          document.addEventListener('DOMContentLoaded', () => {
+            failed = true;
+            message('検索の準備ができませんでした。通信状況を確認して、ページを再読み込みしてください。');
+          }, opts);
+        })();
+      </script>
       <div class="search-options">
         <details id="formatPicker" class="filter-section environment-section">
           <summary>環境　<span id="environmentSummary" class="selection-summary">すべての掲載カード</span></summary>
@@ -455,7 +508,7 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=363"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=380"></script>
+  <script src="./site-release.js?v=381"></script>
   <script src="./menu-content.js?v=355"></script>
   <script src="./recent-updates.js?v=379"></script>
   <script src="./management-ids.js?v=368"></script>
@@ -473,14 +526,14 @@
   <script src="./favorites.js?v=368"></script>
   <script src="./rulings-end-phase-residual-effects.js?v=361"></script>
   <script src="./card-records.js?v=373"></script>
-  <script src="./card-effect-rows.js?v=380"></script>
-  <script src="./card-profile.js?v=380"></script>
+  <script src="./card-effect-rows.js?v=381"></script>
+  <script src="./card-profile.js?v=381"></script>
   <script src="./rulings-negation-overlap.js?v=367"></script>
   <script src="./rulings-infernity-beetle.js?v=368"></script>
   <script src="./rulings-evil-thorn-kageki.js?v=368"></script>
   <script src="./rulings-kizan-shiens-dojo.js?v=372"></script>
   <script src="./rulings-gravekeepers.js?v=373"></script>
-  <script src="./app.js?v=379"></script>
+  <script src="./app.js?v=381"></script>
   <script src="./decision-flow.js?v=379"></script>
 
 <script src="./reference-library.js?v=336"></script>
