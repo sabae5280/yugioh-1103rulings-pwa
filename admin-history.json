@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "648757d28cb9f5cb9383819a1141bf8e3929a33d",
+  "sourceCommit": "9190403f394f612c671d27022004d7d5ca93bf63",
   "entries": [
+    {
+      "sha": "9190403f394f612c671d27022004d7d5ca93bf63",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T03:40:32+09:00",
+      "date": "2026-12-10T03:40:32+09:00",
+      "message": "v377：3枚の効果タグに枠とアイコンを付け、項目別の補足を追加\n\n実装担当：Codex\r\n変更内容：レスキュー・ラビット、鬼ガエル、王宮の弾圧の全9項目に補足を追加。召喚無効タイミングで王宮の弾圧を表にする場合の扱いを明確化。タグOFF時の本文と既存の基本情報・Q&Aは維持。",
+      "files": [
+        "admin-history.json",
+        "card-profile.css",
+        "card-profile.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "648757d28cb9f5cb9383819a1141bf8e3929a33d",
       "author": "sabae5280",

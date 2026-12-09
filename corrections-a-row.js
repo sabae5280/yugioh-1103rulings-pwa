@@ -61,7 +61,7 @@
     wattSquirrel.externalArticles = [{
       title: "【1103】エレキタリス〜時代を動かす最強のリス～【ラギアに必須】 - oo-arashi’s blog",
       url: "https://oo-arashi.hatenablog.com/entry/2026/01/17/230756",
-      image: "https://assets.st-note.com/production/uploads/ext/1ef5033fc370531612a349ab8fca40a47ace6311a988e52c3807cc437d41.jpeg?x-type=ogp",
+      image: "./article-watt-squirrel.jpg",
       description: "エレキタリスの強みと、独特な無効化テキスト・裁定について解説した記事です。",
       siteName: "oo-arashi.hatenablog.com"
     }];

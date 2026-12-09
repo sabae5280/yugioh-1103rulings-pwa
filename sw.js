@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v377";
+const CACHE_NAME = "rulings-1103-v378";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -26,8 +26,8 @@ const CORE = [
   "./rulings-s-row.js?v=371",
   "./rulings-s-row-remaining.js?v=371",
   "./s-row-overview-fixes.js?v=364",
-  "./corrections-a-row.js",
-  "./rulings-t-row.js?v=371",
+  "./corrections-a-row.js?v=378",
+  "./rulings-t-row.js?v=378",
   "./rulings-h-row.js?v=371",
   "./rulings-n-row.js?v=337",
   "./rulings-r-row.js?v=319",
@@ -159,13 +159,13 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=377",
+  "./site-release.js?v=378",
   "./menu-content.js?v=355",
-  "./recent-updates.js?v=377",
+  "./recent-updates.js?v=378",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
-  "./card-margins.js?v=376",
-  "./card-image-previews.js?v=376",
+  "./card-margins.js?v=378",
+  "./card-image-previews.js?v=378",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=329",
   "./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=367",
