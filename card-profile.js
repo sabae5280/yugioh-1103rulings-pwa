@@ -20,83 +20,147 @@ window.GBProfile = (() => {
       <div class="gbp-kind"><b>${esc(kind[0])}</b>${kind.slice(1).map(x=>`<span>${esc(x)}</span>`).join('')}</div>${values}${limits}</div>`;
   }
 
-  // Only reviewed printings get the switch. Cost spans belong to individual
-  // effects, and never change the wording stored in GBCardRecords.
+  // A row is scoped to a printed passage. Only reviewed cards with
+  // published: true expose the switch. Unpublished data is still in the public JS.
   const effectTags = {
     9755: { // レスキュー・ラビット
-      versions: ['v1'],
+      published: true, versions: ['v1'],
       breakBefore: 'この効果で特殊召喚したモンスターは',
       rows: [
-        {type: '効果外テキスト', tone: 'rule'},
-        {type: '起動効果', location: 'フィールド', targets: false,
+        {type: '効果外テキスト', tone: 'rule', icon: 'document',
+          notes: [
+            'この制限が及ぶのはデッキからの特殊召喚に限られる。手札や墓地から特殊召喚する場合には適用されない。'
+          ]},
+        {type: '起動効果', icon: 'bolt', location: 'フィールド', targets: false,
           cost: {kind: '自身を除外', text: '自分フィールド上に表側表示で存在するこのカードをゲームから除外'},
-          activation: '特殊召喚できる同名の通常モンスター２体がデッキに必要',
-          resolution: '２体を特殊召喚できなければ１体も特殊召喚しない'},
-        {type: '残存効果（付与）', tone: 'residual', unofficial: true,
-          resolution: '裏側表示になると破壊の適用がなくなる'},
-        {type: '効果外テキスト', tone: 'rule', namedLimit: true}
+          notes: [
+            '発動時に、特殊召喚できる同名の通常モンスターがデッキに２体必要。',
+            '２体は同時に特殊召喚する。効果処理時に１体しか特殊召喚できない場合は、１体も特殊召喚しない。'
+          ]},
+        {type: '残存効果（付与）', tone: 'residual', icon: 'layers', unofficial: true,
+          notes: [
+            'エンドフェイズの破壊処理にはチェーンできない。',
+            '裏側表示になったモンスターには、以後この破壊処理を行わない。',
+            '当サイトでは、破壊を免れて表側表示で残ったモンスターには、次のターン以降も自分・相手のエンドフェイズごとに破壊処理を行う。'
+          ]},
+        {type: '効果外テキスト', tone: 'rule', icon: 'document', namedLimit: true,
+          notes: [
+            '発動が無効になった場合も、効果が無効になった場合も、そのターンは別の《レスキュー・ラビット》の効果を使用できない。'
+          ]}
       ]
     },
     8469: { // 鬼ガエル
-      versions: ['v1', 'v2'],
+      published: true, versions: ['v1', 'v2'],
       rows: [
-        {type: '分類されない効果（召喚ルール）', tone: 'rule',
-          procedure: '手札の水属性モンスターを捨てるのは特殊召喚の手順'},
-        {type: '誘発効果（任意）', location: 'フィールド', targets: false,
+        {type: '分類されない効果（召喚ルール）', tone: 'rule', icon: 'summon',
+          notes: [
+            '手札を捨てた後に特殊召喚する。２つの処理は同時に行わず、捨てたモンスターは効果で捨てられた扱いにならない。',
+            '通常召喚や、他のカードの効果による特殊召喚もできる。'
+          ]},
+        {type: '誘発効果（任意）', icon: 'bell', location: 'フィールド', targets: false,
           timing: '時の任意', damageStep: true,
-          activation: '召喚・反転召喚・特殊召喚に成功した時',
-          resolution: '墓地へ送るモンスターを処理時に選ぶ'},
-        {type: '起動効果', location: 'フィールド', targets: false,
+          notes: [
+            '墓地へ送るモンスターは効果処理時に選ぶ。自分フィールドから選ぶ場合は、表側表示のモンスターに限られる。',
+            '召喚・反転召喚・特殊召喚に成功した後に別の処理が続くと、この効果は発動できない。'
+          ]},
+        {type: '起動効果', icon: 'bolt', location: 'フィールド', targets: false,
           cost: {kind: '手札に戻す', text: {
             v1: '自分フィールド上に存在するモンスター１体を手札に戻す',
             v2: '自分フィールド上のモンスター１体を手札に戻す'
           }},
-          activation: '自分メインフェイズ。追加召喚前の再発動は環境による',
-          resolution: 'このターンに追加で召喚できるのは１体まで',
-          environmentQa: 'R-LLDPSZ9B'}
+          environmentQa: 'R-LLDPSZ9B',
+          notes: [
+            'このカード自身を手札に戻すこともできる。追加の召喚を行うかどうかは任意。',
+            '効果処理後、自分メインフェイズに通常の召喚と追加の召喚を好きな順で行える。追加の召喚を行う際は、そのことを相手に伝える。',
+            ['1103', '追加の召喚を行う前なら、別の《鬼ガエル》でもこの効果を発動できる。複数回発動しても、追加で召喚できるのは１体だけ。'],
+            ['1209・1402', 'この効果がすでに適用されたターンは、追加の召喚を行う前でも再発動できない。'],
+            'どの環境でも、追加の召喚を行った後は、そのターン中は別の《鬼ガエル》でもこの効果を発動できない。手札に戻すことだけを目的に発動することもできない。'
+          ]}
       ]
     },
-    5399: { // 王宮の弾圧。カードの発動だけなら無効にする効果のコストは不要。
-      versions: ['v1','v2','v3'],
+    5399: { // 王宮の弾圧
+      published: true, versions: ['v1','v2','v3'],
       breakBefore: 'この効果は相手プレイヤーも使用する事ができる。',
       rows: [
-        {type: '効果の発動', location: '魔法＆罠ゾーン', targets: false, chain: true, damageStep: false,
+        {type: '効果の発動', icon: 'bolt', location: '魔法＆罠ゾーン', targets: false, chain: true, damageStep: false,
           cost: {kind: 'ＬＰを払う', text: {v1: '８００ライフを払う', v2: '８００ライフポイントを払う', v3: '８００ライフポイントを払う'}},
-          activation: '特殊召喚を無効にするタイミング、または特殊召喚を含む効果に直接チェーン',
-          resolution: '魔法＆罠ゾーンに表側表示で存在する必要がある'},
-        {type: '効果を使えるプレイヤー', tone: 'rule'}
+          cardActivationQa: 'R-EMV9FYAB',
+          warning: '召喚無効タイミングで裏から表にする場合、必ずカードの発動と同時にその特殊召喚も無効にしなければならない。',
+          notes: [
+            ['セットしたカードを表にする時', 'カードの発動と同時に効果を発動する場合は、同じチェーンブロックで処理する。ダメージステップにはカードの発動だけを行うこともできない。'],
+            ['特殊召喚そのものを無効にする場合', 'シンクロ召喚・エクシーズ召喚や《サイバー・ドラゴン》の手順による特殊召喚が成功する前に発動する。'],
+            '《フォーミュラ・シンクロン》の効果がチェーン１なら、チェーン処理直後のシンクロ召喚を無効にできる。チェーン２以降では、まだチェーン処理中のため発動できない。',
+            ['特殊召喚を含む効果を無効にする場合', '特殊召喚する処理を含むカードや効果の発動に直接チェーンする。効果を無効にしても、その発動自体は成立した扱いになる。'],
+            ['効果処理時', '《サイクロン》等でこのカードが魔法＆罠ゾーンに表側表示で存在しなくなった場合、無効にして破壊する処理は行わない。']
+          ]},
+        {type: '効果を使えるプレイヤー', tone: 'rule', icon: 'people',
+          notes: [
+            'この効果を使うたびに、使ったプレイヤーが８００ＬＰを払う。',
+            'そのチェーンの前から表側表示で存在していれば、同一チェーン上で複数回効果を発動できる。',
+            'セットされていたこのカードを発動したチェーンでは、お互いにそれより後のチェーンリンクで改めて効果を発動できない。カードの発動だけを行った場合も同様。'
+          ]}
       ],
-      rowCounts: {v1: 1},
-      cardActivationQa: 'R-EMV9FYAB'
+      rowCounts: {v1: 1}
     }
   };
-
   const preferenceKey = 'gb.showEffectTags';
   let tagsOn = false;
   try { tagsOn = localStorage.getItem(preferenceKey) === '1'; } catch {}
   const printViews = new Map();
 
-  function badge(text, tone, title = '') {
-    return `<span class="gbp-tag gbp-tag-${tone}"${title ? ` title="${esc(title)}"` : ''}>${esc(text)}</span>`;
+  // Decorative line icons use the text color. The words remain the accessible label.
+  const glyphs = {
+    bolt: 'M14 2 4 14h7l-1 8 10-12h-7z',
+    bell: 'M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3z M10 21h4 M12 3V2',
+    layers: 'm2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5',
+    document: 'M5 2h10l4 4v16H5z M14 2v5h5 M9 11h6 M9 15h6',
+    summon: 'M3 16h18v5H3z M12 13V3 M7 8l5-5 5 5',
+    people: 'M2 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2 M5 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0 M16 4a3.5 3.5 0 0 1 0 7 M17 14q5 0 5 6',
+    board: 'M3 5h18v14H3z M3 12h18 M9 5v14 M15 5v14',
+    zone: 'M2 4h20v7H2z M2 15h5v5H2z M10 15h4v5h-4z M17 15h5v5h-5z',
+    target: 'M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M12 1v6 M12 17v6 M1 12h6 M17 12h6',
+    noTarget: 'M5 8a8 8 0 0 0 11 11 M8 5a8 8 0 0 1 11 11 M2 2l20 20 M12 1v5 M12 18v5 M1 12h5 M18 12h5',
+    chain: 'm9 15 6-6 M10 7l3-3a5 5 0 0 1 7 7l-3 3 M7 10l-3 3a5 5 0 0 0 7 7l3-3',
+    damage: 'M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6z M8 12l3 3 5-6',
+    noDamage: 'M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6z M9 9l6 6 M15 9l-6 6',
+    clock: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M12 6v6l4 2',
+    alert: 'M12 3 2 21h20z M12 9v5 M12 17v.2',
+    cost: 'M2 9a7 3 0 1 0 14 0 7 3 0 1 0-14 0 M2 9v6c0 4 14 4 14 0V9 M16 12c4 0 6-1 6-3V6c0-3-9-4-13-1',
+    book: 'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14'
+  };
+  function icon(key) {
+    return `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="gbp-icon"><path d="${glyphs[key]}"/></svg>`;
   }
-
+  function badge(text, tone, symbol, title = '') {
+    return `<span class="gbp-tag gbp-tag-${tone}"${title ? ` title="${esc(title)}"` : ''}>${icon(symbol)}${esc(text)}</span>`;
+  }
   function qaTag(name, id, label) {
     const hash = new URLSearchParams({card: name, qa: id, env: 'all'});
-    return `<a class="gbp-tag gbp-tag-alert gbp-tag-link" href="#${esc(hash.toString())}" data-gbp-qa="${id}" aria-label="${esc(label)}のQ&Aを開く">${esc(label)}<span aria-hidden="true">↘</span></a>`;
+    return `<a class="gbp-tag gbp-tag-alert gbp-tag-link" href="#${esc(hash.toString())}" data-gbp-qa="${id}" aria-label="${esc(label)}のQ&Aを開く">${icon('alert')}${esc(label)}<span aria-hidden="true">↘</span></a>`;
   }
-
+  function supplement(notes) {
+    if (!notes?.length) return '';
+    const entries = notes.map(note => {
+      const [title, body] = Array.isArray(note) ? note : ['', note];
+      return `<li>${title ? `<strong>${esc(title)}</strong>` : ''}${esc(body)}</li>`;
+    });
+    return `<details class="gbp-supplement">
+      <summary>${icon('book')}<span class="gbp-read">補足を読む</span><span class="gbp-close">補足を閉じる</span></summary>
+      <ul>${entries.join('')}</ul>
+    </details>`;
+  }
   function effectPassage(text, row, version, name) {
-    const tags = [badge(row.type, row.tone || 'active', row.unofficial ? '非公式用語' : '')];
-    if (row.location) tags.push(badge(row.location + 'で発動', 'place'));
-    if (row.targets != null) tags.push(badge(row.targets ? '対象を取る' : '対象を取らない', 'target'));
-    if (row.chain != null) tags.push(badge(row.chain ? 'チェーンブロックを作る' : 'チェーンブロックを作らない', 'rule'));
+    const tags = [badge(row.type, row.tone || 'active', row.icon, row.unofficial ? '非公式用語' : '')];
+    if (row.location) tags.push(badge(row.location + 'で発動', 'place', row.location === 'フィールド' ? 'board' : 'zone'));
+    if (row.targets != null) tags.push(badge(row.targets ? '対象を取る' : '対象を取らない', 'target', row.targets ? 'target' : 'noTarget'));
+    if (row.chain != null) tags.push(badge(row.chain ? 'チェーンブロックを作る' : 'チェーンブロックを作らない', 'rule', 'chain'));
     if (row.damageStep === true) {
-      tags.push('<a class="gbp-tag gbp-tag-ds gbp-tag-link" href="./damage-step-reference.png" data-gbp-ds aria-label="ダメステ発動可。ダメージステップ早見表へ">ダメステ発動可<span aria-hidden="true">↘</span></a>');
+      tags.push(`<a class="gbp-tag gbp-tag-ds gbp-tag-link" href="./damage-step-reference.png" data-gbp-ds aria-label="ダメステ発動可。ダメージステップ早見表へ">${icon('damage')}ダメステ発動可<span aria-hidden="true">↘</span></a>`);
     } else if (row.damageStep === false) {
-      tags.push(badge('ダメステ発動不可', 'rule'));
+      tags.push(badge('ダメステ発動不可', 'rule', 'noDamage'));
     }
-    if (row.timing === '時の任意') tags.push(badge('時の任意（タイミングを逃す場合あり）', 'alert'));
-    if (row.namedLimit) tags.push(badge('注意：名称ターン1', 'alert'));
+    if (row.timing === '時の任意') tags.push(badge('時の任意（タイミングを逃す場合あり）', 'alert', 'clock'));
+    if (row.namedLimit) tags.push(badge('注意：名称ターン1', 'alert', 'alert'));
     if (row.environmentQa) tags.push(qaTag(name, row.environmentQa, '注意：環境による裁定差あり'));
 
     let body = esc(text);
@@ -106,9 +170,13 @@ window.GBProfile = (() => {
       const start = text.indexOf(cost);
       // Keep the last word and its marker together even across mobile line breaks.
       const tail = cost.slice(-2);
-      body = esc(text.slice(0, start)) + `<span class="gbp-cost">${esc(cost.slice(0, -tail.length))}<span class="gbp-cost-end">${esc(tail)}<span class="gbp-cost-label">コスト</span></span></span>` + esc(text.slice(start + cost.length));
+      body = esc(text.slice(0, start)) + `<span class="gbp-cost">${esc(cost.slice(0, -tail.length))}<span class="gbp-cost-end">${esc(tail)}<span class="gbp-cost-label">${icon('cost')}コスト</span></span></span>` + esc(text.slice(start + cost.length));
     }
-    return `<div class="gbp-passage"><div class="gbp-tags">${tags.join('')}</div><p>${body}</p></div>`;
+    const caution = row.cardActivationQa
+      ? `<div class="gbp-activation-note">${qaTag(name, row.cardActivationQa, 'カードの発動のみならLP不要')}<small>${esc(row.warning)}</small></div>`
+      : '';
+    return `<div class="gbp-passage"><div class="gbp-tags">${tags.join('')}</div><p>${body}</p>${caution}${supplement(row.notes)}</div>`;
+
   }
 
   function printView(d,index) {
@@ -120,14 +188,11 @@ window.GBProfile = (() => {
     const lines = text.split('\n');
     const material=lines.length>1 && /シンクロ|エクシーズ|融合/.test(d.stats.kind);
     const plain = lines.map((p,i)=>`<p${!i && material?' class="gbp-material"':''}>${esc(p)}</p>`).join('');
-    if (!config?.versions.includes(version)) return {plain};
+    if (!config?.published || !config.versions.includes(version)) return {plain};
     const parts = config.breakBefore ? text.replace(config.breakBefore, '\n' + config.breakBefore).split('\n') : lines;
     if (parts.length !== (config.rowCounts?.[version] ?? config.rows.length) || !parts.every(Boolean)) return {plain};
     const rows = parts.map((part, i) => effectPassage(part, config.rows[i], version, d.name));
     if (!rows.every(Boolean)) return {plain};
-    if (config.cardActivationQa) {
-      rows.push(`<div class="gbp-activation-note">${qaTag(d.name, config.cardActivationQa, 'カードの発動のみならLP不要')}<small>特殊召喚を無効にするタイミングでは、カードの発動と同時に無効にする効果も発動する。</small></div>`);
-    }
     const view = {key, plain, tagged: rows.join('')};
     printViews.set(key, view);
     return view;

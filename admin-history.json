@@ -1,6 +1,40 @@
 {
-  "sourceCommit": "f8954bdd0f7aa681d5084ade1042e400c41a4b85",
+  "sourceCommit": "648757d28cb9f5cb9383819a1141bf8e3929a33d",
   "entries": [
+    {
+      "sha": "648757d28cb9f5cb9383819a1141bf8e3929a33d",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-09T21:07:26+09:00",
+      "date": "2026-12-09T21:07:26+09:00",
+      "message": "v376：カード表示を軽量化し、初出欄と効果タグの見やすさを改善\n\n実装担当：Codex\r\n変更内容：全カードの初出欄を日付・型番と開閉式の商品名に変更し、分類・発動条件と収録履歴を非表示化。試作3枚のタグを不透明化。縮小画像、余白、効果アイコン、掲示板フォント、ダメージステップ表の読み込みを最適化。一括保存を廃止し、画像の長押し・右クリック・ドラッグ保存を抑制。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-image-previews.js",
+        "card-margins.js",
+        "card-profile.css",
+        "card-profile.js",
+        "charcoal.css",
+        "damage-step.html",
+        "ds-reference-preview.webp",
+        "effect-icon-continuous.webp",
+        "effect-icon-counter.webp",
+        "effect-icon-equip.webp",
+        "effect-icon-field.webp",
+        "effect-icon-quick.webp",
+        "effect-icon-ritual.webp",
+        "image-guard.js",
+        "index (1).html",
+        "index.html",
+        "menu-update.css",
+        "notice-376.ttf",
+        "offline-media.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f8954bdd0f7aa681d5084ade1042e400c41a4b85",
       "author": "sabae5280",
