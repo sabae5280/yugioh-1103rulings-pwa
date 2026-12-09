@@ -175,7 +175,7 @@ window.GBProfile = (() => {
     const caution = row.cardActivationQa
       ? `<div class="gbp-activation-note">${qaTag(name, row.cardActivationQa, 'カードの発動のみならLP不要')}<small>${esc(row.warning)}</small></div>`
       : '';
-    return `<div class="gbp-passage"><div class="gbp-tags">${tags.join('')}</div><p>${body}</p>${caution}${supplement(row.notes)}</div>`;
+    return `<div class="gbp-passage"><div class="gbp-tags">${tags.join('')}</div><div class="gbp-line"><p>${body}</p>${supplement(row.notes)}</div>${caution}</div>`;
 
   }
 

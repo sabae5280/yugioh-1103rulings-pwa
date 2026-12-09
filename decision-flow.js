@@ -212,7 +212,9 @@
           ${code === '1' ? '' : examples(code)}
         </div></li>`).join('')}</ol>
       <h3>記録の調べ方と補足</h3>
-      ${fold('当時の記録をたどる方法','閉鎖・削除・更新により、通常の検索では読めなくなった国内外のページがあります。Wayback Machineなどで対象時期まで遡り、可能な限り記録を一覧にまとめて照合します。','アーカイブに保存された日と、質問・回答や記事の公開日は異なることがあります。前後の記録も調べ、時期を特定できない情報は区別します。')}
+      ${fold('当時の記録をたどる方法',
+        '閉鎖・削除・更新により、通常の検索では読めなくなった国内外のページがあまたに存在します。',
+        '当サイトでは<a href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">Wayback Machine</a>などで必要に応じてまずは国内、なければ海外の裁定情報について、該当時期まで遡り、掲示板レベルから公式の記事まで、ありとあらゆる記録を可能な限り収集し、一覧にまとめて照合及び検証を行っております。')}
       <details class="df-note"><summary>当時のプレイヤーへのヒアリング</summary>
         <p>当時、実際に対戦していたプレイヤーに、大会での処理や当時の運用を伺います。聞き取った内容は、資料を探す手がかりや、記録の内容を確かめるための補足情報として扱います。</p>
         <p>発言者の知名度や実績にかかわらず、特定の方の証言だけで採用する裁定を決めることはありません。記憶の違いや地域差も考慮し、同時期の資料や他の記録と照合します。</p>
@@ -221,7 +223,7 @@
       <h3>検証に使うゲーム・ツール</h3>
       <p class="df-explain">裁定記録や類似カードから判断した処理を、WC2011・TF6などのゲームでも確認しています。画像や名称をタップすると、検証方法が開きます。</p>
       ${games.map(([title, label, file, w, h, ...lines]) => `
-        <details class="df-game"><summary><img src="./flow-${file}.jpg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"><span>${title}<small>${label}</small></span></summary>
+        <details class="df-game"><summary><span class="df-cover df-cover-${file}"><img src="./flow-${file}.jpg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></span><span>${title}<small>${label}</small></span></summary>
           ${paragraphs(lines)}
         </details>`).join('')}
     `;

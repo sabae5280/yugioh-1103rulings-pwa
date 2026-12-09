@@ -1,6 +1,15 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-10",
+    "batch": "2026-12-10-v379",
+    "card": "裁定決定のフローチャート",
+    "menuPage": "decision",
+    "change": "資料更新",
+    "implementer": "Codex",
+    "summary": "「当時の記録をたどる方法」に国内外の裁定を調べる手順とWayback Machineへのリンクを追加。TF6の画像の白い余白を調整。"
+  },
+  {
+    "date": "2026-12-10",
     "batch": "2026-12-10-v378",
     "card": "エレキタリス",
     "change": "画像の配信元変更",

@@ -48,7 +48,15 @@
 #menuPageBody #decisionFlow h3 {color:var(--flow);border-left:3px solid var(--flow);padding-left:9px;font-size:16px;margin:24px 0 10px;}
 #decisionFlow .df-note,#decisionFlow .df-game,#decisionFlow>.df-list {margin-bottom:8px;}
 #decisionFlow .df-game>summary {gap:12px;padding:10px 12px;}
-#decisionFlow .df-game img {width:clamp(68px,21vw,100px);height:80px;object-fit:contain;flex:none;}
+#decisionFlow .df-note a {color:var(--flow);text-decoration:underline;text-underline-offset:3px;}
+#decisionFlow .df-cover {display:grid;place-items:center;width:clamp(68px,21vw,100px);height:80px;flex:none;}
+#decisionFlow .df-cover img {display:block;width:100%;height:80px;object-fit:contain;}
+/* Only expose the TF6 front cover, x=54..265, y=25..382 in the supplied 329×392 image. */
+#decisionFlow .df-cover-tf6 {position:relative;}
+#decisionFlow .df-cover-tf6 img {
+  position:absolute;top:-5.59px;left:50%;margin-left:-35.75px;
+  max-width:none;width:73.52px;height:87.6px;clip-path:inset(6.38% 19.15% 2.3% 16.42%);
+}
 #decisionFlow .df-game small {display:block;margin-top:3px;color:#b6cbd7;font-size:12px;font-weight:400;}
 #decisionFlow :is(a,summary):focus-visible {outline:2px solid var(--flow);outline-offset:-2px;}
 @media (hover:hover) {#decisionFlow :is(summary,.df-card a):hover {background:#79d6ff12;}}

@@ -17,7 +17,7 @@
 }
 .museum-head { background: #121d29; border-bottom: 1px solid var(--museum-line); }
 .museum-head h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .12em .6em; margin: 0; font-size: clamp(1.05rem, 2.3vw, 1.38rem); letter-spacing: .08em; }
-.museum-count { color: #b1ccd7; font-size: .8rem; font-weight: 500; letter-spacing: .02em; white-space: nowrap; }
+.museum-count, .result-heading:has(.museum-views:not([hidden])) #resultCount { color: #b1ccd7; font-size: .8rem; font-weight: 500; letter-spacing: .02em; white-space: nowrap; }
 .card-museum button { cursor: pointer; font-family: inherit; }
 .museum-views {
   display: inline-flex; flex: 0 0 auto; gap: 2px; padding: 2px;
@@ -43,7 +43,17 @@
 .result-heading:has(.museum-views:not([hidden])) { align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .result-heading:has(.museum-views:not([hidden])) h2 { margin: 0; }
 .result-heading .museum-views { margin-inline-start: auto; }
-.result-heading:has(.museum-views:not([hidden])) { margin-bottom: 12px; }
+.result-heading:has(.museum-views:not([hidden])) { margin-bottom: 12px; justify-content:flex-start; }
+@media (max-width: 560px) {
+  .museum-head { gap:8px; }
+  .museum-head h2 { min-width:0; flex-direction:column; align-items:flex-start; }
+  .result-heading:has(.museum-views:not([hidden])) {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px;
+  }
+  .result-heading:has(.museum-views:not([hidden])) .museum-views { grid-column:2;grid-row:1 / 3; }
+  .result-heading:has(.museum-views:not([hidden])) #resultCount { grid-column:1;grid-row:2; }
+  .museum-count, .result-heading:has(.museum-views:not([hidden])) #resultCount {font-size:clamp(11px,3.3vw,13px);letter-spacing:0;}
+}
 .card-museum :is(button,a,input):focus-visible { outline: 3px solid #abf8ff; outline-offset: 3px; }
 .museum-room {
   position: relative; isolation: isolate; overflow: hidden;

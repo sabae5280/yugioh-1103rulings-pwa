@@ -362,6 +362,11 @@ for (const item of allRulings) {
   }
 }
 
+// Count the published questions after revisions. Multiple answers to a question count once.
+const registeredCards = allRulings.filter(item => item.type !== 'category');
+const rulingTotal = allRulings.reduce((sum, item) => sum + (item.qa?.length || 0), 0);
+const archiveTotals = `全${registeredCards.length.toLocaleString('ja-JP')}枚　裁定 ${rulingTotal.toLocaleString('ja-JP')}件`;
+
 const commonEffectTitles = new Set(allRulings
   .filter(item => item.type === "category" && /^《[^》]+》共通効果$/.test(item.name))
   .map(item => item.name));
@@ -1610,7 +1615,9 @@ function render() {
   const existingGroups = existingNewRulingGroups(tokens, directIdMatch);
   const existingCount = existingGroups.reduce((total, group) => total + group.entries.length, 0);
   extraRulings.innerHTML = renderExistingNewRulings(existingGroups);
-  count.textContent = `${items.length}件${existingCount ? ` ＋ 既存カードの新規裁定 ${existingCount}件` : ''}`;
+  count.textContent = !query && items.length === allRulings.length && !existingCount
+    ? archiveTotals
+    : `${items.length}件${existingCount ? ` ＋ 既存カードの新規裁定 ${existingCount}件` : ''}`;
   document.querySelector('#showResults').textContent = `${items.length + existingCount}件の結果を見る`;
   emptyState.hidden = items.length + existingCount !== 0;
 
