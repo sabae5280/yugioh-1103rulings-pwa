@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "e157c0d93597b1750e64d6a710a8ff7863a9f139",
+  "sourceCommit": "c0d5056b0da075579ab3347245cdf0e7e70181ca",
   "entries": [
+    {
+      "sha": "c0d5056b0da075579ab3347245cdf0e7e70181ca",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T04:40:41+09:00",
+      "date": "2026-12-10T04:40:41+09:00",
+      "message": "v379：補足ボタンを本文末に配置し、裁定数とフローチャートの案内を更新\n\n実装担当：Codex\r\n変更内容：試作3枚の補足ボタンを小さくし、本文末か次行の右端に配置。ミュージアムとリストで登録枚数と裁定数を統一表示。国内外の記録をたどる説明とWayback Machineへのリンクを追加し、TF6の白い余白を非表示に変更。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-profile.css",
+        "card-profile.js",
+        "decision-flow.css",
+        "decision-flow.js",
+        "gallery.css",
+        "gallery.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e157c0d93597b1750e64d6a710a8ff7863a9f139",
       "author": "sabae5280",

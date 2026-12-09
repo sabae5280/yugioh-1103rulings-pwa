@@ -20,8 +20,7 @@ window.GBProfile = (() => {
       <div class="gbp-kind"><b>${esc(kind[0])}</b>${kind.slice(1).map(x=>`<span>${esc(x)}</span>`).join('')}</div>${values}${limits}</div>`;
   }
 
-  // A row is scoped to a printed passage. Only reviewed cards with
-  // published: true expose the switch. Unpublished data is still in the public JS.
+  // Bespoke notes, links and historical wording take precedence over the shared index.
   const effectTags = {
     9755: { // レスキュー・ラビット
       published: true, versions: ['v1'],
@@ -165,7 +164,7 @@ window.GBProfile = (() => {
 
     let body = esc(text);
     if (row.cost) {
-      const cost = typeof row.cost.text === 'string' ? row.cost.text : row.cost.text[version];
+      const cost = typeof row.cost === "string" ? row.cost : typeof row.cost.text === 'string' ? row.cost.text : row.cost.text[version];
       if (!cost || !text.includes(cost)) return '';
       const start = text.indexOf(cost);
       // Keep the last word and its marker together even across mobile line breaks.
@@ -179,33 +178,89 @@ window.GBProfile = (() => {
 
   }
 
-  function printView(d,index) {
-    const version = d.sets[index][4];
-    const text = d.texts[version];
-    const key = d.cid + ':' + version;
-    const config = effectTags[d.cid];
+  // Keep the printed text authoritative. A changed overview must never silently
+  // attach an old note to a different effect. Signatures are FNV-1a over code points.
+  function fingerprint(text) {
+    let hash = 2166136261;
+    for (const c of text) hash = Math.imul(hash ^ c.codePointAt(0), 16777619);
+    return hash >>> 0;
+  }
+
+  function basicLines(overview) {
+    return overview.split(/^【(?!基本情報)/m, 1)[0]
+      .replace(/\[\[(?:補足:.*?|表)\]\][\s\S]*?\[\[\/(?:補足|表)\]\]/g, '')
+      .split(/\r?\n/).map(line => line.trim())
+      .filter(line => line && !/^(?:【|[─━—–－ｰー_=]{3}|－区切り線－)/.test(line))
+      .map(line => line.replace(/^[■▶▷・\uFE0E\uFE0F\s]+/, '').trim());
+  }
+
+  function appearance(type) {
+    if (type.startsWith('誘発')) return {icon:'bell'};
+    if (/^(起動効果|カードの発動|効果の発動|選択する効果)$/.test(type)) return {icon:'bolt'};
+    if (/^(永続効果|効果の適用|装備中の効果|効果の付与|破壊の身代わり)$/.test(type)) return {icon:'layers',tone:'residual'};
+    if (/ターン1|回数制限/.test(type)) return {icon:'clock',tone:'alert'};
+    if (type === '維持コスト') return {icon:'cost',tone:'rule'};
+    return {icon:/召喚|素材|生成/.test(type) ? 'summon' : 'document',tone:'rule'};
+  }
+
+  function indexedPassages(d, item, key, text, version, lines, material) {
+    const entry = window.GBEffectRows?.[key];
+    const overview = item.overview || item.summary || '';
+    if (!entry || fingerprint(text) !== entry[0]) return '';
+    const notes = basicLines(overview);
+    if (fingerprint(notes.join('\n')) !== entry[1]) return '';
+    const html = [];
+    let line = 0, offset = 0;
+    if (material) {
+      html.push(`<p class="gbp-material">${esc(lines[line++])}</p>`);
+    }
+    for (const [type, refs, options = {}] of entry[2]) {
+      const source = lines[line];
+      if (!source || refs.some(i => !notes[i])) return '';
+      const part = source.slice(offset, options.length ? offset + options.length : undefined);
+      if (!part || (options.length && part.length !== options.length)) return '';
+      const row = {type, ...appearance(type), ...options, notes:refs.map(i => notes[i])};
+      const passage = effectPassage(part, row, version, d.name);
+      if (!passage) return '';
+      html.push(passage);
+      offset += part.length;
+      if (offset === source.length) { line++; offset = 0; }
+    }
+    return line === lines.length && !offset ? html.join('') : '';
+  }
+
+  function printView(d, index, item) {
+    const version = d.parent ? 'token' : d.sets[index][4];
+    const text = d.parent ? d.note : d.texts[version];
+    const key = (d.cid ?? 'token-' + d.parent) + ':' + version;
     if (printViews.has(key)) return printViews.get(key);
     const lines = text.split('\n');
-    const material=lines.length>1 && /シンクロ|エクシーズ|融合/.test(d.stats.kind);
+    const material = lines.length > 1 && /シンクロ|エクシーズ|融合/.test(d.stats.kind);
     const plain = lines.map((p,i)=>`<p${!i && material?' class="gbp-material"':''}>${esc(p)}</p>`).join('');
-    if (!config?.published || !config.versions.includes(version)) return {plain};
-    const parts = config.breakBefore ? text.replace(config.breakBefore, '\n' + config.breakBefore).split('\n') : lines;
-    if (parts.length !== (config.rowCounts?.[version] ?? config.rows.length) || !parts.every(Boolean)) return {plain};
-    const rows = parts.map((part, i) => effectPassage(part, config.rows[i], version, d.name));
-    if (!rows.every(Boolean)) return {plain};
-    const view = {key, plain, tagged: rows.join('')};
+    const config = effectTags[d.cid];
+    let tagged = '';
+    if (config?.published && config.versions.includes(version)) {
+      const parts = config.breakBefore ? text.replace(config.breakBefore, '\n' + config.breakBefore).split('\n') : lines;
+      if (parts.length === (config.rowCounts?.[version] ?? config.rows.length) && parts.every(Boolean)) {
+        const rows = parts.map((part,i)=>effectPassage(part, config.rows[i], version, d.name));
+        if (rows.every(Boolean)) tagged = rows.join('');
+      }
+    } else if (item && !config) {
+      tagged = indexedPassages(d, item, key, text, version, lines, material);
+    }
+    if (!tagged) return {plain};
+    const view = {key, plain, tagged};
     printViews.set(key, view);
     return view;
   }
 
-  function bodyText(d,index) {
-    const view = printView(d,index);
+  function bodyText(view) {
     if (!view.tagged) return view.plain;
-    return `<div data-gbp-print="${view.key}">${tagsOn ? view.tagged : view.plain}</div>`;
+    return `<div data-gbp-print="${esc(view.key)}">${tagsOn ? view.tagged : view.plain}</div>`;
   }
   function effectSwitch() {
-    return `<button type="button" class="gbp-effect-switch" role="switch" aria-label="効果タグ表示" aria-checked="${tagsOn}">
-      <span>効果タグ表示</span><span class="gbp-track" aria-hidden="true"><span>${tagsOn ? 'ON' : 'OFF'}</span></span>
+    return `<button type="button" class="gbp-effect-switch" role="switch" aria-label="補足・効果タグ表示" aria-checked="${tagsOn}">
+      <span>補足・効果タグ表示</span><span class="gbp-track" aria-hidden="true"><span>${tagsOn ? 'ON' : 'OFF'}</span></span>
     </button>`;
   }
   function setTags(on) {
@@ -244,7 +299,7 @@ window.GBProfile = (() => {
   function historyList(d,index) {
     const rows=d.sets.map(([day,code,title,route,version,slug],i)=>{
       const other=version!==d.sets[index][4];
-      const compare=other ? `<details class="gbp-original"><summary>この版のテキスト</summary><div>${bodyText(d,i)}</div></details>` : '';
+      const compare=other ? `<details class="gbp-original"><summary>この版のテキスト</summary><div>${bodyText(printView(d,i))}</div></details>` : '';
       return `<li><div>${date(day)}<strong>${esc(code || '型番なし')}</strong>${i===d.image?'<b>画像</b>':''}${i===index?'<b>本文</b>':''}</div>
         <p>${esc(title)}</p><small>${esc(route)}　${link('https://ocg-card.com/list/'+slug+'/','収録別資料 ↗')}</small>${compare}</li>`;
     }).join('');
@@ -254,12 +309,13 @@ window.GBProfile = (() => {
   }
   function sheet(d,item,art,i,index,hidden) {
     const token=!!d.parent;
+    const view = printView(d, index, item);
     const tone=gadgets[d.cid]?.[1] || colors[d.stats.attribute || d.stats.type] || '#86dce0';
     const name=gadgets[d.cid] ? `<div class="gbp-identity"><h4>${esc(d.name)}</h4></div>` : '';
     return `<div class="gbp-sheet" data-gbp-sheet="${i}"${hidden?" hidden":""} style="--tone:${tone}">
       ${art?`<div class="gbp-art">${art}</div>`:''}${name}${stats(d)}
-      <div class="gbp-copy"><div class="gbp-caption"><span>${token?'生成条件・ステータス':'カードテキスト'}</span>${!token && effectTags[d.cid] && printView(d,index).tagged ? effectSwitch() : ''}</div>
-      ${token?`<p>${esc(d.note)}</p>`:bodyText(d,index)}</div>
+      <div class="gbp-copy"><div class="gbp-caption"><span>${token?'生成条件・ステータス':'カードテキスト'}</span>${view.tagged ? effectSwitch() : ''}</div>
+      ${bodyText(view)}</div>
       ${token?'':firstPrint(d)}
       ${token || showProfileExtras ? `<div class="gbp-folds">${showProfileExtras ? effects(item) : ''}${token?`<p class="gbp-links">${link(db(d.parent),'生成元の公式DBを見る ↗')}</p>`:historyList(d,index)}</div>` : ''}</div>`;
   }

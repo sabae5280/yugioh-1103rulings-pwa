@@ -33,10 +33,11 @@
 .gbp .gbp-copy p+p{margin-top:3px}
 .gbp .gbp-copy p.gbp-material{color:#c1cfda;font-size:13px}
 .gbp .gbp-passage + .gbp-passage {
-  margin-top: 11px;
-  padding-top: 11px;
-  border-top: 1px solid #ffffff14;
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 2px solid #7795aa;
 }
+.gbp .gbp-material + .gbp-passage {margin-top:10px}
 .gbp .gbp-tags {
   display: flex;
   flex-wrap: wrap;
@@ -64,7 +65,7 @@
 .gbp .gbp-effect-switch {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   border:0;border-radius:7px;background:transparent;color:#c5d0db;
-  font:inherit;line-height:1.4;
+  margin-left:auto;font:inherit;line-height:1.4;
   letter-spacing:.02em;padding:5px 0 5px 3px;min-height:40px;
   cursor:pointer;touch-action:manipulation;white-space:nowrap;
 }
@@ -90,7 +91,7 @@
 .gbp .gbp-effect-switch:hover .gbp-track{border-color:#a9dae4}
 .gbp .gbp-effect-switch:active .gbp-track{filter:brightness(1.25)}
 @media(prefers-reduced-motion:reduce){.gbp .gbp-track,.gbp .gbp-track::before{transition:none}}
-@container (max-width:290px){
+@container (max-width:320px){
   .gbp .gbp-effect-switch{gap:4px;letter-spacing:0;font-size:11px}
   .gbp .gbp-caption{letter-spacing:0}
 }
