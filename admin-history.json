@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "0a022d2092eaa579438075b86fcc95adc164f3ca",
+  "sourceCommit": "d0ab71768b877802cb203b5d01af0fe846e593ca",
   "entries": [
+    {
+      "sha": "d0ab71768b877802cb203b5d01af0fe846e593ca",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-09T16:57:03+09:00",
+      "date": "2026-12-09T16:57:03+09:00",
+      "message": "v374：レスキューラビットと鬼ガエルのカードテキストに効果タグを追加\n\n実装担当：Codex\r\n変更内容：2枚の当時のカードテキストに効果種別と発動場所を併記。破壊の残存処理や召喚手順も区別し、履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "card-profile.css",
+        "card-profile.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "0a022d2092eaa579438075b86fcc95adc164f3ca",
       "author": "igaiundine",
