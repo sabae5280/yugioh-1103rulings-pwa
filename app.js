@@ -747,7 +747,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
                     <span class="qa-share-status" role="status"></span></div>
                 </div>`;
               }).join("")}
-              ${entry.sharedAnswerNote ? renderAnswer(entry.answer) : ""}
+              ${entry.sharedAnswerNote ? `<div class="answer answer--shared-note"><div class="answer-body">${renderAnswer(entry.answer)}</div></div>` : ""}
               ${qaImagesPanel(entry, item)}
               ${entry.managementId ? `<p class="qa-management-id"><span>管理ID：${escapeHtml(entry.managementId)}</span>${copyIconButton(`ID: ${entry.managementId}`, "管理IDをコピー")}</p>` : ""}
             </details>${window.RulingFavorites?.rulingStar(item, entry) || ''}</div>`;

@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "e2069001589b78aa2b59f6e1dfbda81ce4bbfe95",
+  "sourceCommit": "127ccf5b54d6d7fc3c2ea5ea0c9adf08c943bfc1",
   "entries": [
+    {
+      "sha": "127ccf5b54d6d7fc3c2ea5ea0c9adf08c943bfc1",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-09T07:26:35+09:00",
+      "date": "2026-12-09T07:26:35+09:00",
+      "message": "v370：ミュージアムの日本語カード名の下に英語名を表示\n\n実装担当：Codex\r\n変更内容：既存のカード情報から英語名を併記。公開情報とキャッシュ番号、管理履歴を更新。",
+      "files": [
+        "admin-history.json",
+        "gallery.css",
+        "gallery.js",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e2069001589b78aa2b59f6e1dfbda81ce4bbfe95",
       "author": "sabae5280",

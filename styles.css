@@ -500,6 +500,9 @@ img.trim-card, .favorite-tile img.trim-card, .museum-faces img.trim-card {
 .qa-item summary .qa-difficult-badge { grid-column: 1; grid-row: 2; justify-self: center; align-self: start; margin-top: 4px; }
 .answer { display: flex; gap: 9px; padding: 11px 12px; border-top: 1px dashed var(--line); }
 .answer > span { background: var(--gold); color: #1c170b; }
+.answer--shared-note { border-top: 0; }
+.answer--shared-note::before { content: ""; flex: 0 0 24px; }
+.answer--shared-note .answer-body { flex: 1; }
 .answer p { min-width: 0; margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
 .qa-environment { margin: -4px 12px 10px 45px; color: var(--muted); font-size: .74rem; font-weight: 700; }
 .qa-management-id { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin: -7px 12px 9px; color: #9298a5; font-size: .61rem; font-weight: 500; line-height: 1.2; text-align: right; }
