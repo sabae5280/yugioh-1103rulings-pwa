@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "127ccf5b54d6d7fc3c2ea5ea0c9adf08c943bfc1",
+  "sourceCommit": "35b8b2254bbc552d996418f91e11661ef6b84944",
   "entries": [
+    {
+      "sha": "35b8b2254bbc552d996418f91e11661ef6b84944",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-09T10:20:36+09:00",
+      "date": "2026-12-09T10:20:36+09:00",
+      "message": "フロチャ修正",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-a-row-batch-05.js",
+        "rulings-aoj-justice-20261108.js",
+        "rulings-falcon-big-bang-shooting-star-20261110.js",
+        "rulings-h-row.js",
+        "rulings-k-row.js",
+        "rulings-s-row-remaining.js",
+        "rulings-s-row.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "127ccf5b54d6d7fc3c2ea5ea0c9adf08c943bfc1",
       "author": "sabae5280",

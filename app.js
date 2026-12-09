@@ -1051,10 +1051,15 @@ function overviewSegments(value) {
 
 function renderOverviewBody(value, links = []) {
   const disclosures = [];
+  const tables = [];
   const text = convertOverviewToPlainStyle(value).replace(/▶/g, "■")
     .replace(/\[\[補足:([^\]\n]+)\]\]([\s\S]*?)\[\[\/補足\]\]/g, (_match, title, body) => {
       const index = disclosures.push({ title, body: body.trim() }) - 1;
       return `\n\u0000OVERVIEW_DISCLOSURE_${index}\u0000\n`;
+    })
+    .replace(/\[\[表\]\]\s*\n([\s\S]*?)\n\[\[\/表\]\]/g, (_match, body) => {
+      const rows = body.trim().split("\n").map(line => line.split("|").map(cell => cell.trim()));
+      return `\n\u0000OVERVIEW_TABLE_${tables.push(rows) - 1}\u0000\n`;
     });
   const lines = text.split("\n");
   const output = [];
@@ -1075,6 +1080,19 @@ function renderOverviewBody(value, links = []) {
   };
   for (const line of lines) {
     const trimmed = line.trim();
+    const table = trimmed.match(/^\u0000OVERVIEW_TABLE_(\d+)\u0000$/);
+    if (table) {
+      flushPoint();
+      flushProse();
+      const [head, ...rows] = tables[Number(table[1])];
+      const headings = head.map(cell => `<th scope="col">${escapeHtml(cell)}</th>`).join("");
+      const body = rows.map(([label, ...values]) => {
+        const cells = values.map(cell => `<td>${linkedText(cell)}</td>`).join("");
+        return `<tr><th scope="row">${escapeHtml(label)}</th>${cells}</tr>`;
+      }).join("");
+      output.push(`<table class="overview-table"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table>`);
+      continue;
+    }
     const inline = trimmed.match(/^\u0000OVERVIEW_DISCLOSURE_(\d+)\u0000$/);
     if (inline) {
       flushPoint();
