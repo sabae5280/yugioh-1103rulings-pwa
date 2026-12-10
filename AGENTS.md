@@ -58,6 +58,10 @@
 - ４種のどれにも分類されないモンスター効果は、各効果に「分類されない効果：召喚ルール」などの形で登録する。「：」以降はこのサイトで働きを示す細分類。定義は card-profile.js の unclassifiedNotes に置き、既存の定義で説明できない効果には個別の根拠を確認してから項目を追加する。
 - 同じカードでも効果ごとに判定する。自身の効果による特殊召喚、効果ではない特殊召喚モンスターの召喚手順、発動する効果による特殊召喚を区別する。素材になったカードが与える効果と、召喚したモンスターが得た効果も別の項目にする。
 - 用語を照合する資料： [当時のカードWiki「ルール効果」保存版](https://web.archive.org/web/20140405003659/http://yugioh-wiki.net/index.php?%A5%EB%A1%BC%A5%EB%B8%FA%B2%CC)、[公式DB《鬼ガエル》](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8469&request_locale=ja)、[公式DB《E・HERO アナザー・ネオス》](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=7195&request_locale=ja)。年代で扱いが異なる場合は該当環境の記録を優先する。
+- MR2の掲載内容は当時の回答日を確認する。現行DBと扱いが異なる場合は当時の記録を優先し、同時期の類例から採用した分類は個別裁定と区別する。
+  - [ディフォーマー共通FAQ（2014年1月10日回答）](https://web.archive.org/web/20140407005357/http://yugioh-wiki.net/index.php?%A5%C7%A5%A3%A5%D5%A5%A9%A1%BC%A5%DE%A1%BC)では表示形式による効果獲得を分類されない効果とする。獲得した効果には個別の分類を付ける。
+  - 同名カードの枚数制限は[《武神－ヤマト》（2013年6月13日回答）](https://web.archive.org/web/20140407005711/http://yugioh-wiki.net/index.php?%A1%D4%C9%F0%BF%C0%A1%DD%A5%E4%A5%DE%A5%C8%A1%D5)・[《武神－ミカヅチ》（2013年7月29日回答）](https://web.archive.org/web/20140706072728/http://yugioh-wiki.net/index.php?%A1%D4%C9%F0%BF%C0%A1%DD%A5%DF%A5%AB%A5%C5%A5%C1%A1%D5)と[当時の共通処理](https://web.archive.org/web/20140405003659/http://yugioh-wiki.net/index.php?%A5%EB%A1%BC%A5%EB%B8%FA%B2%CC)を参照する。[《武神帝－カグツチ》（2013年7月20日回答）](https://web.archive.org/web/20140706065247/http://yugioh-wiki.net/index.php?%A1%D4%C9%F0%BF%C0%C4%EB%A1%DD%A5%AB%A5%B0%A5%C4%A5%C1%A1%D5)は枚数制限の分類を特定できないため「存在できる枚数」と表示し、管理者の点検に保留理由を残す。
+  - [《氷霊神ムーラングレイス》（2013年6月7日回答）](https://web.archive.org/web/20140705183400/http://yugioh-wiki.net/index.php?%A1%D4%C9%B9%CE%EE%BF%C0%A5%E0%A1%BC%A5%E9%A5%F3%A5%B0%A5%EC%A5%A4%A5%B9%A1%D5)はバトルフェイズをスキップする部分が分類されない効果。自身の特殊召喚の手順とは区別する。
 
 ## 概要の書き方
 

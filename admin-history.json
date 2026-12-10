@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "e55cead48da408e73218cb8a9cff4feee060b21c",
+  "sourceCommit": "89033055986debd33406374d23baf3a7ccc689e9",
   "entries": [
+    {
+      "sha": "89033055986debd33406374d23baf3a7ccc689e9",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T13:35:55+09:00",
+      "date": "2026-12-10T13:35:55+09:00",
+      "message": "v387：分類されない効果を働き別に表示\n\n実装担当：Codex\r\n変更内容：64枚・73項目に14種類の細分類タグと用語解説を追加。《真六武衆－キザン》の特殊召喚と攻守上昇を分け、今後の追加カードも点検できるように更新。\r\n保存者：sabae5280（GitHub）",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-profile.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e55cead48da408e73218cb8a9cff4feee060b21c",
       "author": "sabae5280",

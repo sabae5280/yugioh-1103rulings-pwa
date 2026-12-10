@@ -148,6 +148,8 @@ window.GBProfile = (() => {
   };
   const unclassifiedPrefix = '分類されない効果：';
   const unclassifiedNotes = {
+    '表示形式による効果の獲得': '攻撃表示か守備表示かに応じて、記載された効果を得ます。「ディフォーマー」の分類は2014年1月10日付の共通裁定に基づきます。',
+    'バトルフェイズのスキップ': '指定されたターンのバトルフェイズを飛ばします。この処理はチェーンを作りません。',
     '召喚ルール': '自身の効果により、決められた手順で通常召喚または特殊召喚できます。この手順はチェーンを作りません。',
     '召喚回数の追加': '条件を満たしたターン、通常召喚に加えて指定されたモンスターをもう１回召喚できます。',
     'リリースの軽減': '他のモンスターをアドバンス召喚する際、必要なリリースを減らすか、このカードを２体分に数えられます。',
@@ -443,6 +445,7 @@ window.GBProfile = (() => {
             panel.innerHTML = view.tagged;
             const passages = panel.content.querySelectorAll('.gbp-passage');
             rows.forEach((row, i) => {
+              if (row.pendingClassification) flag('第' + (i + 1) + '項の効果分類：' + row.pendingClassification, '保留');
               if (row.type.startsWith('分類されない効果') &&
                   !(row.type.startsWith(unclassifiedPrefix) && Object.hasOwn(unclassifiedNotes, row.type.slice(unclassifiedPrefix.length)))) {
                 flag('第' + (i + 1) + '項の「分類されない効果」に、用語解説のある細分類を指定してください。');
