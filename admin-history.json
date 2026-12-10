@@ -1,6 +1,21 @@
 {
-  "sourceCommit": "50cd9319f3054c414b1b038d6c0b3b7fe372e264",
+  "sourceCommit": "e55cead48da408e73218cb8a9cff4feee060b21c",
   "entries": [
+    {
+      "sha": "e55cead48da408e73218cb8a9cff4feee060b21c",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T13:10:38+09:00",
+      "date": "2026-12-10T13:10:38+09:00",
+      "message": "v386：1103環境のリンク8件を一時非表示にして配置を整理\n\n実装担当：Codex\r\n変更内容：各種リンク集の1103環境で指定の8件を一時非表示にし、寒波亭の右隣を空けて後続のリンクを上に詰めた。\r\n保存者：sabae5280（GitHub）",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "menu-content.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "50cd9319f3054c414b1b038d6c0b3b7fe372e264",
       "author": "sabae5280",
