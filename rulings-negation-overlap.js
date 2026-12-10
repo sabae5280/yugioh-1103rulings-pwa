@@ -1,4 +1,4 @@
-// 現行の管理IDで既存のQ&Aを並べ替え、指定された2件の回答と難解設定を更新する。
+// 現行の管理IDで既存のQ&Aを並べ替える。
 window.NEGATION_OVERLAP_REVISIONS = [
   {
     name: "エフェクト・ヴェーラー",
@@ -7,11 +7,7 @@ window.NEGATION_OVERLAP_REVISIONS = [
       { managementId: "R-OW3V6ZJS" },
       { managementId: "R-IXICEWHE" },
       { managementId: "R-MOG7L5TO" },
-      {
-        managementId: "R-UIL9MVPD",
-        difficult: true,
-        answer: "いいえ、発動できません。\n\nこのカードは効果を無効にする処理だけを行うため、既に効果が無効になっているモンスターを対象に発動することはできません。《禁じられた聖杯》のように、攻撃力を変化させる処理も行うカードとは扱いが異なります。\n\n[[補足:当時の裁定記録と採用した扱い]]\n2012年12月のWikiでは、《デモンズ・チェーン》が適用されているモンスターを対象に、このカードの効果を発動できるとされていました。その後、2013年5月には、《スキルドレイン》《デモンズ・チェーン》によって既に効果が無効になっているモンスターには発動できないとの回答が記録されています。\n\n本サイトでは、2012年12月の回答は、モンスター効果の無効化を重ねて適用する場合のルールが十分に整備されていなかった時期の扱いと判断しています。3環境とも、その後に整備された、効果を無効にするほかに行う処理があるかどうかで重ね掛けの可否を判断する扱いを採用します。\n[[/補足]]"
-      },
+      { managementId: "R-UIL9MVPD" },
       { managementId: "R-BOF676SC" },
       { managementId: "R-QOYCLIDW" },
       { managementId: "R-IZF3TKDK" },
@@ -39,11 +35,7 @@ window.NEGATION_OVERLAP_REVISIONS = [
       { managementId: "R-JMGPULAG" },
       { managementId: "R-OS3ZYBEE" },
       { managementId: "R-DYNGHE85" },
-      {
-        managementId: "R-CPEURXRN",
-        difficult: true,
-        answer: "はい、発動できます。このカードには、対象のモンスターの効果を無効にするほかに、そのモンスターの攻撃を封じる効果もあるためです。\n\n[[補足:当時の裁定記録と採用した扱い]]\n2013年9月のWikiでは、《エフェクト・ヴェーラー》によって既に効果が無効になっている効果モンスターを対象に、このカードは発動できないとされていました。その後、マスタールール3への移行前の2014年3月17日には、同じ状況で発動できるとの回答が記録されています。\n\n本サイトでは、2013年9月の回答は、モンスター効果の無効化を重ねて適用する場合のルールが十分に整備されていなかった時期の扱いと判断しています。3環境とも、その後に整備された、効果を無効にするほかに行う処理があるかどうかで重ね掛けの可否を判断する扱いを採用します。\n[[/補足]]"
-      },
+      { managementId: "R-CPEURXRN" },
       { managementId: "R-218D4E5F" },
       { managementId: "R-VAHOCEMV" },
       { managementId: "R-6HI7ASZA" },

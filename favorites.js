@@ -13,6 +13,11 @@
     html: '<p class="favorites-note">対戦中によく聞かれる裁定は、質問の横にある☆で保存できます。カード画像をタップすると、そのカードに保存した裁定の一覧が開きます。</p><p class="favorites-device">このブラウザに保存されます。</p><div id="favoriteRulings"></div>'
   };
 
+  function currentLocation(record) {
+    const moved = window.findRelocatedQa?.(record.card, record.id);
+    return moved ? { ...record, ...moved } : record;
+  }
+
   function readSaved() {
     const raw = localStorage.getItem(storageKey);
     let records;
@@ -20,7 +25,8 @@
     if (!Array.isArray(records)) return [];
     return records
       .filter(record => typeof record?.card === 'string' && typeof record.id === 'string')
-      .map(record => ({ ...record, card: renamedCards.get(record.card) || record.card }));
+      .map(record => ({ ...record, card: renamedCards.get(record.card) || record.card }))
+      .map(currentLocation);
   }
   let saved = [];
   try { saved = readSaved(); } catch { /* The archive is readable even when storage is blocked. */ }
@@ -177,5 +183,5 @@
     refresh();
   });
 
-  window.RulingFavorites = {rulingStar, openSaved};
+  window.RulingFavorites = {rulingStar, openSaved, resolveMovedQuestions() { saved = saved.map(currentLocation); }};
 })();

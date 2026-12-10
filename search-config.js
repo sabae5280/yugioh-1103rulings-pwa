@@ -1,6 +1,6 @@
 // Display order follows this array. Definitions are supplied by the site owner.
 window.RULING_SEARCH_CONFIG = {
-  aliases: { 'ダメステ': 'ダメージステップ', 'DDアサイラント': 'D.D.アサイラント' },
+  aliases: { '重ねがけ': '重ね掛け', 'ダメステ': 'ダメージステップ', 'DDアサイラント': 'D.D.アサイラント' },
   // Whole search terms only. Partial card names already match without an alias.
   cardAliases: {
     'ヘルパト': 'ヘルウェイ・パトロール',

@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "89033055986debd33406374d23baf3a7ccc689e9",
+  "sourceCommit": "daab9503d37faf6cd06983829b529b8f53a1a3f4",
   "entries": [
+    {
+      "sha": "daab9503d37faf6cd06983829b529b8f53a1a3f4",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T14:58:16+09:00",
+      "date": "2026-12-10T14:58:16+09:00",
+      "message": "v388：MR2当時の裁定に合わせて16枚の効果タグを更新\n\n実装担当：Codex\r\n変更内容：ディフォーマー8枚の表示形式による効果獲得、6枚の同名カードの枚数制限、氷霊神のバトルフェイズスキップを当時の裁定に合わせて更新。武神帝－カグツチは枚数制限を表示し、効果分類は保留。\r\n保存者：sabae5280（GitHub）",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-profile.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-birdman-theme-20261108.js",
+        "rulings-ha-20261022.js",
+        "rulings-na-20261021.js",
+        "rulings-scopen-monarchs-crystal-beasts-20261205.js",
+        "rulings-staplen-worms-20261113.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "89033055986debd33406374d23baf3a7ccc689e9",
       "author": "sabae5280",

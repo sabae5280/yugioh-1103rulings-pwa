@@ -347,6 +347,8 @@ window.applyRulingRevisions20261205?.(allRulings, [
 ], previousManagementIds);
 
 window.applyEndPhaseResidualEffects(allRulings);
+window.applyNegationTopic(allRulings, previousManagementIds);
+window.RulingFavorites?.resolveMovedQuestions();
 
 // 《禁止令》では概要に案内があるため、個別QAへの追記は不要。
 const difficultRulingNotice = "※この裁定は難解なルールを含むため、大会当日のジャッジの判断を優先してください。";
@@ -1172,7 +1174,7 @@ function overviewPanel(item) {
   return `
     <section class="card-section overview-section">
       <h3>概要</h3>
-      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks, item.basicHeading)}</blockquote>
+      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks, item.basicHeading)}${item.overviewReference ? renderOverviewBody("▷" + item.overviewReference) : ""}</blockquote>
       ${overviewManagementIdLine(item)}
       ${overviewImagesPanel(item)}
     </section>`;
@@ -1862,6 +1864,14 @@ function openLinkedLocation() {
 }
 
 function navigateToCard(name, sourceCardName = "", shared = null) {
+  const moved = shared && window.findRelocatedQa(name, shared.get("qa"));
+  if (moved) {
+    name = moved.card;
+    shared = new URLSearchParams(shared);
+    shared.set("card", name);
+    shared.set("qa", moved.id);
+    history.replaceState(null, "", "#" + shared.toString());
+  }
   if (sourceCardName && normalize(sourceCardName) === normalize(name)) return;
   if (normalize(sourceCardName) !== normalize(name)) {
     cardNavigationStack.push({

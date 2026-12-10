@@ -4,7 +4,10 @@
 (() => {
   const evidence = {
     "R-UIL9MVPD": ["2", "《禁じられた聖杯》等の類似裁定と照合し、無効化のみを行う《エフェクト・ヴェーラー》は発動不可と判断"],
-    "R-CPEURXRN": ["2", "《エフェクト・ヴェーラー》《禁じられた聖杯》との比較から、攻撃を封じる効果も持つ《デモンズ・チェーン》は発動可能と判断"],
+    "R-CPEURXRN": ["2", "2014年3月17日の回答と、対象を取り続けて適用する類似効果を照合"],
+    "R-218D4E5F": ["5tm", "《メテオ・ストライク》の複数装備の記録と永続罠の対象関係を踏まえて判断。MDとTF6でも確認"],
+    "R-CE21AF90": ["2", "当時の直接回答は未確認。既に効果が無効な場合の類例を参考にした《王宮の弾圧》の暫定判断"],
+    "R-UR06KMI2": ["2", "2009年の《ユベル－Ｄａｓ Ａｂｓｃｈｅｕｌｉｃｈ Ｒｉｔｔｅｒ》の類例と、2015年8月の《裁きの龍》の処理を照合"],
     "R-673858B9": ["2", "《異次元からの帰還》《真炎の爆発》の当時のWiki記録から、同様にエンドフェイズに破壊・除外するカードの処理を類推"],
     "R-91115A0F": ["2", "《リミッター解除》の2010年12月のWiki記録を基に、効果処理時にエンドフェイズの破壊まで適用する類似カードの扱いを判断"],
     "R-0536F650": ["X", "《幻想召喚師》の当時の記録、テキストと《レスキューラビット》の裁定・TF6の相違を踏まえた判断"],
@@ -163,7 +166,7 @@
 
   function cardArt(name) {
     const item = name && findCard(name);
-    const original = item?.image || item?.imageVariants?.[0]?.src || item?.cardImages?.[0];
+    const original = item?.image || item?.imageVariants?.[0]?.src || item?.cardImages?.[0] || item?.coverImage;
     if (!original) {
       return `<span class="df-art df-topic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg></span>`;
     }
