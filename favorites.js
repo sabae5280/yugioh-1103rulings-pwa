@@ -15,7 +15,8 @@
 
   function currentLocation(record) {
     const moved = window.findRelocatedQa?.(record.card, record.id);
-    return moved ? { ...record, ...moved } : record;
+    const current = moved ? { ...record, ...moved } : record;
+    return { ...current, card: publishedCategoryTitle(current.card) };
   }
 
   function readSaved() {

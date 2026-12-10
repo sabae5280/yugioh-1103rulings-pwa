@@ -348,6 +348,9 @@ window.applyRulingRevisions20261205?.(allRulings, [
 
 window.applyEndPhaseResidualEffects(allRulings);
 window.applyNegationTopic(allRulings, previousManagementIds);
+// Keep the original names through ID assignment and the historical data revisions.
+applyCategoryTitles(allRulings);
+allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
 window.RulingFavorites?.resolveMovedQuestions();
 
 // 《禁止令》では概要に案内があるため、個別QAへの追記は不要。
@@ -372,9 +375,12 @@ const archiveTotals = `全${registeredCards.length.toLocaleString('ja-JP')}枚�
 const commonEffectTitles = new Set(allRulings
   .filter(item => item.type === "category" && /^《[^》]+》共通効果$/.test(item.name))
   .map(item => item.name));
-const referencePattern = /《([^《》]+)》(の?共通効果)?/g;
+const categorySpellings = [...categoryReferenceTitles.keys()].sort((a, b) => b.length - a.length)
+  .map(spelling => spelling.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const referencePattern = new RegExp(`(${categorySpellings.join("|")})|《([^《》]+)》(の?共通効果)?`, "g");
 
-function referencedName(name, suffix) {
+function referencedName(category, name, suffix) {
+  if (category) return categoryReferenceTitles.get(category);
   const title = `《${name}》共通効果`;
   return suffix && commonEffectTitles.has(title) ? title : name;
 }
@@ -384,7 +390,7 @@ const referencePopularity = new Map();
 for (const item of allRulings) {
   const text = [item.overview, item.summary, ...(item.details || []), ...(item.qa || []).flatMap((entry) => [entry.question, entry.answer])].filter(Boolean).join(" ");
   for (const match of text.matchAll(referencePattern)) {
-    const key = normalize(referencedName(match[1], match[2]));
+    const key = normalize(referencedName(match[1], match[2], match[3]));
     referencePopularity.set(key, (referencePopularity.get(key) || 0) + 1);
   }
 }
@@ -415,6 +421,11 @@ const cardsByNormalizedName = new Map();
 for (const item of allRulings) {
   const key = normalize(item.name);
   if (!cardsByNormalizedName.has(key)) cardsByNormalizedName.set(key, item);
+  if (item.previousTitle) {
+    const oldKey = normalize(item.previousTitle);
+    cardsByNormalizedName.set(oldKey, item);
+    cardSearchAliases.set(oldKey, key);
+  }
 }
 // 訂正前のカード名を含む共有URL・履歴からも同じカードを開く。
 cardsByNormalizedName.set(normalize("ワンハンドレット・アイ・ドラゴン"), cardsByNormalizedName.get(normalize("ワンハンドレッド・アイ・ドラゴン")));
@@ -422,14 +433,16 @@ function addRelatedPair(source, targetName) {
   const target = cardsByNormalizedName.get(normalize(targetName));
   if (!target || target === source) return;
   relatedCardsByName.get(normalize(source.name)).set(normalize(target.name), target);
-  relatedCardsByName.get(normalize(target.name)).set(normalize(source.name), source);
+  if (!source.exampleOnlyCards?.includes(target.name)) {
+    relatedCardsByName.get(normalize(target.name)).set(normalize(source.name), source);
+  }
 }
 for (const item of allRulings) {
   const text = [
     item.overview, item.summary, ...(item.details || []),
     ...(item.qa || []).flatMap((entry) => [entry.question, entry.answer])
   ].filter(Boolean).join(" ");
-  for (const match of text.matchAll(referencePattern)) addRelatedPair(item, referencedName(match[1], match[2]));
+  for (const match of text.matchAll(referencePattern)) addRelatedPair(item, referencedName(match[1], match[2], match[3]));
   for (const relatedName of item.related || []) addRelatedPair(item, relatedName);
 }
 
@@ -448,6 +461,7 @@ function searchableText(item) {
     item.name,
     ...cardSearchReadings(item),
     item.overview,
+    item.overviewGuide?.text,
     item.summary,
     ...(item.details || []),
     ...qaText,
@@ -488,13 +502,17 @@ function displayBfText(text) {
 }
 
 function referenceLabel(name) {
-  return /^《[^》]+》共通効果/.test(name) ? name : `《${name}》`;
+  const target = findCard(name);
+  return target?.type === "category" ? target.name : `《${name}》`;
 }
 
 function cardReference(name, displayName, highlightCurrent = false) {
   const target = findCard(name);
-  const defaultLabel = commonEffectTitles.has(target?.name) ? target.name : referenceLabel(name);
-  const label = escapeHtml(displayBfText(displayName ?? defaultLabel));
+  let visible = displayName ?? referenceLabel(name);
+  if (displayName && target?.previousTitle) {
+    visible = displayName.startsWith("（") ? `（${target.name}）` : target.name;
+  }
+  const label = escapeHtml(displayBfText(visible));
   if (!target) return `<span class="card-reference is-pending" title="カードページ準備中">${label}</span>`;
   const modifier = highlightCurrent ? " card-reference--current" : "";
   return `<a class="card-reference${modifier}" href="#card=${encodeURIComponent(target.name)}" data-card="${escapeHtml(target.name)}">${label}</a>`;
@@ -507,8 +525,8 @@ function linkedText(value, currentCardName = null, preserveSingleLines = false) 
     /(?<!\n)\n(?!\n)(?=(?:▶|■|◆|●|★|①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩|※|・))/g,
     "\n\n"
   );
-  return escapeHtml(displayBfText(readable)).replace(referencePattern, (match, name, suffix) => {
-    const target = referencedName(name, suffix);
+  return escapeHtml(displayBfText(readable)).replace(referencePattern, (match, category, name, suffix) => {
+    const target = referencedName(category, name, suffix);
     const isCurrentCard = Boolean(currentCardName && normalize(target) === normalize(currentCardName));
     if (target !== name) return cardReference(target, match, isCurrentCard);
     return cardReference(name, undefined, isCurrentCard) + (suffix || "");
@@ -539,6 +557,16 @@ function renderAnswer(value, currentCardName = null, qaReference = null) {
 }
 
 function renderAnswerBody(value, renderInline) {
+  if (value.includes("[[表]]")) {
+    const blocks = value.split(/(\[\[表\]\]\s*\n[\s\S]*?\n\[\[\/表\]\])/g);
+    if (blocks.length > 1) return blocks.filter(part => part.trim()).map(part => {
+      if (!part.startsWith("[[表]]")) return renderAnswerBody(part.trim(), renderInline);
+      const [head, ...rows] = part.trim().split("\n").slice(1, -1).map(row => row.split("|"));
+      const headings = head.map(cell => `<th scope="col">${renderInline(cell)}</th>`).join("");
+      const body = rows.map(row => `<tr>${row.map(cell => `<td>${renderInline(cell)}</td>`).join("")}</tr>`).join("");
+      return `<table class="overview-table answer-table"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table>`;
+    }).join("");
+  }
   const blocks = [];
   for (const line of cleanQaText(value).split('\n')) {
     const marked = line.match(/^\s*([①②③④⑤⑥⑦⑧⑨⑩▷■])\s*(.*)$/);
@@ -582,7 +610,7 @@ function copyIconButton(copyText, ariaLabel) {
 }
 
 function cardSearchReadings(item) {
-  return [...new Set([item.reading, window.CARD_TITLE_READINGS?.[item.name]].filter(Boolean))];
+  return [...new Set([item.reading, item.previousTitle, window.CARD_TITLE_READINGS?.[item.previousTitle || item.name]].filter(Boolean))];
 }
 
 function cardTitle(item) {
@@ -662,7 +690,7 @@ function qaBasePriority(entry, item) {
   const question = entry.question || "";
   const rulingText = `${question} ${entry.answer || ""}`;
   const references = [...rulingText.matchAll(referencePattern)]
-    .map((match) => referencedName(match[1], match[2]))
+    .map((match) => referencedName(match[1], match[2], match[3]))
     .filter((name) => normalize(name) !== normalize(item.name));
 
   if (references.length) {
@@ -772,7 +800,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
 
 function containsCardReference(text, card) {
   const target = normalize(card.name);
-  return [...String(text || "").matchAll(referencePattern)].some((match) => normalize(referencedName(match[1], match[2])) === target);
+  return [...String(text || "").matchAll(referencePattern)].some((match) => normalize(referencedName(match[1], match[2], match[3])) === target);
 }
 
 function relatedRulings(source, target) {
@@ -804,7 +832,8 @@ function relatedRulings(source, target) {
 
 function relatedPanel(item) {
   const inferredNames = [...(relatedCardsByName.get(normalize(item.name))?.values() || [])].map((related) => related.name);
-  const relatedNames = [...new Map([...(item.related || []), ...inferredNames].map((name) => [normalize(name), name])).values()];
+  const names = [...(item.related || []), ...inferredNames].map(publishedCategoryTitle);
+  const relatedNames = [...new Map(names.map(name => [normalize(name), name])).values()];
   if (!relatedNames.length) return "";
 
   const cards = relatedNames.map((name) => ({ card: findCard(name), name }))
@@ -878,7 +907,7 @@ function inquiryPanel(item) {
 
 function damageStepReferencePanel(item) {
   if (item.trapType === "カウンター罠") return "";
-  const corrected = window.DAMAGE_STEP_GUIDE_CORRECTIONS?.[item.name];
+  const corrected = window.DAMAGE_STEP_GUIDE_CORRECTIONS?.[item.previousTitle || item.name];
   const showGuide = corrected ?? (item.damageStepGuide && !item.hideDamageStepReference);
   if (!showGuide) return "";
 
@@ -1143,7 +1172,7 @@ function errataNoticePanel(notice) {
   </aside>`;
 }
 
-function renderOverviewText(value, errataNotice = null, links = [], basicHeading = "基本情報 ＋ 補足") {
+function renderOverviewText(value, errataNotice = null, links = [], basicHeading = "基本情報 ＋ 補足", guide = null) {
   const segments = overviewSegments(value);
   const isBasicHeading = (title) => /^基本情報(?:\s*[＋+]\s*補足)?$/.test(String(title || "").trim());
   const basicIndex = segments.findIndex((segment) => isBasicHeading(segment.title));
@@ -1157,6 +1186,11 @@ function renderOverviewText(value, errataNotice = null, links = [], basicHeading
     details = segments.slice(1);
   } else {
     details = segments;
+  }
+  if (guide) {
+    const start = guide.before ? basicText.indexOf(guide.before) : -1;
+    basicText = start < 0 ? [basicText, guide.text].filter(Boolean).join("\n\n")
+      : basicText.slice(0, start) + guide.text + "\n\n" + basicText.slice(start);
   }
   if (!basicText && !errataNotice) basicText = "後日追加予定";
   const basic = `<section class="overview-basic"><div class="overview-heading-row"><span class="overview-heading-label"><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(basicHeading)}</span></span></div><div class="overview-basic__body">${errataNoticePanel(errataNotice)}${renderOverviewBody(basicText, links)}</div></section>`;
@@ -1174,7 +1208,7 @@ function overviewPanel(item) {
   return `
     <section class="card-section overview-section">
       <h3>概要</h3>
-      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks, item.basicHeading)}${item.overviewReference ? renderOverviewBody("▷" + item.overviewReference) : ""}</blockquote>
+      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks, item.basicHeading, item.overviewGuide)}</blockquote>
       ${overviewManagementIdLine(item)}
       ${overviewImagesPanel(item)}
     </section>`;
@@ -1198,7 +1232,7 @@ function searchRecord(item) {
     reading: normalize(cardSearchReadings(item).join(" ")),
     qa: expandSearchText(qaSearchableText(item)),
     qaEntries: new Map(orderedQa(item).map(entry => [entry, expandSearchText([item.name, ...cardSearchReadings(item), entry.question, entry.answer, ...(entry.tags || [])].join(" "))])),
-    overview: expandSearchText([item.name, ...cardSearchReadings(item), item.overview, item.summary, ...(item.details || [])].join(" "))
+    overview: expandSearchText([item.name, ...cardSearchReadings(item), item.overview, item.overviewGuide?.text, item.summary, ...(item.details || [])].join(" "))
   };
   rulingSearchIndex.set(item, record);
   return record;

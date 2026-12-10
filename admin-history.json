@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "6fab9c761fee111d9e604b7c8dfb55e5bf2f079b",
+  "sourceCommit": "67c92b9adbeec43ed9addc8cc910be44a021171b",
   "entries": [
+    {
+      "sha": "67c92b9adbeec43ed9addc8cc910be44a021171b",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T20:10:01+09:00",
+      "date": "2026-12-10T20:10:01+09:00",
+      "message": "v390：無効化の重ね掛けの環境別裁定と根拠を更新\n\n実装担当：Codex\r\n変更内容：《スターライト・ロード》の処理を1103と1209・1402に分け、《王宮の弾圧》による破壊と《デモンズ・チェーン》の継続適用を掲載。Wikiの裁定経緯・案内・フローチャートを更新。",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-negation-topic.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "6fab9c761fee111d9e604b7c8dfb55e5bf2f079b",
       "author": "igaiundine",

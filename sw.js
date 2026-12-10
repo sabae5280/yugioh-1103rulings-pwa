@@ -1,8 +1,9 @@
-const CACHE_NAME = "rulings-1103-v390";
+const CACHE_NAME = "rulings-1103-v391";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
-  "./favorites.js?v=389",
+  "./category-titles.js?v=391",
+  "./favorites.js?v=391",
   "./cyber.css?v=343",
   "./cyber.js?v=343",
   "./gallery.css?v=379",
@@ -159,9 +160,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=390",
+  "./site-release.js?v=391",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=390",
+  "./recent-updates.js?v=391",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
   "./card-margins.js?v=378",
@@ -179,13 +180,13 @@ const CORE = [
   "./card-effect-rows.js?v=388",
   "./card-profile.js?v=388",
   "./rulings-negation-overlap.js?v=389",
-  "./rulings-negation-topic.js?v=390",
+  "./rulings-negation-topic.js?v=391",
   "./effect-negation.jpg",
   "./rulings-infernity-beetle.js?v=368",
   "./rulings-evil-thorn-kageki.js?v=368",
   "./rulings-kizan-shiens-dojo.js?v=372",
   "./rulings-gravekeepers.js?v=373",
-  "./app.js?v=389",
+  "./app.js?v=391",
   "./decision-flow.js?v=390",
   "./decision-flow.css?v=379",
   "./reference-library.js?v=336",
@@ -195,7 +196,7 @@ const CORE = [
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./styles.css?v=376",
+  "./styles.css?v=391",
   "./menu-update.css?v=376",
   "./charcoal.css?v=376",
   "./admin-mode.css?v=319",
@@ -263,7 +264,7 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The large interactive chart is loaded only on demand. Its URL is release-versioned.
-  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "376") {
+  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "391") {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
       (await cache.match(event.request)) || networkResponse(event, CACHE_NAME)));
     return;
