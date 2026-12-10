@@ -759,6 +759,42 @@ function qaShareUrl(card, id, answer, mode = environmentMode) {
   return url.href;
 }
 
+const kaiserBoardSections = new Map([
+  ["モンスターの数の制限", "overview-1"],
+  ["適用時にすでに相手のモンスターの数が自分のモンスターの数を超えている場合", "overview-2"],
+  ["アドバンス召喚・アドバンスセット", "overview-3"],
+  ["補足　リリースするモンスターの数を選べる場合", "overview-4"],
+  ["相手フィールドのモンスターを使用する特殊召喚の手順", "overview-5"],
+  ["相手が発動コストで相手フィールドのモンスターを減らす場合", "overview-6"],
+  ["融合・儀式・シンクロ・エクシーズ召喚", "overview-7"],
+  ["効果の発動から処理までにモンスターの数が変わる場合", "overview-8"],
+  ["特殊召喚を行うプレイヤーとコントロールの変更", "overview-9"],
+  ["一時的に除外されたモンスターをフィールドに戻す場合", "overview-10"],
+  ["補足　相手が相手フィールドの１体を別の１体と入れ替える処理の根拠", "overview-11"],
+]);
+const kaiserBoardQuestions = new Set([
+  "R-V5Z71NLF", "R-T30DNW1V", "R-CNPJ3MH0", "R-72A00568", "R-91D4C92F", "R-7PVUIZF8",
+  "R-5081ACBC", "R-237ZNC2D", "R-HFL7BCKY", "R-51B60421", "R-13E588C3", "R-590BD4FA",
+  "R-80E21CE8", "R-272C15FA", "R-708EF105", "R-HK5OYAB9", "R-27B173CF", "R-7613DF39",
+  "R-QHA66O1W", "R-67BA360D", "R-Q19D2UJR", "R-F8C8B598", "R-1U15DIQK", "R-S6A6DBNA",
+  "R-D5EF0AE6", "R-6C0FD0D4", "R-2950F8D9", "R-98204539", "R-50C7C214", "R-A5270B5E",
+  "R-LNBXQJZF", "R-DFD9E792", "R-GYOQLGHV", "R-12FKGR0J", "R-617D20C6", "R-8C90334D",
+  "R-21NSV1P7", "R-BBBDF8A6", "R-495AA99C", "R-20C39334", "R-8KARZA7Q", "R-VMMHDG2V",
+  "R-9605B776", "R-FA1734AB", "R-0EA22235", "R-OUEUQHQL", "R-66AB3B17", "R-L8D93PYC",
+  "R-2MUKP8HA", "R-MSUBS8GF", "R-O4D5B2OM", "R-9199B594", "R-3B9C045D", "R-D2FA7AAC",
+]);
+
+function kaiserBoardLink(item, section, environments = item?.environments) {
+  if (item?.name !== "カイザーコロシアム") return "";
+  const target = section === null ? "overview-1" : kaiserBoardSections.get(section) ||
+    (kaiserBoardQuestions.has(section) ? section : null);
+  if (!target) return "";
+  const choices = environments?.length ? environments : ["1103", "1209", "1402"];
+  const selected = environmentMode.split("-")[0];
+  const environment = choices.includes(selected) ? selected : choices[0];
+  return `<p><a class="overview-table-link" href="./kaiser-board.html#${environment}/${target}/1/1">盤面図解を見る →</a></p>`;
+}
+
 function qaPanel(item, entries = visibleQaEntries(item)) {
   if (entries.length) {
     return `
@@ -783,6 +819,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
                 </div>`;
               }).join("")}
               ${entry.sharedAnswerNote ? `<div class="answer answer--shared-note"><div class="answer-body">${renderAnswer(entry.answer)}</div></div>` : ""}
+              ${kaiserBoardLink(item, entry.managementId, qaEnvironments(entry, item))}
               ${qaImagesPanel(entry, item)}
               ${entry.managementId ? `<p class="qa-management-id"><span>管理ID：${escapeHtml(entry.managementId)}</span>${copyIconButton(`ID: ${entry.managementId}`, "管理IDをコピー")}</p>` : ""}
             </details>${window.RulingFavorites?.rulingStar(item, entry) || ''}</div>`;
@@ -1172,7 +1209,7 @@ function errataNoticePanel(notice) {
   </aside>`;
 }
 
-function renderOverviewText(value, errataNotice = null, links = [], basicHeading = "基本情報 ＋ 補足", guide = null) {
+function renderOverviewText(value, errataNotice = null, links = [], basicHeading = "基本情報 ＋ 補足", guide = null, item = null) {
   const segments = overviewSegments(value);
   const isBasicHeading = (title) => /^基本情報(?:\s*[＋+]\s*補足)?$/.test(String(title || "").trim());
   const basicIndex = segments.findIndex((segment) => isBasicHeading(segment.title));
@@ -1197,7 +1234,7 @@ function renderOverviewText(value, errataNotice = null, links = [], basicHeading
   const folded = details.filter((segment) => !isBasicHeading(segment.title)).map((segment) => `
     <details class="overview-disclosure">
       <summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(displayBfText(segment.title || "詳細"))}</span></summary>
-      <div class="overview-disclosure__body">${renderOverviewBody(segment.lines, links)}</div>
+      <div class="overview-disclosure__body">${kaiserBoardLink(item, segment.title)}${renderOverviewBody(segment.lines, links)}</div>
     </details>`).join("");
   return `${basic}${folded}`;
 }
@@ -1208,7 +1245,8 @@ function overviewPanel(item) {
   return `
     <section class="card-section overview-section">
       <h3>概要</h3>
-      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks, item.basicHeading, item.overviewGuide)}</blockquote>
+      ${kaiserBoardLink(item, null)}
+      <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks, item.basicHeading, item.overviewGuide, item)}</blockquote>
       ${overviewManagementIdLine(item)}
       ${overviewImagesPanel(item)}
     </section>`;

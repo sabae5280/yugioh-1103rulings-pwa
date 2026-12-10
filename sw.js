@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v393";
+const CACHE_NAME = "rulings-1103-v394";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -11,6 +11,7 @@ const CORE = [
   "./gallery.js?v=379",
   "./rulings-volcanic-allure-20261204.js?v=327",
   "./rulings-1209-1402-20261204.js?v=346",
+  "./kaiser-board.html",
   "./kaiser-table-1.html",
   "./kaiser-table-2.html",
   "./kaiser-reference.css",
@@ -160,9 +161,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=393",
+  "./site-release.js?v=394",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=393",
+  "./recent-updates.js?v=394",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
   "./card-margins.js?v=393",
@@ -187,7 +188,7 @@ const CORE = [
   "./rulings-kizan-shiens-dojo.js?v=372",
   "./rulings-gravekeepers.js?v=373",
   "./rulings-fenrir-and-x-sabers.js?v=393",
-  "./app.js?v=391",
+  "./app.js?v=394",
   "./decision-flow.js?v=392",
   "./decision-flow.css?v=379",
   "./reference-library.js?v=336",

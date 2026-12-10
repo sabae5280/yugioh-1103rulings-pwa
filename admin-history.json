@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "877f3fe9914e539ec0f93293390c218dff450b4e",
+  "sourceCommit": "3b99b5b7282528df3f479d8b126d992824775686",
   "entries": [
+    {
+      "sha": "3b99b5b7282528df3f479d8b126d992824775686",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T22:17:29+09:00",
+      "date": "2026-12-10T22:17:29+09:00",
+      "message": "無効化の重ね掛けの整理、その他新規カード追加",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-image-previews.js",
+        "card-margins.js",
+        "card-readings.js",
+        "card-records.js",
+        "damage-step.html",
+        "fenrir-306-020.jpg",
+        "index.html",
+        "preview-card-65f8aa4765.webp",
+        "preview-card-b16506a5de.webp",
+        "preview-card-d55073c669.webp",
+        "recent-updates.js",
+        "rulings-fenrir-and-x-sabers.js",
+        "rulings-negation-topic.js",
+        "site-release.js",
+        "sw.js",
+        "xx-saber-darksoul-exp4-jp002.jpg",
+        "xx-saber-emmersblade-exp3-jp032.jpg"
+      ]
+    },
     {
       "sha": "877f3fe9914e539ec0f93293390c218dff450b4e",
       "author": "igaiundine",
