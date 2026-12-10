@@ -1,6 +1,21 @@
 {
-  "sourceCommit": "d8240c0275aed393c952785283aa89306afb7e0f",
+  "sourceCommit": "50cd9319f3054c414b1b038d6c0b3b7fe372e264",
   "entries": [
+    {
+      "sha": "50cd9319f3054c414b1b038d6c0b3b7fe372e264",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T13:04:27+09:00",
+      "date": "2026-12-10T13:04:27+09:00",
+      "message": "v385：1209環境の熱波亭・グリモCSをリンク集で一時非表示\n\n実装担当：Codex\r\n変更内容：各種リンク集の1209環境で熱波亭・グリモCSを一時非表示にし、再掲用のリンクとバナーは保存。\r\n保存者：sabae5280（GitHub）",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "menu-content.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d8240c0275aed393c952785283aa89306afb7e0f",
       "author": "sabae5280",
