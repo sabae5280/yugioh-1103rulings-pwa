@@ -23,6 +23,7 @@ window.GBProfile = (() => {
   // Bespoke notes, links and historical wording take precedence over the shared index.
   const effectTags = {
     9755: { // レスキュー・ラビット
+      verified: {basic: 2989239051, text: {v1: 1237533129}},
       published: true, versions: ['v1'],
       breakBefore: 'この効果で特殊召喚したモンスターは',
       rows: [
@@ -49,6 +50,7 @@ window.GBProfile = (() => {
       ]
     },
     8469: { // 鬼ガエル
+      verified: {basic: 581288772, text: {v1: 1518945780, v2: 1855668762}},
       published: true, versions: ['v1', 'v2'],
       rows: [
         {type: '分類されない効果（召喚ルール）', tone: 'rule', icon: 'summon',
@@ -67,10 +69,10 @@ window.GBProfile = (() => {
             v1: '自分フィールド上に存在するモンスター１体を手札に戻す',
             v2: '自分フィールド上のモンスター１体を手札に戻す'
           }},
-          environmentQa: 'R-LLDPSZ9B',
+          lingering: true, environmentQa: 'R-LLDPSZ9B',
           notes: [
-            'このカード自身を手札に戻すこともできる。追加の召喚を行うかどうかは任意。',
-            '効果処理後、自分メインフェイズに通常の召喚と追加の召喚を好きな順で行える。追加の召喚を行う際は、そのことを相手に伝える。',
+            'このカード自身もコストで手札に戻せる。解決後、このカードが場を離れても、追加の召喚はそのターンの自分メインフェイズに行える。',
+            '通常の召喚と追加の召喚は好きな順で行える。追加分を使うときは相手に伝える。',
             ['1103', '追加の召喚を行う前なら、別の《鬼ガエル》でもこの効果を発動できる。複数回発動しても、追加で召喚できるのは１体だけ。'],
             ['1209・1402', 'この効果がすでに適用されたターンは、追加の召喚を行う前でも再発動できない。'],
             'どの環境でも、追加の召喚を行った後は、そのターン中は別の《鬼ガエル》でもこの効果を発動できない。手札に戻すことだけを目的に発動することもできない。'
@@ -78,6 +80,7 @@ window.GBProfile = (() => {
       ]
     },
     5399: { // 王宮の弾圧
+      verified: {basic: 2998698395, text: {v1: 2327906487, v2: 1924179418, v3: 3317614431}},
       published: true, versions: ['v1','v2','v3'],
       breakBefore: 'この効果は相手プレイヤーも使用する事ができる。',
       rows: [
@@ -154,6 +157,7 @@ window.GBProfile = (() => {
     '分類されない効果': '起動・誘発・誘発即時・永続のどれにも当てはまらないモンスター効果です。',
     '分類されない効果（召喚ルール）': 'チェーンを作らずに召喚の手順を変えたり、特殊召喚を可能にしたりする効果です。「召喚ルール効果」は通称です。',
     '効果外テキスト': 'カードの効果として扱わない記述です。カードの効果が無効になっても、この条件や制限は残ります。',
+    '残存効果': '発動した効果の処理が終わった後も、その影響が残ることを指す通称です。',
     '残存効果（付与）': '効果の処理が終わった後も影響が残り、後で別の処理を行うことがある効果の通称です。',
     'カードの発動': '魔法・罠カードを手札から表側で出すか、セットした状態から表側にして使うことです。',
     '効果の発動': '効果を使うためにチェーンブロックを作ることです。すでに表側の魔法・罠が効果だけを発動する場合もあります。',
@@ -242,6 +246,7 @@ window.GBProfile = (() => {
   };
   function effectPassage(text, row, version, name) {
     const tags = [badge(row.type, row.tone || 'active', row.icon)];
+    if (row.lingering) tags.push(badge('残存効果', 'residual', 'layers'));
     if (row.location) tags.push(badge(row.location + 'で発動', 'place', row.location === 'フィールド' ? 'board' : 'zone'));
     if (row.targets != null) {
       const label = row.activation ? 'カードの発動時に対象を取る' :
@@ -258,6 +263,10 @@ window.GBProfile = (() => {
     }
     if (row.timing === '時の任意') tags.push(badge('時の任意（タイミングを逃す場合あり）', 'alert', 'clock'));
     if (row.namedLimit) tags.push(badge('注意：名称ターン1', 'alert', 'alert'));
+    for (const [stage, condition, detail] of row.conditions || []) {
+      const label = stage + '：' + condition;
+      tags.push(`<button ${termAttrs(label)} data-gbp-condition-note="${esc(detail)}" class="gbp-tag gbp-tag-rule">${icon('clock')}${esc(label)}</button>`);
+    }
     if (row.environmentQa) tags.push(qaTag(name, row.environmentQa, '注意：環境による裁定差あり'));
 
     let body = esc(text);
@@ -318,7 +327,7 @@ window.GBProfile = (() => {
       // Numeric references always point into this printing's verified overview.
       // Standalone notes cover rules explained only in a theme's shared entry.
       const details = refs.map(ref => {
-        if (Array.isArray(ref)) return ref.map(i => notes[i]);
+        if (Array.isArray(ref)) return ref.map(part => typeof part === 'string' ? part : notes[part]);
         return typeof ref === 'string' ? ref : notes[ref];
       });
       if (!source || details.some(note => Array.isArray(note) ? !note[0] || !note[1] : !note)) return '';
@@ -334,17 +343,19 @@ window.GBProfile = (() => {
     return line === lines.length && !offset ? html.join('') : '';
   }
 
-  function printView(d, index, item) {
+  function printView(d, index, item, reviewing = false) {
     const version = d.parent ? 'token' : d.sets[index][4];
     const text = d.parent ? d.note : d.texts[version];
     const key = (d.cid ?? 'token-' + d.parent) + ':' + version;
-    if (printViews.has(key)) return printViews.get(key);
+    if (!reviewing && printViews.has(key)) return printViews.get(key);
     const lines = text.split('\n');
     const material = lines.length > 1 && /シンクロ|エクシーズ|融合/.test(d.stats.kind);
     const plain = lines.map((p,i)=>`<p${!i && material?' class="gbp-material"':''}>${esc(p)}</p>`).join('');
     const config = effectTags[d.cid];
     let tagged = '';
-    if (config?.published && config.versions.includes(version)) {
+    if (config?.published && config.versions.includes(version) &&
+        fingerprint(text) === config.verified.text[version] &&
+        (!item || fingerprint(basicLines(item.overview || item.summary || '').join('\n')) === config.verified.basic)) {
       const parts = config.breakBefore ? text.replace(config.breakBefore, '\n' + config.breakBefore).split('\n') : lines;
       if (parts.length === (config.rowCounts?.[version] ?? config.rows.length) && parts.every(Boolean)) {
         const rows = parts.map((part,i)=>effectPassage(part, config.rows[i], version, d.name));
@@ -355,8 +366,81 @@ window.GBProfile = (() => {
     }
     if (!tagged) return {plain};
     const view = {key, plain, tagged};
-    printViews.set(key, view);
+    if (!reviewing) printViews.set(key, view);
     return view;
+  }
+
+  // Validate the same editions and the same text that the public card panel renders.
+  function auditEffectTags(items) {
+    const issues = [];
+    let cards = 0;
+    let editions = 0;
+    for (const item of items) {
+      const records = window.GBCardRecords?.[item.name];
+      if (item.type === 'category' && !records) continue;
+      cards++;
+      function report(status, reason, edition = '') {
+        issues.push({name: item.name, status, reason, edition});
+      }
+      if (!records?.length) {
+        report('未設定', 'カード情報と効果タグを登録してください。');
+        continue;
+      }
+      for (const d of records) {
+        const indexes = new Set([d.selected]);
+        if (d.before != null) indexes.add(d.before);
+        for (const index of indexes) {
+          editions++;
+          try {
+            const version = d.parent ? 'token' : d.sets[index][4];
+            const key = (d.cid ?? 'token-' + d.parent) + ':' + version;
+            const custom = effectTags[d.cid];
+            const entry = window.GBEffectRows?.[key];
+            const label = [d.name !== item.name ? d.name : '', version].filter(Boolean).join(' ');
+            const flag = (reason, status = '要再確認') => report(status, reason, label);
+            if (custom ? !custom.published || !custom.versions.includes(version) : !entry) {
+              flag('この版の効果タグが未登録です。', '未設定');
+              continue;
+            }
+            const text = d.parent ? d.note : d.texts[version];
+            const basic = basicLines(item.overview || item.summary || '');
+            if (fingerprint(text) !== (custom ? custom.verified.text[version] : entry[0])) {
+              flag('カードテキストが登録時から変わっています。');
+              continue;
+            }
+            if (fingerprint(basic.join('\n')) !== (custom ? custom.verified.basic : entry[1])) {
+              flag('基本情報が登録時から変わっています。補足との対応を確認してください。');
+              continue;
+            }
+            const view = printView(d, index, item, true);
+            if (!view.tagged) {
+              flag('効果の分割、コストの下線、補足の参照先を確認してください。');
+              continue;
+            }
+            const rows = custom ? custom.rows.slice(0, custom.rowCounts?.[version] ?? custom.rows.length)
+              : entry[2].map(([type, , options]) => ({type, ...options}));
+            const panel = document.createElement('template');
+            panel.innerHTML = view.tagged;
+            const passages = panel.content.querySelectorAll('.gbp-passage');
+            rows.forEach((row, i) => {
+              if (!/^(起動効果|誘発効果|誘発即時効果|カードの発動|効果の発動|選択する効果)/.test(row.type)) return;
+              const prefix = '第' + (i + 1) + '項（' + row.type + '）';
+              const printed = passages[i].querySelector('.gbp-line p').textContent;
+              const costWording = /(?:捨てる|リリースする|取り除く|墓地へ送る|払う|除外する|手札に戻す)(?:事|こと)で|(?:捨てて|墓地へ送って|をリリースして|を取り除いて|を払って|除外して|手札に戻して)発動/;
+              if (!row.cost && costWording.test(printed)) flag(prefix + 'のコストに当たる箇所を確認してください。');
+              if (![true, false, 'optional', 'destroy', 'varies'].includes(row.targets)) flag(prefix + 'の対象の有無を確認してください。');
+              if (!row.location && row.type !== '選択する効果') {
+                if (row.pendingLocation) flag(prefix + 'の発動場所：' + row.pendingLocation, '保留');
+                else flag(prefix + 'の発動場所を確認してください。');
+              }
+            });
+          } catch {
+            report('要再確認', '版・効果・補足のデータ形式を確認してください。', d.name);
+          }
+        }
+      }
+    }
+    return {cards, editions, issues};
   }
 
   function bodyText(view) {
@@ -465,7 +549,7 @@ window.GBProfile = (() => {
     hideNote();
     if (same) return;
     const term = button.dataset.gbpTerm;
-    const message = explanation(term, button.dataset.gbpStep);
+    const message = button.dataset.gbpConditionNote || explanation(term, button.dataset.gbpStep);
     if (!message) return;
     activeTerm = button;
     openedAtY = window.scrollY;
@@ -529,5 +613,5 @@ window.GBProfile = (() => {
     panel.querySelectorAll('[data-gbp-tab]').forEach(t=>t.setAttribute('aria-pressed',String(t===btn)));
     panel.querySelectorAll('[data-gbp-sheet]').forEach(el=>el.hidden=el.dataset.gbpSheet!==btn.dataset.gbpTab);
   });
-  return {render};
+  return {render, auditEffectTags};
 })();
