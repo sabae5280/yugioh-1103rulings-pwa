@@ -24,11 +24,27 @@
   input.addEventListener('input',()=>{cardQuery=input.value;showMatches();});
   showMatches();
  }
+ function renderTagReview(host) {
+  const review = window.GBProfile.auditEffectTags(allRulings);
+  const statuses = ['未設定', '要再確認', '保留'];
+  const groups = statuses.map(status => {
+   const issues = review.issues.filter(issue => issue.status === status);
+   const names = new Set(issues.map(issue => issue.name));
+   const rows = issues.map(issue => {
+    const href = '#card=' + encodeURIComponent(issue.name);
+    return `<li><a data-admin-review-card href="${esc(href)}">${esc(issue.name)}</a> ${esc(issue.edition)}<p>${esc(issue.reason)}</p></li>`;
+   }).join('');
+   return `<h3>${status}（${names.size}件）</h3>${rows ? `<ul class="admin-history-list">${rows}</ul>` : '<p>該当なし</p>'}`;
+  });
+  host.innerHTML = `<h2>効果タグ未設定・要再確認カード一覧</h2><p>掲載${review.cards}項目・${review.editions}件のカード表示を点検しました。</p>${groups.join('')}`;
+ }
+
  function render(){
   if(!active())return;
   if(!unlocked){body.innerHTML='<div class="admin-panel"><p>管理者・主催者向けの更新履歴です。</p><form class="admin-login"><label>専用パスワード<input id="admin-password" type="password" autocomplete="current-password" required></label><button type="submit">開く</button><p id="admin-login-status" role="status"></p></form></div>';return;}
-  body.innerHTML=`<div class="admin-panel"><div class="admin-toolbar"><button data-admin-tab="history" aria-pressed="${tab==='history'}">実装・更新履歴</button><button data-admin-tab="cards" aria-pressed="${tab==='cards'}">カード別の実装担当</button><button data-admin-lock>ロックする</button></div><div id="admin-content"></div></div>`;
+  body.innerHTML=`<div class="admin-panel"><div class="admin-toolbar"><button data-admin-tab="history" aria-pressed="${tab==='history'}">実装・更新履歴</button><button data-admin-tab="cards" aria-pressed="${tab==='cards'}">カード別の実装担当</button><button data-admin-tab="tags" aria-pressed="${tab==='tags'}">効果タグの点検</button><button data-admin-lock>ロックする</button></div><div id="admin-content"></div></div>`;
   const host=body.querySelector('#admin-content');
+  if(tab==='tags'){renderTagReview(host);return;}
   if(tab==='cards'){renderCardCredits(host);return;}
   const authors=[...new Set(entries.map(e=>e.author))].sort((a,b)=>a.localeCompare(b,'ja'));
   host.innerHTML=`<p class="admin-note">GitHubに保存された変更を記録しています。日時は日本時間の保存日時です。記録上の作成者・保存者であり、実際の実装担当者や公開完了時刻と異なる場合があります。分割アップロードは別々の記録になります。</p><div class="admin-filters"><label>開始日<input id="admin-from" type="date" value="${esc(filters.from)}"></label><label>終了日<input id="admin-to" type="date" value="${esc(filters.to)}"></label><label>記録上の作成者<select id="admin-author"><option value="">すべて</option>${authors.map(a=>`<option${filters.author===a?' selected':''} value="${esc(a)}">${esc(a)}</option>`).join('')}</select></label><label>内容・担当者・ファイル名<input id="admin-text" type="search" value="${esc(filters.text)}" placeholder="例：ガイド、裁定、担当者名"></label></div><div class="admin-toolbar"><button data-admin-reset>条件をクリア</button><button data-admin-refresh ${loading?'disabled':''}>最新の履歴を取得</button></div><p class="admin-status" id="admin-history-status" role="status">${esc(notice)}</p><p id="admin-count"></p><ul class="admin-history-list" aria-label="実装・更新履歴" tabindex="0"></ul><button data-admin-more>さらに50件表示</button>`;
@@ -67,6 +83,7 @@
  });
  body.addEventListener('input',e=>{const key={'admin-from':'from','admin-to':'to','admin-author':'author','admin-text':'text'}[e.target.id];if(key){filters[key]=e.target.value;shown=50;renderList();}});
  body.addEventListener('click',async e=>{
+  if (e.target.closest('[data-admin-review-card]') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) closeMenu();
   if(e.target.closest('[data-admin-lock]')){unlocked=false;generation++;loading=false;render();return;}
   const t=e.target.closest('[data-admin-tab]');if(t){tab=t.dataset.adminTab;render();return;}
   if(e.target.closest('[data-admin-more]')){shown+=50;renderList();}

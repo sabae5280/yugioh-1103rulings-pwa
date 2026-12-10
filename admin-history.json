@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "7c6f20709709e52b92e63668ce100936cd7365f9",
+  "sourceCommit": "8cfb6372aaf7d589b48b302f193b4909a94a2ecc",
   "entries": [
+    {
+      "sha": "8cfb6372aaf7d589b48b302f193b4909a94a2ecc",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T08:21:46+09:00",
+      "date": "2026-12-10T08:21:46+09:00",
+      "message": "v383：補足・効果タグのコスト・対象・発動場所と補足の対応を修正\n\n実装担当：Codex\r\n変更内容：効果ごとのコスト下線と対象の有無、発動場所・分類を補い、装備と解除などの処理を分割。補足の欠落・割り当てと条件付きの対象表示を修正。カード本文・概要・Q&Aは維持。\r\n保存者：sabae5280（GitHub）",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-profile.js",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "7c6f20709709e52b92e63668ce100936cd7365f9",
       "author": "sabae5280",
