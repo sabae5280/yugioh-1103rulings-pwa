@@ -1,6 +1,55 @@
 {
-  "sourceCommit": "8cfb6372aaf7d589b48b302f193b4909a94a2ecc",
+  "sourceCommit": "d8240c0275aed393c952785283aa89306afb7e0f",
   "entries": [
+    {
+      "sha": "d8240c0275aed393c952785283aa89306afb7e0f",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T12:52:59+09:00",
+      "date": "2026-12-10T12:52:59+09:00",
+      "message": "v384：補足・効果タグの見直しと共同編集向けの点検 (#1)\n\n実装担当：Codex\n変更内容：全掲載カードの補足・効果タグを整理し、発動時・処理時の条件表示と編集者向けの自動点検を追加。",
+      "files": []
+    },
+    {
+      "sha": "c48ccdbf99d075618f6b33ce5c7a16fdd214d545",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T12:51:17+09:00",
+      "date": "2026-12-10T12:51:17+09:00",
+      "message": "v384：GitHubでカード追加・更新時の効果タグを点検",
+      "files": [
+        ".github/workflows/effect-tags.yml"
+      ]
+    },
+    {
+      "sha": "9461874a615f3c2dfc3bae3bc671e58210586aa9",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T12:50:39+09:00",
+      "date": "2026-12-10T12:50:39+09:00",
+      "message": "v384：補足・効果タグを点検するスクリプトを追加\n\n実装担当：Codex\r\n変更内容：各環境のカードを実際の表示処理で点検する。",
+      "files": [
+        "scripts/check-effect-tags.py"
+      ]
+    },
+    {
+      "sha": "403e8b26291254bb817747c2bb3f76eac7b465c6",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T12:50:15+09:00",
+      "date": "2026-12-10T12:50:15+09:00",
+      "message": "v384：補足・効果タグと管理者向け点検を実装\n\n実装担当：Codex\r\n変更内容：補足・効果タグの整理、条件の区別と管理者向け点検機能。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "admin-mode.js",
+        "card-effect-rows.js",
+        "card-profile.js",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "8cfb6372aaf7d589b48b302f193b4909a94a2ecc",
       "author": "sabae5280",
