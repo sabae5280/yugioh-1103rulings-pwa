@@ -1,6 +1,32 @@
 {
-  "sourceCommit": "daab9503d37faf6cd06983829b529b8f53a1a3f4",
+  "sourceCommit": "6fab9c761fee111d9e604b7c8dfb55e5bf2f079b",
   "entries": [
+    {
+      "sha": "6fab9c761fee111d9e604b7c8dfb55e5bf2f079b",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T18:59:21+09:00",
+      "date": "2026-12-10T18:59:21+09:00",
+      "message": "v389：モンスター効果の無効化の重ね掛けを共通項目に集約\n\n実装担当：Codex\r\n変更内容：承認済み画像と13件のQ&Aを共通項目に掲載。個別カードの概要・旧共有URL・お気に入りからの移動、難解フローチャート、対象環境別の裁定と公開履歴を更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "decision-flow.js",
+        "effect-negation.jpg",
+        "favorites.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-k-row.js",
+        "rulings-negation-overlap.js",
+        "rulings-negation-topic.js",
+        "rulings-t-row.js",
+        "rulings-veiler-bls-backs-20261117.js",
+        "s-row-overview-fixes.js",
+        "search-config.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "daab9503d37faf6cd06983829b529b8f53a1a3f4",
       "author": "sabae5280",

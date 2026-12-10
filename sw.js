@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v389";
+const CACHE_NAME = "rulings-1103-v390";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -159,9 +159,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=389",
+  "./site-release.js?v=390",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=389",
+  "./recent-updates.js?v=390",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
   "./card-margins.js?v=378",
@@ -179,14 +179,14 @@ const CORE = [
   "./card-effect-rows.js?v=388",
   "./card-profile.js?v=388",
   "./rulings-negation-overlap.js?v=389",
-  "./rulings-negation-topic.js?v=389",
+  "./rulings-negation-topic.js?v=390",
   "./effect-negation.jpg",
   "./rulings-infernity-beetle.js?v=368",
   "./rulings-evil-thorn-kageki.js?v=368",
   "./rulings-kizan-shiens-dojo.js?v=372",
   "./rulings-gravekeepers.js?v=373",
   "./app.js?v=389",
-  "./decision-flow.js?v=389",
+  "./decision-flow.js?v=390",
   "./decision-flow.css?v=379",
   "./reference-library.js?v=336",
   "./menu-guide.js?v=353",
