@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v392";
+const CACHE_NAME = "rulings-1103-v393";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -19,7 +19,7 @@ const CORE = [
   "./card-metadata.js",
   "./card-metadata-a-row-batch-04.js",
   "./card-metadata-a-row-batch-05.js",
-  "./card-readings.js?v=373",
+  "./card-readings.js?v=393",
   "./rulings.js?v=319",
   "./rulings-a-row-batch-04.js?v=319",
   "./rulings-a-row-batch-05.js?v=371",
@@ -160,13 +160,13 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=392",
+  "./site-release.js?v=393",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=392",
+  "./recent-updates.js?v=393",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
-  "./card-margins.js?v=378",
-  "./card-image-previews.js?v=378",
+  "./card-margins.js?v=393",
+  "./card-image-previews.js?v=393",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=329",
   "./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=367",
@@ -176,16 +176,17 @@ const CORE = [
   "./damage-step-guide-corrections.js?v=340",
   "./rulings-end-phase-residual-effects.js?v=361",
   "./card-profile.css?v=381",
-  "./card-records.js?v=373",
-  "./card-effect-rows.js?v=388",
+  "./card-records.js?v=393",
+  "./card-effect-rows.js?v=393",
   "./card-profile.js?v=388",
   "./rulings-negation-overlap.js?v=389",
-  "./rulings-negation-topic.js?v=392",
+  "./rulings-negation-topic.js?v=393",
   "./effect-negation.jpg",
   "./rulings-infernity-beetle.js?v=368",
   "./rulings-evil-thorn-kageki.js?v=368",
   "./rulings-kizan-shiens-dojo.js?v=372",
   "./rulings-gravekeepers.js?v=373",
+  "./rulings-fenrir-and-x-sabers.js?v=393",
   "./app.js?v=391",
   "./decision-flow.js?v=392",
   "./decision-flow.css?v=379",
@@ -264,7 +265,7 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The large interactive chart is loaded only on demand. Its URL is release-versioned.
-  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "391") {
+  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "393") {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
       (await cache.match(event.request)) || networkResponse(event, CACHE_NAME)));
     return;

@@ -1,6 +1,12 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./fenrir-306-020.jpg": [1,6,2,0],
+    "./preview-card-65f8aa4765.webp": [0,0,0,0],
+    "./xx-saber-emmersblade-exp3-jp032.jpg": [1,3,0,0],
+    "./preview-card-d55073c669.webp": [0,0,0,0],
+    "./xx-saber-darksoul-exp4-jp002.jpg": [0,6,0,0],
+    "./preview-card-b16506a5de.webp": [0,0,0,0],
     "./gravekeepers-descendant-abpf-jp028.jpg": [2, 5, 1, 1],
     "./gravekeepers-recruiter-exp4-jp026.jpg": [2, 3, 9, 10],
     "./gravekeepers-commandant-fotb-jp015.jpg": [4, 8, 6, 4],

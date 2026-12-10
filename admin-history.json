@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "3d5a18b6b4853f95323192956523e26c6012e774",
+  "sourceCommit": "877f3fe9914e539ec0f93293390c218dff450b4e",
   "entries": [
+    {
+      "sha": "877f3fe9914e539ec0f93293390c218dff450b4e",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T21:31:12+09:00",
+      "date": "2026-12-10T21:31:12+09:00",
+      "message": "Add files via upload",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-h-row.js",
+        "rulings-jar-rai-oh-20261105.js",
+        "rulings-k-row.js",
+        "rulings-negation-topic.js",
+        "rulings-samurai-snipe-20261106.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3d5a18b6b4853f95323192956523e26c6012e774",
       "author": "igaiundine",

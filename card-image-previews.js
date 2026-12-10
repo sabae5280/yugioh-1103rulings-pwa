@@ -1,4 +1,7 @@
 window.CARD_IMAGE_PREVIEWS = {
+  "./fenrir-306-020.jpg": "./preview-card-65f8aa4765.webp",
+  "./xx-saber-emmersblade-exp3-jp032.jpg": "./preview-card-d55073c669.webp",
+  "./xx-saber-darksoul-exp4-jp002.jpg": "./preview-card-b16506a5de.webp",
   "./a-deal-with-dark-ruler-304-030.jpg": "./thumb376-490.webp",
   "./a-hero-lives-1103.jpg": "./thumb376-586.webp",
   "./a-wingbeat-of-giant-dragon-1103.jpg": "./thumb376-256.webp",
