@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "67c92b9adbeec43ed9addc8cc910be44a021171b",
+  "sourceCommit": "3d5a18b6b4853f95323192956523e26c6012e774",
   "entries": [
+    {
+      "sha": "3d5a18b6b4853f95323192956523e26c6012e774",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-10T20:44:20+09:00",
+      "date": "2026-12-10T20:44:20+09:00",
+      "message": "無効化の重ね掛け修正",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "category-titles.js",
+        "damage-step.html",
+        "favorites.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-negation-topic.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "67c92b9adbeec43ed9addc8cc910be44a021171b",
       "author": "igaiundine",
