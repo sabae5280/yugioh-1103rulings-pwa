@@ -1,6 +1,39 @@
 {
-  "sourceCommit": "c1976a1d1a1aac8257cbe87ec450fcc0f58284b0",
+  "sourceCommit": "f9e4720cb520b5ccf8275700ac9030feb3ab1eb3",
   "entries": [
+    {
+      "sha": "f9e4720cb520b5ccf8275700ac9030feb3ab1eb3",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-11T11:47:12+09:00",
+      "date": "2026-12-11T11:47:12+09:00",
+      "message": "ザルーグ、パーシアス、ショッカー、神罰",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "airknight-parshath-dl5-054.jpg",
+        "airknight-parshath-preview.webp",
+        "card-effect-rows.js",
+        "card-image-previews.js",
+        "card-margins.js",
+        "card-readings.js",
+        "card-records.js",
+        "damage-step.html",
+        "divine-punishment-preview.webp",
+        "divine-punishment-sd20-jp033.jpg",
+        "don-zaloog-dl5-114.jpg",
+        "don-zaloog-preview.webp",
+        "index.html",
+        "jinzo-dl1-090.jpg",
+        "jinzo-preview.webp",
+        "neo-parshath-preview.webp",
+        "neo-parshath-sd11-jp001.jpg",
+        "recent-updates.js",
+        "rulings-parshath-and-jinzo.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "c1976a1d1a1aac8257cbe87ec450fcc0f58284b0",
       "author": "igaiundine",

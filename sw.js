@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v397";
+const CACHE_NAME = "rulings-1103-v398";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -161,13 +161,13 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=397",
+  "./site-release.js?v=398",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=397",
+  "./recent-updates.js?v=398",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
-  "./card-margins.js?v=397",
-  "./card-image-previews.js?v=397",
+  "./card-margins.js?v=398",
+  "./card-image-previews.js?v=398",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=329",
   "./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=367",
@@ -188,8 +188,8 @@ const CORE = [
   "./rulings-kizan-shiens-dojo.js?v=372",
   "./rulings-gravekeepers.js?v=373",
   "./rulings-fenrir-and-x-sabers.js?v=393",
-  "./rulings-irou-and-gravekeepers.js?v=396",
-  "./rulings-parshath-and-jinzo.js?v=397",
+  "./rulings-irou-and-gravekeepers.js?v=398",
+  "./rulings-parshath-and-jinzo.js?v=398",
   "./app.js?v=395",
   "./decision-flow.js?v=395",
   "./decision-flow.css?v=379",
@@ -268,7 +268,7 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The large interactive chart is loaded only on demand. Its URL is release-versioned.
-  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "397") {
+  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "398") {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
       (await cache.match(event.request)) || networkResponse(event, CACHE_NAME)));
     return;
