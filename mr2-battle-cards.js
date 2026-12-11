@@ -608,7 +608,7 @@ window.RULINGS.push(
     "1402"
   ],
   "specialTags": [],
-  "image": "./mr2-battle-4887.webp",
+  "image": "./mr2-battle-mirror-force.jpg",
   "damageStepGuide": false,
   "basicHeading": "基本情報",
   "overview": "■相手の攻撃表示モンスターを全て破壊する\n▷相手モンスターの攻撃宣言時に発動できる。効果処理時に相手フィールドに存在する攻撃表示モンスターを全て破壊する。",
