@@ -1,6 +1,42 @@
 {
-  "sourceCommit": "b4ff4fe808f81054d3e9b4f084e56e57b21cac7e",
+  "sourceCommit": "c1976a1d1a1aac8257cbe87ec450fcc0f58284b0",
   "entries": [
+    {
+      "sha": "c1976a1d1a1aac8257cbe87ec450fcc0f58284b0",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-11T10:43:12+09:00",
+      "date": "2026-12-11T10:43:12+09:00",
+      "message": "墓守＋イロウ追加",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-image-previews.js",
+        "card-margins.js",
+        "card-readings.js",
+        "card-records.js",
+        "damage-step.html",
+        "gravekeepers-ambusher-lval-jp032.jpg",
+        "gravekeepers-ambusher-preview.webp",
+        "gravekeepers-nobleman-lval-jp031.jpg",
+        "gravekeepers-nobleman-preview.webp",
+        "gravekeepers-oracle-lval-jp034.jpg",
+        "gravekeepers-oracle-preview.webp",
+        "gravekeepers-shaman-lval-jp033.jpg",
+        "gravekeepers-shaman-preview.webp",
+        "hidden-temples-of-necrovalley-lval-jp066.jpg",
+        "hidden-temples-of-necrovalley-preview.webp",
+        "imperial-tombs-of-necrovalley-lval-jp076.jpg",
+        "imperial-tombs-of-necrovalley-preview.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-irou-and-gravekeepers.js",
+        "site-release.js",
+        "six-samurai-irou-preview.webp",
+        "six-samurai-irou-ston-jp012.jpg",
+        "sw.js"
+      ]
+    },
     {
       "sha": "b4ff4fe808f81054d3e9b4f084e56e57b21cac7e",
       "author": "igaiundine",

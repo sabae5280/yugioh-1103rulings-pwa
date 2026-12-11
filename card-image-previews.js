@@ -1,4 +1,9 @@
 window.CARD_IMAGE_PREVIEWS = {
+  "./images/parshath-and-jinzo/divine-punishment-sd20-jp033.jpg": "./images/parshath-and-jinzo/divine-punishment-preview.webp",
+  "./images/parshath-and-jinzo/don-zaloog-dl5-114.jpg": "./images/parshath-and-jinzo/don-zaloog-preview.webp",
+  "./images/parshath-and-jinzo/airknight-parshath-dl5-054.jpg": "./images/parshath-and-jinzo/airknight-parshath-preview.webp",
+  "./images/parshath-and-jinzo/neo-parshath-sd11-jp001.jpg": "./images/parshath-and-jinzo/neo-parshath-preview.webp",
+  "./images/parshath-and-jinzo/jinzo-dl1-090.jpg": "./images/parshath-and-jinzo/jinzo-preview.webp",
   "./images/samurai-gravekeepers/six-samurai-irou-ston-jp012.jpg": "./images/samurai-gravekeepers/six-samurai-irou-preview.webp",
   "./images/samurai-gravekeepers/gravekeepers-ambusher-lval-jp032.jpg": "./images/samurai-gravekeepers/gravekeepers-ambusher-preview.webp",
   "./images/samurai-gravekeepers/gravekeepers-nobleman-lval-jp031.jpg": "./images/samurai-gravekeepers/gravekeepers-nobleman-preview.webp",

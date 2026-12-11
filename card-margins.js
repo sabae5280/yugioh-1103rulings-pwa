@@ -1,6 +1,16 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./images/parshath-and-jinzo/divine-punishment-sd20-jp033.jpg": [3,7,2,0],
+    "./images/parshath-and-jinzo/divine-punishment-preview.webp": [0,0,0,0],
+    "./images/parshath-and-jinzo/don-zaloog-dl5-114.jpg": [6,6,4,6],
+    "./images/parshath-and-jinzo/don-zaloog-preview.webp": [0,0,0,0],
+    "./images/parshath-and-jinzo/airknight-parshath-dl5-054.jpg": [3,4,3,4],
+    "./images/parshath-and-jinzo/airknight-parshath-preview.webp": [0,0,0,0],
+    "./images/parshath-and-jinzo/neo-parshath-sd11-jp001.jpg": [5,9,5,5],
+    "./images/parshath-and-jinzo/neo-parshath-preview.webp": [0,0,0,0],
+    "./images/parshath-and-jinzo/jinzo-dl1-090.jpg": [4,4,6,5],
+    "./images/parshath-and-jinzo/jinzo-preview.webp": [0,0,0,0],
     "./images/samurai-gravekeepers/six-samurai-irou-ston-jp012.jpg": [6,8,6,6],
     "./images/samurai-gravekeepers/six-samurai-irou-preview.webp": [0,0,0,0],
     "./images/samurai-gravekeepers/gravekeepers-ambusher-lval-jp032.jpg": [4,9,11,3],

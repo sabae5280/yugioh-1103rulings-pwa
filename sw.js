@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v396";
+const CACHE_NAME = "rulings-1103-v397";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -20,7 +20,7 @@ const CORE = [
   "./card-metadata.js",
   "./card-metadata-a-row-batch-04.js",
   "./card-metadata-a-row-batch-05.js",
-  "./card-readings.js?v=396",
+  "./card-readings.js?v=397",
   "./rulings.js?v=319",
   "./rulings-a-row-batch-04.js?v=319",
   "./rulings-a-row-batch-05.js?v=371",
@@ -161,13 +161,13 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=396",
+  "./site-release.js?v=397",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=396",
+  "./recent-updates.js?v=397",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
-  "./card-margins.js?v=396",
-  "./card-image-previews.js?v=396",
+  "./card-margins.js?v=397",
+  "./card-image-previews.js?v=397",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=329",
   "./rulings-merrow-fitzgerald-to-puppet-plant-20261205.js?v=367",
@@ -177,8 +177,8 @@ const CORE = [
   "./damage-step-guide-corrections.js?v=340",
   "./rulings-end-phase-residual-effects.js?v=361",
   "./card-profile.css?v=381",
-  "./card-records.js?v=396",
-  "./card-effect-rows.js?v=396",
+  "./card-records.js?v=397",
+  "./card-effect-rows.js?v=397",
   "./card-profile.js?v=388",
   "./rulings-negation-overlap.js?v=389",
   "./rulings-negation-topic.js?v=395",
@@ -189,6 +189,7 @@ const CORE = [
   "./rulings-gravekeepers.js?v=373",
   "./rulings-fenrir-and-x-sabers.js?v=393",
   "./rulings-irou-and-gravekeepers.js?v=396",
+  "./rulings-parshath-and-jinzo.js?v=397",
   "./app.js?v=395",
   "./decision-flow.js?v=395",
   "./decision-flow.css?v=379",
@@ -267,7 +268,7 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The large interactive chart is loaded only on demand. Its URL is release-versioned.
-  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "396") {
+  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "397") {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
       (await cache.match(event.request)) || networkResponse(event, CACHE_NAME)));
     return;

@@ -9,6 +9,18 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "9291:v1": [3418069413,2456480050,[["カードの発動",[1,4],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":true}],["効果処理",[]]]],
+  "5426:v1": [184803411,3904443996,[["誘発効果（任意）",[1],{"location":"フィールド","targets":false,"damageStep":"4","timing":"時の任意"}],["選択する効果",[2],{"targets":false,"location":"フィールド"}],["選択する効果",[3],{"targets":false,"location":"フィールド"}]]],
+  "5426:v2": [3205869942,3904443996,[["誘発効果（任意）",[1],{"location":"フィールド","targets":false,"damageStep":"4","timing":"時の任意"}],["選択する効果",[2],{"targets":false,"location":"フィールド"}],["選択する効果",[3],{"targets":false,"location":"フィールド"}]]],
+  "5023:v1": [3858988552,2779736059,[["永続効果",[],{"chain":false}],["誘発効果（強制）",[4],{"location":"フィールド","targets":false,"damageStep":"4"}]]],
+  "5023:v2": [3297722575,2779736059,[["永続効果",[],{"chain":false}],["誘発効果（強制）",[4],{"location":"フィールド","targets":false,"damageStep":"4"}]]],
+  "5023:v3": [2196257673,2779736059,[["永続効果",[],{"chain":false}],["誘発効果（強制）",[4],{"location":"フィールド","targets":false,"damageStep":"4"}]]],
+  "7046:v1": [3468499868,3410437131,[["分類されない効果：召喚ルール",[2],{"chain":false}],["永続効果",[],{"chain":false}],["誘発効果（強制）",[],{"location":"フィールド","targets":false,"damageStep":"4"}],["永続効果",[],{"chain":false}]]],
+  "7046:v2": [4000371487,3410437131,[["分類されない効果：召喚ルール",[2],{"chain":false}],["永続効果",[],{"chain":false}],["誘発効果（強制）",[],{"location":"フィールド","targets":false,"damageStep":"4"}],["永続効果",[],{"chain":false}]]],
+  "4758:v1": [1320615102,1336699213,[["永続効果",[1,2,3,4],{"chain":false}]]],
+  "4758:v2": [3630681600,1336699213,[["永続効果",[1,2,3,4],{"chain":false}]]],
+  "4758:v3": [636289676,1336699213,[["永続効果",[1,2,3,4],{"chain":false}]]],
+  "4758:v4": [1745087992,1336699213,[["永続効果",[1,2,3,4],{"chain":false}]]],
   "6968:v1": [2367658272,1808521267,[["誘発効果（強制）",[3],{"targets":false,"location":"フィールド","damageStep":"1","conditions":[["発動時・処理時","他の「六武衆」","どちらの時点でも《六武衆－イロウ》以外の表側表示の「六武衆」が必要。"]]}],["永続効果",[7,8,9],{"chain":false}]]], // 六武衆－イロウ
   "6968:v2": [96005291,1808521267,[["誘発効果（強制）",[3],{"targets":false,"location":"フィールド","damageStep":"1","conditions":[["発動時・処理時","他の「六武衆」","どちらの時点でも《六武衆－イロウ》以外の表側表示の「六武衆」が必要。"]]}],["永続効果",[7,8,9],{"chain":false}]]], // 六武衆－イロウ
   "10918:v1": [3003588582,3128164714,[["誘発効果（任意）",[2],{"targets":true,"location":"フィールド","damageStep":"5","timing":"時の任意"}],["誘発効果（任意）",[5],{"targets":true,"location":"墓地","damageStep":true}],["効果の適用",[6]]]], // 墓守の伏兵
