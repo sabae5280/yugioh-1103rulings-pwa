@@ -1,6 +1,174 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・アザトホース",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・ウロボロス",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・オ・ウィスプ",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要とQ&Aを整理し、《エレキタリス》の詳細項目を案内。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・オピオン",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・オランタ",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・カイトス",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・コッペリアル",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・ザッハーク",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・サラマンドラ",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・サンダーバード",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・カストル",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・ケルキオン",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・タナトス",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・ナイトメア",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・バハムート",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・フレイス",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "ヴェルズ・マンドラゴ",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "励輝士 ヴェルズビュート",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "侵略の侵喰感染",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "侵略の侵喰崩壊",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v403",
+    "card": "侵略の汎発感染",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要の見出しと説明を整理。"
+  },
+  {
+    "date": "2026-12-11",
     "batch": "2026-12-11-v401",
     "card": "ミラージュ・ドラゴン",
     "change": "カード追加",

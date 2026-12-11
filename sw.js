@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v401";
+const CACHE_NAME = "rulings-1103-v403";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -36,7 +36,7 @@ const CORE = [
   "./rulings-m-row.js?v=334",
   "./rulings-w-row.js?v=342",
   "./rulings-m-row-fixes.js?v=319",
-  "./rulings-a-o-j-row.js?v=346",
+  "./rulings-a-o-j-row.js?v=403",
   "./site-enhancements.js",
   "./rulings-update-20261004.js?v=333",
   "./rulings-instructions-20261004.js",
@@ -48,7 +48,7 @@ const CORE = [
   "./search-config.js?v=389",
   "./rulings-update-20261012.js",
   "./rulings-ta-20261012.js?v=327",
-  "./rulings-na-20261021.js?v=388",
+  "./rulings-na-20261021.js?v=403",
   "./rulings-ha-20261022.js?v=388",
   "./rulings-maya-20261022.js?v=363",
   "./rulings-ra-bk-20261022.js?v=347",
@@ -161,9 +161,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=401",
+  "./site-release.js?v=403",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=401",
+  "./recent-updates.js?v=403",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
   "./card-margins.js?v=401",
@@ -321,7 +321,7 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The large interactive chart is loaded only on demand. Its URL is release-versioned.
-  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "401") {
+  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "403") {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
       (await cache.match(event.request)) || networkResponse(event, CACHE_NAME)));
     return;
