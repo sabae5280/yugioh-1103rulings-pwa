@@ -1,6 +1,38 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-11",
+    "batch": "2026-12-11-v404",
+    "card": "暗炎星－ユウシ",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要を効果ごとに整理し、《ヴェルズ・オ・ウィスプ》とのチェーン順をQAに反映。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v404",
+    "card": "孤炎星－ロシシン",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要とQAを整理。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v404",
+    "card": "立炎星－トウケイ",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要・QAを整理し、指定されたダメージステップの括弧書きを削除。"
+  },
+  {
+    "date": "2026-12-11",
+    "batch": "2026-12-11-v404",
+    "card": "罡炎星－リシュンキ",
+    "change": "概要・Q&A整理",
+    "implementer": "Codex",
+    "summary": "概要を効果ごとに整理。"
+  },
+  {
+    "date": "2026-12-11",
     "batch": "2026-12-11-v403",
     "card": "ヴェルズ・アザトホース",
     "change": "概要・Q&A整理",

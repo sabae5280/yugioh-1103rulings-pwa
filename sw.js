@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v403";
+const CACHE_NAME = "rulings-1103-v404";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -36,7 +36,7 @@ const CORE = [
   "./rulings-m-row.js?v=334",
   "./rulings-w-row.js?v=342",
   "./rulings-m-row-fixes.js?v=319",
-  "./rulings-a-o-j-row.js?v=403",
+  "./rulings-a-o-j-row.js?v=404",
   "./site-enhancements.js",
   "./rulings-update-20261004.js?v=333",
   "./rulings-instructions-20261004.js",
@@ -44,14 +44,14 @@ const CORE = [
   "./rulings-instructions-20261007-04.js?v=346",
   "./rulings-instructions-20261007-05.js?v=319",
   "./rulings-instructions-20261009.js?v=327",
-  "./rulings-instructions-20261009-2.js?v=325",
+  "./rulings-instructions-20261009-2.js?v=404",
   "./search-config.js?v=389",
   "./rulings-update-20261012.js",
   "./rulings-ta-20261012.js?v=327",
   "./rulings-na-20261021.js?v=403",
   "./rulings-ha-20261022.js?v=388",
   "./rulings-maya-20261022.js?v=363",
-  "./rulings-ra-bk-20261022.js?v=347",
+  "./rulings-ra-bk-20261022.js?v=404",
   "./hero-background.js?v=319",
   "./rulings-galaxy-20261026.js?v=346",
   "./torrential-qa-order-20261026.js",
