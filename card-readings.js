@@ -1,6 +1,8 @@
 // Canonical readings for all registered card entries.
 // Kanji/Hiragana parts use hiragana; Latin, numbers and original Katakana parts use Katakana.
 window.CARD_READINGS = {
+  "冥界の魔王 ハ・デス": "めいかいのまおう ハ・デス",
+  "蘇りし魔王 ハ・デス": "よみがえりしまおう ハ・デス",
   "神罰": "しんばつ",
   "首領・ザルーグ": "ドン・ザルーグ",
   "天空騎士パーシアス": "エンジェルナイトパーシアス",

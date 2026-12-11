@@ -9,6 +9,11 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "5301:v1": [1931650074,4135175637,[["永続効果",[1,2,3],{"chain":false}],["召喚条件",[5],{"chain":false}]]],
+  "5301:v2": [4255037387,4135175637,[["永続効果",[1,2,3],{"chain":false}],["召喚条件",[5],{"chain":false}]]],
+  "5301:v3": [1166743010,4135175637,[["召喚条件",[5],{"chain":false}],["永続効果",[1,2,3],{"chain":false}]]],
+  "7851:v1": [2953087373,2215440411,[["永続効果",[1,2,3],{"chain":false}]]],
+  "7851:v2": [1666031608,2215440411,[["永続効果",[1,2,3],{"chain":false}]]],
   "9291:v1": [3418069413,2456480050,[["カードの発動",[1,4],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":true}],["効果処理",[]]]],
   "5426:v1": [184803411,3904443996,[["誘発効果（任意）",[1],{"location":"フィールド","targets":false,"damageStep":"4","timing":"時の任意"}],["選択する効果",[2],{"targets":false,"location":"フィールド"}],["選択する効果",[3],{"targets":false,"location":"フィールド"}]]],
   "5426:v2": [3205869942,3904443996,[["誘発効果（任意）",[1],{"location":"フィールド","targets":false,"damageStep":"4","timing":"時の任意"}],["選択する効果",[2],{"targets":false,"location":"フィールド"}],["選択する効果",[3],{"targets":false,"location":"フィールド"}]]],

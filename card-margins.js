@@ -1,6 +1,10 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./dark-ruler-ha-des-dl5-001.jpg": [4,4,5,5],
+    "./dark-ruler-ha-des-preview.webp": [0,0,0,0],
+    "./revived-king-ha-des-csoc-jp044.jpg": [5,6,4,5],
+    "./revived-king-ha-des-preview.webp": [0,0,0,0],
     "./divine-punishment-sd20-jp033.jpg": [3,7,2,0],
     "./divine-punishment-preview.webp": [0,0,0,0],
     "./don-zaloog-dl5-114.jpg": [6,6,4,6],

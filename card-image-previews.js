@@ -1,4 +1,6 @@
 window.CARD_IMAGE_PREVIEWS = {
+  "./dark-ruler-ha-des-dl5-001.jpg": "./dark-ruler-ha-des-preview.webp",
+  "./revived-king-ha-des-csoc-jp044.jpg": "./revived-king-ha-des-preview.webp",
   "./divine-punishment-sd20-jp033.jpg": "./divine-punishment-preview.webp",
   "./don-zaloog-dl5-114.jpg": "./don-zaloog-preview.webp",
   "./airknight-parshath-dl5-054.jpg": "./airknight-parshath-preview.webp",

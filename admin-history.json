@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "55ea14d67ef9ab3317ed98cb79e7ccfeb0716940",
+  "sourceCommit": "84d7d8d863f32f7906670ecd78f6ffb7905c2a5f",
   "entries": [
+    {
+      "sha": "84d7d8d863f32f7906670ecd78f6ffb7905c2a5f",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-11T16:29:22+09:00",
+      "date": "2026-12-11T16:29:22+09:00",
+      "message": "重ね掛け追加",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-negation-topic.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "55ea14d67ef9ab3317ed98cb79e7ccfeb0716940",
       "author": "igaiundine",
