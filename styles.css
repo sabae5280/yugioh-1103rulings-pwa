@@ -1134,3 +1134,49 @@ button:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visibl
 #pairNotice p { margin:0 0 .35rem }
 .result-heading { scroll-margin-top:12px; overflow-wrap:anywhere }
 @media(max-width:420px){#submitSearch{padding:0 .65rem} .search-label-line{font-size:.78rem}}
+
+@media (max-width: 44rem) {
+  .overview-conjunctions .overview-table {
+    display: block;
+    font-size: 1em;
+    line-height: 1.65;
+  }
+  .overview-conjunctions .overview-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .overview-conjunctions .overview-table tbody,
+  .overview-conjunctions .overview-table tbody tr {
+    display: block;
+  }
+  .overview-conjunctions .overview-table tbody tr {
+    margin: .8em 0;
+    border: 1px solid var(--line);
+    border-radius: .4em;
+  }
+  .overview-conjunctions .overview-table tbody :is(th, td) {
+    display: block;
+    width: auto;
+    padding: .3em .65em;
+    border: 0;
+  }
+  .overview-conjunctions .overview-table th[scope="row"] {
+    border-bottom: 1px solid var(--line);
+    font-weight: 800;
+  }
+  .overview-conjunctions .overview-table td:last-child {
+    padding-bottom: .6em;
+  }
+  .overview-conjunctions .overview-table td:last-child::before {
+    content: "カード例";
+    display: block;
+    font-weight: 700;
+  }
+  .overview-conjunctions .overview-table .card-reference {
+    display: inline;
+    word-break: normal;
+  }
+}

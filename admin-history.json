@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "84d7d8d863f32f7906670ecd78f6ffb7905c2a5f",
+  "sourceCommit": "39dfb6ed857df39173967d5e74a5b76ca434d561",
   "entries": [
+    {
+      "sha": "39dfb6ed857df39173967d5e74a5b76ca434d561",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-image-previews.js",
+        "card-margins.js",
+        "card-readings.js",
+        "card-records.js",
+        "dark-ruler-ha-des-dl5-001.jpg",
+        "dark-ruler-ha-des-preview.webp",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "revived-king-ha-des-csoc-jp044.jpg",
+        "revived-king-ha-des-preview.webp",
+        "rulings-ha-des.js",
+        "rulings-negation-topic.js",
+        "site-release.js",
+        "sw.js"
+      ],
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-11T17:07:55+09:00",
+      "date": "2026-12-11T17:07:55+09:00",
+      "message": "ハデス、重ね掛け整理"
+    },
     {
       "sha": "84d7d8d863f32f7906670ecd78f6ffb7905c2a5f",
       "author": "igaiundine",

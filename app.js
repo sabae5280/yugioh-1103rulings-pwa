@@ -1174,7 +1174,7 @@ function renderOverviewBody(value, links = []) {
       flushPoint();
       flushProse();
       const disclosure = disclosures[Number(inline[1])];
-      output.push(`<details class="overview-disclosure"><summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(disclosure.title)}</span></summary><div class="overview-disclosure__body">${renderOverviewBody(disclosure.body, links)}</div></details>`);
+      output.push(`<details class="overview-disclosure${disclosure.title === "英語版の接続詞から分かること" ? " overview-conjunctions" : ""}"><summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(disclosure.title)}</span></summary><div class="overview-disclosure__body">${renderOverviewBody(disclosure.body, links)}</div></details>`);
       continue;
     }
     if (!trimmed) { flushPoint(); flushProse(); continue; }
