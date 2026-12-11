@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v406";
+const CACHE_NAME = "rulings-1103-v406-ruby1";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -20,7 +20,7 @@ const CORE = [
   "./card-metadata.js",
   "./card-metadata-a-row-batch-04.js",
   "./card-metadata-a-row-batch-05.js",
-  "./card-readings.js?v=401",
+  "./card-readings.js?v=402",
   "./rulings.js?v=319",
   "./rulings-a-row-batch-04.js?v=319",
   "./rulings-a-row-batch-05.js?v=371",

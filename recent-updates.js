@@ -205,7 +205,7 @@ window.RECENT_UPDATES = [
     "card": "宝玉の氾濫",
     "change": "カード追加",
     "implementer": "Codex",
-    "summary": "効果処理の要点とマスタールール2期のQ&Aを掲載。"
+    "summary": "カード名のルビ・読み、効果処理の要点とマスタールール2期のQ&Aを掲載。"
   },
   {
     "date": "2026-12-11",
@@ -213,7 +213,7 @@ window.RECENT_UPDATES = [
     "card": "死者蘇生",
     "change": "カード追加",
     "implementer": "Codex",
-    "summary": "対象・表示形式・特殊召喚先を掲載。"
+    "summary": "カード名のルビ・読み、対象・表示形式・特殊召喚先を掲載。"
   },
   {
     "date": "2026-12-11",
