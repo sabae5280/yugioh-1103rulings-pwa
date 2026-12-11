@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v398";
+const CACHE_NAME = "rulings-1103-v399";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -161,9 +161,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=398",
+  "./site-release.js?v=399",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=398",
+  "./recent-updates.js?v=399",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
   "./card-margins.js?v=398",
@@ -181,7 +181,7 @@ const CORE = [
   "./card-effect-rows.js?v=397",
   "./card-profile.js?v=388",
   "./rulings-negation-overlap.js?v=389",
-  "./rulings-negation-topic.js?v=395",
+  "./rulings-negation-topic.js?v=399",
   "./effect-negation.jpg",
   "./rulings-infernity-beetle.js?v=368",
   "./rulings-evil-thorn-kageki.js?v=368",
@@ -191,7 +191,7 @@ const CORE = [
   "./rulings-irou-and-gravekeepers.js?v=398",
   "./rulings-parshath-and-jinzo.js?v=398",
   "./app.js?v=395",
-  "./decision-flow.js?v=395",
+  "./decision-flow.js?v=399",
   "./decision-flow.css?v=379",
   "./reference-library.js?v=336",
   "./menu-guide.js?v=353",
@@ -268,7 +268,7 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The large interactive chart is loaded only on demand. Its URL is release-versioned.
-  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "398") {
+  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "399") {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
       (await cache.match(event.request)) || networkResponse(event, CACHE_NAME)));
     return;

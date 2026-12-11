@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "f9e4720cb520b5ccf8275700ac9030feb3ab1eb3",
+  "sourceCommit": "55ea14d67ef9ab3317ed98cb79e7ccfeb0716940",
   "entries": [
+    {
+      "sha": "55ea14d67ef9ab3317ed98cb79e7ccfeb0716940",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-11T12:56:13+09:00",
+      "date": "2026-12-11T12:56:13+09:00",
+      "message": "v398 墓守・パーシアスなど12枚のカード画像を修正\n\n実装担当：Codex\r\n変更内容：カード詳細と拡大表示・サムネイルの参照先を公開済み画像の配置に合わせ、更新履歴とキャッシュをv398に更新。",
+      "files": [
+        "admin-history.json",
+        "card-image-previews.js",
+        "card-margins.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-irou-and-gravekeepers.js",
+        "rulings-parshath-and-jinzo.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f9e4720cb520b5ccf8275700ac9030feb3ab1eb3",
       "author": "igaiundine",
