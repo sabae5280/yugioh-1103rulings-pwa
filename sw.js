@@ -1,8 +1,8 @@
-const CACHE_NAME = "rulings-1103-v394";
+const CACHE_NAME = "rulings-1103-v395";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
-  "./category-titles.js?v=391",
+  "./category-titles.js?v=395",
   "./favorites.js?v=391",
   "./cyber.css?v=343",
   "./cyber.js?v=343",
@@ -30,7 +30,7 @@ const CORE = [
   "./s-row-overview-fixes.js?v=389",
   "./corrections-a-row.js?v=378",
   "./rulings-t-row.js?v=389",
-  "./rulings-h-row.js?v=392",
+  "./rulings-h-row.js?v=395",
   "./rulings-n-row.js?v=337",
   "./rulings-r-row.js?v=319",
   "./rulings-m-row.js?v=334",
@@ -62,7 +62,7 @@ const CORE = [
   "./rulings-maharaghi-magicbox-20261101.js?v=319",
   "./rulings-summoner-of-illusions-20261102.js?v=319",
   "./rulings-fusion-cards-20261102.js?v=319",
-  "./rulings-trap-monsters-20261103.js",
+  "./rulings-trap-monsters-20261103.js?v=395",
   "./rulings-metal-reflect-slime-20261103.js",
   "./rulings-econ-squirrel-20261104.js",
   "./rulings-doomcaliber-kuriboh-20261104.js",
@@ -75,7 +75,7 @@ const CORE = [
   "./rulings-samurai-r-row-20261105.js?v=373",
   "./rulings-worm-king-gateway-20261105.js",
   "./rulings-magical-hats-20261105.js",
-  "./rulings-battle-trap-interactions-20261105.js",
+  "./rulings-battle-trap-interactions-20261105.js?v=395",
   "./rulings-amazoness-20261105.js?v=368",
   "./rulings-phantom-alien-and-more-20261105.js?v=363",
   "./rulings-synchro-three-20261105.js?v=340",
@@ -161,9 +161,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=394",
+  "./site-release.js?v=395",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=394",
+  "./recent-updates.js?v=395",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
   "./card-margins.js?v=393",
@@ -178,18 +178,18 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=361",
   "./card-profile.css?v=381",
   "./card-records.js?v=393",
-  "./card-effect-rows.js?v=393",
+  "./card-effect-rows.js?v=395",
   "./card-profile.js?v=388",
   "./rulings-negation-overlap.js?v=389",
-  "./rulings-negation-topic.js?v=393",
+  "./rulings-negation-topic.js?v=395",
   "./effect-negation.jpg",
   "./rulings-infernity-beetle.js?v=368",
   "./rulings-evil-thorn-kageki.js?v=368",
   "./rulings-kizan-shiens-dojo.js?v=372",
   "./rulings-gravekeepers.js?v=373",
   "./rulings-fenrir-and-x-sabers.js?v=393",
-  "./app.js?v=394",
-  "./decision-flow.js?v=392",
+  "./app.js?v=395",
+  "./decision-flow.js?v=395",
   "./decision-flow.css?v=379",
   "./reference-library.js?v=336",
   "./menu-guide.js?v=353",
@@ -266,7 +266,7 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The large interactive chart is loaded only on demand. Its URL is release-versioned.
-  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "393") {
+  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "395") {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
       (await cache.match(event.request)) || networkResponse(event, CACHE_NAME)));
     return;

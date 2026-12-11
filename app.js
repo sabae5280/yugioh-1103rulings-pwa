@@ -421,11 +421,14 @@ const cardsByNormalizedName = new Map();
 for (const item of allRulings) {
   const key = normalize(item.name);
   if (!cardsByNormalizedName.has(key)) cardsByNormalizedName.set(key, item);
-  if (item.previousTitle) {
-    const oldKey = normalize(item.previousTitle);
-    cardsByNormalizedName.set(oldKey, item);
-    cardSearchAliases.set(oldKey, key);
-  }
+}
+for (const [oldName, title] of categoryRenames) {
+  const key = normalize(title);
+  const item = cardsByNormalizedName.get(key);
+  if (!item) continue;
+  const oldKey = normalize(oldName);
+  cardsByNormalizedName.set(oldKey, item);
+  cardSearchAliases.set(oldKey, key);
 }
 // 訂正前のカード名を含む共有URL・履歴からも同じカードを開く。
 cardsByNormalizedName.set(normalize("ワンハンドレット・アイ・ドラゴン"), cardsByNormalizedName.get(normalize("ワンハンドレッド・アイ・ドラゴン")));

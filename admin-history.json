@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "3b99b5b7282528df3f479d8b126d992824775686",
+  "sourceCommit": "22aefc1371630f3df56ae8c8c26801bf4e6ff4f6",
   "entries": [
+    {
+      "sha": "22aefc1371630f3df56ae8c8c26801bf4e6ff4f6",
+      "author": "sabae5280",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-11T08:46:54+09:00",
+      "date": "2026-12-11T08:46:54+09:00",
+      "message": "カイザーコロシアムの概要と個別Q&Aに盤面図解を追加\n\n実装担当：Codex\r\n変更内容：概要11項目と個別Q&A54件から、カード画像・モンスター数・処理順を確認できる環境別の盤面図解を開けるようにしました。更新履歴とPWAをv394に更新しました。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "index.html",
+        "kaiser-board.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3b99b5b7282528df3f479d8b126d992824775686",
       "author": "igaiundine",

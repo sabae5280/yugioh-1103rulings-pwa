@@ -2,7 +2,8 @@
 const categoryRenames = new Map([
   ["甲虫装機の装備カード扱いのルール", "《甲虫装機》の装備カード扱いのルール"],
   ["六武衆の身代わり効果", "《六武衆》の身代わり効果"],
-  ["召喚権について", "【召喚権】"],
+  ["召喚権について", "【召喚権の追加】"],
+  ["【召喚権】", "【召喚権の追加】"],
   ["無効化の重ね掛け", "【モンスター効果の無効化の重ね掛け】"],
   ["【攻守を一定の数値にする効果に伴うステータス固定について】", "【攻守を一定の数値にする効果に伴うステータス固定】"],
   ["エンドフェイズにモンスターを破壊・除外する残存効果", "【エンドフェイズにモンスターを破壊・除外する残存効果】"],
@@ -33,6 +34,8 @@ function applyCategoryTitles(items) {
     item.name = publishedCategoryTitle(item.name);
     if (item.previousTitle === "無効化の重ね掛け") {
       item.reading = "もんすたーこうかのむこうかのかさねがけ";
+    } else if (item.previousTitle === "召喚権について") {
+      item.reading = "しょうかんけんのついか";
     } else {
       item.reading = item.reading.replace(/について$/, "");
     }
@@ -47,6 +50,8 @@ for (const [oldName, title] of categoryRenames) {
   if (!parts) continue;
   if (title.startsWith("《")) {
     titleRuby[title] = [["《"], parts[0], ["》"], ...parts.slice(1)];
+  } else if (oldName === "召喚権について") {
+    titleRuby[title] = [["【"], parts[0], ["の"], ["追加", "ついか"], ["】"]];
   } else if (oldName === "《ユニオン》共通効果") {
     titleRuby[title] = [["【ユニオンの"], parts[1], ["】"]];
   } else {
