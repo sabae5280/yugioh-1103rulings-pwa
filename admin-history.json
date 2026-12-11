@@ -1,6 +1,31 @@
 {
-  "sourceCommit": "22aefc1371630f3df56ae8c8c26801bf4e6ff4f6",
+  "sourceCommit": "b4ff4fe808f81054d3e9b4f084e56e57b21cac7e",
   "entries": [
+    {
+      "sha": "b4ff4fe808f81054d3e9b4f084e56e57b21cac7e",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-11T09:43:46+09:00",
+      "date": "2026-12-11T09:43:46+09:00",
+      "message": "無効化重ね掛け、ブラックガーデン、死霊ゾーマ整理",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "category-titles.js",
+        "damage-step.html",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-battle-trap-interactions-20261105.js",
+        "rulings-h-row.js",
+        "rulings-negation-topic.js",
+        "rulings-trap-monsters-20261103.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "22aefc1371630f3df56ae8c8c26801bf4e6ff4f6",
       "author": "sabae5280",

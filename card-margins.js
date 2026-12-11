@@ -1,6 +1,20 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./images/samurai-gravekeepers/six-samurai-irou-ston-jp012.jpg": [6,8,6,6],
+    "./images/samurai-gravekeepers/six-samurai-irou-preview.webp": [0,0,0,0],
+    "./images/samurai-gravekeepers/gravekeepers-ambusher-lval-jp032.jpg": [4,9,11,3],
+    "./images/samurai-gravekeepers/gravekeepers-ambusher-preview.webp": [0,0,0,0],
+    "./images/samurai-gravekeepers/gravekeepers-nobleman-lval-jp031.jpg": [7,9,8,6],
+    "./images/samurai-gravekeepers/gravekeepers-nobleman-preview.webp": [0,0,0,0],
+    "./images/samurai-gravekeepers/hidden-temples-of-necrovalley-lval-jp066.jpg": [9,8,6,4],
+    "./images/samurai-gravekeepers/hidden-temples-of-necrovalley-preview.webp": [0,0,0,0],
+    "./images/samurai-gravekeepers/imperial-tombs-of-necrovalley-lval-jp076.jpg": [9,13,11,6],
+    "./images/samurai-gravekeepers/imperial-tombs-of-necrovalley-preview.webp": [0,0,0,0],
+    "./images/samurai-gravekeepers/gravekeepers-shaman-lval-jp033.jpg": [6,8,10,4],
+    "./images/samurai-gravekeepers/gravekeepers-shaman-preview.webp": [0,0,0,0],
+    "./images/samurai-gravekeepers/gravekeepers-oracle-lval-jp034.jpg": [5,9,10,3],
+    "./images/samurai-gravekeepers/gravekeepers-oracle-preview.webp": [0,0,0,0],
     "./fenrir-306-020.jpg": [1,6,2,0],
     "./preview-card-65f8aa4765.webp": [0,0,0,0],
     "./xx-saber-emmersblade-exp3-jp032.jpg": [1,3,0,0],

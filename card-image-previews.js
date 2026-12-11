@@ -1,4 +1,11 @@
 window.CARD_IMAGE_PREVIEWS = {
+  "./images/samurai-gravekeepers/six-samurai-irou-ston-jp012.jpg": "./images/samurai-gravekeepers/six-samurai-irou-preview.webp",
+  "./images/samurai-gravekeepers/gravekeepers-ambusher-lval-jp032.jpg": "./images/samurai-gravekeepers/gravekeepers-ambusher-preview.webp",
+  "./images/samurai-gravekeepers/gravekeepers-nobleman-lval-jp031.jpg": "./images/samurai-gravekeepers/gravekeepers-nobleman-preview.webp",
+  "./images/samurai-gravekeepers/hidden-temples-of-necrovalley-lval-jp066.jpg": "./images/samurai-gravekeepers/hidden-temples-of-necrovalley-preview.webp",
+  "./images/samurai-gravekeepers/imperial-tombs-of-necrovalley-lval-jp076.jpg": "./images/samurai-gravekeepers/imperial-tombs-of-necrovalley-preview.webp",
+  "./images/samurai-gravekeepers/gravekeepers-shaman-lval-jp033.jpg": "./images/samurai-gravekeepers/gravekeepers-shaman-preview.webp",
+  "./images/samurai-gravekeepers/gravekeepers-oracle-lval-jp034.jpg": "./images/samurai-gravekeepers/gravekeepers-oracle-preview.webp",
   "./fenrir-306-020.jpg": "./preview-card-65f8aa4765.webp",
   "./xx-saber-emmersblade-exp3-jp032.jpg": "./preview-card-d55073c669.webp",
   "./xx-saber-darksoul-exp4-jp002.jpg": "./preview-card-b16506a5de.webp",

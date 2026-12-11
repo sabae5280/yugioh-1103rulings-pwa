@@ -1,1 +1,1 @@
-window.SITE_RELEASE = {"updated":"2026-12-11","version":"v395"};
+window.SITE_RELEASE = {"updated":"2026-12-11","version":"v396"};
