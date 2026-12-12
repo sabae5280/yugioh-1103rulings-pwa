@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "15f718d44c38b21f6b55789007879e4cc1a2d705",
+  "sourceCommit": "374d449db20bacd972547862d237ba5b0b3efc0b",
   "entries": [
+    {
+      "sha": "374d449db20bacd972547862d237ba5b0b3efc0b",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-12T22:59:40+09:00",
+      "date": "2026-12-12T22:59:40+09:00",
+      "message": "ルナのしりぬぐい",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v407.js",
+        "rulings-update-v409.js",
+        "rulings-update-v411.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "15f718d44c38b21f6b55789007879e4cc1a2d705",
       "author": "sabae5280",
