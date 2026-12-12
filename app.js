@@ -459,7 +459,7 @@ function escapeHtml(value) {
 }
 
 function searchableText(item) {
-  const qaText = (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, entry.answer, entry.managementId, entry.difficult ? "難解" : ""]);
+  const qaText = (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, answerSearchText(entry, item), entry.managementId, entry.difficult ? "難解" : ""]);
   return [
     item.name,
     ...cardSearchReadings(item),
@@ -745,6 +745,21 @@ function visibleQaEntries(item) {
   return entries;
 }
 
+// Keep comparison Q&As together. Only opt-in entries narrow answers by environment.
+function displayedAnswers(entry, item) {
+  if (!entry.answers?.length) return [entry];
+  if (!entry.filterAnswersByEnvironment || environmentMode === "all") return entry.answers;
+  const visible = entry.answers.filter(answer => environmentMatches(qaEnvironments(answer, item)));
+  return visible.length ? visible : entry.answers;
+}
+
+function answerSearchText(entry, item) {
+  if (!entry.filterAnswersByEnvironment) return entry.answer;
+  return displayedAnswers(entry, item).map(answer =>
+    qaEnvironments(answer, item).join("・") + "　" + answer.answer
+  ).join("\n");
+}
+
 function qaAnswerKey(answer, item, answers) {
   if (answers.length < 2) return "";
   const key = qaEnvironments(answer, item).slice().sort().join("-");
@@ -811,11 +826,11 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
             ${entry.group && entry.group !== entries[index - 1]?.group ? `<h4 class="kaiser-sign">${escapeHtml(entry.group)}</h4>` : ""}
             <div class="favorite-ruling"><details class="qa-item" data-qa-id="${escapeHtml(entry.managementId || '')}"${activeQaSearchItem === item && activeQaSearchId ? " open" : ""}>
               <summary><span class="qa-marker">Q</span>${entry.difficult ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}<span class="qa-question">${linkedQaText(entry.question)}</span></summary>
-              ${answers.map(answerEntry => {
+              ${displayedAnswers(entry, item).map(answerEntry => {
                 const key = qaAnswerKey(answerEntry, item, answers);
                 const url = qaShareUrl(item.name, entry.managementId, key);
                 return `<div class="qa-answer-part" data-answer-key="${escapeHtml(key)}" tabindex="-1">
-                  <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer, null, answerEntry.qaReference)}</div></div>
+                  <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer, null, answerEntry.qaReference)}${answerEntry.displayRulingDate ? `<small>(${escapeHtml(answerEntry.displayRulingDate)})</small>` : ""}</div></div>
                   <div class="qa-answer-footer"><p class="qa-environment">対応：${escapeHtml(environmentLabel(qaEnvironments(answerEntry, item)))}</p>
                     <a class="qa-share" href="${escapeHtml(url)}">この裁定を共有</a>
                     <span class="qa-share-status" role="status"></span></div>
@@ -847,7 +862,10 @@ function relatedRulings(source, target) {
   const entries = [];
   const seen = new Set();
   const addOverview = (text, label = "概要") => {
-    const blocks = String(text || "").split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
+    // Keep a disclosure or table intact even when it contains blank lines.
+    const blocks = String(text || "").split(/(\[\[補足:[^\]\n]+\]\][\s\S]*?\[\[\/補足\]\]|\[\[表\]\][\s\S]*?\[\[\/表\]\])/g)
+      .flatMap((part, index) => index % 2 ? [part] : part.split(/\n\s*\n/))
+      .map(block => block.trim()).filter(Boolean);
     for (const block of blocks) {
       if (!containsCardReference(block, target)) continue;
       const key = `overview:${normalize(block)}`;
@@ -865,9 +883,19 @@ function relatedRulings(source, target) {
     const key = `qa:${normalize(qa.question)}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    entries.push({ type: "qa", question: qa.question, answer: qa.answer });
+    entries.push({ type: "qa", question: qa.question, answer: qa.answer, entry: qa });
   }
   return entries;
+}
+
+function relatedAnswer(entry, source, currentName) {
+  if (entry.filterAnswersByEnvironment) {
+    return displayedAnswers(entry, source).map(part =>
+      `<p class="qa-environment">${escapeHtml(environmentLabel(qaEnvironments(part, source)))}</p>${renderAnswer(part.answer, currentName)}`
+    ).join("");
+  }
+  return renderAnswer(entry.answer, currentName) +
+    (entry.displayRulingDate ? `<small>(${escapeHtml(entry.displayRulingDate)})</small>` : "");
 }
 
 function relatedPanel(item) {
@@ -890,11 +918,11 @@ function relatedPanel(item) {
           ${rulings.length ? `<div class="related-ruling-card__items">${rulings.map((ruling) => ruling.type === "qa" ? `
             <details class="related-ruling">
               <summary><span class="qa-marker">Q</span><span>${linkedQaText(ruling.question, item.name)}</span></summary>
-              <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(ruling.answer, item.name)}</div></div>
+              <div class="answer"><span>A</span><div class="answer-body">${relatedAnswer(ruling.entry, card, item.name)}</div></div>
             </details>` : `
             <details class="related-ruling related-ruling--overview">
               <summary>${escapeHtml(ruling.label)}内の関連記述</summary>
-              <blockquote>${linkedText(ruling.text, item.name)}</blockquote>
+              <blockquote>${ruling.text.includes("[[") ? renderAnswer(ruling.text, item.name) : linkedText(ruling.text, item.name)}</blockquote>
             </details>`).join("")}</div>` : `<p class="related-ruling-card__empty">このカードに関連する個別裁定はありません。</p>`}
         </div>`).join("")}</div>
     </section>`;
@@ -1256,7 +1284,7 @@ function overviewPanel(item) {
 }
 
 function qaSearchableText(item) {
-  return (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, entry.answer, entry.managementId, entry.difficult ? "難解" : ""]).join(" ");
+  return (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, answerSearchText(entry, item), entry.managementId, entry.difficult ? "難解" : ""]).join(" ");
 }
 
 // Search strings are large; normalize them once instead of rebuilding them on every keystroke.
@@ -1272,7 +1300,7 @@ function searchRecord(item) {
     name: normalize(item.name),
     reading: normalize(cardSearchReadings(item).join(" ")),
     qa: expandSearchText(qaSearchableText(item)),
-    qaEntries: new Map(orderedQa(item).map(entry => [entry, expandSearchText([item.name, ...cardSearchReadings(item), entry.question, entry.answer, ...(entry.tags || [])].join(" "))])),
+    qaEntries: new Map(orderedQa(item).map(entry => [entry, expandSearchText([item.name, ...cardSearchReadings(item), entry.question, answerSearchText(entry, item), ...(entry.tags || [])].join(" "))])),
     overview: expandSearchText([item.name, ...cardSearchReadings(item), item.overview, item.overviewGuide?.text, item.summary, ...(item.details || [])].join(" "))
   };
   rulingSearchIndex.set(item, record);
@@ -1341,7 +1369,7 @@ function qaSearchPreviews(item) {
   if (referencedCardName || !tokens.length || (!pairSearch && nameMatchesTokens(item, tokens))) return '';
   const matches = matchingQa(item, tokens);
   if (!matches.length) return '';
-  return `<div class="qa-search-previews" aria-label="検索に該当するQ&A">${matches.map(entry => `<button class="qa-search-preview" type="button" data-qa-jump="${escapeHtml(entry.managementId)}"><span><b class="qa-marker">Q</b>${searchSnippet(cleanQaText(entry.question), tokens)}</span><small>回答：${searchSnippet(cleanQaText(entry.answer), tokens)}</small><strong>このQ&Aを開く →</strong></button>`).join('')}</div>`;
+  return `<div class="qa-search-previews" aria-label="検索に該当するQ&A">${matches.map(entry => `<button class="qa-search-preview" type="button" data-qa-jump="${escapeHtml(entry.managementId)}"><span><b class="qa-marker">Q</b>${searchSnippet(cleanQaText(entry.question), tokens)}</span><small>回答：${searchSnippet(cleanQaText(answerSearchText(entry, item)), tokens)}</small><strong>このQ&Aを開く →</strong></button>`).join('')}</div>`;
 }
 
 function renderCard(item, index) {
@@ -1540,9 +1568,9 @@ function existingNewRulingGroups(tokens, directIdMatch) {
     const entries = newRulingsFor(item, environment).filter(entry => {
       if (directIdMatch?.entry && directIdMatch.entry !== entry) return false;
       if (activeDifficultSearch && !entry.difficult) return false;
-      if (!tokens.length) return true;
+      if (directIdMatch?.entry || !tokens.length) return true;
       if (pairSearch) return pairMatchesEntry(item, entry);
-      const text = expandSearchText([item.name, ...cardSearchReadings(item), entry.question, entry.answer, entry.managementId, entry.difficult ? '難解' : ''].join(' '));
+      const text = expandSearchText([item.name, ...cardSearchReadings(item), entry.question, answerSearchText(entry, item), entry.managementId, entry.difficult ? '難解' : ''].join(' '));
       return tokens.every(token => text.includes(token));
     });
     if (!entries.length) return [];
@@ -1687,7 +1715,7 @@ function render() {
     return typeMatches && environmentMatchesItem && advancedFilterMatches(item)
       && (!directIdMatch || item === directIdMatch.item)
       && (!directIdMatch?.entry || environmentMatches(qaEnvironments(directIdMatch.entry, item)))
-      && (!tokens.length || matchesSearch(item, tokens));
+      && (directIdMatch || !tokens.length || matchesSearch(item, tokens));
   });
 
   const existingGroups = existingNewRulingGroups(tokens, directIdMatch);
@@ -2280,7 +2308,7 @@ function resolveCardPair(value) {
 }
 
 function pairMatchesEntry(item, entry) {
-  const body = entry.question + ' ' + entry.answer;
+  const body = entry.question + ' ' + answerSearchText(entry, item);
   const plain = normalize(body.replace(referencePattern, ' '));
   return pairSearch.every(card => item === card || containsCardReference(body, card) || plain.includes(normalize(card.name)));
 }
@@ -2313,7 +2341,7 @@ function matchingQa(item, tokens) {
   if (pairSearch) return orderedQa(item).filter(entry => pairMatchesEntry(item, entry));
   const indexed = searchRecord(item);
   return orderedQa(item).filter(entry => {
-    const text = indexed?.qaEntries.get(entry) || expandSearchText([item.name, ...cardSearchReadings(item), entry.question, entry.answer].join(' '));
+    const text = indexed?.qaEntries.get(entry) || expandSearchText([item.name, ...cardSearchReadings(item), entry.question, answerSearchText(entry, item)].join(' '));
     return tokens.every(token => text.includes(token));
   });
 }

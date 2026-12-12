@@ -1953,8 +1953,10 @@
     "./preview-card-9f96fe81e9.webp": [0, 3, 3, 0],
     "./preview-card-ab14b9caf8.webp": [2, 6, 6, 5],
     "./preview-card-adbcce4aef.webp": [4, 6, 3, 3],
-    "./goblindbergh-1209.jpg": [0,0,0,0],
-    "./koaki-meiru-sandman-1103.jpg": [0,0,0,0],
+    "./dead-reborn.jpg": [11, 8, 5, 8],
+    "./crystal-abundance.jpg": [4, 9, 6, 4],
+    "./goblindbergh-1209.jpg": [2, 6, 4, 4],
+    "./koaki-meiru-sandman-1103.jpg": [2, 2, 2, 1],
   };
 
   // A preview can fall back to its original, and the zoom viewer reuses its image.

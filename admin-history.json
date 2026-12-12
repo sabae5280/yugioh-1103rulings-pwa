@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "daf7300b1516266c0b79064115a4078ec7325c66",
+  "sourceCommit": "15f718d44c38b21f6b55789007879e4cc1a2d705",
   "entries": [
+    {
+      "sha": "15f718d44c38b21f6b55789007879e4cc1a2d705",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-12T22:24:39+09:00",
+      "date": "2026-12-12T22:24:39+09:00",
+      "message": "v413 ダメージステップ表に③ダメージ計算時・④ダメージ計算後を追加\n\n実装担当：Codex\n変更内容：③・④の30カテゴリ、124種類の裁定リンクを追加。⓪〜④の移動ボタンとA3横２枚の印刷に対応し、資料更新の履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "damage-step.html",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "daf7300b1516266c0b79064115a4078ec7325c66",
       "author": "igaiundine",
