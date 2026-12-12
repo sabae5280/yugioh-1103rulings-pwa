@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "df3de12867d0de02032fc29eaa2253e8cb75775b",
+  "sourceCommit": "3a083de68f3c9555866c038cf41b7c8c9b992992",
   "entries": [
+    {
+      "sha": "3a083de68f3c9555866c038cf41b7c8c9b992992",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-13T00:20:19+09:00",
+      "date": "2026-12-13T00:20:19+09:00",
+      "message": "マスターキービートル修正、デスラク追加",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "des-lacooda-tp03-jp004.jpg",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-des-lacooda.js",
+        "rulings-na-20261021.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "df3de12867d0de02032fc29eaa2253e8cb75775b",
       "author": "igaiundine",
