@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "374d449db20bacd972547862d237ba5b0b3efc0b",
+  "sourceCommit": "ed811df86b403d926594d8865f50f33e754ddc8d",
   "entries": [
+    {
+      "sha": "ed811df86b403d926594d8865f50f33e754ddc8d",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-12T23:10:47+09:00",
+      "date": "2026-12-12T23:10:47+09:00",
+      "message": "ルナのしりぬぐい２",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-update-20261004.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "374d449db20bacd972547862d237ba5b0b3efc0b",
       "author": "igaiundine",

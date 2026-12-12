@@ -2278,10 +2278,12 @@ Object.assign(window.CARD_TITLE_RUBY, {
   "レベル制限Ａ地区": [["レベル"],["制","せい"],["限","げん"],["Ａ"],["地","ち"],["区","く"]]
 });
 
-window.CARD_READINGS["死者蘇生"] = "ししゃそうせい";
-window.CARD_TITLE_READINGS["死者蘇生"] = "ししゃそうせい";
-window.CARD_TITLE_RUBY["死者蘇生"] = [["死者", "ししゃ"], ["蘇生", "そうせい"]];
+window.CARD_READINGS["死者蘇生"] = "ししゃそせい";
+window.CARD_TITLE_READINGS["死者蘇生"] = "ししゃそせい";
+window.CARD_TITLE_RUBY["死者蘇生"] = [["死者", "ししゃ"], ["蘇生", "そせい"]];
 
-window.CARD_READINGS["宝玉の氾濫"] = "ほうぎょくのはらん";
-window.CARD_TITLE_READINGS["宝玉の氾濫"] = "ほうぎょくのはらん";
-window.CARD_TITLE_RUBY["宝玉の氾濫"] = [["宝玉", "ほうぎょく"], ["の"], ["氾濫", "はらん"]];
+window.CARD_READINGS["宝玉の氾濫"] = "ほうぎょくのはんらん";
+window.CARD_TITLE_READINGS["宝玉の氾濫"] = "ほうぎょくのはんらん";
+window.CARD_TITLE_RUBY["宝玉の氾濫"] = [["宝玉", "ほうぎょく"], ["の"], ["氾濫", "はんらん"]];
+
+window.CARD_TITLE_RUBY["究極時械神セフィロン"] = [["究極", "きゅうきょく"], ["時械神", "じかいしん"], ["セフィロン"]];

@@ -79,7 +79,7 @@
     "./mr2-battle-8414.webp": [0,0,0,1],
     "./mr2-battle-10503.webp": [1,1,0,1],
     "./mr2-battle-10217.webp": [1,1,1,1],
-    "./mr2-battle-7171.webp": [0,2,1,1],
+    "./rainbow-dragon.jpg": [4,6,10,6],
     "./mr2-battle-10708.webp": [1,3,1,1],
     "./mr2-battle-4762.webp": [0,0,1,1],
     "./mr2-battle-6387.webp": [4,2,2,2],
