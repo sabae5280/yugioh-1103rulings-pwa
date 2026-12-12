@@ -845,7 +845,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
         </div>
       </section>`;
   }
-  if (item.type === "category") return "";
+  if (item.type === "category" || (item.hideEmptyQa && !item.details?.length)) return "";
   return `
     <section class="card-section">
       <h3>裁定メモ</h3>

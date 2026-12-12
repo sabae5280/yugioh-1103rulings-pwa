@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "ed811df86b403d926594d8865f50f33e754ddc8d",
+  "sourceCommit": "df3de12867d0de02032fc29eaa2253e8cb75775b",
   "entries": [
+    {
+      "sha": "df3de12867d0de02032fc29eaa2253e8cb75775b",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-13T00:02:29+09:00",
+      "date": "2026-12-13T00:02:29+09:00",
+      "message": "フォークヒューク、マスターキービートル",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "card-readings.js",
+        "card-records.js",
+        "index.html",
+        "mr2-battle-cards.js",
+        "recent-updates.js",
+        "rulings-na-20261021.js",
+        "rulings-psychicker-rulings-20261123.js",
+        "rulings-update-20261004.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ed811df86b403d926594d8865f50f33e754ddc8d",
       "author": "igaiundine",
