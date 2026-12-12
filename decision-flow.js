@@ -3,6 +3,7 @@
 // with the adopted ruling. Entries are checked against the current difficult flag.
 (() => {
   const evidence = {
+    ...(window.GBMr2Battle34Evidence || {}),
     "R-UIL9MVPD": ["2t", "2013年5月の回答と類似カードの裁定を照合。TF6でも《スキルドレイン》《デモンズ・チェーン》の両方で発動できないことを確認"],
     "R-CPEURXRN": ["2", "2014年3月17日の回答を採用。2枚目も同じモンスターを対象に取り続ける性質を踏まえて判断"],
     "R-7239BAEA": ["5t", "2022年11月の《スターライト・ロード》の裁定変更前に示された、2020年10月の《魔轟神獣ユニコール》の裁定を3環境に採用。TF6でも確認"],
