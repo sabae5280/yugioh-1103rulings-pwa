@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v411";
+const CACHE_NAME = "rulings-1103-v412";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -51,6 +51,7 @@ const CORE = [
   "./rulings-update-v407.js?v=407",
   "./rulings-update-v409.js?v=409",
   "./rulings-update-v411.js?v=411",
+  "./rulings-update-v412.js?v=412",
   "./goblindbergh-1209.jpg",
   "./koaki-meiru-sandman-1103.jpg",
   "./search-config.js?v=389",
@@ -169,9 +170,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=363",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=411",
+  "./site-release.js?v=412",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=411",
+  "./recent-updates.js?v=412",
   "./management-ids.js?v=368",
   "./contributors.js?v=358",
   "./card-margins.js?v=411",
