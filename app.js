@@ -1398,15 +1398,33 @@ function populateCardBody(body, sharedEntry = null) {
   body.dataset.loaded = "true";
 }
 
+// All card-to-card navigation replaces the current history entry.
+let fromDamageTable = new URLSearchParams(location.search).get('from') === 'damage-step';
+const backToDamage = document.querySelector('#backToDamage');
+function returnToDamageTable() {
+  if (document.referrer.split('?')[0] === new URL('./damage-step.html', location.href).href) {
+    history.back();
+  } else {
+    location.replace('./damage-step.html?v=420&resume=1');
+  }
+}
+backToDamage?.addEventListener('click', returnToDamageTable);
 function syncBackToCardButton() {
+  if (backToDamage) backToDamage.hidden = !fromDamageTable || !cardNavigationStack.length;
   if (!backToCardButton) return;
-  backToCardButton.hidden = cardNavigationStack.length === 0;
+  backToCardButton.hidden = cardNavigationStack.length === 0 || (fromDamageTable && cardNavigationStack.length === 1);
   const label = cardNavigationStack.at(-1)?.flowOrigin ? 'フローチャートに戻る' : '前のカードに戻る';
   backToCardButton.title = label;
   backToCardButton.setAttribute('aria-label', label);
 }
 
 function clearCardNavigation() {
+  if (fromDamageTable) {
+    fromDamageTable = false;
+    const address = new URL(location.href);
+    address.searchParams.delete('from');
+    history.replaceState(null, '', address);
+  }
   referencedCardName = null;
   if (location.hash.startsWith('#card=')) history.replaceState(null, '', `${location.pathname}${location.search}`);
   cardNavigationStack.length = 0;
@@ -1414,6 +1432,7 @@ function clearCardNavigation() {
 }
 
 function goBackToCard() {
+  if (fromDamageTable && cardNavigationStack.length === 1) return returnToDamageTable();
   const previous = cardNavigationStack.pop();
   if (!previous) return;
   if (previous.flowOrigin) setEnvironmentMode(previous.flowOrigin.mode);
@@ -1697,7 +1716,7 @@ function render() {
     const target = findCard(referencedCardName);
     count.textContent = target ? 'カード参照中' : '未掲載';
     const outside = target && !environmentMatches(target.environments);
-    list.innerHTML = `<div class="reference-notice" role="status">${outside ? `このカードは選択中の${escapeHtml(environmentMode.split('-')[0])}環境${environmentMode.endsWith('-only') ? '（新規のみ）' : ''}の表示対象外です。参考として表示しています。` : '選択中の環境を維持してカードを参照しています。'}<button type="button" data-reference-back>元の裁定へ戻る</button></div>` + (target ? renderCard(target, 'reference') : '<p>このカードは未掲載です。</p>');
+    list.innerHTML = `<div class="reference-notice" role="status">${outside ? `このカードは選択中の${escapeHtml(environmentMode.split('-')[0])}環境${environmentMode.endsWith('-only') ? '（新規のみ）' : ''}の表示対象外です。参考として表示しています。` : '選択中の環境を維持してカードを参照しています。'}<button type="button" data-reference-back>${fromDamageTable && cardNavigationStack.length === 1 ? 'ダメステ表に戻る' : '元の裁定へ戻る'}</button></div>` + (target ? renderCard(target, 'reference') : '<p>このカードは未掲載です。</p>');
     return;
   }
   const tokens = searchTokens(submittedQuery);

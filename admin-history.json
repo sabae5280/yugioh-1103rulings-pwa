@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "2604d5d56d3f42242f39c43ed174b0a37c7b2413",
+  "sourceCommit": "7aee6be07f6c811dfecf5302a732a64e236b1249",
   "entries": [
+    {
+      "sha": "7aee6be07f6c811dfecf5302a732a64e236b1249",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-13T07:53:16+09:00",
+      "date": "2026-12-13T07:53:16+09:00",
+      "message": "タグエラー修正",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-records.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-k-row.js",
+        "rulings-m-row.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "2604d5d56d3f42242f39c43ed174b0a37c7b2413",
       "author": "sabae5280",
