@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "863e5118f01a6c4d5730f3c2aa329d51e4ae4f10",
+  "sourceCommit": "d657704fbf3c5a50f13ceb7a9f11ceecb8b57dc4",
   "entries": [
+    {
+      "sha": "d657704fbf3c5a50f13ceb7a9f11ceecb8b57dc4",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-13T21:22:18+09:00",
+      "date": "2026-12-13T21:22:18+09:00",
+      "message": "インゼクター、召喚権の追加整理",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-a-o-j-row.js",
+        "rulings-instructions-20261009-2.js",
+        "rulings-ta-20261012.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "863e5118f01a6c4d5730f3c2aa329d51e4ae4f10",
       "author": "sabae5280",

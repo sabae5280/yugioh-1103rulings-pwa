@@ -3943,117 +3943,117 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "アーマーカッパー": {
-      "8byisx": [
+      "1ayxo3x": [
         "R-Z229L",
         "R-EL0J324V"
       ],
-      "l85x84": [
+      "1vnud31": [
         "R-5396O",
         "R-B7Y49IH8"
       ],
-      "1onke3i": [
+      "1r6jke3": [
         "R-F2UVN",
         "R-QUH1ELTH"
       ],
-      "1wefogz": [
+      "rv234h": [
         "R-RWTDE",
         "R-YM61YHI6"
       ]
     },
     "青き眼の乙女": {
-      "8jtmz4": [
+      "fhhlny": [
         "R-YSKHH",
         "R-33YO7WMI"
       ],
-      "rcfpdi": [
+      "1mygr6x": [
         "R-4TREK",
         "R-I21WFT78"
       ],
-      "9ipnno": [
+      "1o8ubm8": [
         "R-ETD3J",
         "R-42JXWNEC"
       ],
-      "1mfn9de": [
+      "14pe79i": [
         "R-KUK0M",
         "R-NUFXOQUI"
       ],
-      "1ylmu1s": [
+      "oqaptg": [
         "R-UU5PL",
         "R-FM4HF4QL"
       ],
-      "rl7ifl": [
+      "17t2g59": [
         "R-0VCMO",
         "R-GW1V1TAJ"
       ],
-      "1qm94ih": [
+      "psqx67": [
         "R-AUYBN",
         "R-XIE00QW0"
       ],
-      "jev8tw": [
+      "19ewpit": [
         "R-WPSCA",
         "R-TED12FS2"
       ],
-      "j95usl": [
+      "1y326is": [
         "R-6PE19",
         "R-GMFQXN87"
       ],
-      "1h6rp69": [
+      "dzplk7": [
         "R-RQ8NZ",
         "R-JDIPUAMQ"
       ],
-      "1b76ws7": [
+      "cn07hq": [
         "R-HQMZ0",
         "R-BFDUAESP"
       ],
-      "1cfqssf": [
+      "apmyo8": [
         "R-BPG1X",
         "R-0Y201WYW"
       ],
-      "1r9xo37": [
+      "sl5al1": [
         "R-1PUCY",
         "R-DUJTDM94"
       ]
     },
     "アビスケイル－クラーケン": {
-      "757qzh": [
+      "1qglwy5": [
         "R-N5MUF",
         "R-EFZYCRD0"
       ]
     },
     "アビスケイル－ケートス": {
-      "itb6od": [
+      "4jpkcv": [
         "R-PEPS1",
         "R-U7HHRESA"
       ],
-      "13m40n9": [
+      "106r7j": [
         "R-VFWP4",
         "R-4VPX9PMO"
       ],
-      "3pgo2q": [
+      "1647x5n": [
         "R-5FIE3",
         "R-M9GBR5UJ"
       ]
     },
     "アビスケイル－ミヅチ": {
-      "vy16vv": [
+      "1h8f558": [
         "R-EBHLG",
         "R-7S8UKFNZ"
       ],
-      "rya5gm": [
+      "kovwzs": [
         "R-8AAOD",
         "R-ZKYNW4GR"
       ],
-      "43y963": [
+      "1ecot5p": [
         "R-YAOZE",
         "R-MIJ3D70K"
       ]
     },
     "アビスフィアー": {
-      "1kxj2io": [
+      "18unpey": [
         "R-R8S8W",
         "R-KTO9S7UD"
       ],
-      "yjv31f": [
+      "120i1j": [
         "R-L7LBT",
         "R-UF63XLTC"
       ]
@@ -4065,23 +4065,23 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "暗遷士 カンゴルゴーム": {
-      "wig1t0": [
+      "d8mrlk": [
         "R-8FW3Q",
         "R-RDMYLYCR"
       ],
-      "1h077pf": [
+      "sih3wr": [
         "R-YGAER",
         "R-454JHSKE"
       ],
-      "fx7hrm": [
+      "uwfy3i": [
         "R-OGOPS",
         "R-IK57GFBQ"
       ],
-      "qd9cos": [
+      "s3qwqr": [
         "R-MDWKL",
         "R-IK6HFLP3"
       ],
-      "qrbddj": [
+      "1p686z9": [
         "R-CEAVM",
         "R-I8AB5ZV9"
       ]
@@ -4105,131 +4105,131 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "甲虫装機 エクサスタッグ": {
-      "tzbzm6": [
+      "1bmpzq0": [
         "R-TCOUU",
         "R-KY3U5CNA"
       ],
-      "130k8gq": [
+      "4hqruh": [
         "R-JD35V",
         "R-TOZI3275"
       ],
-      "1jc8azy": [
+      "bq2is6": [
         "R-9DHGW",
         "R-4LYTS85Y"
       ]
     },
     "甲虫装機 エクサビートル": {
-      "1jksm6i": [
+      "1bmpzq0": [
         "R-QIGTJ",
         "R-2Q1KNL94"
       ],
-      "1hq31ru": [
+      "130iu8g": [
         "R-0I2II",
         "R-E30YVRKS"
       ],
-      "1qbpckl": [
+      "4hqruh": [
         "R-AHO7H",
         "R-VJ842XWJ"
       ],
-      "8uzn2t": [
+      "bq2is6": [
         "R-CKGCO",
         "R-IAMF2E4L"
       ]
     },
     "甲虫装機 ギガウィービル": {
-      "18kvpta": [
+      "192s3vc": [
         "R-8CLR0",
         "R-95TO2BOG"
       ],
-      "14j60u7": [
+      "1m9uehf": [
         "R-2BETX",
         "R-4RORSOG5"
       ],
-      "19dk2ir": [
+      "62q2ul": [
         "R-SBT4Y",
         "R-5HLCS1YR"
       ],
-      "1tr2mce": [
+      "13r5xg8": [
         "R-EDSO3",
         "R-T7MJWTVE"
       ],
-      "27nh10": [
+      "hearfd": [
         "R-4E6Z4",
         "R-TGH6LG67"
       ],
-      "7wn4um": [
+      "1l0457r": [
         "R-YD021",
         "R-Q9V8UC1U"
       ]
     },
     "甲虫装機 ギガマンティス": {
-      "18kvpta": [
+      "krgscx": [
         "R-IFMOW",
         "R-N8BT3NDO"
       ],
-      "14j60u7": [
+      "1m9uehf": [
         "R-CEFRT",
         "R-HPRIM5TR"
       ],
-      "19dk2ir": [
+      "62q2ul": [
         "R-2EU2U",
         "R-CMRZ67FW"
       ],
-      "1tr2mce": [
+      "13r5xg8": [
         "R-WDN5R",
         "R-AKYHOXR3"
       ],
-      "27nh10": [
+      "hearfd": [
         "R-ME1GS",
         "R-FCN1Y5ZY"
       ],
-      "7wn4um": [
+      "1l0457r": [
         "R-GCUJP",
         "R-VDBIANR0"
       ]
     },
     "甲虫装機 グルフ": {
-      "m78ed6": [
+      "1obj2xw": [
         "R-A2F25",
         "R-8UOZMOGQ"
       ],
-      "1u2s2mf": [
+      "sai7nu": [
         "R-G3LZ8",
         "R-T4LFT7M9"
       ]
     },
     "甲虫装機 センチピード": {
-      "a7xtp0": [
+      "11d6f1h": [
         "R-6F8HP",
         "R-BC1YRIH4"
       ],
-      "empzm5": [
+      "1q9ag1u": [
         "R-CGFES",
         "R-MG7W4R1W"
       ],
-      "rgxuy1": [
+      "11pjla0": [
         "R-MG13R",
         "R-HC9T57K4"
       ],
-      "mzhm8t": [
+      "15vr2wr": [
         "R-SH80U",
         "R-ZBWIJZCQ"
       ]
     },
     "甲虫装機 ダンセル": {
-      "a7xtp0": [
+      "11d6f1h": [
         "R-U9SH2",
         "R-IZ0C3KBO"
       ],
-      "empzm5": [
+      "1q9ag1u": [
         "R-KA6S3",
         "R-19KZXSJ7"
       ],
-      "rgxuy1": [
+      "11pjla0": [
         "R-AAL34",
         "R-I3BVA5IR"
       ],
-      "mzhm8t": [
+      "15vr2wr": [
         "R-87SXX",
         "R-262GUOH0"
       ]
@@ -4257,39 +4257,39 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "甲虫装機の魔剣 ゼクトキャリバー": {
-      "129k3bv": [
+      "1ijkh2": [
         "R-BKWKZ",
         "R-HWA7I702"
       ]
     },
     "甲虫装機 ホーネット": {
-      "fv04c2": [
+      "sn5kwk": [
         "R-MOL0O",
         "R-KDHZNV4A"
       ]
     },
     "甲虫装機 ホッパー": {
-      "pl2vq7": [
+      "jlrt6g": [
         "R-3MHZM",
         "R-IMX193BY"
       ],
-      "d4qvl": [
+      "jpw5ra": [
         "R-TMWAN",
         "R-KZ1MZNWY"
       ],
-      "1b2hbif": [
+      "we9lb7": [
         "R-JNALO",
         "R-HMS34BHM"
       ],
-      "1kwt98m": [
+      "1ueqfcp": [
         "R-9NOWP",
         "R-NAQJZHSA"
       ],
-      "8g1nlg": [
+      "wttowv": [
         "R-ZO37Q",
         "R-P8QKS7VQ"
       ],
-      "ng06zw": [
+      "166c2rb": [
         "R-POHIR",
         "R-RWOZRSTR"
       ]
@@ -4561,25 +4561,25 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "炎舞－「玉衝」": {
-      "1ohbpru": [
+      "pd2sdq": [
         "R-42UM2",
         "R-4UNAX5E9"
       ]
     },
     "炎舞－「天璣」": {
-      "l7lyw2": [
+      "teu8g1": [
         "R-XR8BG",
         "R-WHA5NI8R"
       ],
-      "1qwlguo": [
+      "c9g7dd": [
         "R-RQ1ED",
         "R-AYRBBR5B"
       ],
-      "1kt8j2x": [
+      "yv856q": [
         "R-HQFPE",
         "R-H4OQJN99"
       ],
-      "msui9g": [
+      "veqbig": [
         "R-3SF8J",
         "R-MUGQVO57"
       ]
@@ -4613,11 +4613,11 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "炎舞－「天璇」": {
-      "1bncr59": [
+      "19cuael": [
         "R-FHO28",
         "R-Q7YMSRIL"
       ],
-      "tlqpb8": [
+      "14ugmcl": [
         "R-9GH55",
         "R-62GEDUPI"
       ],
@@ -4625,21 +4625,21 @@ window.STANDARD_MANAGEMENT_IDS = {
         "R-ZGVG6",
         "R-ZSR4M1LH"
       ],
-      "4uasdb": [
+      "14a0uuf": [
         "R-TFOJ3",
         "R-OXROV4YL"
       ]
     },
     "琰魔竜 レッド・デーモン": {
-      "1xp6kxw": [
+      "1ezqp4y": [
         "R-BOZIN",
         "R-68550S78"
       ],
-      "bhg65o": [
+      "u7ot2l": [
         "R-LOL7M",
         "R-JQ7HIJJE"
       ],
-      "rpvmca": [
+      "boeqnv": [
         "R-VO6WL",
         "R-R8Y0D06B"
       ]
@@ -4679,69 +4679,69 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "CNo.39 希望皇ホープレイ": {
-      "a22dsm": [
+      "zjr8dt": [
         "R-QG18I",
         "R-0AZ75NNA"
       ],
-      "zj921q": [
+      "eao6dz": [
         "R-GGFJJ",
         "R-TFO6Q5ML"
       ],
-      "1s5n3w4": [
+      "t7vveq": [
         "R-6GTUK",
         "R-C3IWKXME"
       ],
-      "sbrc38": [
+      "1jqx26x": [
         "R-WH85L",
         "R-RDSU9YBH"
       ],
-      "1i0j6uc": [
+      "46jnyz": [
         "R-MHMGM",
         "R-50YV12U9"
       ],
-      "82fvli": [
+      "rcflwi": [
         "R-CI0RN",
         "R-F8ZV59JO"
       ],
-      "vsud62": [
+      "11u5irz": [
         "R-2IF2O",
         "R-BGCQU01K"
       ],
-      "trqg9i": [
+      "1d5nfl6": [
         "R-8CGH9",
         "R-FHYME85H"
       ],
-      "1c0i94b": [
+      "dfitm5": [
         "R-YCUSA",
         "R-YGC8GW4U"
       ]
     },
     "ＣＮｏ.１０１ Ｓ・Ｈ・Ｄａｒｋ Ｋｎｉｇｈｔ": {
-      "1uvii8z": [
+      "1aybo4p": [
         "R-NC4VO",
         "R-HHYES378"
       ],
-      "1gjh81f": [
+      "17z079v": [
         "R-HAXYL",
         "R-KX18PQJF"
       ],
-      "jlbcus": [
+      "ft60a1": [
         "R-7BC9M",
         "R-Y40BNDHK"
       ],
-      "k2tux6": [
+      "gdvc9u": [
         "R-TDBSR",
         "R-34B3UJT4"
       ],
-      "1n1r8kf": [
+      "ef36y3": [
         "R-JDQ3S",
         "R-XQF4JWMI"
       ],
-      "j9ltaq": [
+      "1h1tmpb": [
         "R-DCJ6P",
         "R-2OMMTGCM"
       ],
-      "pmtne": [
+      "9yc7x6": [
         "R-3CXHQ",
         "R-XWR3AHEK"
       ]
@@ -5009,19 +5009,19 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "機甲忍者ブレード・ハート": {
-      "11u4zwd": [
+      "1m3g4l3": [
         "R-9UUPI",
         "R-E8DESC3B"
       ],
-      "2w3slk": [
+      "ds4r70": [
         "R-ZV90J",
         "R-3AG6JP06"
       ],
-      "ml0fxl": [
+      "1x9c9bj": [
         "R-PVNBK",
         "R-VIJSMUHO"
       ],
-      "pwlmk5": [
+      "vgddwm": [
         "R-NSV6D",
         "R-CPTPK3WK"
       ]
@@ -5115,25 +5115,25 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "強化蘇生": {
-      "1ile0p9": [
+      "iu8n17": [
         "R-8A325",
         "R-HPX76DZN"
       ],
-      "liylxu": [
+      "42l7kj": [
         "R-EB9Z8",
         "R-V6ZRL78S"
       ]
     },
     "恐牙狼 ダイヤウルフ": {
-      "11t2tcx": [
+      "1dvuxno": [
         "R-WJ12R",
         "R-M93D5OT8"
       ],
-      "1nt5uo": [
+      "161l6m1": [
         "R-6IMRQ",
         "R-QTXMGWYU"
       ],
-      "1cwqa0n": [
+      "1mgig72": [
         "R-GI8GP",
         "R-VJJLRUT2"
       ]
@@ -5211,23 +5211,23 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "禁じられた聖衣": {
-      "1289411": [
+      "gv1abb": [
         "R-X2OBW",
         "R-P6M0GBNJ"
       ],
-      "2iurap": [
+      "18n0hkp": [
         "R-H1VPU",
         "R-188BA1L1"
       ],
-      "14olp6o": [
+      "hu3dfu": [
         "R-72A0V",
         "R-1GBN7JTH"
       ],
-      "1serec3": [
+      "x3cetj": [
         "R-N32MX",
         "R-C21XAUK1"
       ],
-      "1tlpttr": [
+      "c8q4uv": [
         "R-D3GXY",
         "R-GPI73R01"
       ]
@@ -5483,15 +5483,15 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "クリムゾン・ブレーダー": {
-      "1otsm7s": [
+      "1in09pp": [
         "R-HR9K5",
         "R-ZVGFND9Q"
       ],
-      "1rbqojx": [
+      "1l1diz7": [
         "R-NSGH8",
         "R-VITWAMBF"
       ],
-      "2xkf3k": [
+      "jrovni": [
         "R-XS267",
         "R-L6DALMRC"
       ]
@@ -5521,17 +5521,17 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "ゲーテの魔導書": {
-      "87imck": [
+      "zne34d": [
         "R-WLAMG",
         "R-2BY2QWST"
       ],
-      "1be0ai7": [
+      "5ebfyu": [
         "R-QK3PD",
         "R-RD2ZUNKO"
       ]
     },
     "幻獣機ドラゴサック": {
-      "10pflsq": [
+      "g8ldeq": [
         "R-J6CU8",
         "R-2TH3S17C"
       ]
@@ -5563,7 +5563,7 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "幻層の守護者アルマデス": {
-      "5kwnja": [
+      "1x56u3n": [
         "R-XV1US",
         "R-PBIHJ2E9"
       ]
@@ -5579,11 +5579,11 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "交響魔人マエストローク": {
-      "fabbn8": [
+      "1ew51lh": [
         "R-DL4UU",
         "R-MGOQN9F5"
       ],
-      "1dpn5zq": [
+      "119kz13": [
         "R-3LJ5V",
         "R-L4G4G2V9"
       ]
@@ -5649,19 +5649,19 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "蟲惑の落とし穴": {
-      "1svvq7e": [
+      "42tqiw": [
         "R-BY56J",
         "R-A5UEWADZ"
       ],
-      "13isiv7": [
+      "1m21ka7": [
         "R-LXQVI",
         "R-DEHA1EDR"
       ],
-      "1yd7twu": [
+      "1hrxnzc": [
         "R-VXCKH",
         "R-947I4MWV"
       ],
-      "1tg2ss1": [
+      "hcdex1": [
         "R-5WY9G",
         "R-USA4IB3A"
       ]
@@ -6131,7 +6131,7 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "セイクリッド・シェラタン": {
-      "1mabg3p": [
+      "dd27kt": [
         "R-NMOXC",
         "R-U9V9PMUR"
       ]
@@ -6249,31 +6249,31 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "先史遺産クリスタル・スカル": {
-      "dsqvuj": [
+      "189ob0f": [
         "R-A7EU3",
         "R-FHW2IR1C"
       ]
     },
     "先史遺産都市バビロン": {
-      "rgnjly": [
+      "w9t6a1": [
         "R-XJPA5",
         "R-1BKVOO1B"
       ],
-      "12i6ln5": [
+      "1j3ojdj": [
         "R-3KW78",
         "R-GU73EIGP"
       ]
     },
     "先史遺産ネブラ・ディスク": {
-      "1230ac1": [
+      "svyy4j": [
         "R-FW6PI",
         "R-R65CA1HJ"
       ],
-      "p3qlbv": [
+      "7gfeao": [
         "R-5WL0J",
         "R-BQKV8VD7"
       ],
-      "6kv304": [
+      "1lh7g3q": [
         "R-VWZBK",
         "R-EXHDSEKC"
       ]
@@ -6459,15 +6459,15 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "トーラの魔導書": {
-      "wwjf46": [
+      "1ckczz5": [
         "R-TIQWJ",
         "R-QP04X0QB"
       ],
-      "t0zqwb": [
+      "h3r6l4": [
         "R-3ICLI",
         "R-5Y5ZLG9E"
       ],
-      "1axxwnd": [
+      "17zu3gi": [
         "R-DHYAH",
         "R-7Y5ANTS5"
       ]
@@ -6769,15 +6769,15 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "魔界発現世行きデスガイド": {
-      "1i65a5m": [
+      "olg8e6": [
         "R-CEPOU",
         "R-J2JY7NIF"
       ],
-      "8s7erm": [
+      "n80jt2": [
         "R-2F3ZV",
         "R-0RXT6XL9"
       ],
-      "1owlyew": [
+      "1lz8bx1": [
         "R-SFIAW",
         "R-Z1A9AMA6"
       ]
@@ -6959,11 +6959,11 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "マドルチェ・ハッピーフェスタ": {
-      "oah5qk": [
+      "7qv7nc": [
         "R-QSC1N",
         "R-TC9CDAB6"
       ],
-      "1s41nza": [
+      "1typfs5": [
         "R-0RXQM",
         "R-DPS259PJ"
       ]
@@ -7049,7 +7049,7 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "メンタルスフィア・デーモン": {
-      "41nnhj": [
+      "41dj9n": [
         "R-X4JG6",
         "R-7SF66K1S"
       ],
@@ -7057,23 +7057,23 @@ window.STANDARD_MANAGEMENT_IDS = {
         "R-N4XR7",
         "R-D1ZZURCA"
       ],
-      "1xuo9zd": [
+      "ok6cwt": [
         "R-D5C28",
         "R-BRRUVOZ4"
       ],
-      "yi0oqa": [
+      "91aef6": [
         "R-B2JX1",
         "R-FUYO216X"
       ],
-      "1swoit0": [
+      "1j5pta8": [
         "R-12Y82",
         "R-PN938AEI"
       ],
-      "1butw8f": [
+      "1ordofw": [
         "R-R3CJ3",
         "R-COBFLFI7"
       ],
-      "1228cau": [
+      "7ne1br": [
         "R-H3QU4",
         "R-QVU960QG"
       ]
