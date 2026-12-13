@@ -287,3 +287,26 @@
 .gbp-tip a:not([hidden]) {display:inline-block;margin-top:8px;padding:4px 0;color:#9adfff;font-weight:700;font-size:13px}
 .gbp-tip a[hidden]{display:none}
 @media(max-height:310px){.gbp-tip.term-tooltip{overflow:auto;max-height:calc(100vh - 20px)}}
+
+/* Card text language. The Japanese tag switch retains its setting across views. */
+.gbp .gbp-languages{display:inline-flex;padding:3px;margin:1px 0 10px;gap:3px;border:1px solid #475463;background:#0c121a;border-radius:9px}
+.gbp .gbp-languages button{appearance:none;min-width:88px;min-height:36px;padding:5px 16px;border:1px solid transparent;border-radius:6px;background:transparent;color:#c5cfd9;cursor:pointer;font:inherit;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.02em;touch-action:manipulation}
+.gbp .gbp-languages button[aria-pressed=true]{color:#19121a;background:var(--tone)}
+.gbp .gbp-languages button[aria-pressed=false]:hover{background:#ffffff12;color:white}
+.gbp .gbp-languages button:focus-visible,.gbp .gbp-edition summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gbp .gbp-show-us .gbp-effect-switch{display:none}
+.gbp .gbp-show-us .gbp-caption:has(.gbp-effect-switch){min-height:36px}
+.gbp .gbp-copy [hidden]{display:none}
+.gbp [data-gbp-us]{overflow-wrap:anywhere}
+.gbp .gbp-us-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 15px;margin:0 0 7px}
+.gbp .gbp-us-heading strong{font-size:17px;line-height:1.4;color:#fff}
+.gbp .gbp-us-heading span{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.gbp .gbp-copy .gbp-us-text,.gbp .gbp-edition [lang]{line-break:auto;word-break:normal;white-space:pre-line;letter-spacing:normal;text-align:left}
+.gbp .gbp-copy .gbp-us-text{font-size:16px;line-height:1.6}
+.gbp .gbp-literal{display:flex;gap:8px;align-items:center;margin:13px 0 5px;padding-top:11px;border-top:1px solid var(--line-g);color:var(--tone);font-weight:650;font-size:13px}
+.gbp .gbp-literal span{font-size:11px;font-weight:400;color:#c6d1dc;border:1px solid #53606f;border-radius:4px;padding:0 5px}
+.gbp .gbp-edition{margin:8px 0 0;color:var(--faint);font-size:12px;line-height:1.75}
+.gbp .gbp-edition summary{cursor:pointer;display:list-item;width:fit-content;color:#c1d8eb;font-size:13px;padding:6px 0}
+.gbp .gbp-edition div,.gbp .gbp-edition a{margin-top:5px}
+.gbp .gbp-edition a{display:block;width:fit-content;white-space:normal}
+.gbp .gbp-edition [lang]{color:#edf3f6;font-size:13px}

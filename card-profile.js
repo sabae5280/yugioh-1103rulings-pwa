@@ -523,6 +523,57 @@ window.GBProfile = (() => {
       <p class="gbp-note">日本語版　2014年3月19日まで</p><ol>${rows}</ol>
       <div class="gbp-links">${d.passcode?`<span>パスワード　${esc(d.passcode)}</span>`:''}${link(db(d.cid),'公式DBで現行版を見る ↗')}</div></div></details>`;
   }
+  function localizedText(d, view) {
+    const plain = bodyText(view);
+    if (d.parent || d.stats.type !== 'trap' || !window.GBEnglishCards?.[d.cid]) return plain;
+    return `<div class="gbp-languages" role="group" aria-label="カードテキストの言語">
+      <button type="button" data-gbp-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-gbp-lang="en" aria-pressed="false" lang="en">English</button>
+    </div>
+    <div data-gbp-ja>${plain}</div>
+    <div data-gbp-us="${esc(d.cid)}" hidden></div>`;
+  }
+
+  function englishText(cid, edition) {
+    const {name, text, literal, code, pack, first, reprint, errata} = edition;
+    const dbUrl = 'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid='+encodeURIComponent(cid)+'&request_locale=en';
+    const note = first ? '2014年3月20日時点で米国未発売のため、米国初版を掲載しています。'
+                       : '2014年3月20日までに米国で発売された中で、最も新しい版を掲載しています。';
+    return `<div class="gbp-us-heading">
+        <strong lang="en-US">${esc(name)}</strong>
+        <span>${first ? '米国初版' : reprint ? '米国再販版' : '米国版'}　${date(edition.date)}　${esc(code)}</span>
+      </div>
+      <p class="gbp-us-text" lang="en-US">${esc(text)}</p>
+      <div class="gbp-literal">英文の直訳<span>非公式</span></div>
+      <p>${esc(literal)}</p>
+      <details class="gbp-edition">
+        <summary>収録情報・出典</summary>
+        <div lang="en-US">${esc(pack)}</div>
+        <div>${note} 公式DBの本文は現行版です。日本語版の裁定は基本情報・Q&amp;Aをご確認ください。</div>
+        ${link(dbUrl,'米国の収録履歴（公式DB） ↗')}
+        ${reprint ? link('https://yugipedia.com/wiki/Machine_Madness_Value_Box','同一型番での再販記録 ↗') : ''}
+        ${errata ? link(errata,'改訂履歴（'+(errata.startsWith('https://yugipedia.com/') ? 'Yugipedia' : 'Yu-Gi-Oh! Wiki')+'） ↗')
+                 : link(edition.reference,'英文・収録情報（Yugipedia） ↗') + '<div>英語版の改訂履歴が見当たらないため、公式DBの英文をYugipedia、YGOPRODeckの掲載文と照合しています。</div>'}
+      </details>`;
+  }
+
+  function changeLanguage(button) {
+    const copy = button.closest('.gbp-copy');
+    const panel = copy.querySelector('[data-gbp-us]');
+    const en = button.dataset.gbpLang === 'en';
+    if (en && !panel.hasChildNodes()) {
+      const cid = panel.dataset.gbpUs;
+      panel.innerHTML = englishText(cid, window.GBEnglishCards[cid]);
+    }
+    copy.classList.toggle('gbp-show-us', en);
+    copy.querySelector('[data-gbp-ja]').hidden = en;
+    panel.hidden = !en;
+    copy.closest('.gbp-sheet').querySelectorAll('.gbp-origin > summary b').forEach(label => {
+      label.textContent = en ? '日本語版の初出' : '初出';
+    });
+    copy.querySelectorAll('[data-gbp-lang]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  }
+
   function sheet(d,item,art,i,index,hidden) {
     const token=!!d.parent;
     const view = printView(d, index, item);
@@ -531,7 +582,7 @@ window.GBProfile = (() => {
     return `<div class="gbp-sheet" data-gbp-sheet="${i}"${hidden?" hidden":""} style="--tone:${tone}">
       ${art?`<div class="gbp-art">${art}</div>`:''}${name}${stats(d)}
       <div class="gbp-copy"><div class="gbp-caption"><span>${token?'生成条件・ステータス':'カードテキスト'}</span>${view.tagged ? effectSwitch() : ''}</div>
-      ${bodyText(view)}</div>
+      ${localizedText(d,view)}</div>
       ${token?'':firstPrint(d)}
       ${token || showProfileExtras ? `<div class="gbp-folds">${showProfileExtras ? effects(item) : ''}${token?`<p class="gbp-links">${link(db(d.parent),'生成元の公式DBを見る ↗')}</p>`:historyList(d,index)}</div>` : ''}</div>`;
   }
@@ -618,6 +669,8 @@ window.GBProfile = (() => {
     if (term) { showNote(term, e.detail === 0); return; }
     const origin = activeTerm;
     if (!tip.contains(e.target) || e.target.closest('a')) hideNote();
+    const language = e.target.closest('button[data-gbp-lang]');
+    if (language) { changeLanguage(language); return; }
     const toggle = e.target.closest('.gbp-effect-switch');
     if (toggle) { setTags(!tagsOn); return; }
     const jump = e.target.closest('[data-gbp-qa], [data-gbp-ds]');

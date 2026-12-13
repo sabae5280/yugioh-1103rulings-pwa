@@ -1,6 +1,982 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "威嚇する咆哮",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（YSKR-EN046）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "モンスターＢＯＸ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCJW-EN076）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "旅人の試練",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCYW-EN156）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "心鎮壷のレプリカ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（STOR-EN077）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "聖なるバリア －ミラーフォース－",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（YSYR-EN040）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "邪神の大災害",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDCR-EN034）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "魔法の筒",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（YSYR-EN043）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "光の護封壁",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DT06-EN046）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "最終突撃命令",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDDL-EN034）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "レベル制限Ａ地区",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCYW-EN299）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "神罰",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDLS-EN033）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ネクロバレーの王墓",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LVAL-EN076）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "アーティファクトの神智",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国初版（PRIO-EN072）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "亜空間物質転送装置",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BP01-EN098）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "アビスコール",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ABYR-EN071）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "アビスフィアー",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ABYR-EN072）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "暗黒の瘴気",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ABYR-ENSE2）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "安全地帯",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BPW2-EN103）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "異次元からの帰還",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDLS-EN034）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "異次元への隙間",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（TSHD-EN078）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "インフェルニティ・インフェルノ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（TSHD-EN071）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "インフェルニティ・バリア",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（CT09-EN023）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "インフェルニティ・ブレイク",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（TSHD-EN069）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "虚無空間",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（STBL-EN076）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "エーリアン・ブレイン",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ABPF-EN075）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "炎塵爆発",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（HA06-EN058）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "炎舞－「天権」",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（CBLZ-EN072）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "炎舞－「天璇」",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（CBLZ-EN071）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "王宮のお触れ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCYW-EN182）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "王宮の弾圧",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（GLD4-EN047）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "王宮の鉄壁",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCJW-EN298）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "王家の呪い",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DB2-EN241）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "オーバースペック",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BP02-EN197）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "カオス・インフィニティ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（EXVC-EN065）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "神の警告",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCYW-EN301）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "神の宣告",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCJW-EN182）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ギアギアギア",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LTGY-EN077）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "究極・背水の陣",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（FOTB-EN052）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "宮廷のしきたり",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ANPR-EN067）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "強化蘇生",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国初版（CROS-EN093）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "銀幕の鏡壁",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCJW-EN107）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "くず鉄のかかし",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DT07-EN046）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "剣闘獣の戦車",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（RYMP-EN113）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "暗闇を吸い込むマジックミラー",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DT07-EN098）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "群雄割拠",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDWA-EN033）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "激流葬",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCJW-EN294）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ゲットライド！",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国再販版（SD10-EN037）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "幻獣の角",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDOK-EN034）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "狡猾な落とし穴",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCJW-EN277）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "御前試合",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（TU08-EN011）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "蟲惑の落とし穴",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（JOTL-EN077）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "砂塵の大竜巻",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（YS13-EN038）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ジェネレーション・チェンジ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DL16-EN016）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "時限カラクリ爆弾",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（STBL-EN072）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "次元幽閉",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDCR-EN033）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "しっぺ返し",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ABYR-EN080）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "自由解放",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BP01-EN110）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "昇天の黒角笛",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCJW-EN297）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "死霊ゾーマ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BP02-EN194）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "侵略の侵喰感染",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（HA07-EN030）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "侵略の侵喰崩壊",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（HA07-EN070）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "水霊術－「葵」",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（AP02-EN012）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "スキル・サクセサー",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BP02-EN203）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "スキルドレイン",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（TU08-EN001）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "スキル・プリズナー",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LVAL-EN078）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "スクリーン・オブ・レッド",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（STBL-EN064）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "スターライト・ロード",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DL17-EN020）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "透破抜き",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（EXVC-EN076）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "精霊の鏡",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DREV-EN090）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "閃光を吸い込むマジック・ミラー",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DT07-EN097）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "洗脳解除",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DR1-EN156）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "洗脳光線",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（POTD-EN060）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ソウルドレイン",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（AP04-EN013）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "時空混沌渦",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国初版（PRIO-EN070）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "タキオン・トランスミグレイション",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国初版（WSUP-EN012）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ダスト・シュート",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DT04-EN098）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "W星雲隕石",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（EXVC-EN080）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "連鎖除外",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCYW-EN289）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "血の代償",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国再販版（SD10-EN032）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "調律師の陰謀",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ABPF-EN077）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "つり天井",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BPW2-EN081）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "TG1-EM1",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（EXVC-EN070）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "停戦協定",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国再販版（SDMM-EN035）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "デーモンの雄叫び",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（AP03-EN025）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "デモンズ・チェーン",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDBE-EN034）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "デルタ・クロウ－アンチ・リバース",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DL17-EN019）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "転生の予言",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDGU-EN037）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "天罰",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BP01-EN054）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "トゥルース・リインフォース",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（YS11-EN040）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "毒蛇の供物",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（RYMP-EN085）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "トラップ・スタン",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDCR-EN032）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ナイトメア・デーモンズ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（CRMS-EN068）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "奈落の落とし穴",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCJW-EN078）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "忍法 超変化の術",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ORCS-EN075）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "罰則金",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（PTDN-EN080）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ヒーロー・ブラスト",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（RYMP-EN032）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ブレイクスルー・スキル",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BP02-EN215）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "鳳翼の爆風",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDOK-EN033）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "マインド・クラッシュ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCYW-EN295）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "マクロコスモス",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DT06-EN096）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "マジカルシルクハット",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCYW-EN096）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "マジック・ドレイン",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BP01-EN090）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "マドルチェ・ハッピーフェスタ",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ABYR-EN074）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "魔のデッキ破壊ウイルス",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDGU-EN033）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "六尺瓊勾玉",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDWA-EN037）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "メタル・リフレクト・スライム",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCJW-EN138）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "諸刃の活人剣術",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDWA-EN035）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "闇のデッキ破壊ウイルス",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDGU-EN034）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "妖精の風",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（ANPR-EN066）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "リビングデッドの呼び声",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDCR-EN036）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "リミット・リバース",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（YS12-EN037）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "煉獄の落とし穴",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（REDU-EN076）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "惑星汚染ウイルス",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（CRMS-EN080）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "追い剥ぎゴブリン",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（GLD4-EN045）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "サンダー・ブレイク",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（LCYW-EN286）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ダメージ＝レプトル",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（TAEV-EN067）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ダメージ・コンデンサー",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDBE-EN036）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "プライドの咆哮",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（BP02-EN199）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "ホーリーライフバリアー",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（DR3-EN060）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "メタル化・魔法反射装甲",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国再販版（SDMM-EN033）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "門前払い",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（GLD2-EN047）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
+    "batch": "2026-12-14-v432",
+    "card": "和睦の使者",
+    "change": "英語版テキスト追加",
+    "implementer": "Codex",
+    "summary": "米国版（SDCR-EN035）の英文と日本語直訳を追加。"
+  },
+  {
+    "date": "2026-12-14",
     "batch": "2026-12-14-v431",
     "card": "虹クリボー",
     "change": "Q&A更新",

@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "1ffdd23726777e2a29f522f179d6a0fcbe680282",
+  "sourceCommit": "a701313cee3b16535b221c8f08b4562e6a5c5cd1",
   "entries": [
+    {
+      "sha": "a701313cee3b16535b221c8f08b4562e6a5c5cd1",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T04:23:52+09:00",
+      "date": "2026-12-14T04:23:52+09:00",
+      "message": "v431：虹クリボーと波動竜フォノン・ドラゴンのQ&Aを修正\n\n実装担当：Codex\r\n保存者：よんふ\r\n変更内容：虹クリボーがチェーン１になる条件を明記。波動竜フォノン・ドラゴンのレベル変更に関する回答を整理し、難解指定を解除。",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v430.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "1ffdd23726777e2a29f522f179d6a0fcbe680282",
       "author": "よんふ",
