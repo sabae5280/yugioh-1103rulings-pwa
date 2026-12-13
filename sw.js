@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v427";
+const CACHE_NAME = "rulings-1103-v428";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -176,9 +176,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=416",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=427",
+  "./site-release.js?v=428",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=427",
+  "./recent-updates.js?v=428",
   "./management-ids.js?v=426",
   "./contributors.js?v=358",
   "./card-margins.js?v=426",
@@ -196,7 +196,7 @@ const CORE = [
   "./card-effect-rows.js?v=427",
   "./card-profile.js?v=388",
   "./rulings-negation-overlap.js?v=389",
-  "./rulings-negation-topic.js?v=401",
+  "./rulings-negation-topic.js?v=428",
   "./effect-negation.jpg",
   "./rulings-infernity-beetle.js?v=368",
   "./rulings-evil-thorn-kageki.js?v=368",
@@ -332,7 +332,7 @@ const CORE = [
   "./damage-effects.js?v=422",
   "./damage-manual.css?v=422",
   "./damage-manual.js?v=422",
-  "./app.js?v=422",
+  "./app.js?v=428",
   "./damage-step.html?v=422",
   "./damage-table.css?v=421",
   "./damage-table.js?v=422",
@@ -343,7 +343,7 @@ const CORE = [
   "./decision-flow.css?v=379",
   "./reference-library.js?v=421",
   "./menu-guide.js?v=353",
-  "./menu-update.js?v=427",
+  "./menu-update.js?v=428",
   "./admin-config.js?v=319",
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",

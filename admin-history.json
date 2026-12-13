@@ -1,6 +1,34 @@
 {
-  "sourceCommit": "04815f4c59736cc2f645b3fec7b11baa8cfeb09f",
+  "sourceCommit": "707628ffa93616747fc432c994df744f0084951b",
   "entries": [
+    {
+      "sha": "707628ffa93616747fc432c994df744f0084951b",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-13T23:52:22+09:00",
+      "date": "2026-12-13T23:52:22+09:00",
+      "message": "概要の■見出しを「～する効果」で統一する規約を追加\n\n実装担当：Codex\r\n変更内容：AGENTS.mdの「概要の書き方」にクリスタル・ゼロの見出しを例示し、■見出しの体言止めと▷説明文の常体を区別。",
+      "files": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "sha": "8e52a228d3121a8fa0de180f2ca5fb2af93e61ab",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-13T23:39:43+09:00",
+      "date": "2026-12-13T23:39:43+09:00",
+      "message": "v427：極氷姫クリスタル・ゼロの見出し修正とステータス固定へのリンク追加\n\n実装担当：Codex\r\n変更内容：《Ｎｏ．９４ 極氷姫クリスタル・ゼロ》の概要見出し末尾に「効果」を加え、ステータス固定の共通ルールへのリンクを追加。既存のQ&Aと管理IDは維持。",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "index.html",
+        "mr2-battle-cards.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "04815f4c59736cc2f645b3fec7b11baa8cfeb09f",
       "author": "igaiundine",

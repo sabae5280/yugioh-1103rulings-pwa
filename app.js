@@ -1191,7 +1191,7 @@ function renderOverviewBody(value, links = []) {
       const [head, ...rows] = tables[Number(table[1])];
       const headings = head.map(cell => `<th scope="col">${escapeHtml(cell)}</th>`).join("");
       const body = rows.map(([label, ...values]) => {
-        const cells = values.map(cell => `<td>${linkedText(cell)}</td>`).join("");
+        const cells = values.map(cell => `<td>${linkedText(cell.replaceAll("<br>", "\n"), null, true)}</td>`).join("");
         return `<tr><th scope="row">${escapeHtml(label)}</th>${cells}</tr>`;
       }).join("");
       output.push(`<table class="overview-table"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table>`);
