@@ -1,6 +1,8 @@
 // 公開用の管理ID。元のIDは既存の裁定補正と検索に使用する。
 window.STANDARD_MANAGEMENT_IDS = {
   "cards": {
+    "超再生能力": "51260",
+    "召喚僧サモンプリースト": "11146",
     "デス・ラクーダ": "26278",
     "究極宝玉神 レインボー・ドラゴン": "14970",
     "ジャンクBOX": "83357",
@@ -859,6 +861,16 @@ window.STANDARD_MANAGEMENT_IDS = {
     "ワン・フォー・ワン": "50757"
   },
   "qa": {
+    "R-IQL25BJABE": "R-FMF84UDF",
+    "R-KHE9X4CPGF": "R-Z9XS9NL0",
+    "R-0R9KOCQSCK": "R-QXZWNMIY",
+    "R-MULBI4QX63": "R-CIA4T9YX",
+    "R-8DUX5PYIW4": "R-OEJWX6XB",
+    "R-HV2H6QB5P8": "R-WSUO3EIY",
+    "R-QB4P4GCX02": "R-YLWDQQ45",
+    "R-PYGLWZGJL8": "R-QMSCO8U5",
+    "R-75RAIFVZ5V": "R-YZT9AEEM",
+    "R-0DY35ZUTUY": "R-DSGU9830",
     "R-226QFUJC54": "R-LYWYVSHM",
     "R-KBX5XA5E2Y": "R-SXWXGQYC",
     "R-HZWZSHAUGF": "R-QQDQG0HD",

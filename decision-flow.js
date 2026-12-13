@@ -3,6 +3,7 @@
 // with the adopted ruling. Entries are checked against the current difficult flag.
 (() => {
   const evidence = {
+    "R-DSGU9830": ["4", "マスタールール2期は調整中。2014年5月に《名推理》《モンスターゲート》のどちらも発動できるとした裁定を採用。"],
     ...(window.GBMr2Battle34Evidence || {}),
     ...(window.GBMr2Battle56Evidence || {}),
     "R-UIL9MVPD": ["2t", "2013年5月の回答と類似カードの裁定を照合。TF6でも《スキルドレイン》《デモンズ・チェーン》の両方で発動できないことを確認"],

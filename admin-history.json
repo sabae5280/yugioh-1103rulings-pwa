@@ -1,6 +1,34 @@
 {
-  "sourceCommit": "d657704fbf3c5a50f13ceb7a9f11ceecb8b57dc4",
+  "sourceCommit": "9d2d98a864c25fb2b9abfdb538a0715be118aeec",
   "entries": [
+    {
+      "sha": "9d2d98a864c25fb2b9abfdb538a0715be118aeec",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-13T22:00:23+09:00",
+      "date": "2026-12-13T22:00:23+09:00",
+      "message": "■▷整理ラスト",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-a-o-j-row.js",
+        "rulings-a-row-batch-05.js",
+        "rulings-gale-shrink-stat-fixing-20261121.js",
+        "rulings-instructions-20261007-04.js",
+        "rulings-instructions-20261009-2.js",
+        "rulings-instructions-20261009.js",
+        "rulings-m-row.js",
+        "rulings-n-row.js",
+        "rulings-ta-20261012.js",
+        "rulings-update-20261004.js",
+        "rulings-update-20261012.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d657704fbf3c5a50f13ceb7a9f11ceecb8b57dc4",
       "author": "igaiundine",
