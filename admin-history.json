@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "ad8e276abf3492ca226cc25fb6dd56a07076ab50",
+  "sourceCommit": "448e8c0eff2b93d392c73df7aa8e205a468b8610",
   "entries": [
+    {
+      "sha": "448e8c0eff2b93d392c73df7aa8e205a468b8610",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T03:08:27+09:00",
+      "date": "2026-12-14T03:08:27+09:00",
+      "message": "v429：英語版の接続詞の表をスマホ幅で箇条書きに変更\n\n実装担当：Codex\r\n保存者：よんふ\r\n変更内容：PCでは従来の行間を維持。スマホでは解決時の関係を空行なしの箇条書きにし、カード例の前に1行分の余白を追加。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "index.html",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ad8e276abf3492ca226cc25fb6dd56a07076ab50",
       "author": "よんふ",

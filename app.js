@@ -348,6 +348,7 @@ window.applyRulingRevisions20261205?.(allRulings, [
 
 window.applyEndPhaseResidualEffects(allRulings);
 window.applyNegationTopic(allRulings, previousManagementIds);
+window.applyCardUpdates430(allRulings);
 // Keep the original names through ID assignment and the historical data revisions.
 applyCategoryTitles(allRulings);
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));

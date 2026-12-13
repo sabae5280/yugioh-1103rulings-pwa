@@ -3,6 +3,10 @@
 // with the adopted ruling. Entries are checked against the current difficult flag.
 (() => {
   const evidence = {
+    "R-G9H3T7K2": ["2", "《閃珖竜 スターダスト》２体の効果が重複した場合の裁定から類推。"],
+    "R-P7M4N9K3": ["2", "ダメージステップでの適用タイミングと《閃珖竜 スターダスト》とユニオンモンスターの類似裁定を参照。"],
+    "R-W8B5K3N6": ["2", "デッキの上からカードを墓地へ送るコストを持つ《光の援軍》の裁定から類推。"],
+    "R-L4D8Q2F7": ["5", "自身の効果で自身のレベルを変更した後に効果が無効になった場合の処理を採用。"],
     "R-DSGU9830": ["4", "マスタールール2期は調整中。2014年5月に《名推理》《モンスターゲート》のどちらも発動できるとした裁定を採用。"],
     ...(window.GBMr2Battle34Evidence || {}),
     ...(window.GBMr2Battle56Evidence || {}),
