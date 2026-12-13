@@ -124,7 +124,7 @@ window.GBEffectRows = {
     "7409:v1": [474680792,1794924665,[["永続効果",[],{"chain":false}],["誘発効果（強制）",[],{"location":"フィールド","chain":true,"targets":false,"damageStep":"2"}],["永続効果",[],{"chain":false}],["誘発効果（強制）",[],{"location":"フィールド","chain":true,"targets":false}],["誘発効果（任意）",[],{"location":"破壊後の場所（墓地・除外など）","chain":true,"targets":false,"damageStep":true,"timing":"時の任意"}]]],
     "7409:v2": [1596645160,1794924665,[["永続効果",[],{"chain":false}],["誘発効果（強制）",[],{"location":"フィールド","chain":true,"targets":false,"damageStep":"2"}],["誘発効果（強制）",[],{"location":"フィールド","chain":true,"targets":false}],["誘発効果（任意）",[],{"location":"破壊後の場所（墓地・除外など）","chain":true,"targets":false,"damageStep":true,"timing":"時の任意"}]]],
     "10939:v1": [3537569821,1495392274,[["永続効果",[],{"chain":false}],["誘発即時効果",[],{"location":"フィールド","chain":true,"targets":true,"damageStep":"12","cost":"このカードのエクシーズ素材を１つ取り除き"}],["誘発効果（任意）",[],{"location":"墓地","chain":true,"targets":true,"damageStep":true}]]],
-    "10855:v1": [3151371635,1698885399,[["誘発即時効果",[],{"location":"フィールド","chain":true,"targets":true,"damageStep":"12","cost":"このカードのエクシーズ素材を１つ取り除き"}]]],
+    "10855:v1": [3151371635,2506898519,[["誘発即時効果",[],{"location":"フィールド","chain":true,"targets":true,"damageStep":"12","cost":"このカードのエクシーズ素材を１つ取り除き"}]]],
     "11021:v1": [3045035736,2905791571,[["永続効果",[],{"chain":false}],["誘発即時効果",[],{"location":"フィールド","chain":true,"targets":true,"damageStep":"12","cost":"このカードのエクシーズ素材を１つ取り除き"}]]],
     "5028:v1": [983100676,2690323540,[["永続効果",[],{"chain":false}]]],
     "5028:v2": [3734837098,2690323540,[["永続効果",[],{"chain":false}]]],

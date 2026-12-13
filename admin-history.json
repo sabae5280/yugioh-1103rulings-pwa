@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "745ce588284d923c494fe8341cdce24d9d42f2ae",
+  "sourceCommit": "04815f4c59736cc2f645b3fec7b11baa8cfeb09f",
   "entries": [
+    {
+      "sha": "04815f4c59736cc2f645b3fec7b11baa8cfeb09f",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-13T23:07:10+09:00",
+      "date": "2026-12-13T23:07:10+09:00",
+      "message": "伝説の白石追加、墓地強制サムネ変更",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "graveyard-mandatory-trigger-grid.webp",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-m-row.js",
+        "rulings-white-stone-of-legend.js",
+        "site-release.js",
+        "sw.js",
+        "white-stone-of-legend-csoc-jp035.jpg"
+      ]
+    },
     {
       "sha": "745ce588284d923c494fe8341cdce24d9d42f2ae",
       "author": "igaiundine",
