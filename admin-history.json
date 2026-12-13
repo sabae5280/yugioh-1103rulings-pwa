@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "448e8c0eff2b93d392c73df7aa8e205a468b8610",
+  "sourceCommit": "1ffdd23726777e2a29f522f179d6a0fcbe680282",
   "entries": [
+    {
+      "sha": "1ffdd23726777e2a29f522f179d6a0fcbe680282",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T03:59:07+09:00",
+      "date": "2026-12-14T03:59:07+09:00",
+      "message": "v430：BK ヘッドギアなど９枚の概要・Q&Aを更新\n\n実装担当：Codex\r\n保存者：よんふ\r\n変更内容：戦闘破壊耐性の重複、発動コスト、効果無効化後のレベルなどを追記。高等紋章術の２件を旧リンクを維持して統合し、９枚分の更新履歴を掲載。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v430.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "448e8c0eff2b93d392c73df7aa8e205a468b8610",
       "author": "よんふ",
