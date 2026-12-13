@@ -1167,7 +1167,18 @@ button:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visibl
     border-bottom: 1px solid var(--line);
     font-weight: 800;
   }
+  .overview-conjunctions .overview-table td:first-of-type {
+    padding-bottom: 0;
+  }
+  .overview-conjunctions .resolution-item::before {
+    content: "・";
+  }
+  .overview-conjunctions .resolution-item + br + br {
+    display: none;
+  }
   .overview-conjunctions .overview-table td:last-child {
+    padding-top: 1.65em;
+    padding-top: 1lh;
     padding-bottom: .6em;
   }
   .overview-conjunctions .overview-table td:last-child::before {

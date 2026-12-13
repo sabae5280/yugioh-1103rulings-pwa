@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "707628ffa93616747fc432c994df744f0084951b",
+  "sourceCommit": "ad8e276abf3492ca226cc25fb6dd56a07076ab50",
   "entries": [
+    {
+      "sha": "ad8e276abf3492ca226cc25fb6dd56a07076ab50",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T00:46:46+09:00",
+      "date": "2026-12-14T00:46:46+09:00",
+      "message": "v428：モンスター効果の無効化の重ね掛けに英語版の接続詞の解説を追記\n\n実装担当：Codex\r\n保存者：よんふ\r\n変更内容：接続詞5種類の表を拡充し、カード例の切り替わりだけに空行を設け、ゲノム・ヘリターの処理順を表の下に追加。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-negation-topic.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "707628ffa93616747fc432c994df744f0084951b",
       "author": "よんふ",

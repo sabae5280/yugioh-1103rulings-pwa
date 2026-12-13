@@ -1191,7 +1191,12 @@ function renderOverviewBody(value, links = []) {
       const [head, ...rows] = tables[Number(table[1])];
       const headings = head.map(cell => `<th scope="col">${escapeHtml(cell)}</th>`).join("");
       const body = rows.map(([label, ...values]) => {
-        const cells = values.map(cell => `<td>${linkedText(cell.replaceAll("<br>", "\n"), null, true)}</td>`).join("");
+        const cells = values.map((cell, index) => {
+          const content = linkedText(cell.replaceAll("<br>", "\n"), null, true);
+          if (head[index + 1] !== "解決時の関係") return `<td>${content}</td>`;
+          const items = content.split("<br><br>").map(item => `<span class="resolution-item">${item}</span>`);
+          return `<td>${items.join("<br><br>")}</td>`;
+        }).join("");
         return `<tr><th scope="row">${escapeHtml(label)}</th>${cells}</tr>`;
       }).join("");
       output.push(`<table class="overview-table"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table>`);
