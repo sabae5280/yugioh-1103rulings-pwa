@@ -1,6 +1,7 @@
 // 公開用の管理ID。元のIDは既存の裁定補正と検索に使用する。
 window.STANDARD_MANAGEMENT_IDS = {
   "cards": {
+    "伝説の白石": "95750",
     "超再生能力": "51260",
     "召喚僧サモンプリースト": "11146",
     "デス・ラクーダ": "26278",
@@ -861,6 +862,7 @@ window.STANDARD_MANAGEMENT_IDS = {
     "ワン・フォー・ワン": "50757"
   },
   "qa": {
+    "R-VGC375RD5D": "R-ZBLUEOCG",
     "R-IQL25BJABE": "R-FMF84UDF",
     "R-KHE9X4CPGF": "R-Z9XS9NL0",
     "R-0R9KOCQSCK": "R-QXZWNMIY",

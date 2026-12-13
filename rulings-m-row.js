@@ -78,8 +78,8 @@ window.M_ROW_RULINGS = [
   },
   {
     "name": "墓地に送られた場合に発動する強制効果",
-    "coverImage": "./graveyard-mandatory-trigger-cover.webp",
-    "coverImageAlt": "左からクリッター、ゴブリンゾンビ、ダンディライオン、深淵の暗殺者、魔轟神獣キャシーのイラスト",
+    "coverImage": "./graveyard-mandatory-trigger-grid.webp",
+    "coverImageAlt": "上段は左からクリッター、ゴブリンゾンビ、ダンディライオン。下段は左から深淵の暗殺者、伝説の白石、魔轟神獣キャシー。",
     "reading": "ぼちにおくられたばあいにはつどうするきょうせいこうか",
     "type": "category",
     "environments": [
