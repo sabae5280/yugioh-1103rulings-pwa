@@ -21,6 +21,8 @@ function cardButton(group,item,expanded=false){
   const el=document.createElement('button');
   el.className=expanded?'entry':'art';
   el.dataset.card=id;
+  el.dataset.group=group;
+  if(typeof window.addArtLabel==='function')window.addArtLabel(el);
   el.setAttribute('aria-label','《'+name+'》の処理と補足');
   el.setAttribute('aria-haspopup','dialog');
   el.append(tile(id));
@@ -41,7 +43,7 @@ for(const row of sheet.querySelectorAll('.groups')){
   for(let g=row.dataset.row*3;g<row.dataset.row*3+3;g++){
     const [stage,title,sub,,items,tag]=groups[g];
     const box=document.createElement('section');
-    box.className='group';
+    box.className='group';box.dataset.group=g;
     box.innerHTML='<button class="category" aria-haspopup="dialog"><b></b><span></span></button><button class="more" aria-haspopup="dialog"><span class="plus">＋</span><span class="total"></span></button>';
     const first=box.firstElementChild,last=box.lastElementChild;
     first.dataset.step=tag||stage.split('　')[0].replace('フリータイミング','').replace('ダメージステップ開始時','ダメステ開始').replace('バトルステップ待機','待機');
@@ -91,7 +93,7 @@ if(examples.length){
  q.textContent=x.question;a.textContent=x.answer;dt.append(q,a);row.append(dt)}
 }
 for(const b of sheet.querySelectorAll('.exbtn'))b.onclick=()=>modal(byId('trigger'));
-const rules=byId('rules');rules.querySelector('.modalbody').append(sheet.querySelector('.laws').cloneNode(true));
+const rules=byId('rules');
 byId('lawbtn').onclick=()=>modal(rules);
 for(const b of document.querySelectorAll('.fc')){
  b.setAttribute('aria-haspopup','dialog');
@@ -111,9 +113,9 @@ const destination=new URLSearchParams(location.search).get('example');
 const saved=history.state?.damageTable;
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 function remember(){
-  const state={x:viewport.scrollLeft,y:viewport.scrollTop,scale,mode};
+  const state={x:viewport.scrollLeft,y:viewport.scrollTop,scale,mode,selected:window.savedCards?.()};
   history.replaceState({...history.state,damageTable:state},'');
-  try {sessionStorage.setItem('gb-damage-421',JSON.stringify(state));} catch {}
+  try {sessionStorage.setItem('gb-damage-422',JSON.stringify(state));} catch {}
 }
 function leaveForCard(event){
   if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -122,7 +124,7 @@ function leaveForCard(event){
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=421&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=422&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -153,13 +155,14 @@ function openCard(group,[id,note]){
   related.replaceChildren();
   groups.forEach(([stage,title,,,items],k)=>{
     const other=items.find(item=>item[0]===id);
-    if(!other||k===group||other[1]===note)return;
+    if(!other||k===group)return;
     const button=document.createElement('button');
     button.textContent=stage.split('　')[0]+'・'+title+' ›';
     button.onclick=()=>openCard(k,other);
     related.append(button);
   });
   if(related.childElementCount)related.prepend('ほかの掲載箇所');
+  window.decoratePreview(group,id);
   if(!preview.open)preview.showModal();
   preview.scrollTop=0;
 }
@@ -181,7 +184,7 @@ function showSupplement(card){
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=421&resume=1');
+    else location.replace('./damage-step.html?v=422&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));
@@ -250,8 +253,9 @@ document.querySelectorAll('[data-jump]').forEach(button => {
     restoreReadingSize();
     const target = byId(button.dataset.jump);
     document.querySelectorAll('nav [data-jump]').forEach(b=>b.classList.toggle('selected',b.dataset.jump===target.id));
-    const top = target.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - 7;
+    const top = target.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - sheet.querySelector(".columns").getBoundingClientRect().height - 2;
     viewport.scrollTo({top:Math.max(0,top),left:0});
+    window.manualJump?.(button.dataset.jump);
     target.animate([{backgroundColor:'#ffd479'},{backgroundColor:getComputedStyle(target).backgroundColor}],{duration:650});
   };
 });
@@ -352,11 +356,12 @@ function restore(){
   if(supplemental)return;
   let state=history.state?.damageTable||saved;
   if(!state&&new URLSearchParams(location.search).has('resume')){
-    try{state=JSON.parse(sessionStorage.getItem('gb-damage-421'));}catch{}
+    try{state=JSON.parse(sessionStorage.getItem('gb-damage-422'));}catch{}
   }
-  if(!state||!Number.isFinite(state.scale)){openStage();return;}
+  if(!state||!Number.isFinite(state.scale)){if(!window.initialCard?.())openStage();return;}
   mode=state.mode;
   setScale(state.scale,false);
+  window.restoreSelection?.(state.selected);
   viewport.scrollTo(state.x,state.y);
 }
 window.addEventListener('pageshow',()=>requestAnimationFrame(restore));

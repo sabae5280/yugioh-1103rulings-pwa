@@ -1,6 +1,15 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-13",
+    "batch": "2026-12-13-v422",
+    "card": "ダメージステップ表",
+    "menuPage": "damageStep",
+    "change": "資料更新",
+    "implementer": "Codex",
+    "summary": "タイトルと効果処理の原則を表から分離。カード検索・２枚比較・現在のタイミング表示を追加しました。各カードの解説では、該当する効果と発動優先度を確認できます。"
+  },
+  {
+    "date": "2026-12-13",
     "batch": "2026-12-13-v421",
     "card": "ダメージステップ表",
     "menuPage": "damageStep",

@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v421";
+const CACHE_NAME = "rulings-1103-v422";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -170,9 +170,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=416",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=421",
+  "./site-release.js?v=422",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=421",
+  "./recent-updates.js?v=422",
   "./management-ids.js?v=417",
   "./contributors.js?v=358",
   "./card-margins.js?v=418",
@@ -322,10 +322,14 @@ const CORE = [
   "./dark-ruler-ha-des-preview.webp",
   "./revived-king-ha-des-csoc-jp044.jpg",
   "./revived-king-ha-des-preview.webp",
-  "./app.js?v=421",
-  "./damage-step.html?v=421",
+  "./damage-links.js?v=422",
+  "./damage-effects.js?v=422",
+  "./damage-manual.css?v=422",
+  "./damage-manual.js?v=422",
+  "./app.js?v=422",
+  "./damage-step.html?v=422",
   "./damage-table.css?v=421",
-  "./damage-table.js?v=421",
+  "./damage-table.js?v=422",
   "./damage-data.js?v=421",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
@@ -406,9 +410,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "421") {
+  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "422") {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=421"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=422"))));
     return;
   }
   if (isMedia(url)) {
