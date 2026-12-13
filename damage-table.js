@@ -12,7 +12,8 @@ const tile = id => {
   el.className='tile';
   el.setAttribute('role','img');
   el.setAttribute('aria-label',catalog[id].name);
-  el.style.backgroundPosition=(id%20)*100/19+'% '+Math.floor(id/20)*100/19+'%';
+  if(id>=383){el.classList.add('ext');const j=id-383;el.style.backgroundPosition=(j%10)*100/9+'% '+Math.floor(j/10)*100/9+'%';}
+  else el.style.backgroundPosition=(id%20)*100/19+'% '+Math.floor(id/20)*100/19+'%';
   return el;
 };
 function cardButton(group,item,expanded=false){
@@ -50,9 +51,61 @@ for(const row of sheet.querySelectorAll('.groups')){
     last.setAttribute('aria-label',title+'の解説と全カード');
     last.lastChild.textContent='全'+items.length+'枚';
     for(const item of items.slice(0,3)) last.before(cardButton(g,item));
-    last.style.gridColumn='5';
+    last.style.gridColumn='5';if(items.length<=3){last.remove();box.classList.add('short')}
     row.append(box);
   }
+}
+const meaning={
+ [limitedid]:['光属性の戦闘','「ＢＦ」の戦闘','守備表示で攻撃を受けた時'],
+ [statid]:['速攻魔法','速攻魔法','速攻魔法','永続罠','速攻魔法','通常罠'],
+ [counterid]:['魔法・罠の発動','特殊召喚を含む発動','モンスター効果','「剣闘獣」が存在','手札・墓地で発動','手札が０枚など'],
+ [negid]:['場のカードを破壊','相手の魔法・罠','魔法・罠・モンスター','相手のモンスター効果','モンスター効果','魔法カード','罠カード','モンスター効果','魔法・罠','場のカードを対象','魔法・罠・モンスター','相手のカードの発動など']
+};
+for (const el of sheet.querySelectorAll('.stack')){
+ const k=+el.dataset.group,cap=+el.dataset.max,group=groups[k],all=group[4];
+ all.slice(0,cap).forEach((item,i)=>{
+   const name=catalog[item[0]].name;
+   const outer=document.createElement('div');outer.className='pile';
+   const tileButton=cardButton(k,item);
+   const label=document.createElement('button');label.className='namelink';label.textContent=name;
+   label.onclick=tileButton.onclick;label.tabIndex=-1;
+   const role=document.createElement('small');role.textContent=meaning[k][i];
+   outer.append(tileButton,label,role);el.append(outer);
+ });
+ if(all.length>cap){
+  const b=document.createElement('button');b.className='more';b.setAttribute('aria-haspopup','dialog');
+  b.innerHTML='<span class="plus">＋</span><span class="total">全'+all.length+'枚</span>';b.setAttribute('aria-label',group[1]+'を全て表示');b.onclick=()=>openList(k);el.append(b);
+ }
+}
+for(const box of sheet.querySelectorAll('.one')){
+ const k=+box.dataset.g,x=+box.dataset.id;
+ box.append(cardButton(k,groups[k][4].find(([id])=>id===x)));
+}
+for(const a of sheet.querySelectorAll('[data-open]'))a.onclick=()=>openList(+a.dataset.open);
+const modal=(d)=>{hideTip();if(!d.open)d.showModal();d.scrollTop=0};
+byId('triggers-list').replaceChildren(...groups[triggerid][4].map(t=>cardButton(triggerid,t,true)));
+const examples=[]; // Later: [{question,answer}]
+if(examples.length){
+ const row=byId('tasks');row.hidden=false;
+ for(const x of examples){const dt=document.createElement('details'),q=document.createElement('summary'),a=document.createElement('p');
+ q.textContent=x.question;a.textContent=x.answer;dt.append(q,a);row.append(dt)}
+}
+for(const b of sheet.querySelectorAll('.exbtn'))b.onclick=()=>modal(byId('trigger'));
+const rules=byId('rules');rules.querySelector('.modalbody').append(sheet.querySelector('.laws').cloneNode(true));
+byId('lawbtn').onclick=()=>modal(rules);
+for(const b of document.querySelectorAll('.fc')){
+ b.setAttribute('aria-haspopup','dialog');
+ b.onclick=()=>{
+   byId('free-from').textContent=b.dataset.timing;
+   const tip=b.dataset.timing.includes('攻撃宣言時')?'最初のチェーンに加えられます。処理後は⓪－ⅱへ進みます。':'各カードの発動条件に従ってください。';
+   byId('gallery').querySelector('p').textContent=tip+' イラストを選ぶとカード詳細を開きます。';
+   modal(byId('gallery'));
+ }
+}
+for(const id of freeids){
+ const name=catalog[id].name;
+ const a=document.createElement('a');a.href=detailURL(id);a.addEventListener('click',leaveForCard);a.title=name;
+ a.setAttribute('aria-label','《'+name+'》の詳細を開く');a.append(tile(id));byId('freeart').append(a);
 }
 const destination=new URLSearchParams(location.search).get('example');
 const saved=history.state?.damageTable;
@@ -60,11 +113,16 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 function remember(){
   const state={x:viewport.scrollLeft,y:viewport.scrollTop,scale,mode};
   history.replaceState({...history.state,damageTable:state},'');
-  try {sessionStorage.setItem('gb-damage-420',JSON.stringify(state));} catch {}
+  try {sessionStorage.setItem('gb-damage-421',JSON.stringify(state));} catch {}
+}
+function leaveForCard(event){
+  if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  for(const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  remember();
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=420&example='+card.cid:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=421&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -74,9 +132,14 @@ function openCard(group,[id,note]){
   byId('card-text').textContent=card.text;
   byId('env').textContent=card.env;
   byId('explanation').textContent=note;
+  addRecords(preview.querySelector('.explainer'),card);
   const link=byId('detail');
   link.href=detailURL(id);
-  link.onclick=()=>{remember();preview.close();list.close();};
+  link.onclick=card.external ? null : leaveForCard;
+  link.target=card.external ? '_blank' : '_self';
+  link.rel=card.external ? 'noopener' : '';
+  link.querySelector('b').textContent=card.external?'公式情報 ↗':'詳細を見る ›';
+  preview.querySelector('.identity h3').textContent=card.summary?'該当効果の要旨':'カードテキスト';
   link.setAttribute('aria-label',card.name+'の詳細を見る');
   const picture=byId('portrait');
   picture.replaceChildren(tile(id));
@@ -100,13 +163,25 @@ function openCard(group,[id,note]){
   if(!preview.open)preview.showModal();
   preview.scrollTop=0;
 }
+function addRecords(panel,card){
+  panel.querySelector('.past')?.remove();
+  if(card.proof){
+   const records=document.createElement('details');records.className='past';
+   const caption=document.createElement('summary');caption.textContent=card.history?'当時の回答　／　裏側守備表示の場合':'当時の回答';
+   records.append(caption);
+   if(card.history){const p=document.createElement('p');p.textContent=card.history;records.append(p)}
+   const p=document.createElement('p');p.textContent='遊戯王カードWiki　保存版';records.append(p);
+   for(const [day,url]of card.proof){const a=document.createElement('a');a.textContent=day+' ↗';a.href=url;a.rel='noopener';a.target='_blank';records.append(a)}
+   panel.append(records)
+  }
+}
 function showSupplement(card){
   document.body.classList.add('standalone');
   info.hidden=false;
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=420&resume=1');
+    else location.replace('./damage-step.html?v=421&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));
@@ -115,13 +190,14 @@ function showSupplement(card){
   add('h1',card.name);add('h3','カードテキスト');add('p',card.text);
   add('h3','基本情報');add('p',card.description);
   add('h3','Ｑ　'+card.qa[0]);add('p','Ａ　'+card.qa[1]);
+  addRecords(article,card);
   const link=document.createElement('a');
   link.href='https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.cid;
   link.target='_blank';link.rel='noopener';link.textContent='公式カードデータベースで現行の情報を見る ↗';article.append(link);
 }
 const supplemental=catalog.find(card=>card.cid===Number(destination));
 if(supplemental) showSupplement(supplemental);
-const sheetWidth = 2002;
+const sheetWidth = sheet.offsetWidth;
 let mode = 'auto';
 let scale = 1;
 
@@ -146,7 +222,7 @@ function setScale(value, center = true) {
 function sizeToScreen() {
   if(mode === 'manual') return;
   const width = fitWidth();
-  const normal = width >= .60 ? Math.min(1.16,width) : Math.min(.92,Math.max(.66,(viewport.clientWidth-18)/456));
+  const normal = viewport.clientWidth>=1050 ? Math.min(1.12,Math.max(.68,(viewport.clientWidth-30)/2090)) : Math.min(.92,Math.max(.66,(viewport.clientWidth-18)/456));
   const entire = Math.min(width,(viewport.clientHeight-12)/sheet.offsetHeight);
   setScale(mode === 'fit' ? entire : normal, false);
 }
@@ -276,7 +352,7 @@ function restore(){
   if(supplemental)return;
   let state=history.state?.damageTable||saved;
   if(!state&&new URLSearchParams(location.search).has('resume')){
-    try{state=JSON.parse(sessionStorage.getItem('gb-damage-420'));}catch{}
+    try{state=JSON.parse(sessionStorage.getItem('gb-damage-421'));}catch{}
   }
   if(!state||!Number.isFinite(state.scale)){openStage();return;}
   mode=state.mode;

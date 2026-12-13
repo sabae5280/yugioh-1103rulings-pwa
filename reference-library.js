@@ -4,8 +4,20 @@
  dialog.innerHTML='<header><button type="button" id="referenceBack" hidden>‹ 一覧へ</button><h2 id="referenceTitle">裁定資料・早見表</h2><button type="button" id="referenceClose" aria-label="資料を閉じる">× 閉じて戻る</button></header><div id="referenceContent"></div>';
  document.body.append(dialog);
  const content=dialog.querySelector('#referenceContent'),back=dialog.querySelector('#referenceBack'),title=dialog.querySelector('h2');let selected=-1,previousOverflow='';
- function list(){title.textContent='裁定資料・早見表';back.hidden=true;content.innerHTML=entries.map((e,i)=>`<button class="reference-choice" data-reference-index="${i}">${e.name}<span aria-hidden="true">›</span></button>`).join('');}
- function show(i){selected=i;const e=entries[i];title.textContent=e.name;back.hidden=false;content.innerHTML=`<div class="reference-tools"><a href="./${e.file}.pdf" download="${e.name}.pdf" data-pdf-download>PDFをダウンロード</a><button id="referenceZoom" type="button" aria-pressed="false">拡大する</button></div><p class="reference-save-status" role="status" style="font-size:13px;line-height:1.6">iPhoneでPDFが開いた場合は、共有ボタンから「“ファイル”に保存」を選んでください。</p><div class="reference-image"><img src="./${e.image || e.file+'.png'}" alt="${e.name}"></div>`;}
+ function chartLink(){
+  const link=document.createElement('a');
+  link.href=document.getElementById('damageStepLink').href;
+  link.textContent='ダメージステップ表（カード解説付き）';
+  link.className='manual-link';
+  return link;
+ }
+ function list(){title.textContent='裁定資料・早見表';back.hidden=true;content.innerHTML=entries.map((e,i)=>`<button class="reference-choice" data-reference-index="${i}">${e.name}${i===0?'（画像・PDF）':''}<span aria-hidden="true">›</span></button>`).join('');
+  const tools=document.createElement('div');tools.className='reference-tools';
+  const link=chartLink();link.style.width='100%';tools.append(link);content.prepend(tools);
+ }
+ function show(i){selected=i;const e=entries[i];title.textContent=e.name;back.hidden=false;content.innerHTML=`<div class="reference-tools"><a href="./${e.file}.pdf" download="${e.name}.pdf" data-pdf-download>PDFをダウンロード</a><button id="referenceZoom" type="button" aria-pressed="false">拡大する</button></div><p class="reference-save-status" role="status" style="font-size:13px;line-height:1.6">iPhoneでPDFが開いた場合は、共有ボタンから「“ファイル”に保存」を選んでください。</p><div class="reference-image"><img src="./${e.image || e.file+'.png'}" alt="${e.name}"></div>`;
+  if(i===0)content.querySelector('.reference-tools').prepend(chartLink());
+ }
  let returnTarget;
  function openReference(target,index){returnTarget=target;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';if(index===undefined)list();else show(index);dialog.showModal();}
  document.querySelectorAll('[data-open-library]').forEach(button => {

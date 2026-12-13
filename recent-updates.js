@@ -1,6 +1,15 @@
 window.RECENT_UPDATES = [
   {
     "date": "2026-12-13",
+    "batch": "2026-12-13-v421",
+    "card": "ダメージステップ表",
+    "menuPage": "damageStep",
+    "change": "資料更新",
+    "implementer": "Codex",
+    "summary": "「効果処理の原則」と処理後の○×、発動範囲を示す５列を追加しました。FCからカード一覧を、右端の列から追加の誘発効果を処理する手順を開けます。"
+  },
+  {
+    "date": "2026-12-13",
     "batch": "2026-12-13-v420",
     "card": "ダメージステップ表",
     "menuPage": "damageStep",

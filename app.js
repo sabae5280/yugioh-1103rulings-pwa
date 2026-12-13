@@ -1405,7 +1405,7 @@ function returnToDamageTable() {
   if (document.referrer.split('?')[0] === new URL('./damage-step.html', location.href).href) {
     history.back();
   } else {
-    location.replace('./damage-step.html?v=420&resume=1');
+    location.replace('./damage-step.html?v=421&resume=1');
   }
 }
 backToDamage?.addEventListener('click', returnToDamageTable);

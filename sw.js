@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v420";
+const CACHE_NAME = "rulings-1103-v421";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -170,9 +170,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=416",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=420",
+  "./site-release.js?v=421",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=420",
+  "./recent-updates.js?v=421",
   "./management-ids.js?v=417",
   "./contributors.js?v=358",
   "./card-margins.js?v=418",
@@ -322,15 +322,16 @@ const CORE = [
   "./dark-ruler-ha-des-preview.webp",
   "./revived-king-ha-des-csoc-jp044.jpg",
   "./revived-king-ha-des-preview.webp",
-  "./app.js?v=420",
-  "./damage-step.html?v=420",
-  "./damage-table.css?v=420",
-  "./damage-table.js?v=420",
-  "./damage-data.js?v=420",
+  "./app.js?v=421",
+  "./damage-step.html?v=421",
+  "./damage-table.css?v=421",
+  "./damage-table.js?v=421",
+  "./damage-data.js?v=421",
   "./damage-art.webp?v=420",
+  "./damage-extra.webp?v=421",
   "./decision-flow.js?v=418",
   "./decision-flow.css?v=379",
-  "./reference-library.js?v=336",
+  "./reference-library.js?v=421",
   "./menu-guide.js?v=353",
   "./menu-update.js?v=362",
   "./admin-config.js?v=319",
@@ -405,9 +406,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "420") {
+  if (url.pathname.endsWith("/damage-step.html") && url.searchParams.get("v") === "421") {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=420"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=421"))));
     return;
   }
   if (isMedia(url)) {

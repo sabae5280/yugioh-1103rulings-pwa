@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "7aee6be07f6c811dfecf5302a732a64e236b1249",
+  "sourceCommit": "1cc695467ccf267880c05605bf68dded69ae61ce",
   "entries": [
+    {
+      "sha": "1cc695467ccf267880c05605bf68dded69ae61ce",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-13T09:29:19+09:00",
+      "date": "2026-12-13T09:29:19+09:00",
+      "message": "v420 ダメージステップ表にスタートステップを追加し、バトルフェイズ全体を一枚に統合\n\n実装担当：Codex\n変更内容：各掲載箇所からカードテキストと個別の処理を表示。裁定をたどった後の位置・倍率復元、ピンチ操作、イラスト枠の補正、A3横1枚印刷に対応。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "damage-art.webp",
+        "damage-data.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.css",
+        "damage-table.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "7aee6be07f6c811dfecf5302a732a64e236b1249",
       "author": "igaiundine",
