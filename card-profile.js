@@ -525,7 +525,8 @@ window.GBProfile = (() => {
   }
   function localizedText(d, view) {
     const plain = bodyText(view);
-    if (d.parent || d.stats.type !== 'trap' || !window.GBEnglishCards?.[d.cid]) return plain;
+    const edition = window.GBEnglishCards?.[d.cid];
+    if (d.parent || !edition?.text || !edition.literal) return plain;
     return `<div class="gbp-languages" role="group" aria-label="カードテキストの言語">
       <button type="button" data-gbp-lang="ja" aria-pressed="true">日本語</button>
       <button type="button" data-gbp-lang="en" aria-pressed="false" lang="en">English</button>
@@ -541,7 +542,7 @@ window.GBProfile = (() => {
                        : '2014年3月20日までに米国で発売された中で、最も新しい版を掲載しています。';
     return `<div class="gbp-us-heading">
         <strong lang="en-US">${esc(name)}</strong>
-        <span>${first ? '米国初版' : reprint ? '米国再販版' : '米国版'}　${date(edition.date)}　${esc(code)}</span>
+        <span>${first ? '米国初版' : reprint || edition.reissue ? '米国再販版' : '米国版'}　${date(edition.date)}　${esc(code)}</span>
       </div>
       <p class="gbp-us-text" lang="en-US">${esc(text)}</p>
       <div class="gbp-literal">英文の直訳<span>非公式</span></div>
@@ -551,9 +552,11 @@ window.GBProfile = (() => {
         <div lang="en-US">${esc(pack)}</div>
         <div>${note} 公式DBの本文は現行版です。日本語版の裁定は基本情報・Q&amp;Aをご確認ください。</div>
         ${link(dbUrl,'米国の収録履歴（公式DB） ↗')}
-        ${reprint ? link('https://yugipedia.com/wiki/Machine_Madness_Value_Box','同一型番での再販記録 ↗') : ''}
+        ${reprint || edition.reissue ? link(edition.reissue || 'https://yugipedia.com/wiki/Machine_Madness_Value_Box','同一型番での再販記録 ↗') : ''}
+        ${edition.promo ? link(edition.promo,'米国での配布月（定期購読特典） ↗') : ''}
+        ${edition.scan ? link(edition.scan,'収録版の画像（Yugipedia） ↗') : ''}
         ${errata ? link(errata,'改訂履歴（'+(errata.startsWith('https://yugipedia.com/') ? 'Yugipedia' : 'Yu-Gi-Oh! Wiki')+'） ↗')
-                 : link(edition.reference,'英文・収録情報（Yugipedia） ↗') + '<div>英語版の改訂履歴が見当たらないため、公式DBの英文をYugipedia、YGOPRODeckの掲載文と照合しています。</div>'}
+                 : link(edition.reference,'英文・収録情報（Yugipedia） ↗') + (edition.scan ? '' : '<div>公式DBの英文をYugipedia、YGOPRODeckの掲載文と照合しています。</div>')}
       </details>`;
   }
 

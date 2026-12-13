@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v432";
+const CACHE_NAME = "rulings-1103-v433";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -176,9 +176,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=416",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=432",
+  "./site-release.js?v=433",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=432",
+  "./recent-updates.js?v=433",
   "./management-ids.js?v=426",
   "./contributors.js?v=358",
   "./card-margins.js?v=426",
@@ -195,7 +195,9 @@ const CORE = [
   "./card-records.js?v=419",
   "./card-effect-rows.js?v=430",
   "./card-english-traps.js?v=432",
-  "./card-profile.js?v=432",
+  "./card-english-spells.js?v=433",
+  "./card-english-monsters.js?v=433",
+  "./card-profile.js?v=433",
   "./rulings-negation-overlap.js?v=389",
   "./rulings-negation-topic.js?v=428",
   "./effect-negation.jpg",

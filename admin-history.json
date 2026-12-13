@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "a701313cee3b16535b221c8f08b4562e6a5c5cd1",
+  "sourceCommit": "25fa121703d697ca82fd8fe588e9646f2e442ad0",
   "entries": [
+    {
+      "sha": "25fa121703d697ca82fd8fe588e9646f2e442ad0",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-14T07:02:51+09:00",
+      "date": "2026-12-14T07:02:51+09:00",
+      "message": "v432 罠カード122枚に米国版テキストと直訳の切り替えを追加\n\n実装担当：Codex\n変更内容：2014年3月20日までの米国最終収録版118枚と、それ以降の米国初版4枚に英文・直訳・発売日・型番・出典を追加。日本語版の裁定と補足・効果タグを維持し、更新履歴とオフラインキャッシュを更新。\n保存者：sabae5280",
+      "files": [
+        "admin-history.json",
+        "card-english-traps.js",
+        "card-profile.css",
+        "card-profile.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "a701313cee3b16535b221c8f08b4562e6a5c5cd1",
       "author": "よんふ",
