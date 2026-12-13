@@ -1180,3 +1180,35 @@ button:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visibl
     word-break: normal;
   }
 }
+
+/* 《甲虫装機》は運用別の区分の下に効果をまとめる。 */
+.ruling-body[data-card-name="《甲虫装機》共通効果"] .overview-basic__body > :is(.overview-point, .overview-disclosure) {
+  margin-inline-start: clamp(.45em, 2vw, 1.25em);
+}
+.ruling-body[data-card-name="《甲虫装機》共通効果"] .overview-basic__body > .overview-point:has(.overview-point__text > strong:first-child) {
+  margin-inline-start: 0;
+  margin-block-start: 1.4em;
+  padding-block-start: .55em;
+  border-block-start: 1px solid var(--line);
+}
+.ruling-body[data-card-name="《甲虫装機》共通効果"] .overview-basic__body > .overview-point:first-child {
+  margin-block-start: .4em;
+  padding-block-start: 0;
+  border: 0;
+}
+.ruling-body[data-card-name="《甲虫装機》共通効果"] .overview-point__text > strong {
+  font-size: 1.07em;
+  font-weight: 900;
+}
+/* 左列は回数、右列はリンク付きのカード名。 */
+.ruling-body[data-card-name="【召喚権の追加】"] .overview-table {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.ruling-body[data-card-name="【召喚権の追加】"] .overview-table th:first-child {
+  width: 5.5em;
+  text-align: center;
+}
+.ruling-body[data-card-name="【召喚権の追加】"] .overview-table .card-reference {
+  display: inline;
+}

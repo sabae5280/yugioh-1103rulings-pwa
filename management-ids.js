@@ -4235,23 +4235,23 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "甲虫装機の装備カード扱いのルール": {
-      "uhvpz0": [
+      "15y2m86": [
         "R-8MK38",
         "R-0PIZG5SU"
       ],
-      "kzwd5": [
+      "1i6zzcm": [
         "R-2LD65",
         "R-AZN2KMCN"
       ],
-      "yhgf8z": [
+      "j8yfe8": [
         "R-SLRH6",
         "R-FUF58L2D"
       ],
-      "10ywuk4": [
+      "164n0hp": [
         "R-FRSZF",
         "R-WH8TH29N"
       ],
-      "17ovuy9": [
+      "1zho2c": [
         "R-5S7AG",
         "R-LU7DQPCR"
       ]
@@ -6423,31 +6423,31 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "二重召喚": {
-      "19scsq3": [
+      "176uzv2": [
         "R-Z37DB",
         "R-I61RHN90"
       ],
-      "1qqavpr": [
+      "eguxkn": [
         "R-92T2A",
         "R-JTOCZMMO"
       ],
-      "l588ec": [
+      "g4x5h7": [
         "R-J2ER9",
         "R-DHJZV2QX"
       ],
-      "31gm06": [
+      "9d9hxg": [
         "R-L56WG",
         "R-Z4WW0II2"
       ],
-      "1o85lel": [
+      "5e3qq3": [
         "R-V4SLF",
         "R-3SKPR2LZ"
       ],
-      "19zywtp": [
+      "8qp7o9": [
         "R-54EAE",
         "R-IHWFA61I"
       ],
-      "1vsb2ap": [
+      "1uf60q3": [
         "R-F3ZZD",
         "R-S633H5YP"
       ]

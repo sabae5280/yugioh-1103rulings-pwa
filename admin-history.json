@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "7bc5651113f5cba353e4a077c5a9ba12aacccf1f",
+  "sourceCommit": "863e5118f01a6c4d5730f3c2aa329d51e4ae4f10",
   "entries": [
+    {
+      "sha": "863e5118f01a6c4d5730f3c2aa329d51e4ae4f10",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-13T14:04:09+09:00",
+      "date": "2026-12-13T14:04:09+09:00",
+      "message": "v422 ダメージステップ表の見出しを独立し、検索・２枚比較・発動優先度を追加\n\n実装担当：Codex\n変更内容：表上部のタイトルと原則を表の拡大領域から分離。掲載カードの検索・比較、タイミングと列名の追従、処理後の個別解説、発動範囲の表示、該当テキストの強調、裁定補足、カード詳細から掲載位置へのリンクに対応。A3横１枚の印刷とオフライン表示を調整。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "damage-effects.js",
+        "damage-links.js",
+        "damage-manual.css",
+        "damage-manual.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "7bc5651113f5cba353e4a077c5a9ba12aacccf1f",
       "author": "sabae5280",
