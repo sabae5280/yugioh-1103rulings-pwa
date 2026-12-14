@@ -44,13 +44,6 @@
       image: "./article-mystery-space.png",
       description: "召喚・特殊召喚や魔法・罠カードの発動が無効になった場合の『謎空間』を解説した記事です。",
       siteName: "たんけんの こころえ その１"
-    },
-    galeEffect: {
-      title: "攻守半減のあれやこれ｜よんふ",
-      url: "https://note.com/lovely_minnow640/n/n3baa1b267485",
-      image: "./article-gale-effect.png",
-      description: "《ＢＦ－疾風のゲイル》に代表される、攻撃力・守備力を半分に固定する処理の解説記事です。",
-      siteName: "note"
     }
   };
 
@@ -108,7 +101,6 @@
     ].filter(Boolean).join("\n");
 
     if (text.includes("謎空間")) addArticle(item, articles.mysterySpace);
-    if (/疾風のゲイル|ゲイル効果/.test(text)) addArticle(item, articles.galeEffect);
 
     const normalizeTerm = (value) => typeof value === "string"
       ? value.replaceAll("効果解決時", "効果処理時")

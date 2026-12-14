@@ -1,6 +1,31 @@
 {
-  "sourceCommit": "fd6aa470f48b3997cab4f23cb2ba7d27fd666f32",
+  "sourceCommit": "65fc7cbd91ff03cf588e7cccbef17e1266d487a9",
   "entries": [
+    {
+      "sha": "65fc7cbd91ff03cf588e7cccbef17e1266d487a9",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T15:19:31+09:00",
+      "date": "2026-12-14T15:19:31+09:00",
+      "message": "ダメステ関連整理5",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "gragonith-ds14-jpl02.jpg",
+        "gragonith-lodt-jp025.jpg",
+        "index.html",
+        "menu-update.js",
+        "mr2-34.js",
+        "recent-updates.js",
+        "rulings-ha-des.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "fd6aa470f48b3997cab4f23cb2ba7d27fd666f32",
       "author": "igaiundine",

@@ -609,15 +609,6 @@
     "level": 4,
     "specialTags": [
       "攻守半減"
-    ],
-    "externalArticles": [
-      {
-        "title": "攻守半減のあれやこれ",
-        "url": "https://note.com/lovely_minnow640/n/n3baa1b267485",
-        "image": "./article-gale-effect.png",
-        "description": "《BF－疾風のゲイル》等の攻守半減効果による数値固定と、関連する裁定をまとめた記事。",
-        "siteName": "note"
-      }
     ]
   },
   {

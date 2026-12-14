@@ -102,13 +102,6 @@ const mysterySpaceArticle = {
   description: "召喚や魔法・罠カードの発動が無効になった際の処理をまとめた記事。",
   siteName: "Andal-po Blog"
 };
-const galeArticle = {
-  title: "攻守半減のあれやこれ",
-  url: "https://note.com/lovely_minnow640/n/n3baa1b267485",
-  image: "./article-gale-effect.png",
-  description: "《BF－疾風のゲイル》等の攻守半減効果による数値固定と、関連する裁定をまとめた記事。",
-  siteName: "note"
-};
 
 function articleTextFor(item) {
   return [item.name, item.overview, item.summary, ...(item.details || []), ...(item.qa || []).flatMap((entry) => [entry.question, entry.answer])]
@@ -123,7 +116,6 @@ function withMatchingArticles(item) {
   };
   if (/手札で発動する誘発効果|手札誘発/.test(text) || /TG\s*ワーウルフ/i.test(item.name)) appendUnique(handTrapArticle);
   if (/謎空間/.test(text)) appendUnique(mysterySpaceArticle);
-  if (/疾風のゲイル|ゲイル効果/.test(text)) appendUnique(galeArticle);
   return articles;
 }
 
@@ -349,6 +341,7 @@ window.applyRulingRevisions20261205?.(allRulings, [
 window.applyEndPhaseResidualEffects(allRulings);
 window.applyNegationTopic(allRulings, previousManagementIds);
 window.applyCardUpdates430(allRulings);
+window.applyCardUpdates442(allRulings);
 // Keep the original names through ID assignment and the historical data revisions.
 applyCategoryTitles(allRulings);
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
