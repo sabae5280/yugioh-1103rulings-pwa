@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v433";
+const CACHE_NAME = "rulings-1103-v434";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -176,9 +176,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=416",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=433",
+  "./site-release.js?v=434",
   "./menu-content.js?v=386",
-  "./recent-updates.js?v=433",
+  "./recent-updates.js?v=434",
   "./management-ids.js?v=426",
   "./contributors.js?v=358",
   "./card-margins.js?v=426",
@@ -193,7 +193,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=425",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=430",
+  "./card-effect-rows.js?v=434",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -209,8 +209,8 @@ const CORE = [
   "./rulings-irou-and-gravekeepers.js?v=398",
   "./rulings-parshath-and-jinzo.js?v=398",
   "./rulings-ha-des.js?v=400",
-  "./mr2-battle-cards.js?v=427",
-  "./mr2-34.js?v=410",
+  "./mr2-battle-cards.js?v=434",
+  "./mr2-34.js?v=434",
   "./mr2-56.js?v=418",
   "./mr2-56-images/5780.webp",
   "./mr2-56-images/4262.webp",
