@@ -75,6 +75,13 @@
   <script>
     (() => {
       document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.add('archive-ready'), { once: true });
+      // Keep the underlying 3D museum and the scrolling notice out of the first paint.
+      if (location.hash === '#credit=1103-agents') {
+        document.documentElement.classList.add('credit-entry');
+        document.addEventListener('DOMContentLoaded', () => {
+          requestAnimationFrame(() => document.documentElement.classList.remove('credit-entry'));
+        }, { once: true });
+      }
       const loader = document.getElementById('archive-loader');
       const key = 'gb-rulings:initial-load-complete';
       try {
@@ -131,6 +138,14 @@
   .site-menu #menuLabel{font-size:13px}
   .site-menu .menu-header-actions .format-switch{padding-inline:6px;gap:3px;font-size:11px}
 }
+    /* No background animations or 3D layers underneath the card viewer. */
+    :is(html.credit-entry, body:has(.credit-dialog[open] .credit-gallery:not([hidden])))
+      :is(.hero-slides, .archive-field, .notice-track, .museum-piece, .museum-space) {
+      display: none !important;
+    }
+    body:has(.credit-dialog[open] .credit-gallery:not([hidden])) #creditPanel {
+      visibility: hidden;
+    }
   </style>
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
@@ -498,7 +513,7 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=439"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=455"></script>
+  <script src="./site-release.js?v=456"></script>
   <script src="./menu-content.js?v=439"></script>
   <script src="./recent-updates.js?v=455"></script>
   <script src="./management-ids.js?v=455"></script>
@@ -552,8 +567,8 @@
   <script src="./rulings-update-v442.js?v=443"></script>
   <script src="./rulings-1103-v453.js?v=453"></script>
   <script src="./rulings-1103-v455.js?v=455"></script>
-  <script src="./credit-cards.js?v=455"></script>
-  <script src="./app.js?v=455"></script>
+  <script src="./credit-cards.js?v=456"></script>
+  <script src="./app.js?v=456"></script>
   <script src="./decision-flow.js?v=448"></script>
 
 <script src="./reference-library.js?v=421"></script>

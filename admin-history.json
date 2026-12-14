@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "fd6bc5ca5262b9282c083456710bb89b1c4b7500",
+  "sourceCommit": "ff1712ea392b5e43f0b10178e360970190bab587",
   "entries": [
+    {
+      "sha": "ff1712ea392b5e43f0b10178e360970190bab587",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-15T08:02:13+09:00",
+      "date": "2026-12-15T08:02:13+09:00",
+      "message": "v455：代行天使の監修カード31枚と新規5枚の個別ページを追加\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：1103環境のきょろろ氏の紹介に周回・ウェーブ・一覧の3表示と個別ページへの導線を追加。ヘカテリス、紫光の宣告者、シャインエンジェル、馬の骨の対価、奇跡の光臨の基本情報・効果タグ・Q&A計11件を登録。神聖なる球体に308-004の提供画像を追加。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "contributors.js",
+        "credit-cards.js",
+        "index.html",
+        "management-ids.js",
+        "menu-update.css",
+        "mystical-shine-ball-308-004.jpg",
+        "recent-updates.js",
+        "rulings-1103-v455.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "fd6bc5ca5262b9282c083456710bb89b1c4b7500",
       "author": "よんふ",
