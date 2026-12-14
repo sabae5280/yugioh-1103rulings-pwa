@@ -1,6 +1,36 @@
 {
-  "sourceCommit": "f84bfbb2e784f0da86a287bb0bbe660fc45c20dc",
+  "sourceCommit": "be23bf843537f688fca54bc06810589da9fa51c4",
   "entries": [
+    {
+      "sha": "be23bf843537f688fca54bc06810589da9fa51c4",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T19:24:17+09:00",
+      "date": "2026-12-14T19:24:17+09:00",
+      "message": "ウリア、難解整理",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "decision-flow.js",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-darkworld2-20261109.js",
+        "rulings-macro-trap-eater-20261106.js",
+        "rulings-negation-topic.js",
+        "rulings-pachy-vanity-zephyros-20261116.js",
+        "rulings-s-row-remaining.js",
+        "rulings-uria.js",
+        "site-release.js",
+        "sw.js",
+        "uria-lord-of-searing-flames-soi-jp001.jpg"
+      ]
+    },
     {
       "sha": "f84bfbb2e784f0da86a287bb0bbe660fc45c20dc",
       "author": "igaiundine",

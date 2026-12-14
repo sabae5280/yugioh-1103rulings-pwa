@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v448";
+const CACHE_NAME = "rulings-1103-v449";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -114,7 +114,7 @@ const CORE = [
   "./rulings-darkworld-grave-20261109.js?v=319",
   "./rulings-barbaros-gunner-20261109.js",
   "./rulings-darkworld2-20261109.js?v=448",
-  "./rulings-spirit-safety-20261109.js?v=363",
+  "./rulings-spirit-safety-20261109.js?v=449",
   "./rulings-dimension-20261109.js?v=319",
   "./rulings-swordswoman-20261109.js",
   "./rulings-attack-qa-20261110.js?v=319",
@@ -178,12 +178,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=439",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=448",
+  "./site-release.js?v=449",
   "./menu-content.js?v=439",
-  "./recent-updates.js?v=448",
-  "./management-ids.js?v=448",
+  "./recent-updates.js?v=449",
+  "./management-ids.js?v=449",
   "./contributors.js?v=358",
-  "./card-margins.js?v=448",
+  "./card-margins.js?v=449",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -195,7 +195,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=425",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=448",
+  "./card-effect-rows.js?v=449",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -225,7 +225,9 @@ const CORE = [
   "./mr2-56-images/4880.webp",
   "./mr2-56-images/5488.webp",
   "./rulings-valafar-endymion-granel.js?v=447",
-  "./rulings-uria.js?v=448",
+  "./rulings-uria.js?v=449",
+  "./rulings-pole-position.js?v=449",
+  "./pole-position-fet-jp050.jpg",
   "./uria-lord-of-searing-flames-soi-jp001.jpg",
   "./mystic-tomato-dl1-078.jpg",
   "./koaki-meiru-valafar-rgbt-jp021.jpg",
@@ -349,10 +351,10 @@ const CORE = [
   "./damage-manual.js?v=444",
   "./rulings-update-v430.js?v=442",
   "./rulings-update-v442.js?v=443",
-  "./app.js?v=448",
-  "./damage-step.html?v=448",
+  "./app.js?v=449",
+  "./damage-step.html?v=449",
   "./damage-table.css?v=446",
-  "./damage-table.js?v=448",
+  "./damage-table.js?v=449",
   "./damage-data.js?v=447",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
@@ -360,12 +362,12 @@ const CORE = [
   "./decision-flow.css?v=379",
   "./reference-library.js?v=421",
   "./menu-guide.js?v=353",
-  "./menu-update.js?v=448",
+  "./menu-update.js?v=449",
   "./admin-config.js?v=319",
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./styles.css?v=441",
+  "./styles.css?v=449",
   "./menu-update.css?v=376",
   "./charcoal.css?v=376",
   "./admin-mode.css?v=319",
@@ -433,9 +435,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=448"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=449"))));
     return;
   }
   if (isMedia(url)) {
