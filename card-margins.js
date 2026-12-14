@@ -1,6 +1,10 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./mystic-tomato-dl1-078.jpg": [4,5,4,5],
+    "./koaki-meiru-valafar-rgbt-jp021.jpg": [5,9,5,4],
+    "./magical-citadel-sd16-jp021.jpg": [10,12,4,4],
+    "./meklord-army-of-granel-exvc-jp014.jpg": [0,5,2,2],
     "./exploder-dragon-wc07-jp002.jpg": [8,9,4,5],
     "./core-reinforcement-anpr-jp073.jpg": [0,2,1,3],
     "./kaiser-glider-304-051.jpg": [6,8,10,7],

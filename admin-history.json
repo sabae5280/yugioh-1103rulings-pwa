@@ -1,6 +1,37 @@
 {
-  "sourceCommit": "e9a5855203e9d2ff4d41b5dfd7c11bdd3b2f3fd1",
+  "sourceCommit": "c07c7f594ed3f9160330a0f832ba533d29de9deb",
   "entries": [
+    {
+      "sha": "c07c7f594ed3f9160330a0f832ba533d29de9deb",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T17:31:28+09:00",
+      "date": "2026-12-14T17:31:28+09:00",
+      "message": "ダメステ関連整理8",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "core-reinforcement-anpr-jp073.jpg",
+        "damage-data.js",
+        "damage-effects.js",
+        "damage-links.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.css",
+        "damage-table.js",
+        "exploder-dragon-wc07-jp002.jpg",
+        "index.html",
+        "kaiser-glider-304-051.jpg",
+        "management-ids.js",
+        "mr2-56.js",
+        "recent-updates.js",
+        "rulings-core-reinforcement.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e9a5855203e9d2ff4d41b5dfd7c11bdd3b2f3fd1",
       "author": "igaiundine",
