@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "ff530e753af79951064684a6f97916a8b3f2bc90",
+  "sourceCommit": "42377df129d5ccd515e82f9590bf173df526bacf",
   "entries": [
+    {
+      "sha": "42377df129d5ccd515e82f9590bf173df526bacf",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T09:30:28+09:00",
+      "date": "2026-12-14T09:30:28+09:00",
+      "message": "カード追加時のルール追加、ダメステ関連整理１",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-effect-rows.js",
+        "index.html",
+        "mr2-34.js",
+        "mr2-battle-cards.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ff530e753af79951064684a6f97916a8b3f2bc90",
       "author": "sabae5280",
