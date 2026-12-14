@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "ff19c1acfb836e9f6bf516e1e1caa57790eed0d7",
+  "sourceCommit": "6042cd1a76ba5286e890f2bd0823ff7095b83fd0",
   "entries": [
+    {
+      "sha": "6042cd1a76ba5286e890f2bd0823ff7095b83fd0",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T23:37:53+09:00",
+      "date": "2026-12-14T23:37:53+09:00",
+      "message": "割拠御前、ギガストーン",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "gigastone-omega-rgbt-jp032.jpg",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-gallis-tanngnjostr-20261118.js",
+        "rulings-gigastone-omega.js",
+        "rulings-gozen-zephyros-gorz-20261117.js",
+        "rulings-rivalry-gozen-inline-20261118.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ff19c1acfb836e9f6bf516e1e1caa57790eed0d7",
       "author": "igaiundine",

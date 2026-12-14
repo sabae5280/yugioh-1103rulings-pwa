@@ -816,6 +816,11 @@ function kaiserBoardLink(item, section, environments = item?.environments) {
   return `<p><a class="overview-table-link" href="./kaiser-board.html#${environment}/${target}/1/1">盤面図解を見る →</a></p>`;
 }
 
+function qaCardLink(item) {
+  const label = displayBfText(item.type === "category" ? item.name : `《${item.name}》`);
+  return `<a class="qa-card-top" href="#card=${encodeURIComponent(item.name)}" data-qa-top="${escapeHtml(item.name)}" aria-label="${escapeHtml(label)}の先頭へ">${escapeHtml(label)}</a>`;
+}
+
 function qaPanel(item, entries = visibleQaEntries(item)) {
   if (entries.length) {
     return `
@@ -842,7 +847,10 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
               ${entry.sharedAnswerNote ? `<div class="answer answer--shared-note"><div class="answer-body">${renderAnswer(entry.answer)}</div></div>` : ""}
               ${kaiserBoardLink(item, entry.managementId, qaEnvironments(entry, item))}
               ${qaImagesPanel(entry, item)}
-              ${entry.managementId ? `<p class="qa-management-id"><span>管理ID：${escapeHtml(entry.managementId)}</span>${copyIconButton(`ID: ${entry.managementId}`, "管理IDをコピー")}</p>` : ""}
+              <div class="qa-bottom">
+                ${qaCardLink(item)}
+                ${entry.managementId ? `<p class="qa-management-id"><span>管理ID：${escapeHtml(entry.managementId)}</span>${copyIconButton(`ID: ${entry.managementId}`, "管理IDをコピー")}</p>` : ""}
+              </div>
             </details>${window.RulingFavorites?.rulingStar(item, entry) || ''}</div>`;
           }).join("")}
         </div>
@@ -922,6 +930,7 @@ function relatedPanel(item) {
             <details class="related-ruling">
               <summary><span class="qa-marker">Q</span><span>${linkedQaText(ruling.question, item.name)}</span></summary>
               <div class="answer"><span>A</span><div class="answer-body">${relatedAnswer(ruling.entry, card, item.name)}</div></div>
+              <div class="qa-bottom">${qaCardLink(card)}</div>
             </details>` : `
             <details class="related-ruling related-ruling--overview">
               <summary>${escapeHtml(ruling.label)}内の関連記述</summary>
@@ -1825,6 +1834,22 @@ function render() {
 document.querySelector(".result-section").addEventListener("click", async (event) => {
   if (event.target.closest('[data-reference-back]')) {
     if (cardNavigationStack.length) goBackToCard(); else goHome();
+    return;
+  }
+  const topLink = event.target.closest('[data-qa-top]');
+  if (topLink) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const article = topLink.closest('.ruling-card');
+    const name = topLink.dataset.qaTop;
+    // ID検索・既存カードの新規裁定ではカード本体が描画されていない。
+    if (article?.dataset.cardName !== name || !article.querySelector('.card-profile, .category-overview')) {
+      navigateToCard(name);
+      return;
+    }
+    const title = article.querySelector('.ruling-toggle');
+    title.focus({preventScroll: true});
+    title.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});
     return;
   }
   const sectionJump = event.target.closest('.qa-section-jump');

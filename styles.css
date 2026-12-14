@@ -1239,3 +1239,33 @@ button:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visibl
 .ruling-body[data-card-name="【召喚権の追加】"] .overview-table .card-reference {
   display: inline;
 }
+
+/* Q&A末尾。長い名前と管理IDを同じ行に押し込まない。 */
+.qa-bottom {
+  margin: 0 12px 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.qa-bottom .qa-management-id { margin: 0 0 0 auto; flex: 0 0 auto; }
+.qa-bottom .qa-card-top {
+  color: #90dce2;
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1.6;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  max-width: 100%;
+  padding: 4px 0;
+  box-sizing: border-box;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+  scroll-margin-block: 96px;
+}
+.qa-card-top:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.qa-card-top:active { color: white; }
+.ruling-card .ruling-toggle { scroll-margin-top: 12px; }

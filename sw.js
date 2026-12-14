@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v452";
+const CACHE_NAME = "rulings-1103-v453";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -178,10 +178,10 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=439",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=452",
+  "./site-release.js?v=453",
   "./menu-content.js?v=439",
-  "./recent-updates.js?v=452",
-  "./management-ids.js?v=452",
+  "./recent-updates.js?v=453",
+  "./management-ids.js?v=453",
   "./contributors.js?v=358",
   "./card-margins.js?v=452",
   "./card-image-previews.js?v=400",
@@ -195,7 +195,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=425",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=452",
+  "./card-effect-rows.js?v=453",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -366,7 +366,8 @@ const CORE = [
   "./damage-manual.js?v=444",
   "./rulings-update-v430.js?v=442",
   "./rulings-update-v442.js?v=443",
-  "./app.js?v=452",
+  "./rulings-1103-v453.js?v=453",
+  "./app.js?v=453",
   "./damage-step.html?v=452",
   "./damage-table.css?v=446",
   "./damage-table.js?v=452",
@@ -382,7 +383,7 @@ const CORE = [
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./styles.css?v=449",
+  "./styles.css?v=453",
   "./menu-update.css?v=376",
   "./charcoal.css?v=376",
   "./admin-mode.css?v=319",
