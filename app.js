@@ -541,8 +541,12 @@ function stripQaDates(value) {
   return String(value || '').replace(/[（(]\s*(?:(?:回答|確認|更新)日?[：:]?\s*)?\d{2,4}[\/．.]\d{1,2}[\/．.]\d{1,2}\s*[）)](?=\s*(?:$|※))/gm, '')
     .replace(/^(?:回答|確認|更新)日[：:]\s*\d{2,4}(?:年|[\/.-])\d{1,2}(?:月|[\/.-])\d{1,2}日?\s*$/gm, '');
 }
-function renderAnswer(value, currentCardName = null, qaReference = null) {
+function renderAnswer(value, currentCardName = null, qaReference = null, answerLinks = []) {
   function renderInline(line) {
+    const source = answerLinks.find(link => cleanQaText(link.label) === line.trim());
+    if (source && /^https:\/\//i.test(source.href)) {
+      return `<a href="${escapeHtml(source.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)}</a>`;
+    }
     if (!qaReference?.text || !line.includes(qaReference.text)) return linkedText(line, currentCardName);
     const url = qaShareUrl(qaReference.card, qaReference.id, qaReference.answer, qaReference.environment);
     const link = `<a class="card-reference" href="${escapeHtml(url)}">${escapeHtml(qaReference.text)}</a>`;
@@ -831,7 +835,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
                 const key = qaAnswerKey(answerEntry, item, answers);
                 const url = qaShareUrl(item.name, entry.managementId, key);
                 return `<div class="qa-answer-part" data-answer-key="${escapeHtml(key)}" tabindex="-1">
-                  <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer, null, answerEntry.qaReference)}${answerEntry.displayRulingDate ? `<small>(${escapeHtml(answerEntry.displayRulingDate)})</small>` : ""}</div></div>
+                  <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer, null, answerEntry.qaReference, answerEntry.answerLinks)}${answerEntry.displayRulingDate ? `<small>(${escapeHtml(answerEntry.displayRulingDate)})</small>` : ""}</div></div>
                   <div class="qa-answer-footer"><p class="qa-environment">対応：${escapeHtml(environmentLabel(qaEnvironments(answerEntry, item)))}</p>
                     <a class="qa-share" href="${escapeHtml(url)}">この裁定を共有</a>
                     <span class="qa-share-status" role="status"></span></div>
@@ -892,10 +896,10 @@ function relatedRulings(source, target) {
 function relatedAnswer(entry, source, currentName) {
   if (entry.filterAnswersByEnvironment) {
     return displayedAnswers(entry, source).map(part =>
-      `<p class="qa-environment">${escapeHtml(environmentLabel(qaEnvironments(part, source)))}</p>${renderAnswer(part.answer, currentName)}`
+      `<p class="qa-environment">${escapeHtml(environmentLabel(qaEnvironments(part, source)))}</p>${renderAnswer(part.answer, currentName, null, part.answerLinks)}`
     ).join("");
   }
-  return renderAnswer(entry.answer, currentName) +
+  return renderAnswer(entry.answer, currentName, null, entry.answerLinks) +
     (entry.displayRulingDate ? `<small>(${escapeHtml(entry.displayRulingDate)})</small>` : "");
 }
 

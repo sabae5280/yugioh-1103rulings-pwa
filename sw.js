@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v439";
+const CACHE_NAME = "rulings-1103-v440";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -122,7 +122,7 @@ const CORE = [
   "./rulings-successor-quasar-20261110.js",
   "./rulings-falcon-big-bang-shooting-star-20261110.js?v=371",
   "./rulings-phoenix-shooting-star-20261110.js",
-  "./rulings-crane-assault-mirror-20261110.js?v=340",
+  "./rulings-crane-assault-mirror-20261110.js?v=440",
   "./rulings-illusions-fiend-skull-20261112.js",
   "./rulings-screen-necrovalley-chaos-20261112.js",
   "./rulings-odin-moon-20261112.js?v=439",
@@ -178,9 +178,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=439",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=439",
+  "./site-release.js?v=440",
   "./menu-content.js?v=439",
-  "./recent-updates.js?v=439",
+  "./recent-updates.js?v=440",
   "./management-ids.js?v=438",
   "./contributors.js?v=358",
   "./card-margins.js?v=438",
@@ -195,7 +195,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=425",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=439",
+  "./card-effect-rows.js?v=440",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -212,7 +212,7 @@ const CORE = [
   "./rulings-parshath-and-jinzo.js?v=398",
   "./rulings-ha-des.js?v=400",
   "./mr2-battle-cards.js?v=437",
-  "./mr2-34.js?v=439",
+  "./mr2-34.js?v=440",
   "./mr2-56.js?v=439",
   "./mr2-56-images/5780.webp",
   "./mr2-56-images/4262.webp",
@@ -338,7 +338,7 @@ const CORE = [
   "./damage-manual.css?v=422",
   "./damage-manual.js?v=422",
   "./rulings-update-v430.js?v=431",
-  "./app.js?v=437",
+  "./app.js?v=440",
   "./damage-step.html?v=437",
   "./damage-table.css?v=421",
   "./damage-table.js?v=437",
