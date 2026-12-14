@@ -342,6 +342,22 @@ window.applyEndPhaseResidualEffects(allRulings);
 window.applyNegationTopic(allRulings, previousManagementIds);
 window.applyCardUpdates430(allRulings);
 window.applyCardUpdates442(allRulings);
+allRulings.find(item => item.name === "武神－アラスダ").qa.splice(1, 0, {
+  "question": "自分フィールド上にこのカードが表側表示で存在する状態で、自分のエンドフェイズに《武神－ヤマト》の効果でデッキから「武神」モンスターを手札に加えました。同じエンドフェイズに、このカードのドローする効果を発動できますか？",
+  "answer": "はい、発動できます。《武神－ヤマト》の効果処理が終了した後、同じエンドフェイズ中にこのカードの効果を発動できます。",
+  "environments": [
+    "1402"
+  ],
+  "managementId": "R-6HJ2PW9T"
+});
+allRulings.find(item => item.name === "武神－ヒルメ").qa.splice(2, 0, {
+  "question": "効果処理時に相手の手札が０枚になっていた場合、自分は手札を捨てますか？",
+  "answer": "はい、自分は手札を１枚捨てます。その後、相手が手札を捨てる処理は行いません。",
+  "environments": [
+    "1402"
+  ],
+  "managementId": "R-LH7M9D2X"
+});
 // Keep the original names through ID assignment and the historical data revisions.
 applyCategoryTitles(allRulings);
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));

@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "6042cd1a76ba5286e890f2bd0823ff7095b83fd0",
+  "sourceCommit": "8f2f3024a01207dada89a370b9e5280558bddb6d",
   "entries": [
+    {
+      "sha": "8f2f3024a01207dada89a370b9e5280558bddb6d",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-15T07:00:33+09:00",
+      "date": "2026-12-15T07:00:33+09:00",
+      "message": "1103に72枚とQ&A 91件を追加し、裁定末尾にカード名のリンクを表示（v453）\n\n実装担当：Codex\n変更内容：1103のモンスター31枚・魔法24枚・罠17枚を追加。カード画像は後日提供予定。全環境のQ&Aから掲載カードの先頭に移動できるようにし、管理ID検索と関連裁定にも対応。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-1103-v453.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "6042cd1a76ba5286e890f2bd0823ff7095b83fd0",
       "author": "igaiundine",

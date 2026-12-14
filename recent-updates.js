@@ -1,4 +1,20 @@
 window.RECENT_UPDATES = [
+  {
+    "date": "2026-12-15",
+    "batch": "2026-12-15-v454",
+    "card": "武神－アラスダ",
+    "change": "Q&A追加",
+    "implementer": "Codex",
+    "summary": "《武神－ヤマト》の効果で手札に加えた場合、同じエンドフェイズにドローできるかを追加。"
+  },
+  {
+    "date": "2026-12-15",
+    "batch": "2026-12-15-v454",
+    "card": "武神－ヒルメ",
+    "change": "Q&A追加",
+    "implementer": "Codex",
+    "summary": "効果処理時に相手の手札が０枚になった場合の処理を追加。"
+  },
   {"date":"2026-12-15","batch":"2026-12-15-v453","card":"ブラック・ホール","change":"カード追加","implementer":"Codex","summary":"フィールドのモンスターを全て破壊する効果について、基本情報とQ&A2件を掲載。"},
   {"date":"2026-12-15","batch":"2026-12-15-v453","card":"盗賊の七つ道具","change":"カード追加","implementer":"Codex","summary":"罠カードの発動を無効にする効果について、基本情報とQ&A2件を掲載。"},
   {"date":"2026-12-15","batch":"2026-12-15-v453","card":"ＴＧ ストライカー","change":"カード追加","implementer":"Codex","summary":"手札から特殊召喚する効果について、基本情報とQ&A2件を掲載。"},
