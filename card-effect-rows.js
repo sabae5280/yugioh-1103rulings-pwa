@@ -9,6 +9,7 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "6563:v1": [1789954642,3298842817,[["召喚条件",[],{"chain":false}],["特殊召喚の手順",[4,5,6],{"chain":false}],["永続効果",[10],{"chain":false}],["起動効果",[16],{"chain":true,"location":"フィールド","targets":true}],["発動の制限",[17,18]]]], // 神炎皇ウリア
   "8173:v1": [1100518434,773239120,[["維持コスト",[2,3,4,5,6],{"chain":false,"cost":"手札から「コアキメイルの鋼核」１枚を墓地へ送る"}],["召喚の手順",[10,11],{"chain":false}],["永続効果",["ダメージ計算時に攻撃力と守備力の差を計算する。"],{"chain":false}],["永続効果",[19,20],{"chain":false}]]], // コアキメイル・ヴァラファール
   "8135:v1": [2859128462,1050978886,[["効果の適用",["発動した魔法カードの効果処理の直後に置く。",4],{"chain":false}],["効果の適用",[8,10],{"chain":false}],["効果の適用",[14,15,17],{"chain":false}],["効果の適用",["効果で破壊される場合、破壊する効果の処理時に取り除く。",22],{"chain":false}]]], // 魔法都市エンディミオン
   "9485:v1": [893177614,1908723679,[["永続効果",[3,4],{"chain":false}],["誘発効果（任意）",[8,10],{"chain":true,"location":"フィールド","targets":true,"timing":"時の任意"}]]], // 機皇兵グランエル・アイン

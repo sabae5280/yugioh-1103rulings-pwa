@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "c07c7f594ed3f9160330a0f832ba533d29de9deb",
+  "sourceCommit": "f84bfbb2e784f0da86a287bb0bbe660fc45c20dc",
   "entries": [
+    {
+      "sha": "f84bfbb2e784f0da86a287bb0bbe660fc45c20dc",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T18:31:24+09:00",
+      "date": "2026-12-14T18:31:24+09:00",
+      "message": "ダメステ関連整理9",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-data.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "koaki-meiru-valafar-rgbt-jp021.jpg",
+        "magical-citadel-sd16-jp021.jpg",
+        "management-ids.js",
+        "meklord-army-of-granel-exvc-jp014.jpg",
+        "mr2-56.js",
+        "mystic-tomato-dl1-078.jpg",
+        "recent-updates.js",
+        "rulings-valafar-endymion-granel.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "c07c7f594ed3f9160330a0f832ba533d29de9deb",
       "author": "igaiundine",

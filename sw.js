@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v447";
+const CACHE_NAME = "rulings-1103-v448";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -26,7 +26,7 @@ const CORE = [
   "./rulings-a-row-batch-05.js?v=424",
   "./rulings-k-row.js?v=439",
   "./rulings-s-row.js?v=371",
-  "./rulings-s-row-remaining.js?v=439",
+  "./rulings-s-row-remaining.js?v=448",
   "./s-row-overview-fixes.js?v=389",
   "./corrections-a-row.js?v=378",
   "./rulings-t-row.js?v=439",
@@ -100,7 +100,7 @@ const CORE = [
   "./rulings-cloudian-starlight-20261105.js?v=437",
   "./rulings-imperial-iron-wall-20261106.js",
   "./rulings-wonder-magician-iron-wall-20261106.js",
-  "./rulings-macro-trap-eater-20261106.js?v=366",
+  "./rulings-macro-trap-eater-20261106.js?v=448",
   "./rulings-fissure-cyberdark-20261106.js?v=319",
   "./rulings-undine-arms-20261106.js?v=319",
   "./rulings-samurai-snipe-20261106.js?v=392",
@@ -113,7 +113,7 @@ const CORE = [
   "./rulings-aoj-justice-20261108.js?v=371",
   "./rulings-darkworld-grave-20261109.js?v=319",
   "./rulings-barbaros-gunner-20261109.js",
-  "./rulings-darkworld2-20261109.js",
+  "./rulings-darkworld2-20261109.js?v=448",
   "./rulings-spirit-safety-20261109.js?v=363",
   "./rulings-dimension-20261109.js?v=319",
   "./rulings-swordswoman-20261109.js",
@@ -143,7 +143,7 @@ const CORE = [
   "./rulings-infernity-rest-commander-20261116.js",
   "./rulings-fire-kings-20261116.js?v=325",
   "./rulings-disigma-relinquished-fire-20261116.js?v=319",
-  "./rulings-pachy-vanity-zephyros-20261116.js?v=366",
+  "./rulings-pachy-vanity-zephyros-20261116.js?v=448",
   "./rulings-reasoning-cardcar-20261116.js",
   "./rulings-adoration-chaos-20261116.js",
   "./rulings-laggia-gemini-tuner-20261116.js?v=319",
@@ -178,12 +178,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=439",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=447",
+  "./site-release.js?v=448",
   "./menu-content.js?v=439",
-  "./recent-updates.js?v=447",
-  "./management-ids.js?v=447",
+  "./recent-updates.js?v=448",
+  "./management-ids.js?v=448",
   "./contributors.js?v=358",
-  "./card-margins.js?v=447",
+  "./card-margins.js?v=448",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -195,13 +195,13 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=425",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=447",
+  "./card-effect-rows.js?v=448",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
   "./card-profile.js?v=433",
   "./rulings-negation-overlap.js?v=389",
-  "./rulings-negation-topic.js?v=439",
+  "./rulings-negation-topic.js?v=448",
   "./effect-negation.jpg",
   "./rulings-infernity-beetle.js?v=368",
   "./rulings-evil-thorn-kageki.js?v=368",
@@ -225,6 +225,8 @@ const CORE = [
   "./mr2-56-images/4880.webp",
   "./mr2-56-images/5488.webp",
   "./rulings-valafar-endymion-granel.js?v=447",
+  "./rulings-uria.js?v=448",
+  "./uria-lord-of-searing-flames-soi-jp001.jpg",
   "./mystic-tomato-dl1-078.jpg",
   "./koaki-meiru-valafar-rgbt-jp021.jpg",
   "./magical-citadel-sd16-jp021.jpg",
@@ -347,18 +349,18 @@ const CORE = [
   "./damage-manual.js?v=444",
   "./rulings-update-v430.js?v=442",
   "./rulings-update-v442.js?v=443",
-  "./app.js?v=447",
-  "./damage-step.html?v=447",
+  "./app.js?v=448",
+  "./damage-step.html?v=448",
   "./damage-table.css?v=446",
-  "./damage-table.js?v=447",
+  "./damage-table.js?v=448",
   "./damage-data.js?v=447",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
-  "./decision-flow.js?v=442",
+  "./decision-flow.js?v=448",
   "./decision-flow.css?v=379",
   "./reference-library.js?v=421",
   "./menu-guide.js?v=353",
-  "./menu-update.js?v=447",
+  "./menu-update.js?v=448",
   "./admin-config.js?v=319",
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",
@@ -431,9 +433,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=447"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=448"))));
     return;
   }
   if (isMedia(url)) {
