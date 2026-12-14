@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v444";
+const CACHE_NAME = "rulings-1103-v445";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -178,9 +178,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=439",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=444",
+  "./site-release.js?v=445",
   "./menu-content.js?v=439",
-  "./recent-updates.js?v=444",
+  "./recent-updates.js?v=445",
   "./management-ids.js?v=438",
   "./contributors.js?v=358",
   "./card-margins.js?v=441",
@@ -195,7 +195,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=425",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=443",
+  "./card-effect-rows.js?v=445",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -213,7 +213,7 @@ const CORE = [
   "./rulings-ha-des.js?v=441",
   "./mr2-battle-cards.js?v=437",
   "./mr2-34.js?v=444",
-  "./mr2-56.js?v=439",
+  "./mr2-56.js?v=445",
   "./mr2-56-images/5780.webp",
   "./mr2-56-images/4262.webp",
   "./mr2-56-images/5593.webp",
@@ -335,23 +335,23 @@ const CORE = [
   "./revived-king-ha-des-csoc-jp044.jpg",
   "./revived-king-ha-des-preview.webp",
   "./damage-links.js?v=422",
-  "./damage-effects.js?v=444",
+  "./damage-effects.js?v=445",
   "./damage-manual.css?v=422",
   "./damage-manual.js?v=444",
   "./rulings-update-v430.js?v=442",
   "./rulings-update-v442.js?v=443",
-  "./app.js?v=444",
-  "./damage-step.html?v=444",
+  "./app.js?v=445",
+  "./damage-step.html?v=445",
   "./damage-table.css?v=421",
-  "./damage-table.js?v=444",
-  "./damage-data.js?v=444",
+  "./damage-table.js?v=445",
+  "./damage-data.js?v=445",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
   "./decision-flow.js?v=442",
   "./decision-flow.css?v=379",
   "./reference-library.js?v=421",
   "./menu-guide.js?v=353",
-  "./menu-update.js?v=444",
+  "./menu-update.js?v=445",
   "./admin-config.js?v=319",
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",
@@ -424,9 +424,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=444"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=445"))));
     return;
   }
   if (isMedia(url)) {

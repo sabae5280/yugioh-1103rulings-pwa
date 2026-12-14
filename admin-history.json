@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "3152459bf10f3914927e2d82402ab7a4ce797fd0",
+  "sourceCommit": "9ad80974e986b35a154eb7ad0e4c69a25db54c07",
   "entries": [
+    {
+      "sha": "9ad80974e986b35a154eb7ad0e4c69a25db54c07",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T16:24:00+09:00",
+      "date": "2026-12-14T16:24:00+09:00",
+      "message": "ダメステ関連整理6",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "damage-data.js",
+        "damage-effects.js",
+        "damage-manual.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3152459bf10f3914927e2d82402ab7a4ce797fd0",
       "author": "よんふ",
