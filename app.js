@@ -1500,6 +1500,12 @@ function goBackToCard() {
       body.querySelectorAll('details').forEach((detail, index) => { detail.open = saved.details.includes(index); });
     }
     window.scrollTo({ top: previous.scrollY, behavior: "auto" });
+    if (previous.creditOrigin) {
+      openMenu("credits");
+      const view = previous.creditOrigin;
+      menuPageBody.querySelector('[data-gallery="' + view.gallery + '"]')?.click();
+      menuPageBody.querySelector(".credit-gallery")?.restoreView?.(view);
+    }
     if (previous.flowOrigin) {
       openMenu('decision');
       window.DecisionFlow.restore(previous.flowOrigin);
@@ -2026,6 +2032,11 @@ document.addEventListener("keydown", (event) => {
 });
 
 function openLinkedLocation() {
+  if (location.hash === '#credit=1103-agents') {
+    openMenu('credits');
+    menuPageBody.querySelector('[data-gallery="1103-agents"]')?.click();
+    return;
+  }
   if (location.hash === '#decision') {
     // decision-flow.js loads immediately after app.js on initial navigation.
     if (window.DecisionFlow) openMenu('decision');

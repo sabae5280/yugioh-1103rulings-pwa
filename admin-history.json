@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "8f2f3024a01207dada89a370b9e5280558bddb6d",
+  "sourceCommit": "fd6bc5ca5262b9282c083456710bb89b1c4b7500",
   "entries": [
+    {
+      "sha": "fd6bc5ca5262b9282c083456710bb89b1c4b7500",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-15T07:06:51+09:00",
+      "date": "2026-12-15T07:06:51+09:00",
+      "message": "v454：武神－アラスダと武神－ヒルメのQ&Aを各１件追加",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "8f2f3024a01207dada89a370b9e5280558bddb6d",
       "author": "sabae5280",

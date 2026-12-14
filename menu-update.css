@@ -350,3 +350,11 @@ body.menu-open .notice-track{animation-play-state:paused}
   .credit-dialog[open] :is(.credit-signature, .credit-links) { animation: credit-reveal .18s .17s ease-out backwards; }
   @keyframes credit-reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
+
+.credit-dialog:has(.credit-gallery:not([hidden])) { overflow-anchor: none; width: min(94vw, 880px); max-height: 94dvh; }
+.credit-dialog:has(.credit-gallery:not([hidden])) .credit-dialog-head { position: sticky; top: 0; z-index: 5; }
+.credit-dialog:has(.credit-gallery.expanded) {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; overflow: hidden; padding: 0; border: 0; border-radius: 0;
+}
+.credit-dialog:has(.credit-gallery.expanded) > :not(.credit-gallery) { display: none !important; }

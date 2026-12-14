@@ -9,6 +9,17 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "7572:v1": [851306908,3858997831,[["起動効果",[3],{"chain":true,"location":"手札","targets":false,"cost":"このカードを手札から墓地に捨てる"}]]], // ヘカテリス
+  "7572:v2": [2200147907,3858997831,[["起動効果",[3],{"chain":true,"location":"手札","targets":false,"cost":"このカードを手札から墓地へ捨てて"}]]], // ヘカテリス
+  "6692:v1": [2996729557,1210297693,[["誘発即時効果",["既に表側表示の罠カードの効果の発動や、カウンター罠の発動にはチェーンできない。"],{"chain":true,"location":"手札","targets":false,"cost":"自分の手札からこのカードと天使族モンスター１体を墓地に送って","damageStep":true}]]], // 紫光の宣告者
+  "4924:v1": [3684443777,3637597368,[["誘発効果（任意）",[3,4,5,6],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]], // シャインエンジェル
+  "4924:v2": [3657773216,3637597368,[["誘発効果（任意）",[3,4,5,6],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]], // シャインエンジェル
+  "4924:v3": [2944482872,3637597368,[["誘発効果（任意）",[3,4,5,6],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]], // シャインエンジェル
+  "4924:v4": [1403449574,3637597368,[["誘発効果（任意）",[3,4,5,6],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]], // シャインエンジェル
+  "9138:v1": [2568536560,143510231,[["カードの発動",[2],{"chain":true,"location":"フィールド","targets":false,"cost":"効果モンスター以外の自分フィールド上に表側表示で存在するモンスター１体を墓地へ送って"}]]], // 馬の骨の対価
+  "9138:v2": [1734492023,143510231,[["カードの発動",[2],{"chain":true,"location":"フィールド","targets":false,"cost":"効果モンスター以外の自分フィールド上に表側表示で存在するモンスター１体を墓地へ送って"}]]], // 馬の骨の対価
+  "6710:v1": [4178152199,420123099,[["カードの発動",[2],{"chain":true,"location":"フィールド","targets":true,"damageStep":false,"length":31}],["効果の適用",[],{"chain":false,"length":32}],["効果の適用",[],{"chain":false}]]], // 奇跡の光臨
+  "6710:v2": [3054048049,420123099,[["カードの発動",[2],{"chain":true,"location":"フィールド","targets":true,"damageStep":false,"length":46}],["効果の適用",[],{"chain":false,"length":32}],["効果の適用",[],{"chain":false}]]], // 奇跡の光臨
   "4342:v4": [3340325368,4093806677,[["カードの発動",["発動後、効果処理までに特殊召喚されたモンスターも破壊する。"],{"chain":true,"targets":false,"location":"フィールド"}]]], // ブラック・ホール
   "4863:v4": [853615262,1744893464,[["カードの発動",["ダメージステップでも発動できる。"],{"chain":true,"targets":false,"location":"フィールド","cost":"１０００ライフポイントを払って","damageStep":true}]]], // 盗賊の七つ道具
   "9488:v1": [3807466017,2500874704,[["分類されない効果：召喚ルール",["裏側守備表示のモンスターも数える。"],{"chain":false}],["誘発効果（任意）",["デッキから同名カード以外の「ＴＧ」モンスター１体を手札に加える。"],{"chain":true,"targets":false,"location":"墓地"}]]], // ＴＧ ストライカー

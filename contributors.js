@@ -10,7 +10,7 @@
       X: "https://x.com/utopia0225_sin?s=11", note: "https://note.com/utopia0225",
       Discord: "https://discord.com/invite/AuehuyDdSR" } };
   const profiles = [
-    { deck: "代行天使", name: "きょろろ", image: "kyororo.webp?v=310", preview: "./preview-credit-9da532e527.webp", links: {
+    { deck: "代行天使", name: "きょろろ", gallery: "1103-agents", image: "kyororo.webp?v=310", preview: "./preview-credit-9da532e527.webp", links: {
       X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
       主催: organizer("MW8fT") } },
     { deck: "ラギア", name: "すたーみー", preview: "./preview-credit-30d996af91.webp", detail: "./preview-credit-full-23c837d71d.webp", links: {
@@ -142,6 +142,7 @@
           <span class="credit-era"></span>
           <button type="button" class="credit-close" autofocus>閉じる</button>
         </div>
+        <div class="credit-gallery" hidden></div>
         <div class="credit-art"><strong class="credit-spine"></strong><img alt=""></div>
         <div class="credit-signature" aria-live="polite" aria-atomic="true">
           <strong id="creditName"></strong> <span id="creditHonorific">氏</span>
@@ -161,13 +162,15 @@
     let environment = environments[0];
     let index = 0;
     let opener;
+    const gallery = dialog.querySelector(".credit-gallery");
+    let unmount;
     let closing = false;
     let motion;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const art = dialog.querySelector(".credit-art img");
 
     function moveBanner(tile, returning) {
-      if (reducedMotion.matches || !dialog.animate || !tile?.isConnected) return null;
+      if (!gallery.hidden || reducedMotion.matches || !dialog.animate || !tile?.isConnected) return null;
       const from = tile.querySelector("img").getBoundingClientRect();
       const to = art.getBoundingClientRect();
       if (!from.width || !to.width || from.bottom <= 0 || from.top >= window.innerHeight) return null;
@@ -195,11 +198,23 @@
     function showPerson(position) {
       index = (position + current.length) % current.length;
       const person = current[index];
-      dialog.querySelector(".credit-era").textContent = environment + "環境";
+      dialog.querySelector(".credit-era").textContent = environment + "環境" + (person.gallery ? "　" + person.name + " 氏" : "");
       const spine = dialog.querySelector(".credit-spine");
       spine.textContent = person.deck;
       spine.style.textOrientation = person.uprightSpine ? "upright" : "";
-      const banner = dialog.querySelector("img");
+      unmount?.();
+      unmount = person.gallery && environment === "1103"
+        ? window.mountCreditCards?.(gallery, person, (name, view) => {
+            motion?.cancel();
+            dialog.close();
+            closeMenu();
+            const linkedHash = location.hash;
+            navigateToCard(name);
+            Object.assign(cardNavigationStack.at(-1), { linkedHash, creditOrigin: { ...view, name, gallery: person.gallery } });
+            const back = document.querySelector("[data-reference-back]");
+            if (back) back.textContent = "監修カードに戻る";
+          }) : null;
+      const banner = art;
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
       banner.src = person.detail || "./images/links/" + person.image;
@@ -242,6 +257,7 @@
         }
         const tile = document.createElement("button");
         tile.type = "button";
+        if (person.gallery) tile.dataset.gallery = person.gallery;
         tile.className = "credit-tile";
         if (person.newRow) tile.classList.add("credit-row-start");
         tile.setAttribute("aria-haspopup", "dialog");
@@ -290,6 +306,10 @@
     dialog.querySelector(".credit-close").onclick = closePerson;
     dialog.addEventListener("cancel", event => { event.preventDefault(); closePerson(); });
     dialog.addEventListener("close", () => {
+      if (dialog.open) return;
+      unmount?.();
+      unmount = null;
+      if (location.hash === "#credit=1103-agents") history.replaceState(null, "", location.pathname + location.search);
       closing = false;
       (grid.children[index] || opener)?.focus({ preventScroll: true });
     });

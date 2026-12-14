@@ -1,6 +1,7 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./mystical-shine-ball-308-004.jpg": [5, 7, 4, 4],
     "./gigastone-omega-rgbt-jp032.jpg": [1,5,1,1],
     "./batteryman-fuel-cell-tshd-jp035.jpg": [2,6,0,0],
     "./batteryman-charger-lodt-jp030.jpg": [3,7,4,3],
@@ -2007,6 +2008,8 @@
     "./goblindbergh-1209.jpg": [2, 6, 4, 4],
     "./koaki-meiru-sandman-1103.jpg": [2, 2, 2, 1],
   };
+
+  window.getCardScanMargins = src => margins[src] || [0, 0, 0, 0];
 
   // A preview can fall back to its original, and the zoom viewer reuses its image.
   document.addEventListener('load', event => {
