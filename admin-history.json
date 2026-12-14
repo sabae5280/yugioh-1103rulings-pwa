@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "4542175c4ad86df5f71131e5afb40eb1e1e32171",
+  "sourceCommit": "832371e5bb4a8f12b1083b017bdf55bf21afc268",
   "entries": [
+    {
+      "sha": "832371e5bb4a8f12b1083b017bdf55bf21afc268",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T12:04:01+09:00",
+      "date": "2026-12-14T12:04:01+09:00",
+      "message": "ダメステ関連整理3",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "damage-data.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "mr2-34.js",
+        "mr2-battle-cards.js",
+        "recent-updates.js",
+        "rulings-cloudian-starlight-20261105.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4542175c4ad86df5f71131e5afb40eb1e1e32171",
       "author": "igaiundine",

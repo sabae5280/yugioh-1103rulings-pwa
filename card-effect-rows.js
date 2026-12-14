@@ -9,6 +9,7 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "6390:v1": [1268173367,2565827035,[["分類されない効果：召喚ルール",[3],{"chain":false}]]], // サイバー・ドラゴン
   "7850:v1": [2578338361,2995187100,[["誘発効果（強制）",[3,4,7],{"location":"墓地","chain":true,"targets":false,"damageStep":true}]]], // 伝説の白石
   "7850:v2": [789840321,2995187100,[["誘発効果（強制）",[3,4,7],{"location":"墓地","chain":true,"targets":false,"damageStep":true}]]], // 伝説の白石
   "5346:v1": [4275065194,557899015,[["カードの発動",[6,8,9,14,15],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false,"lingering":true}]]], // 超再生能力

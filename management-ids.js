@@ -1,6 +1,7 @@
 // 公開用の管理ID。元のIDは既存の裁定補正と検索に使用する。
 window.STANDARD_MANAGEMENT_IDS = {
   "cards": {
+    "サイバー・ドラゴン": "52554",
     "伝説の白石": "95750",
     "超再生能力": "51260",
     "召喚僧サモンプリースト": "11146",
@@ -4851,52 +4852,52 @@ window.STANDARD_MANAGEMENT_IDS = {
       ]
     },
     "ギアギガント X": {
-      "h7xkgy": [
-        "R-LO6DV",
+      "1u965hy": [
+        "R-VNS2U",
         "R-9N586OWS"
       ],
-      "smg15i": [
-        "R-VNS2U",
+      "kjesxq": [
+        "R-LO6DV",
         "R-0PNWASN0"
       ],
-      "10dtpof": [
+      "1vj0x20": [
         "R-5NDRT",
-        "R-34SB8GL1"
+        "R-V9Y3VH0F"
       ],
-      "15qit3a": [
-        "R-FMZGS",
-        "R-RT866ZOA"
+      "8qmo4n": [
+        "R-LZ1YR",
+        "R-8D78OK8V"
       ],
-      "1gk3re9": [
-        "R-PML5R",
+      "em8arh": [
+        "R-ZM6UQ",
         "R-G187XM8W"
       ],
-      "fzed41": [
-        "R-ZM6UQ",
-        "R-IS7BHAGN"
+      "1bpo6t3": [
+        "R-FMZGS",
+        "R-34SB8GL1"
       ],
-      "1hxhyv2": [
+      "11s6407": [
         "R-9LSJP",
         "R-MZ3KV0HH"
       ],
-      "c9wofa": [
-        "R-JLE8O",
-        "R-V9Y3VH0F"
+      "1fxcklp": [
+        "R-PML5R",
+        "R-RT866ZOA"
       ],
-      "17oue17": [
+      "1ltngmm": [
+        "R-JLE8O",
+        "R-IS7BHAGN"
+      ],
+      "baxfol": [
         "R-TKZXN",
         "R-U9HV2IT4"
       ],
-      "1frxe4n": [
+      "1i46uk2": [
         "R-5Y9CP",
         "R-0QY9C75R"
       ],
-      "r0p0a4": [
+      "12hj9ku": [
         "R-VYNNQ",
-        "R-8D78OK8V"
-      ],
-      "ab6on8": [
-        "R-LZ1YR",
         "R-PIQM1VTH"
       ]
     },
@@ -6349,7 +6350,7 @@ window.STANDARD_MANAGEMENT_IDS = {
         "R-U7IU0",
         "R-A2IZY8XL"
       ],
-      "4fcbhk": [
+      "1jy0mpe": [
         "R-O6BWX",
         "R-C47PEM3F"
       ],
