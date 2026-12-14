@@ -541,9 +541,14 @@ function stripQaDates(value) {
   return String(value || '').replace(/[（(]\s*(?:(?:回答|確認|更新)日?[：:]?\s*)?\d{2,4}[\/．.]\d{1,2}[\/．.]\d{1,2}\s*[）)](?=\s*(?:$|※))/gm, '')
     .replace(/^(?:回答|確認|更新)日[：:]\s*\d{2,4}(?:年|[\/.-])\d{1,2}(?:月|[\/.-])\d{1,2}日?\s*$/gm, '');
 }
+function isCardWikiLink(href) {
+  return /^https?:\/\/(?:www\.)?yugioh-wiki\.net(?:[/?#]|$)/i.test(href || "");
+}
+
 function renderAnswer(value, currentCardName = null, qaReference = null, answerLinks = []) {
   function renderInline(line) {
     const source = answerLinks.find(link => cleanQaText(link.label) === line.trim());
+    if (source && isCardWikiLink(source.href)) return "";
     if (source && /^https:\/\//i.test(source.href)) {
       return `<a href="${escapeHtml(source.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)}</a>`;
     }
@@ -1217,6 +1222,7 @@ function renderOverviewBody(value, links = []) {
     }
     if (!trimmed) { flushPoint(); flushProse(); continue; }
     const link = links.find(entry => entry.label === trimmed);
+    if (link && isCardWikiLink(link.href)) continue;
     if (link) {
       flushPoint();
       flushProse();
@@ -1277,7 +1283,10 @@ function renderOverviewText(value, errataNotice = null, links = [], basicHeading
       <summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(displayBfText(segment.title || "詳細"))}</span></summary>
       <div class="overview-disclosure__body">${kaiserBoardLink(item, segment.title)}${renderOverviewBody(segment.lines, links)}</div>
     </details>`).join("");
-  return `${basic}${folded}`;
+  const prohibition = item?.prohibitionNotice
+    ? `<aside class="prohibition-notice" aria-label="禁止カード"><strong>禁止カード</strong><p>${escapeHtml(item.prohibitionNotice)}</p></aside>`
+    : "";
+  return `${prohibition}${basic}${folded}`;
 }
 
 function overviewPanel(item) {

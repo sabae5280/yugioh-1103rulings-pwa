@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "ce91748877d017ab0691981b278d63a151f8567f",
+  "sourceCommit": "fd6aa470f48b3997cab4f23cb2ba7d27fd666f32",
   "entries": [
+    {
+      "sha": "fd6aa470f48b3997cab4f23cb2ba7d27fd666f32",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T14:12:12+09:00",
+      "date": "2026-12-14T14:12:12+09:00",
+      "message": "ダメステ関連整理4",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "rulings-crane-assault-mirror-20261110.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ce91748877d017ab0691981b278d63a151f8567f",
       "author": "sabae5280",
