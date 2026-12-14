@@ -1,26 +1,9 @@
 window.applyCardUpdates442 = function (items) {
   const cards = new Map(items.map(item => [item.name, item]));
   const reference = "▷ステータス変更効果の処理については、【攻守を一定の数値にする効果に伴うステータス固定】を参照。";
-  for (const name of [
-    "一族の結束",
-    "ヴァイロン・プリズム",
-    "禁じられた聖槍",
-    "銀幕の鏡壁",
-    "サクリファイス",
-    "神獣王バルバロス",
-    "真六武衆－カゲキ",
-    "Ｄ・ラジオン",
-    "TG ラッシュ・ライノ",
-    "トラゴエディア",
-    "H・C エクストラ・ソード",
-    "ＢＦ－アームズ・ウィング",
-    "魔導戦士ブレイカー",
-    "ライトロード・パラディン ジェイン"
-  ]) {
-    const card = cards.get(name);
-    if (card && !card.overview.includes("ステータス固定")) {
-      card.overview = card.overview.trimEnd() + "\n\n" + reference;
-    }
+  const relinquished = cards.get("サクリファイス");
+  if (relinquished && !relinquished.overview.includes("ステータス固定")) {
+    relinquished.overview = relinquished.overview.trimEnd() + "\n\n" + reference;
   }
 
   const hugro = cards.get("ヒュグロの魔導書");

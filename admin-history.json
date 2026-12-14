@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "65fc7cbd91ff03cf588e7cccbef17e1266d487a9",
+  "sourceCommit": "768ae467111a7d16b131e44c523fe8c644da44c6",
   "entries": [
+    {
+      "sha": "768ae467111a7d16b131e44c523fe8c644da44c6",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T15:28:18+09:00",
+      "date": "2026-12-14T15:28:18+09:00",
+      "message": "v442：氷霊神ムーラングレイスなどのQ&Aとステータス固定の参照先を更新\n\n実装担当：Codex\r\n保存者：よんふ\r\n変更内容：Q&A10件を追加、２件を修正し、３件の難解指定を解除。ヒュグロの魔導書の見出しを整理。攻守半減のnoteへのリンクを22項目から削除し、14枚にステータス固定の解説へのリンクを追加。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-ha-20261022.js",
+        "rulings-update-v430.js",
+        "rulings-update-v442.js",
+        "site-enhancements.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "65fc7cbd91ff03cf588e7cccbef17e1266d487a9",
       "author": "igaiundine",
