@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "42377df129d5ccd515e82f9590bf173df526bacf",
+  "sourceCommit": "fd339248acc0ed7584324f60b25c4f1b3bc8ad54",
   "entries": [
+    {
+      "sha": "fd339248acc0ed7584324f60b25c4f1b3bc8ad54",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T10:36:44+09:00",
+      "date": "2026-12-14T10:36:44+09:00",
+      "message": "ダメステ関連整理2",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "index.html",
+        "mr2-battle-cards.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "42377df129d5ccd515e82f9590bf173df526bacf",
       "author": "igaiundine",
