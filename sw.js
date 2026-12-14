@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v449";
+const CACHE_NAME = "rulings-1103-v450";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -38,7 +38,7 @@ const CORE = [
   "./rulings-m-row-fixes.js?v=319",
   "./rulings-a-o-j-row.js?v=439",
   "./site-enhancements.js?v=442",
-  "./rulings-update-20261004.js?v=424",
+  "./rulings-update-20261004.js?v=450",
   "./crystal-abundance.jpg",
   "./dead-reborn.jpg",
   "./rulings-instructions-20261004.js",
@@ -178,12 +178,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=439",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=449",
+  "./site-release.js?v=450",
   "./menu-content.js?v=439",
-  "./recent-updates.js?v=449",
-  "./management-ids.js?v=449",
+  "./recent-updates.js?v=450",
+  "./management-ids.js?v=450",
   "./contributors.js?v=358",
-  "./card-margins.js?v=449",
+  "./card-margins.js?v=450",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -195,7 +195,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=425",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=449",
+  "./card-effect-rows.js?v=450",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -210,7 +210,7 @@ const CORE = [
   "./rulings-fenrir-and-x-sabers.js?v=393",
   "./rulings-irou-and-gravekeepers.js?v=398",
   "./rulings-parshath-and-jinzo.js?v=398",
-  "./rulings-ha-des.js?v=441",
+  "./rulings-ha-des.js?v=450",
   "./mr2-battle-cards.js?v=437",
   "./mr2-34.js?v=444",
   "./mr2-56.js?v=447",
@@ -226,7 +226,12 @@ const CORE = [
   "./mr2-56-images/5488.webp",
   "./rulings-valafar-endymion-granel.js?v=447",
   "./rulings-uria.js?v=449",
-  "./rulings-pole-position.js?v=449",
+  "./rulings-pole-position.js?v=450",
+  "./rulings-evacuation-slingen-oyster-grinder.js?v=450",
+  "./compulsory-evacuation-device-ee2-jp104.jpg",
+  "./morphtronic-slingen-crms-jp018.jpg",
+  "./oyster-meister-tdgs-jp028.jpg",
+  "./grinder-golem-dp07-jp011.jpg",
   "./pole-position-fet-jp050.jpg",
   "./uria-lord-of-searing-flames-soi-jp001.jpg",
   "./mystic-tomato-dl1-078.jpg",
@@ -351,10 +356,10 @@ const CORE = [
   "./damage-manual.js?v=444",
   "./rulings-update-v430.js?v=442",
   "./rulings-update-v442.js?v=443",
-  "./app.js?v=449",
-  "./damage-step.html?v=449",
+  "./app.js?v=450",
+  "./damage-step.html?v=450",
   "./damage-table.css?v=446",
-  "./damage-table.js?v=449",
+  "./damage-table.js?v=450",
   "./damage-data.js?v=447",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
@@ -362,7 +367,7 @@ const CORE = [
   "./decision-flow.css?v=379",
   "./reference-library.js?v=421",
   "./menu-guide.js?v=353",
-  "./menu-update.js?v=449",
+  "./menu-update.js?v=450",
   "./admin-config.js?v=319",
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",
@@ -435,9 +440,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=449"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=450"))));
     return;
   }
   if (isMedia(url)) {

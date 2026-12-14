@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "be23bf843537f688fca54bc06810589da9fa51c4",
+  "sourceCommit": "5ad2cc82739b347b8eda775752bf1f83e8e4c975",
   "entries": [
+    {
+      "sha": "5ad2cc82739b347b8eda775752bf1f83e8e4c975",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T20:15:21+09:00",
+      "date": "2026-12-14T20:15:21+09:00",
+      "message": "ポールポジション",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "management-ids.js",
+        "pole-position-fet-jp050.jpg",
+        "recent-updates.js",
+        "rulings-pole-position.js",
+        "rulings-spirit-safety-20261109.js",
+        "rulings-uria.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "be23bf843537f688fca54bc06810589da9fa51c4",
       "author": "igaiundine",
