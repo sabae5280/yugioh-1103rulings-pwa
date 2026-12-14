@@ -168,9 +168,4 @@
     if (card.type === "monster" && card.name.startsWith("ナチュル")) tags.add("【ナチュル】");
     if (tags.size) card.specialTags = [...tags];
   }
-  const illusionist = window.RULINGS.find(card => card.name === "幻想召喚師");
-  const commandQa = illusionist?.qa.find(entry => entry.managementId === "R-6RDEA65Q");
-  const oldText = "《王宮の号令》はリバース効果の発動・解決を無効にする一方";
-  if (!commandQa?.answer.includes(oldText)) throw new Error("Unexpected Royal Command QA");
-  commandQa.answer = commandQa.answer.replace(oldText, "《王宮の号令》はリバース効果の発動・効果を無効にする一方");
 })();

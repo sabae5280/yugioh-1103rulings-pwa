@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "832371e5bb4a8f12b1083b017bdf55bf21afc268",
+  "sourceCommit": "d0dfd6e891e23b92867b1ae769291c5cf900d46f",
   "entries": [
+    {
+      "sha": "d0dfd6e891e23b92867b1ae769291c5cf900d46f",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T12:29:22+09:00",
+      "date": "2026-12-14T12:29:22+09:00",
+      "message": "サイバードラゴン新規、エメラル、ギアギガントX修正",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "cyber-dragon-crv-jp015.jpg",
+        "index.html",
+        "management-ids.js",
+        "recent-updates.js",
+        "rulings-cyber-dragon.js",
+        "rulings-instructions-20261009-2.js",
+        "rulings-ta-20261012.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "832371e5bb4a8f12b1083b017bdf55bf21afc268",
       "author": "igaiundine",
