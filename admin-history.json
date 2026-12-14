@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "fd339248acc0ed7584324f60b25c4f1b3bc8ad54",
+  "sourceCommit": "4542175c4ad86df5f71131e5afb40eb1e1e32171",
   "entries": [
+    {
+      "sha": "4542175c4ad86df5f71131e5afb40eb1e1e32171",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T11:04:12+09:00",
+      "date": "2026-12-14T11:04:12+09:00",
+      "message": "マドルチェ整理",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "decision-flow.js",
+        "index.html",
+        "mr2-56.js",
+        "recent-updates.js",
+        "rulings-instructions-20261009.js",
+        "rulings-ta-20261012.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "fd339248acc0ed7584324f60b25c4f1b3bc8ad54",
       "author": "igaiundine",
