@@ -1,6 +1,37 @@
 {
-  "sourceCommit": "9f250a21703e938bbda7bdaf12ed421ff0ec3823",
+  "sourceCommit": "ff19c1acfb836e9f6bf516e1e1caa57790eed0d7",
   "entries": [
+    {
+      "sha": "ff19c1acfb836e9f6bf516e1e1caa57790eed0d7",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T23:14:07+09:00",
+      "date": "2026-12-14T23:14:07+09:00",
+      "message": "電池メン、ガト緊",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "batteryman-aaa-tshd-jp034.jpg",
+        "batteryman-charger-lodt-jp030.jpg",
+        "batteryman-fuel-cell-tshd-jp035.jpg",
+        "batteryman-industrial-strength-lodt-jp031.jpg",
+        "batteryman-micro-cell-lodt-jp032.jpg",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "gottoms-emergency-call-ysd4-jp033.jpg",
+        "index.html",
+        "management-ids.js",
+        "portable-battery-pack-lodt-jp074.jpg",
+        "recent-updates.js",
+        "rulings-batteryman-gottoms.js",
+        "rulings-ceasefire-20261119.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9f250a21703e938bbda7bdaf12ed421ff0ec3823",
       "author": "igaiundine",

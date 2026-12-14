@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v451";
+const CACHE_NAME = "rulings-1103-v452";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -150,16 +150,16 @@ const CORE = [
   "./rulings-rivalry-gozen-20261116.js",
   "./rulings-rivalry-extra-qa-20261116.js",
   "./rulings-gozen-rivalry-followup-20261116.js",
-  "./rulings-gozen-zephyros-gorz-20261117.js?v=319",
+  "./rulings-gozen-zephyros-gorz-20261117.js?v=452",
   "./rulings-veiler-bls-backs-20261117.js?v=389",
   "./rulings-zero-watt-worm-ice-20261117.js?v=439",
   "./rulings-chaos-infinity-rivalry-20261117.js?v=439",
   "./rulings-rivalry-chaos-followup-20261118.js?v=439",
   "./rulings-rivalry-chaos-third-20261118.js?v=439",
-  "./rulings-gallis-tanngnjostr-20261118.js?v=439",
+  "./rulings-gallis-tanngnjostr-20261118.js?v=452",
   "./rulings-shining-darkend-20261118.js?v=439",
   "./rulings-hero-ancient-overviews-20261118.js?v=319",
-  "./rulings-rivalry-gozen-inline-20261118.js?v=319",
+  "./rulings-rivalry-gozen-inline-20261118.js?v=452",
   "./rulings-guard-hedge-thor-20261119.js",
   "./rulings-earthbound-genex-20261119.js",
   "./rulings-ceasefire-20261119.js?v=451",
@@ -178,12 +178,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=439",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=451",
+  "./site-release.js?v=452",
   "./menu-content.js?v=439",
-  "./recent-updates.js?v=451",
-  "./management-ids.js?v=451",
+  "./recent-updates.js?v=452",
+  "./management-ids.js?v=452",
   "./contributors.js?v=358",
-  "./card-margins.js?v=451",
+  "./card-margins.js?v=452",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -195,7 +195,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=425",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=451",
+  "./card-effect-rows.js?v=452",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -229,6 +229,8 @@ const CORE = [
   "./rulings-pole-position.js?v=450",
   "./rulings-evacuation-slingen-oyster-grinder.js?v=450",
   "./rulings-batteryman-gottoms.js?v=451",
+  "./rulings-gigastone-omega.js?v=452",
+  "./gigastone-omega-rgbt-jp032.jpg",
   "./batteryman-fuel-cell-tshd-jp035.jpg",
   "./batteryman-charger-lodt-jp030.jpg",
   "./batteryman-industrial-strength-lodt-jp031.jpg",
@@ -364,10 +366,10 @@ const CORE = [
   "./damage-manual.js?v=444",
   "./rulings-update-v430.js?v=442",
   "./rulings-update-v442.js?v=443",
-  "./app.js?v=451",
-  "./damage-step.html?v=451",
+  "./app.js?v=452",
+  "./damage-step.html?v=452",
   "./damage-table.css?v=446",
-  "./damage-table.js?v=451",
+  "./damage-table.js?v=452",
   "./damage-data.js?v=447",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
@@ -375,7 +377,7 @@ const CORE = [
   "./decision-flow.css?v=379",
   "./reference-library.js?v=421",
   "./menu-guide.js?v=353",
-  "./menu-update.js?v=451",
+  "./menu-update.js?v=452",
   "./admin-config.js?v=319",
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",
@@ -448,9 +450,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=451"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=452"))));
     return;
   }
   if (isMedia(url)) {
