@@ -147,7 +147,6 @@ function closeDialogs(){for(const d of all('dialog[open]').reverse())d.close();}
 window.decoratePreview=(k,id)=>{
  const [code,loc,parts]=occurrenceInfo[k][id], [,type,p]=category[code];
  const tags=[timing(k,id),type];
- if(id===240)tags.push(k===59?'1209・1402':'1103');
  if(p)tags.push('優先度 '+p,loc,isResponse(code)?'直接チェーン':'チェーンを作る');
  else tags.push('チェーンを作らない');
  $('effectTags').replaceChildren(...tags.filter(Boolean).map(t=>el('span',t)));
@@ -195,7 +194,6 @@ function matrixFor(id){
   }
  }
  if(freeids.includes(id))for(const i of free)data[i].add('発動');
- if(id===240){data[7]=new Set(['発動（1209・1402）']);data[9]=new Set(['発動（1103）']);}
  if(id===337)data[9]=new Set(['発動（1402）']);
  return data.map(labels=>[...labels].join('・'));
 }

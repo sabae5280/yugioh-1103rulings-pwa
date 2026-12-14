@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "768ae467111a7d16b131e44c523fe8c644da44c6",
+  "sourceCommit": "3152459bf10f3914927e2d82402ab7a4ce797fd0",
   "entries": [
+    {
+      "sha": "3152459bf10f3914927e2d82402ab7a4ce797fd0",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T15:45:04+09:00",
+      "date": "2026-12-14T15:45:04+09:00",
+      "message": "v443：13枚の概要欄からステータス固定の解説リンクを削除\n\n実装担当：Codex\r\n保存者：よんふ\r\n変更内容：v442で追加した14枚のうち《サクリファイス》のリンクを維持し、残る13枚の案内を削除。既存のQ&Aと以前からの参照先は維持。",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v442.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "768ae467111a7d16b131e44c523fe8c644da44c6",
       "author": "よんふ",
