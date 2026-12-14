@@ -1,6 +1,36 @@
 {
-  "sourceCommit": "5ad2cc82739b347b8eda775752bf1f83e8e4c975",
+  "sourceCommit": "9f250a21703e938bbda7bdaf12ed421ff0ec3823",
   "entries": [
+    {
+      "sha": "9f250a21703e938bbda7bdaf12ed421ff0ec3823",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T21:11:35+09:00",
+      "date": "2026-12-14T21:11:35+09:00",
+      "message": "パッチン、強制脱出装置、トーチ、オイスターマイスター",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "compulsory-evacuation-device-ee2-jp104.jpg",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "grinder-golem-dp07-jp011.jpg",
+        "index.html",
+        "management-ids.js",
+        "morphtronic-slingen-crms-jp018.jpg",
+        "oyster-meister-tdgs-jp028.jpg",
+        "recent-updates.js",
+        "rulings-evacuation-slingen-oyster-grinder.js",
+        "rulings-ha-des.js",
+        "rulings-pole-position.js",
+        "rulings-update-20261004.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5ad2cc82739b347b8eda775752bf1f83e8e4c975",
       "author": "igaiundine",

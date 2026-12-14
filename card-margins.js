@@ -1,6 +1,13 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./batteryman-fuel-cell-tshd-jp035.jpg": [2,6,0,0],
+    "./batteryman-charger-lodt-jp030.jpg": [3,7,4,3],
+    "./batteryman-industrial-strength-lodt-jp031.jpg": [4,8,6,3],
+    "./batteryman-aaa-tshd-jp034.jpg": [1,4,0,0],
+    "./batteryman-micro-cell-lodt-jp032.jpg": [4,6,3,4],
+    "./portable-battery-pack-lodt-jp074.jpg": [3,8,7,4],
+    "./gottoms-emergency-call-ysd4-jp033.jpg": [5,8,1,2],
     "./compulsory-evacuation-device-ee2-jp104.jpg": [1,5,0,0],
     "./morphtronic-slingen-crms-jp018.jpg": [3,8,8,5],
     "./oyster-meister-tdgs-jp028.jpg": [9,13,13,11],

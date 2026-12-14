@@ -9,6 +9,13 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "8811:v1": [2200989481,666479693,[["分類されない効果：召喚ルール",[4,5],{"chain":false}],["起動効果",[9],{"chain":true,"targets":true,"location":"フィールド","cost":"このカード以外の自分フィールド上に存在する「電池メン」と名のついたモンスター１体をリリースする"}]]], // 燃料電池メン
+  "7603:v1": [4048081726,3217419315,[["誘発効果（任意）",[4,5],{"chain":true,"location":"フィールド","targets":false,"timing":"時の任意"}],["永続効果",["このカード自身も数に含める。",9],{"chain":false}]]], // 充電池メン
+  "7604:v1": [2520426618,2995639091,[["召喚条件",[],{"chain":false}],["特殊召喚の手順",[4,5],{"chain":false}],["起動効果",[10,11,13],{"chain":true,"targets":true,"location":"フィールド","cost":"自分の墓地に存在する雷族モンスター１体をゲームから除外する"}]]], // 電池メン－業務用
+  "8810:v1": [2733931656,2143998137,[["誘発効果（任意）",[3,5],{"chain":true,"location":"フィールド","targets":false,"damageStep":"5","timing":"時の任意"}]]], // 電池メン－単四型
+  "7605:v1": [2834778214,3731563610,[["誘発効果（強制）",[2,3,5],{"chain":true,"location":"フィールド","targets":false,"damageStep":"5"}],["誘発効果（強制）",[8],{"chain":true,"location":"墓地","targets":false,"damageStep":"6"}]]], // 電池メン－ボタン型
+  "7647:v1": [4234690797,1775591166,[["カードの発動",[5,6,7],{"chain":true,"targets":true,"location":"魔法＆罠ゾーン","damageStep":false}],["効果処理",[],{"chain":false}],["効果処理",[14],{"chain":false}]]], // 携帯型バッテリー
+  "8282:v1": [3655478577,314436265,[["カードの発動",[5,7,8,9],{"chain":true,"targets":true,"location":"魔法＆罠ゾーン","damageStep":false}]]], // ガトムズの緊急指令
   "5914:v1": [3029881800,3474200049,[["カードの発動",[2,5,6],{"targets":true,"location":"魔法＆罠ゾーン","damageStep":false,"chain":true}]]], // 強制脱出装置
   "8016:v1": [518121169,2038493486,[["分類されない効果：表示形式による効果の獲得",[]],["起動効果",[5,"このカード自身も破壊する対象にできる。"],{"targets":true,"cost":"「D・パッチン」以外の「D」と名のついたモンスター１体をリリースする","location":"フィールド","chain":true}],["永続効果",[9,"ダメージステップ中でも適用できる。"],{"chain":false}]]], // D・パッチン
   "7663:v1": [2623809931,1381075614,[["誘発効果（強制）",[5,6],{"location":"墓地","targets":false,"chain":true,"damageStep":true}]]], // オイスターマイスター
