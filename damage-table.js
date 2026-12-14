@@ -12,7 +12,14 @@ const tile = id => {
   el.className='tile';
   el.setAttribute('role','img');
   el.setAttribute('aria-label',catalog[id].name);
-  if(id>=383){el.classList.add('ext');const j=id-383;el.style.backgroundPosition=(j%10)*100/9+'% '+Math.floor(j/10)*100/9+'%';}
+  if(catalog[id].directArt){
+    const scan=new Image();
+    scan.alt='';
+    scan.className='fullcard';
+    scan.src=catalog[id].image;
+    el.style.backgroundImage='none';
+    el.append(scan);
+  }else if(id>=383){el.classList.add('ext');const j=id-383;el.style.backgroundPosition=(j%10)*100/9+'% '+Math.floor(j/10)*100/9+'%';}
   else el.style.backgroundPosition=(id%20)*100/19+'% '+Math.floor(id/20)*100/19+'%';
   return el;
 };
@@ -124,7 +131,7 @@ function leaveForCard(event){
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=445&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=446&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -148,7 +155,12 @@ function openCard(group,[id,note]){
   if(card.image){
     const image=new Image();
     image.alt=card.name;
-    image.onload=()=>{if(link.href===new URL(detailURL(id),location.href).href)picture.replaceChildren(image)};
+    if(card.directArt){
+      image.className='direct-scan';
+      picture.replaceChildren(image);
+    }else{
+      image.onload=()=>{if(link.href===new URL(detailURL(id),location.href).href)picture.replaceChildren(image)};
+    }
     image.src=card.image;
   }
   const related=byId('related');
@@ -184,7 +196,7 @@ function showSupplement(card){
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=445&resume=1');
+    else location.replace('./damage-step.html?v=446&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));

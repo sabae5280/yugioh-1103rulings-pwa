@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "9ad80974e986b35a154eb7ad0e4c69a25db54c07",
+  "sourceCommit": "e9a5855203e9d2ff4d41b5dfd7c11bdd3b2f3fd1",
   "entries": [
+    {
+      "sha": "e9a5855203e9d2ff4d41b5dfd7c11bdd3b2f3fd1",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-14T16:54:23+09:00",
+      "date": "2026-12-14T16:54:23+09:00",
+      "message": "ダメステ関連整理7",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "damage-data.js",
+        "damage-effects.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "mr2-56.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9ad80974e986b35a154eb7ad0e4c69a25db54c07",
       "author": "igaiundine",

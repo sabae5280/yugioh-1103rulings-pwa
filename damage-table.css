@@ -640,3 +640,8 @@ nav.jump34{gap:2px}
 #supplement .past{margin-bottom:14px}
 #supplement .past a{margin:0}
 #sheet .side .stack .pile .namelink{overflow-wrap:anywhere}
+#portrait img.direct-scan.trim-card{
+  clip-path:inset(var(--card-inset) round 2.7% / 1.85%);
+  transform-origin:top left;
+  transform:var(--card-fit);
+}
