@@ -22,23 +22,25 @@
  dialog.addEventListener('close',()=>opener.focus());
  const updates=document.querySelector('#recentUpdates');
  for(const entry of history.slice(0,Math.max(15, latestBatch.length))){
-  const li=document.createElement('li'),button=document.createElement('button'),time=document.createElement('time'),heading=document.createElement('a'),detail=document.createElement('span');
+  const li=document.createElement('li'),button=document.createElement('button'),time=document.createElement('time'),heading=document.createElement(entry.removed?'span':'a'),detail=document.createElement('span');
   time.dateTime=entry.date;time.textContent=entry.date.replaceAll('-','/');
   heading.className='update-heading';heading.textContent=`${displayBfText(entry.card)}　${entry.change||`Q&A ${entry.added}件追加`}`;heading.title=heading.textContent;
-  if(entry.menuPage==='damageStep'){
-   heading.href=document.getElementById('damageStepLink').href;
-  }else heading.href=entry.menuPage?'#'+entry.menuPage:'#card='+encodeURIComponent(entry.card);
-  heading.addEventListener('click',event=>{
-   if(entry.menuPage==='damageStep'||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-   event.preventDefault();
-   if(entry.menuPage){
-    menuOrigin=heading;
-    openMenu(entry.menuPage);
-    return;
-   }
-   closeMenu();
-   navigateToCard(entry.card);
-  });
+  if(!entry.removed){
+   if(entry.menuPage==='damageStep'){
+    heading.href=document.getElementById('damageStepLink').href;
+   }else heading.href=entry.menuPage?'#'+entry.menuPage:'#card='+encodeURIComponent(entry.card);
+   heading.addEventListener('click',event=>{
+    if(entry.menuPage==='damageStep'||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(entry.menuPage){
+     menuOrigin=heading;
+     openMenu(entry.menuPage);
+     return;
+    }
+    closeMenu();
+    navigateToCard(entry.card);
+   });
+  }
   detail.className='update-detail';detail.textContent=displayBfText(entry.summary);detail.title=detail.textContent;
   button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',entry.card+'の更新内容を展開');button.append(detail);li.append(time,heading,button);updates.append(li);
   button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(expanded));li.classList.toggle('is-expanded',expanded);});

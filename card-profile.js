@@ -182,6 +182,7 @@ window.GBProfile = (() => {
     '効果の適用': '効果の影響が実際に及ぶことです。発動を伴わずに適用される効果もあります。',
     '効果処理': '発動した効果の内容を実際に行うことです。チェーンは最後に発動したものから順に処理します。',
     '追加処理を行う場合のみ対象を取る': '相手の効果で捨てられ、追加処理を行う場合にだけ、発動時に対象を選びます。',
+    '手札に戻す場合のみ対象を取る': 'リバースした場合は必ず発動します。手札に戻す場合は発動時に対象を選び、戻さない場合は対象を選びません。',
     '破壊する場合のみ対象を取る': 'リバースした場合は必ず発動し、破壊するかどうかをその時に決めます。破壊する場合は対象を１枚選びます。',
     'カードの発動時に対象を取る': '装備魔法の発動時に装備先を選びます。装備中の効果を適用するたびに選び直す必要はありません。',
     '処理によって対象の有無が異なる': '適用する効果によって、対象を取るかどうかが変わります。各項目のタグを確認してください。',
@@ -264,6 +265,7 @@ window.GBProfile = (() => {
   const targetLabels = {
     optional: '追加処理を行う場合のみ対象を取る',
     destroy: '破壊する場合のみ対象を取る',
+    returnToHand: '手札に戻す場合のみ対象を取る',
     varies: '処理によって対象の有無が異なる'
   };
   function effectPassage(text, row, version, name) {
@@ -455,7 +457,7 @@ window.GBProfile = (() => {
               const printed = passages[i].querySelector('.gbp-line p').textContent;
               const costWording = /(?:捨てる|リリースする|取り除く|墓地へ送る|払う|除外する|手札に戻す)(?:事|こと)で|(?:捨てて|墓地へ送って|をリリースして|を取り除いて|を払って|除外して|手札に戻して)発動/;
               if (!row.cost && costWording.test(printed)) flag(prefix + 'のコストに当たる箇所を確認してください。');
-              if (![true, false, 'optional', 'destroy', 'varies'].includes(row.targets)) flag(prefix + 'の対象の有無を確認してください。');
+              if (![true, false, 'optional', 'destroy', 'returnToHand', 'varies'].includes(row.targets)) flag(prefix + 'の対象の有無を確認してください。');
               if (!row.location && row.type !== '選択する効果') {
                 if (row.pendingLocation) flag(prefix + 'の発動場所：' + row.pendingLocation, '保留');
                 else flag(prefix + 'の発動場所を確認してください。');
