@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "ff1712ea392b5e43f0b10178e360970190bab587",
+  "sourceCommit": "a4de656ddd2d484ac1d7911f4b875905f66963dc",
   "entries": [
+    {
+      "sha": "a4de656ddd2d484ac1d7911f4b875905f66963dc",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-15T08:11:32+09:00",
+      "date": "2026-12-15T08:11:32+09:00",
+      "message": "v456：代行天使の監修カード画面をスマートフォン向けに軽量化\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：スマートフォンでは初期状態を静止表示とし、表示範囲の縮小画像から読み込む。拡大時に元画像へ切り替え、非表示のカードと背面の描画負荷を削減。初回の読み込み画面を閉じてから監修者の紹介を開く。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "credit-cards.js",
+        "index.html",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ff1712ea392b5e43f0b10178e360970190bab587",
       "author": "sabae5280",

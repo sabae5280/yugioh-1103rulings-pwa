@@ -219,6 +219,9 @@ body.menu-open .notice-track{animation-play-state:paused}
   line-height: 1.45;
 }
 .credit-caption strong { font-size: clamp(13px, 2.6vw, 16px); }
+@media (max-width: 390px) {
+  .credit-long .credit-caption strong { font-size: min(3.5vw, 13px); letter-spacing: 0; }
+}
 .credit-caption span { max-width: 100%; font-size: 12px; color: #475363; }
 .credit-tile img {
   display: block;

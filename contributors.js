@@ -43,11 +43,15 @@
     powagucho,
     { deck: "ワーム", name: "以外", image: "igai-worm.webp", preview: "./preview-credit-53b1d3efc0.webp", newRow: true, links: igaiLinks },
     { deck: "D", name: "以外", image: "igai-d.webp", preview: "./preview-credit-6b89728b4a.webp", links: igaiLinks },
+    { deck: "歯車街・ギミック系", name: "おーさん", anchor: "1103-gear", accent: "#e5b66b", newRow: true, links: {
+      X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },
     { deck: "スクラップ", name: "へびいちご", accent: "#94cced", newRow: true, links: hebiichigoLinks },
     { deck: "ラヴァル", name: "へびいちご", accent: "#ff9263", links: hebiichigoLinks },
     { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
     { deck: "天変地異", name: "へびいちご", accent: "#ffcf69", links: hebiichigoLinks },
-    { deck: "インヴェルズ", name: "へびいちご", accent: "#c39bff", links: hebiichigoLinks }
+    { deck: "インヴェルズ", name: "へびいちご", accent: "#c39bff", links: hebiichigoLinks },
+    { deck: "特殊ギミック・難解系", name: "どろーん", anchor: "1103-gimmicks", accent: "#8dd6e3", links: {
+      X: "https://x.com/doromoco?s=11" } }
   ];
   const byEnvironment = {
     "1103": profiles,
@@ -258,7 +262,9 @@
         const tile = document.createElement("button");
         tile.type = "button";
         if (person.gallery) tile.dataset.gallery = person.gallery;
+        if (person.anchor || person.gallery) tile.dataset.credit = person.anchor || person.gallery;
         tile.className = "credit-tile";
+        if (person.deck.length >= 10) tile.classList.add("credit-long");
         if (person.newRow) tile.classList.add("credit-row-start");
         tile.setAttribute("aria-haspopup", "dialog");
         tile.innerHTML = '<span class="credit-caption"><strong></strong></span><img alt="" loading="lazy" width="960" height="540">';
@@ -309,7 +315,7 @@
       if (dialog.open) return;
       unmount?.();
       unmount = null;
-      if (location.hash === "#credit=1103-agents") history.replaceState(null, "", location.pathname + location.search);
+      if (current.some(p => (p.anchor || p.gallery) && location.hash === "#credit=" + (p.anchor || p.gallery))) history.replaceState(null, "", location.pathname + location.search);
       closing = false;
       (grid.children[index] || opener)?.focus({ preventScroll: true });
     });

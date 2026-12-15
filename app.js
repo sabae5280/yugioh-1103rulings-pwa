@@ -2032,17 +2032,18 @@ document.addEventListener("keydown", (event) => {
 });
 
 function openLinkedLocation() {
-  if (location.hash === '#credit=1103-agents') {
+  const credit = /^#credit=(1103-(?:agents|gear|gimmicks))$/.exec(location.hash);
+  if (credit) {
     // Wait for the initial loader dialog to close before presenting a profile.
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
-        if (location.hash === '#credit=1103-agents') openLinkedLocation();
+        if (location.hash === credit[0]) openLinkedLocation();
       }, { once: true });
       return;
     }
     if (menuPageBody.querySelector('.credit-dialog[open]')) return;
     openMenu('credits');
-    menuPageBody.querySelector('[data-gallery="1103-agents"]')?.click();
+    menuPageBody.querySelector(`[data-credit="${credit[1]}"]`)?.click();
     return;
   }
   if (location.hash === '#decision') {

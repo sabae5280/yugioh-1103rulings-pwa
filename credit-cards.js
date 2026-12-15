@@ -164,15 +164,30 @@ button svg,a svg,.count svg{width:19px;height:19px;fill:none;stroke:currentColor
 @media(max-width:369px){.count svg{display:none}.modes button{gap:3px;padding:0 3px}.bottom{padding-inline:6px}#pages button{width:31px}}
 @container (max-aspect-ratio: 6/5) and (max-height: 440px){#details h2{font-size:min(5cqw,19px);line-height:1.29}#stats{display:none}#details{top:79%}}
 @container (max-height: 290px){#en{display:none}#details h2{font-size:17px}#meta{font-size:11px}}
-/* Draw small, flat faces on phones. Only the selected card needs full detail. */
+/* Keep thumbnails flat. Only a single selected card needs full detail. */
 button svg,a svg{pointer-events:none}
 .light #pack{perspective:none}
 .light .card{transform-style:flat;will-change:auto}
-.light .card .face,.light .card .reverse{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:0 1px 3px #0009}
+.light .card .face,.light .card .reverse{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:0 1px 2px #0008}
 .light .edge,.light .face:after,.light .reverse,.light .turned .face{display:none}
 .light .turned .reverse{display:block}
 .light .card.hot{outline:1px solid #f7dd97;outline-offset:0}
 .light .crest{filter:none}
+[data-mode=wave] #sky,[data-mode=grid] #sky{display:none}
+/* Ten full-width tap targets per row. Only the artwork is inset. */
+.showcase[data-mode=grid]:not(.focused) #pack{
+ display:grid;grid-template-columns:repeat(10,min(9.72cqw,16.1cqh));
+ place-content:center;align-items:center;--cw:min(9.72cqw,16.1cqh)!important;
+}
+.showcase[data-mode=grid]:not(.focused) .card{
+ position:relative;width:100%;height:auto;aspect-ratio:1/1.462;
+ transform:none!important;opacity:1!important;pointer-events:auto!important;
+}
+.showcase[data-mode=grid]:not(.focused) .face{inset:3.2% 4%;box-shadow:none}
+.showcase[data-mode=grid]:not(.focused) .card:is(:focus-visible,:hover) .face{outline:1px solid var(--gold)}
+@media(max-width:759px) and (orientation:portrait){
+ :host(:not(.expanded)) [data-mode=grid]:not(.focused) #stage{height:auto;aspect-ratio:1.57;min-height:0}
+}
 .light .missing{font-size:calc(var(--cw)*.14);gap:.76em;padding:.48em;border-width:.18em;outline-width:.06em;outline-offset:-.42em}
 .light .missing small{font-size:.53em;padding:.8em .22em 0;border-top-width:.07em}
 .light .missing:before{width:.74em;height:.74em;border-width:.06em;box-shadow:none}
@@ -243,22 +258,23 @@ button svg,a svg{pointer-events:none}
 `;
 const $=s=>root.querySelector(s);
 const stage=$('#stage'), pack=$('#pack'), box=$('.showcase'), tip=$('#tip');
-box.classList.toggle('light',compact);
+
 const tau=Math.PI*2, n=data.length, reduced=matchMedia('(prefers-reduced-motion: reduce)'),coarse=matchMedia('(pointer:coarse)');
 const clamp=(x,l,h)=>Math.min(Math.max(x,l),h), wrap=x=>((x%n)+n)%n;
 const tilts=[-16,12,-8,15,-13,9,-18,11,-6,17,-12,7];
-const keys=['x','y','z','rx','ry','rz','s','o','lift'];
-const K=[120,120,140,160,160,120,170,90,70],C=[17,17,20,18,18,15,21,19,12.5];
+const pageSize=12, totalPages=Math.ceil(n/pageSize);
+const K=[120,120,140,160,160,120,170,90],C=[17,17,20,18,18,15,21,19];
 let mode='orbit',paused=compact||reduced.matches,expanded=false,selected=-1,flipped=false,drag=null,hot=-1,virtual=-1;
-let imageW=compact?96:384,imageH=imageW*1.462;
+let imageW,imageH;
 function faceSize(){
- imageW=compact?(selected<0?96:256):384;
+ // Thumbnails never need full-size 3D faces, even on high-DPI desktop displays.
+ box.classList.toggle('light',compact||selected<0);
+ imageW=selected<0?(compact?88:152):(compact?256:384);
  imageH=imageW*1.462;
  pack.style.setProperty('--cw',imageW+'px');pack.style.setProperty('--ch',imageH+'px');
 }
-let W=0,H=0,bw=0,bh=0,arc=[],prev,age=0,elapsed=0,phase=.5/12,speed=0,id=0,inView=true,enabled=true;
+let W=0,H=0,bw=0,bh=0,arc=[],prev,age=0,phase=.5/pageSize,speed=0,id=0,inView=true,enabled=true;
 let pointer={x:0,y:0,in:false,time:-1e5},motionSince=0,reset=true;
-const pageSize=12, totalPages=Math.ceil(n/pageSize);
 let group=0;
 const onPage=i=>mode!=='orbit'||Math.floor(i/pageSize)===group;
 function turnPage(delta){
@@ -310,7 +326,7 @@ const cards=data.map((card,i)=>{
  node.addEventListener('focus',()=>{if(selected<0&&node.matches(':focus-visible')){hot=i;wake()}});
  node.addEventListener('blur',()=>{if(hot===i)hot=-1;tip.hidden=true;wake()});
  pack.append(node);
- return {node,i,loadFace,seed:Math.sin(i*91.7)*.5+.5,p:new Float64Array(9),v:new Float64Array(9),shown:false,shine:-1};
+ return {node,i,loadFace,target:new Float64Array(8),seed:Math.sin(i*91.7)*.5+.5,p:new Float64Array(9),v:new Float64Array(9),shine:-1};
 });
 function path(){
  arc=[];let length=0,last;
@@ -330,7 +346,9 @@ function at(u){
  return [p.x+(q.x-p.x)*t,p.y+(q.y-p.y)*t];
 }
 function drawSky(){
- const s=$('#sky'),d=Math.min(compact?1:2,window.devicePixelRatio||1);
+ const s=$('#sky');
+ if(mode!=='orbit'){s.width=s.height=0;return}
+ const d=Math.min(1,1024/Math.max(W,H));
  s.width=W*d;s.height=H*d;
  const c=s.getContext('2d');if(!c)return;c.scale(d,d);
  let seed=53265;
@@ -342,7 +360,6 @@ function drawSky(){
   c.beginPath();c.arc(x,y,r,0,tau);c.fill();
   if(i%16===0){c.globalAlpha=.55;c.fillRect(x-.34,y-r*4,.68,8*r);c.fillRect(x-r*4,y-.34,8*r,.68)}
  }
- if(mode!=='orbit')return;
  c.translate(W/2,H/2);
  const radius=Math.min(W*.34,H*.468);
  c.strokeStyle='#eccb88';c.lineWidth=.7;
@@ -370,6 +387,7 @@ function icon(btn,sym,label){
 }
 function controls(){
  const focus=selected>=0;
+ if(!focus&&mode==='wave')reset=true;
  $('#pages').hidden=focus||mode!=='orbit'||totalPages<2;
  $('#pages span').textContent=(group+1)+' / '+totalPages;
  faceSize();
@@ -377,6 +395,7 @@ function controls(){
   const visible=focus?a.i===selected:onPage(a.i);
   if(visible){
    if(a.node.hidden)a.entering=true;
+   if(!focus)a.node.classList.remove('turned','hot');
    a.loadFace(focus);
   }
   a.node.hidden=!visible;
@@ -387,7 +406,7 @@ function controls(){
  icon($('#motion'),paused?'play':'pause',paused?'自動再生':'自動再生を一時停止');
  icon($('#enlarge'),expanded?'shrink':'expand',expanded?'元の大きさに戻す':'大きく表示');
  $('.modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode));
- const tap=coarse.matches?'タップ':'クリック';
+ const tap=(coarse.matches||navigator.maxTouchPoints>0)?'タップ':'クリック';
  $('#hint').textContent=focus?'カードを'+tap+'で裏返す　・　左右で切り替え':
    (mode==='orbit'?'ドラッグで回転　・　'+tap+'で拡大':mode==='wave'?'横になぞって選択　・　'+tap+'で拡大':'カードを'+tap+'で拡大');
 }
@@ -395,20 +414,17 @@ function clearPointer(){
  pointer.in=false;pointer.time=-1e5;hot=virtual=-1;tip.hidden=true;
  if(drag){drag=null;stage.classList.remove('dragging')}
 }
-function kick(){
- if(reduced.matches)return;
- for(const a of cards){a.v[5]+=Math.sin(a.i*3.2+1)*85;a.v[2]+=Math.cos(a.i*2.8)*260}
-}
 function changeMode(m,again=false){
  if(m===mode&&!again&&selected<0)return;
  if(selected>=0)collapse(false);
- mode=m;box.dataset.mode=mode;elapsed=0;speed=0;clearPointer();kick();controls();
- for(const a of cards){a.shown=mode==='grid';if(mode==='wave'&&!reduced.matches){a.v[1]+=300}}
+ mode=m;box.dataset.mode=mode;speed=0;clearPointer();controls();
+ reset=true;
  drawSky();wake()
 }
 function inspect(i){
  if(selected===i){flipped=!flipped;cards[i].node.setAttribute('aria-label',data[i].name+(flipped?'の表面を表示':'を裏返す'));wake();return}
  const d=data[i],opening=selected<0;selected=i;group=Math.floor(i/pageSize);flipped=false;clearPointer();speed=0;
+ if(opening&&mode!=='orbit')reset=true;
  box.classList.add('focused');$('#detail').hidden=false;
  $('#meta').textContent=String(i+1).padStart(2,'0')+' / '+n+'　 '+d.kind;
  $('#details h2').textContent=d.name;$('#en').textContent=d.en;$('#stats').textContent=d.stats;
@@ -427,9 +443,10 @@ function collapse(restore=true){
  if(selected<0)return;
  const old=selected;selected=-1;flipped=false;
  box.classList.remove('focused');$('#detail').hidden=true;clearPointer();
- cards.forEach(a=>{a.node.removeAttribute('aria-hidden');a.node.tabIndex=0;a.node.setAttribute('aria-label',data[a.i].name+'を拡大');a.shown=true});
+ cards.forEach(a=>{a.node.removeAttribute('aria-hidden');a.node.tabIndex=0;a.node.setAttribute('aria-label',data[a.i].name+'を拡大');a.entering=true});
+ controls();
  if(restore)cards[old].node.focus({preventScroll:true});
- controls();wake()
+ wake()
 }
 function expand(){
  expanded=!expanded;host.classList.toggle('expanded',expanded);
@@ -467,8 +484,17 @@ function hit(target){
  const el=target.closest('.card');return el?+el.dataset.i:-1
 }
 function waveHit(x){return clamp(Math.round((x/W-.065)/.84*(n-1)),0,n-1)}
+// Touch browsers may retarget a tap to a newly visible close or link button
+// after pointerup changes the layout. Only accept a fresh press on those buttons.
+let stagePress=false;
+stage.addEventListener('click',e=>{
+ if(stagePress&&e.detail>0){e.preventDefault();e.stopPropagation()}
+ stagePress=false;
+},true);
 stage.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||e.button!==0||e.target.closest('#detail'))return;
+ if(!e.isPrimary||e.button!==0)return;
+ stagePress=!e.target.closest('#detail');
+ if(!stagePress)return;
  pointer=locate(e);const i=hit(e.target);
  drag={id:e.pointerId,i,x:pointer.x,y:pointer.y,sx:pointer.x,sy:pointer.y,t:pointer.time,moved:false,vx:0,vy:0};
  stage.setPointerCapture(e.pointerId);speed=0;
@@ -530,32 +556,85 @@ stage.addEventListener('wheel',e=>{
  if(expanded||Math.abs(e.deltaX)>Math.abs(e.deltaY))e.preventDefault();
  speed+=clamp((e.deltaY+e.deltaX)*.00086,-.17,.17);wake()
 },{passive:false});
-function wake(){if(enabled&&inView&&!document.hidden&&!id){prev=performance.now();id=requestAnimationFrame(tick)}}
+// Passive playback is paced at 30 fps. A drag or a new pointer position can
+// still request an immediate frame. Never schedule frames for a resting grid.
+let urgent=false;
+function wake(){
+ urgent=true;
+ if(enabled&&inView&&!document.hidden&&!id){prev=performance.now();id=requestAnimationFrame(tick)}
+}
+function showTip(){
+ if(selected>=0||hot<0||(drag&&mode!=='wave')||!pointer.in){tip.hidden=true;return}
+ tip.hidden=false;
+ if(tip.textContent!==data[hot].name)tip.textContent=data[hot].name;
+ const half=tip.offsetWidth/2+6,showBelow=pointer.y<60;
+ tip.style.left=clamp(pointer.x,half,W-half)+'px';
+ tip.style.top=(showBelow?pointer.y+56:pointer.y-17)+'px';
+}
+// In the wave view only lift changes. Cache the rest of the pose and leave
+// cards beyond the moving wave untouched once their springs have settled.
+function waveFrame(now,dt,snap,flow){
+ const held=virtual>=0&&now-pointer.time<1150;
+ const waveX=pointer.in?pointer.x:held?W*(.065+.84*virtual/(n-1)):flow?W*(.485+.406*Math.sin(motionSince*.88)):-W;
+ const peak=Math.min(H*.225,W*.239);
+ let moving=false;
+ for(const a of cards){
+  const {i,node,p,v}=a;
+  const f=i/(n-1),x=(.065+.84*f)*W;
+  const width=Math.min(W*.339,H*.319)*(.75+.36*f);
+  const distance=(x-waveX)/Math.max(W*.063,width*.31);
+  const target=Math.abs(distance)>2.6?0:peak*Math.exp(-distance*distance);
+  const active=hot===i||held&&virtual===i;
+  if(!reset&&!a.entering&&a.waveActive===active&&p[8]===target&&v[8]===0)continue;
+  if(reset||a.entering||snap){
+   p[8]=target;v[8]=0;a.entering=false;
+  }else{
+   const h=dt/2;
+   for(let j=0;j<2;j++){v[8]+=((target-p[8])*70-v[8]*12.5)*h;p[8]+=v[8]*h}
+   if(Math.abs(target-p[8])<.12&&Math.abs(v[8])<1){p[8]=target;v[8]=0}
+   else moving=true;
+  }
+  const y=H*(.635+.087*f)-p[8],s=width/imageW;
+  const sx=s*(.855+.045*f+.075*p[8]/peak);
+  const transform='translate('+(x-imageW/2).toFixed(1)+'px,'+(y-imageH/2).toFixed(1)+'px) rotate('+(-5+3*f-v[8]*.004).toFixed(1)+'deg) scale('+sx.toFixed(4)+','+s.toFixed(4)+')';
+  if(a.waveTransform!==transform||reset)node.style.transform=transform;
+  a.waveTransform=transform;
+  const order=10+i+(active?80:Math.round(50*p[8]/peak));
+  if(a.waveOrder!==order||reset)node.style.zIndex=order;
+  a.waveOrder=order;
+  if(a.waveActive!==active||reset)node.classList.toggle('hot',active);
+  a.waveActive=active;
+  if(reset){a.lastOpacity='1';node.style.opacity='1';node.style.pointerEvents='auto'}
+ }
+ reset=false;
+ if(moving||held||(flow&&!pointer.in))id=requestAnimationFrame(tick);
+}
 function tick(now){
  id=0;if(!enabled||!inView||document.hidden||!W||!H)return;
- const dt=clamp((now-prev)/1000,.001,.033),h=dt*.25;prev=now;
+ if(mode==='grid'&&selected<0){showTip();return}
+ if(!urgent&&!drag&&selected<0&&now-prev<(compact?39:32)){id=requestAnimationFrame(tick);return}
+ urgent=false;
+ const dt=clamp((now-prev)/1000,.001,.05),h=dt*.25;prev=now;
  const snap=reduced.matches,flow=selected<0&&!paused;
- age+=dt;elapsed+=dt;
- if(flow)motionSince+=dt;
+ age+=dt;
+ if(flow&&(mode!=='orbit'||(hot<0&&!drag)))motionSince+=dt;
+ showTip();
+ if(mode==='wave'&&selected<0){waveFrame(now,dt,snap,flow);return}
  if(!drag&&mode==='orbit'&&selected<0){
   phase+=((flow&&hot<0?.035/tau:0)+speed)*dt;
   speed*=.93**(dt*60);if(Math.abs(speed)<.00005)speed=0;
  }
  const mx=pointer.in?clamp(pointer.x/W-.5,-.5,.5):0,my=pointer.in?clamp(pointer.y/H-.5,-.5,.5):0;
  const portrait=W/H<=1.2;
- const wavePos=pointer.in?pointer.x:virtual>=0&&now-pointer.time<1150?W*(.065+.84*virtual/(n-1)):flow?W*(.485+.406*Math.sin(motionSince*.88)): -W;
- const waveMax=Math.min(H*.225,W*.239);
- const cols=W/H<.6?4:W/H<1?5:W/H<1.38?6:8,rows=Math.ceil(n/cols);
- const gridW=Math.min(W*.88/(cols+.14*(cols-1)),H*.9/(rows*1.462+.14*(rows-1)));
- const idle=selected<0&&mode!=='grid'&&flow;
+ const idle=mode==='orbit'&&flow&&hot<0&&!drag;
  let moving=false;
  for(const a of cards){
   if(a.node.hidden)continue;
-  const {node,i,p,v}=a;let x,y,z=0,rx=0,ry=0,rz=0,scale=1,alpha=1,lift=0;
-  const active=(hot===i||mode==='wave'&&virtual===i&&now-pointer.time<1150)&&selected<0,t=motionSince,depth=.6+a.seed*.8;
+  const {node,i,p,v}=a;let x,y,z=0,rx=0,ry=0,rz=0,scale=1,alpha=1;
+  const active=hot===i&&selected<0,t=motionSince,depth=.6+a.seed*.8;
   const throwing=drag&&drag.i===i&&drag.moved&&mode==='orbit'&&selected<0;
   const first=snap||compact?0:.13+(i%pageSize)*.042;
-  if(mode==='orbit'){
+  if(selected<0){
    const offset=group*pageSize;
    [x,y]=at(phase+(i-offset)/Math.min(pageSize,n-offset));
    x-=mx*bw*.18*depth;y+=Math.sin(t*.7+i*1.7)*Math.min(4,H*.007)-my*bw*.13*depth;
@@ -570,72 +649,46 @@ function tick(now){
    }
    if(active){z=74;scale*=1.11;rz*=.43}
    if(throwing){x=drag.x;y=drag.y;scale=1.12;z=114;rz=tilts[i%tilts.length]+drag.vx*5;ry=drag.vx*5;rx=-drag.vy*4}
-   if((!onPage(i)||age<first)&&selected<0){x=W/2;y=H/2;scale=.13;alpha=0}
-  }else if(mode==='grid'){
-   const count=Math.min(cols,n-Math.floor(i/cols)*cols);
-   x=W*.5+(i%cols-(count-1)/2)*gridW*1.14;
-   y=H*.5+(Math.floor(i/cols)-(rows-1)/2)*gridW*1.602;
-   scale=gridW/bw;
-   if(active){scale*=1.07;z=28;rx=-my*9;ry=mx*11}
+   if(age<first){x=W/2;y=H/2;scale=.13;alpha=0}
   }else{
-   const f=i/(n-1);
-   x=(.065+.84*f)*W;y=H*(.635+.087*f);
-   const targetW=Math.min(W*.339,H*.319)*(.75+.36*f);
-   const r=Math.max(W*.063,targetW*.31);
-   const influence=Math.exp(-(((x-wavePos)/r)**2));
-   lift=influence*waveMax;
-   z=(f-.5)*125+influence*32;
-   scale=targetW/bw;
-   ry=-31+5*f+influence*15;rx=-6;rz=-5+3*f;
-   if(!snap&&selected<0&&elapsed<.065+(n-1-i)*.036&&!a.shown){
-    y=H+bh*scale;alpha=0
-   }else a.shown=true;
+   scale=portrait?Math.min(W*.57,H*.528/1.462)/bw:Math.min(W*.294,H*.748/1.462)/bw;
+   z=100;x=W*(portrait?.5:.309);y=H*(portrait?.342:.505);
+   rz=0;ry=(flipped?180:0)+mx*11;rx=-my*10;
   }
-  if(selected>=0){
-   lift=0;
-   if(i===selected){
-    scale=portrait?Math.min(W*.57,H*.528/1.462)/bw:Math.min(W*.294,H*.748/1.462)/bw;
-    z=100;x=W*(portrait?.5:.309);y=H*(portrait?.342:.505);
-    rz=0;ry=(flipped?180:0)+mx*11;rx=-my*10;
-   }else{
-    const angle=tau*(i/n+phase);
-    x+=Math.sin(angle)*W*.74;y-=Math.cos(angle)*H*.84;alpha=0;scale=.37;z=-95;
-   }
-  }
-  const dest=[x,y,z,rx,ry,rz,scale,alpha,lift];
+  const dest=a.target;
+  dest[0]=x;dest[1]=y;dest[2]=z;dest[3]=rx;dest[4]=ry;dest[5]=rz;dest[6]=scale;dest[7]=alpha;
   if(reset||a.entering){
    a.entering=false;p.set(dest);v.fill(0);
    if(age<first&&mode==='orbit'&&selected<0){p[0]=W*.5;p[1]=H*.5;p[6]=.15;p[7]=0}
   }
-  for(let j=0;j<9;j++){
+  for(let j=0;j<8;j++){
+   if(p[j]===dest[j]&&v[j]===0)continue;
+   if(selected<0&&(j===2||j===3||j===4)){p[j]=dest[j];v[j]=0;continue}
    if(snap||throwing&&j<2){p[j]=dest[j];v[j]=0;continue}
    for(let step=0;step<4;step++){v[j]+=((dest[j]-p[j])*K[j]-v[j]*C[j])*h;p[j]+=v[j]*h}
-   if(Math.abs(dest[j]-p[j])<.0008&&Math.abs(v[j])<.003){p[j]=dest[j];v[j]=0}
+   if(Math.abs(dest[j]-p[j])<(j<6?.04:.0006)&&Math.abs(v[j])<(j<6?.35:.005)){p[j]=dest[j];v[j]=0}
    else moving=true
   }
-  const px=p[0],py=p[1]-p[8],pz=p[2]+p[8]*.35;
-  const tilt=p[3]-v[8]*.012;
-  if(compact){
+  const px=p[0],py=p[1],pz=p[2];
+  const tilt=p[3];
+  if(compact||selected<0){
    const facing=Math.cos(p[4]*Math.PI/180),scale2d=Math.max(.03,p[6])*bw/imageW;
    node.classList.toggle('turned',facing<0);
    node.style.transform='translate('+(px-imageW/2).toFixed(2)+'px,'+(py-imageH/2).toFixed(2)+'px) rotate('+p[5].toFixed(2)+'deg) scale('+(scale2d*Math.max(.015,Math.abs(facing))).toFixed(5)+','+scale2d.toFixed(5)+')';
   }else node.style.transform='translate3d('+(px-imageW/2).toFixed(2)+'px,'+(py-imageH/2).toFixed(2)+'px,'+pz.toFixed(2)+'px) rotateZ('+p[5].toFixed(2)+'deg) rotateX('+tilt.toFixed(2)+'deg) rotateY('+p[4].toFixed(2)+'deg) scale('+(Math.max(.03,p[6])*bw/imageW).toFixed(5)+')';
-  node.style.opacity=clamp(p[7],0,1).toFixed(3);
-  node.style.zIndex=String(selected===i||throwing?999:mode==='wave'?10+i+(active?80:Math.round(50*p[8]/waveMax)):Math.round(180+pz));
-  node.style.pointerEvents=(selected>=0?i!==selected:!onPage(i))||p[7]<.3?'none':'auto';
-  const shine=Math.round(clamp(52+mx*68+16*Math.sin(t*.85+i)+p[4]*.34,0,100));
-  if(!compact&&shine!==a.shine){node.style.setProperty('--glint',shine+'%');a.shine=shine}
+  const opacity=clamp(p[7],0,1).toFixed(2),order=String(selected===i||throwing?999:Math.round(180+pz));
+  if(a.lastOpacity!==opacity){a.lastOpacity=opacity;node.style.opacity=opacity}
+  if(node.style.zIndex!==order)node.style.zIndex=order;
+  const events=p[7]<.3?'none':'auto';
+  if(node.style.pointerEvents!==events)node.style.pointerEvents=events;
+  if(!compact&&selected>=0){
+   const shine=Math.round(clamp(52+mx*68+p[4]*.34,0,100));
+   if(shine!==a.shine){node.style.setProperty('--glint',shine+'%');a.shine=shine}
+  }
   node.classList.toggle('hot',active&&!throwing);
  }
  reset=false;
- if(selected<0&&hot>=0&&(!drag||mode==='wave')&&pointer.in){
-  tip.hidden=false;
-  if(tip.textContent!==data[hot].name)tip.textContent=data[hot].name;
-  const half=tip.offsetWidth/2+6,showBelow=pointer.y<60;
-  tip.style.left=clamp(pointer.x,half,W-half)+'px';
-  tip.style.top=(showBelow?pointer.y+56:pointer.y-17)+'px'
- }else tip.hidden=true;
- if(idle||moving||speed||(!snap&&!compact&&mode==='orbit'&&age<1.2)||(!snap&&mode==='wave'&&elapsed<1.25)||virtual>=0&&now-pointer.time<1250)id=requestAnimationFrame(tick)
+ if(idle||moving||speed||(!snap&&!compact&&mode==='orbit'&&age<.67))id=requestAnimationFrame(tick)
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(id);id=0;clearPointer()}else wake()},{signal});
 reduced.addEventListener?.('change',()=>{paused=compact||reduced.matches;controls();wake()},{signal});
