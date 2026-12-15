@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v462";
+const CACHE_NAME = "rulings-1103-v463";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -179,12 +179,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=462",
+  "./site-release.js?v=463",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=462",
+  "./recent-updates.js?v=463",
   "./management-ids.js?v=461",
   "./contributors.js?v=457",
-  "./card-margins.js?v=461",
+  "./card-margins.js?v=463",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -196,11 +196,11 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=461",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=461",
+  "./card-effect-rows.js?v=463",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
-  "./card-profile.js?v=461",
+  "./card-profile.js?v=463",
   "./rulings-negation-overlap.js?v=458",
   "./rulings-negation-topic.js?v=461",
   "./effect-negation.jpg",
@@ -367,8 +367,26 @@ const CORE = [
   "./damage-manual.js?v=444",
   "./rulings-update-v430.js?v=442",
   "./rulings-update-v442.js?v=443",
-  "./rulings-1103-v453.js?v=461",
-  "./rulings-1103-v455.js?v=461",
+  "./rulings-1103-v453.js?v=463",
+  "./rulings-1103-v455.js?v=463",
+  "./venom-swamp-taev-jp051.webp",
+  "./closed-forest-ydt1-jp002.webp",
+  "./system-down-crv-jp041.jpg",
+  "./power-filter-tdgs-jp058.webp",
+  "./royal-tribute-301-039.webp",
+  "./burden-of-the-mighty-wc08-jp002.webp",
+  "./ancient-forest-anpr-jp048.webp",
+  "./autonomous-action-unit-302-032.webp",
+  "./smashing-ground-307-038.webp",
+  "./white-elephants-gift-stbl-jp062.webp",
+  "./warrior-elimination-tp02-jp009.webp",
+  "./reinforcement-of-the-army-dl5-026.webp",
+  "./mystik-wok-308-036.webp",
+  "./soul-taker-le5-003.webp",
+  "./twister-ston-jp042.webp",
+  "./dark-hole-be1-jp113.webp",
+  "./emergency-provisions-dl5-031.webp",
+  "./parallel-world-fusion-pp12-jp008.webp",
   "./rulings-update-v459.js?v=459",
   "./rulings-update-v460.js?v=461",
   "./rulings-update-v461.js?v=461",
@@ -410,10 +428,10 @@ const CORE = [
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-cards.js?v=457",
-  "./app.js?v=462",
-  "./damage-step.html?v=461",
+  "./app.js?v=463",
+  "./damage-step.html?v=463",
   "./damage-table.css?v=446",
-  "./damage-table.js?v=461",
+  "./damage-table.js?v=463",
   "./damage-data.js?v=459",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
@@ -421,7 +439,7 @@ const CORE = [
   "./decision-flow.css?v=379",
   "./reference-library.js?v=421",
   "./menu-guide.js?v=353",
-  "./menu-update.js?v=462",
+  "./menu-update.js?v=463",
   "./admin-config.js?v=319",
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",
@@ -494,9 +512,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=461"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=463"))));
     return;
   }
   if (isMedia(url)) {

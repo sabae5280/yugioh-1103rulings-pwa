@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "63db1ed474cfe985699b4060706ba15944134fca",
+  "sourceCommit": "71f10535df251a05f6f2cdd9c98adc51312cbfab",
   "entries": [
+    {
+      "sha": "71f10535df251a05f6f2cdd9c98adc51312cbfab",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-16T07:10:00+09:00",
+      "date": "2026-12-16T07:10:00+09:00",
+      "message": "v462：武神器－ハバキリの天璇の表記修正と武神器－ヘツカの補足追加",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-ha-20261022.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "63db1ed474cfe985699b4060706ba15944134fca",
       "author": "igaiundine",
