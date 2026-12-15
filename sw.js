@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v458";
+const CACHE_NAME = "rulings-1103-v459";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=337",
@@ -21,7 +21,7 @@ const CORE = [
   "./card-metadata-a-row-batch-04.js",
   "./card-metadata-a-row-batch-05.js",
   "./card-readings.js?v=416",
-  "./rulings.js?v=319",
+  "./rulings.js?v=459",
   "./rulings-a-row-batch-04.js?v=439",
   "./rulings-a-row-batch-05.js?v=424",
   "./rulings-k-row.js?v=439",
@@ -73,7 +73,7 @@ const CORE = [
   "./rulings-galaxy-20261026.js?v=346",
   "./torrential-qa-order-20261026.js",
   "./rulings-return-cards-20261027.js?v=319",
-  "./rulings-convulsion-20261028.js?v=327",
+  "./rulings-convulsion-20261028.js?v=459",
   "./rulings-control-cards-20261029.js",
   "./rulings-chaos-infinity-20261030.js",
   "./rulings-maharaghi-magicbox-20261101.js?v=319",
@@ -178,12 +178,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=439",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=458",
+  "./site-release.js?v=459",
   "./menu-content.js?v=439",
-  "./recent-updates.js?v=458",
+  "./recent-updates.js?v=459",
   "./management-ids.js?v=455",
   "./contributors.js?v=457",
-  "./card-margins.js?v=455",
+  "./card-margins.js?v=459",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -195,7 +195,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=425",
   "./card-profile.css?v=432",
   "./card-records.js?v=419",
-  "./card-effect-rows.js?v=455",
+  "./card-effect-rows.js?v=459",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -368,12 +368,18 @@ const CORE = [
   "./rulings-update-v442.js?v=443",
   "./rulings-1103-v453.js?v=453",
   "./rulings-1103-v455.js?v=455",
+  "./rulings-update-v459.js?v=459",
+  "./double-tool-rgbt-jp053.webp",
+  "./grave-protector-309-022.webp",
+  "./end-of-anubis-309-056.webp",
+  "./mezuki-pp11-jp004.webp",
+  "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-cards.js?v=457",
-  "./app.js?v=458",
-  "./damage-step.html?v=452",
+  "./app.js?v=459",
+  "./damage-step.html?v=459",
   "./damage-table.css?v=446",
-  "./damage-table.js?v=452",
-  "./damage-data.js?v=447",
+  "./damage-table.js?v=459",
+  "./damage-data.js?v=459",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
   "./decision-flow.js?v=458",
@@ -453,9 +459,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=452"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=459"))));
     return;
   }
   if (isMedia(url)) {

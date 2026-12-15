@@ -1,6 +1,11 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./double-tool-rgbt-jp053.webp": [4,6,2,3],
+    "./grave-protector-309-022.webp": [4,5,7,4],
+    "./end-of-anubis-309-056.webp": [6,9,6,5],
+    "./mezuki-pp11-jp004.webp": [5,8,3,3],
+    "./evigishki-merrowgeist-dtc1-jp109.webp": [6,17,22,5],
     "./mystical-shine-ball-308-004.jpg": [5, 7, 4, 4],
     "./gigastone-omega-rgbt-jp032.jpg": [1,5,1,1],
     "./batteryman-fuel-cell-tshd-jp035.jpg": [2,6,0,0],

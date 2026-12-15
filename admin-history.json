@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "6cdae7ce3f374d655244671e4c1276f1b469bb26",
+  "sourceCommit": "52eb35b06e86374e81e87029376c10d0f5f75345",
   "entries": [
+    {
+      "sha": "52eb35b06e86374e81e87029376c10d0f5f75345",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-15T20:02:38+09:00",
+      "date": "2026-12-15T20:02:38+09:00",
+      "message": "デモチェ幽閉大災害難解登録",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "mr2-battle-cards.js",
+        "recent-updates.js",
+        "rulings-negation-overlap.js",
+        "rulings-negation-topic.js",
+        "rulings-prison-apprentice-20261104.js",
+        "rulings-t-row.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "6cdae7ce3f374d655244671e4c1276f1b469bb26",
       "author": "sabae5280",

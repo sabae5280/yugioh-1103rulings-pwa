@@ -46,6 +46,7 @@ const environmentNames = { all: 'すべての掲載カード', '1103': '1103環�
 let environmentMode = 'all';
 function setEnvironmentMode(mode) {
   environmentMode = Object.hasOwn(environmentModes, mode) ? mode : 'all';
+  updateMerrowExamples(environmentMode);
   selectedEnvironments.clear();
   environmentModes[environmentMode].forEach(e => selectedEnvironments.add(e));
   document.querySelectorAll('input[name="environmentMode"]').forEach(input => {
@@ -342,6 +343,8 @@ window.applyEndPhaseResidualEffects(allRulings);
 window.applyNegationTopic(allRulings, previousManagementIds);
 window.applyCardUpdates430(allRulings);
 window.applyCardUpdates442(allRulings);
+const updateMerrowExamples = window.prepareMerrowExamples(allRulings);
+updateMerrowExamples(environmentMode);
 allRulings.find(item => item.name === "武神－アラスダ").qa.splice(1, 0, {
   "question": "自分フィールド上にこのカードが表側表示で存在する状態で、自分のエンドフェイズに《武神－ヤマト》の効果でデッキから「武神」モンスターを手札に加えました。同じエンドフェイズに、このカードのドローする効果を発動できますか？",
   "answer": "はい、発動できます。《武神－ヤマト》の効果処理が終了した後、同じエンドフェイズ中にこのカードの効果を発動できます。",
@@ -1395,7 +1398,7 @@ function renderCardBody(item, sharedEntry = null) {
 
   return `${jump}${content}
     <div class="full-width-content">
-      ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=452&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
+      ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=459&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
       ${damageStepReferencePanel(item)}
       ${supplementalImagesPanel(item)}
       ${qaPanel(item, entries)}
@@ -1447,7 +1450,7 @@ function returnToDamageTable() {
   if (document.referrer.split('?')[0] === new URL('./damage-step.html', location.href).href) {
     history.back();
   } else {
-    location.replace('./damage-step.html?v=452&resume=1');
+    location.replace('./damage-step.html?v=459&resume=1');
   }
 }
 backToDamage?.addEventListener('click', returnToDamageTable);
