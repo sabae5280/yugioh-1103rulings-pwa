@@ -1,6 +1,36 @@
 {
-  "sourceCommit": "52eb35b06e86374e81e87029376c10d0f5f75345",
+  "sourceCommit": "bd4a9c67a5688b47bf98c95615622db047295c12",
   "entries": [
+    {
+      "sha": "bd4a9c67a5688b47bf98c95615622db047295c12",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-15T21:04:47+09:00",
+      "date": "2026-12-15T21:04:47+09:00",
+      "message": "ダブルツール、グレイヴキーパー、エンドオブアヌビス、馬頭鬼",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-data.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "double-tool-rgbt-jp053.webp",
+        "end-of-anubis-309-056.webp",
+        "evigishki-merrowgeist-dtc1-jp109.webp",
+        "grave-protector-309-022.webp",
+        "index.html",
+        "mezuki-pp11-jp004.webp",
+        "recent-updates.js",
+        "rulings-convulsion-20261028.js",
+        "rulings-update-v459.js",
+        "rulings.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "52eb35b06e86374e81e87029376c10d0f5f75345",
       "author": "igaiundine",
