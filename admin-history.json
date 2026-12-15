@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "a4de656ddd2d484ac1d7911f4b875905f66963dc",
+  "sourceCommit": "6cdae7ce3f374d655244671e4c1276f1b469bb26",
   "entries": [
+    {
+      "sha": "6cdae7ce3f374d655244671e4c1276f1b469bb26",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-15T13:19:54+09:00",
+      "date": "2026-12-15T13:19:54+09:00",
+      "message": "v457：監修協力者2名を追加し、監修カードの表示を軽量化\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：1103環境におーさん氏・どろーん氏の紹介と個別リンクを追加。周回・ウェーブを軽量化し、監修カード一覧を横10枚に変更。小さな画面で拡大と同時に閉じる誤動作を修正。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "contributors.js",
+        "credit-cards.js",
+        "index.html",
+        "menu-update.css",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "a4de656ddd2d484ac1d7911f4b875905f66963dc",
       "author": "sabae5280",

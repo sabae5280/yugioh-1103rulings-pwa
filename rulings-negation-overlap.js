@@ -41,6 +41,7 @@ window.NEGATION_OVERLAP_REVISIONS = [
       { managementId: "R-6HI7ASZA" },
       { managementId: "R-8AHHDJAY" },
       { managementId: "R-ZGX9K3LL" },
+      { managementId: "R-00OOB0NK" },
       { managementId: "R-1KALX3AV" },
       { managementId: "R-9J1ETS1A" },
       { managementId: "R-H53JL1RF" },

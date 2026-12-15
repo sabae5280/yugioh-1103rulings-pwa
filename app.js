@@ -916,10 +916,11 @@ function relatedRulings(source, target) {
 }
 
 function relatedAnswer(entry, source, currentName) {
-  if (entry.filterAnswersByEnvironment) {
-    return displayedAnswers(entry, source).map(part =>
+  if (entry.filterAnswersByEnvironment || (entry.sharedAnswerNote && entry.answers?.length)) {
+    const parts = displayedAnswers(entry, source).map(part =>
       `<p class="qa-environment">${escapeHtml(environmentLabel(qaEnvironments(part, source)))}</p>${renderAnswer(part.answer, currentName, null, part.answerLinks)}`
     ).join("");
+    return parts + (entry.sharedAnswerNote ? renderAnswer(entry.answer, currentName) : "");
   }
   return renderAnswer(entry.answer, currentName, null, entry.answerLinks) +
     (entry.displayRulingDate ? `<small>(${escapeHtml(entry.displayRulingDate)})</small>` : "");

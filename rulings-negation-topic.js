@@ -334,6 +334,13 @@ TF6でも、相手の《邪帝ガイウス》を対象に《エフェクト・�
       for (const id of [question.managementId, ...(question.managementIdAliases || [])]) canonical.set(id, question);
     }
     for (const item of items) {
+      // 掲載カードを変更したQ&Aも、移動前の共有URLとお気に入りから開けるようにする。
+      for (const entry of item.qa || []) {
+        if (!entry.movedFrom) continue;
+        if (!locations.has(entry.movedFrom)) locations.set(entry.movedFrom, new Map());
+        locations.get(entry.movedFrom).set(normalizedManagementId(entry.managementId),
+          {card: item.name, id: entry.managementId});
+      }
       const direction = directions[item.name] || additionalGuides[item.name];
       if (direction) {
         const [heading, conclusion, before] = direction;
