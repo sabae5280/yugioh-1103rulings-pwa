@@ -1,6 +1,10 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./chivalry-drev-jp079.webp": [0,5,0,0],
+    "./karma-cut-ee04-jp173.webp": [0,7,0,0],
+    "./chaos-trap-hole-tshd-jp080.webp": [2,4,0,1],
+    "./mask-of-restrict-be1-jp221.webp": [3,4,3,4],
     "./swords-of-concealing-light-fet-jp042.webp": [4,8,11,6],
     "./messenger-of-peace-dl1-086.webp": [1,5,0,0],
     "./intercept-wave-tshd-jp050.webp": [2,6,1,3],

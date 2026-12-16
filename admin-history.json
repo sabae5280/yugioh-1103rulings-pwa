@@ -1,6 +1,31 @@
 {
-  "sourceCommit": "9fbfc395232600f4024f357152981c2e19f5a1cb",
+  "sourceCommit": "116c298401e472ecb552713b6ecca805dee90a2d",
   "entries": [
+    {
+      "sha": "116c298401e472ecb552713b6ecca805dee90a2d",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-17T01:57:22+09:00",
+      "date": "2026-12-17T01:57:22+09:00",
+      "message": "v469 ダメージステップ表の上部に効果処理の原則を掲載し、検索と移動を簡略化\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：タイトル画像、同時誘発・発動優先度、チェーンの手順、ダメージ計算時の３例を追加。２枚比較を廃止し、１枚検索とステップ・列の移動を１段の操作欄に整理。A3横１枚印刷とPWAのキャッシュ、公開情報、履歴を更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "damage-manual.css",
+        "damage-manual.js",
+        "damage-rules.css",
+        "damage-rules.js",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.css",
+        "damage-table.js",
+        "index.html",
+        "mr2-02-spaced.webp",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9fbfc395232600f4024f357152981c2e19f5a1cb",
       "author": "igaiundine",

@@ -9,6 +9,9 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "6619:v1": [2596059905,2096411578,[["カードの発動",[5,6,7],{"chain":true,"targets":true,"location":"フィールド","cost":"手札を１枚捨てる","damageStep":false}]]], // 因果切断
+  "8855:v1": [2287452428,4177645721,[["カードの発動",[4,6,7],{"chain":true,"targets":false,"location":"フィールド","cost":"２０００ライフポイントを払って"}]]], // 混沌の落とし穴
+  "5106:v1": [1347374676,3784920164,[["カードの発動・効果の適用",[3,4,8],{"chain":true,"targets":false,"location":"フィールド","damageStep":false}]]], // 生贄封じの仮面
   "6268:v1": [4079180104,793114036,[["カードの発動",[2,4],{"chain":true,"targets":false,"location":"フィールド"}],["効果の適用",[7,8],{"chain":false}],["効果外テキスト",[12],{"chain":false}]]], // 闇の護封剣
   "4938:v2": [932143016,2964419822,[["カードの発動・効果の適用",[3,4],{"chain":true,"targets":false,"location":"フィールド"}],["維持コスト",[],{"chain":false,"cost":"１００ライフポイントを払う"}]]], // 平和の使者
   "8825:v1": [4106809592,1408830095,[["カードの発動",[],{"chain":true,"targets":false,"location":"フィールド","damageStep":false,"length":35}],["残存効果",[5,7],{"chain":false}]]], // 妨害電波
@@ -72,8 +75,8 @@ window.GBEffectRows = {
   "8415:v2": [116524376,108835612,[["誘発効果（任意）",[3,4,5],{"chain":true,"location":"フィールド","targets":false,"timing":"時の任意"}]]], // 魔轟神レイジオン
   "7561:v2": [2534089070,2956387387,[["分類されない効果：召喚ルール",[4],{"chain":false}],["起動効果",[9],{"chain":true,"location":"フィールド","targets":false,"cost":"手札から闇属性モンスター１体を捨てる"}]]], // ダーク・グレファー
   "9319:v1": [2746708505,3181084072,[["永続効果",[],{"chain":false}],["誘発効果（強制）",[6],{"chain":true,"location":"フィールド","targets":false}],["誘発効果（強制）",[9],{"chain":true,"location":"フィールド","targets":true,"damageStep":6}]]], // カラクリ忍者 九壱九
-  "8855:v2": [4057288596,3269421700,[["カードの発動",["効果の処理中に行う特殊召喚には発動できない。"],{"chain":true,"targets":false,"location":"フィールド","cost":"２０００ライフポイントを払って"}]]], // 混沌の落とし穴
-  "9010:v1": [2836658526,572995675,[["カードの発動",["ダメージステップでも発動できる。相手モンスターが効果を発動した場所は問わない。"],{"chain":true,"targets":false,"location":"フィールド","damageStep":true}]]], // 威風堂々
+  "8855:v2": [4057288596,4177645721,[["カードの発動",[4,6,7],{"chain":true,"targets":false,"location":"フィールド","cost":"２０００ライフポイントを払って"}]]], // 混沌の落とし穴
+  "9010:v1": [2836658526,4141443710,[["カードの発動",[2],{"chain":true,"targets":false,"location":"フィールド","damageStep":true}]]], // 威風堂々
   "5743:v2": [497530288,116525966,[["カードの発動",[3,4],{"chain":true,"targets":true,"location":"フィールド"}]]], // ソウルテイカー
   "5540:v2": [2457977354,3991130225,[["カードの発動",[2,3,6,8],{"chain":true,"targets":false,"location":"フィールド"}]]], // 王家の生け贄
   "9838:v1": [21018346,3066480304,[["召喚条件",[2,3],{"chain":false}],["永続効果",[],{"chain":false}]]], // Ｅ・ＨＥＲＯ エスクリダオ
@@ -105,8 +108,8 @@ window.GBEffectRows = {
   "7383:v1": [973453228,2702157579,[["カードの発動",["ダメージステップでも発動できる。"],{"chain":true,"targets":false,"location":"フィールド","damageStep":true}]]], // ヒーローズルール２
   "6450:v2": [3592564872,1651936039,[["カードの発動",["種族を比べるモンスターは自分・相手のどちらのフィールドに存在してもよい。"],{"chain":true,"targets":false,"location":"フィールド","cost":"１０００ライフポイントを払って","damageStep":true}]]], // 方舟の選別
   "8230:v2": [2595448449,3837101382,[["カードの発動・効果の適用",["既に発動した効果は無効にしない。レベルを持たないエクシーズモンスターには適用しない。"],{"chain":true,"targets":false,"location":"フィールド","damageStep":false}]]], // 超古代生物の墓場
-  "5106:v3": [783067727,2929174158,[["カードの発動・効果の適用",[],{"chain":true,"targets":false,"location":"フィールド","damageStep":false}]]], // 生贄封じの仮面
-  "6619:v3": [2216008137,640204522,[["カードの発動",["そのモンスターを除外し、相手の墓地に同名モンスターが存在する場合はそれらも全て除外する。墓地のカードは対象に取らない。"],{"chain":true,"targets":true,"location":"フィールド","cost":"手札を１枚捨てて","damageStep":false}]]], // 因果切断
+  "5106:v3": [783067727,3784920164,[["カードの発動・効果の適用",[3,4,8],{"chain":true,"targets":false,"location":"フィールド","damageStep":false}]]], // 生贄封じの仮面
+  "6619:v3": [2216008137,2096411578,[["カードの発動",[5,6,7],{"chain":true,"targets":true,"location":"フィールド","cost":"手札を１枚捨てて","damageStep":false}]]], // 因果切断
   "6268:v2": [2155873905,793114036,[["カードの発動",[2,4],{"chain":true,"targets":false,"location":"フィールド"}],["効果の適用",[7,8],{"chain":false}],["効果外テキスト",[12],{"chain":false}]]], // 闇の護封剣
   "5118:v5": [4139533016,2712885131,[["カードの発動",[2,3,8,9,11],{"chain":true,"targets":true,"location":"フィールド","damageStep":false}]]], // 融合解除
   "4964:v4": [54707827,2116451381,[["カードの発動",[3,7],{"chain":true,"targets":true,"location":"フィールド"}]]], // 撲滅の使徒
