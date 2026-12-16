@@ -852,7 +852,14 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
             return `
             ${entry.group && entry.group !== entries[index - 1]?.group ? `<h4 class="kaiser-sign">${escapeHtml(entry.group)}</h4>` : ""}
             <div class="favorite-ruling"><details class="qa-item" data-qa-id="${escapeHtml(entry.managementId || '')}"${activeQaSearchItem === item && activeQaSearchId ? " open" : ""}>
-              <summary><span class="qa-marker">Q</span>${entry.difficult ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}<span class="qa-question">${linkedQaText(entry.question)}</span></summary>
+              <summary>
+                <span class="qa-heading">
+                  <span class="qa-marker">Q</span>
+                  ${entry.difficult ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}
+                  ${qaCardLink(item)}
+                </span>
+                <span class="qa-question">${linkedQaText(entry.question)}</span>
+              </summary>
               ${displayedAnswers(entry, item).map(answerEntry => {
                 const key = qaAnswerKey(answerEntry, item, answers);
                 const url = qaShareUrl(item.name, entry.managementId, key);

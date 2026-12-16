@@ -7,7 +7,8 @@
 }
 .menu-favorites span { color: #ffdb7a; font-size: 1.3em; }
 .favorite-ruling { position: relative; min-width: 0; }
-.favorite-ruling > .qa-item > summary { min-height: 44px; padding-inline-end: 52px; }
+/* Reserve room for the star in the heading only. */
+.favorite-ruling > .qa-item > summary { grid-template-columns: minmax(0, 1fr) 16px 34px; }
 .favorite-ruling > .ruling-star { position: absolute; inset: 1px 2px auto auto; }
 .ruling-star {
   display: inline-grid; place-items: center; width: 44px; height: 42px;

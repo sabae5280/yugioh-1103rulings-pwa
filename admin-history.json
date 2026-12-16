@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "5e34654322ce70c10be3c59cd9e03859757f88bc",
+  "sourceCommit": "c40c6bbc00147f94fd730a1280bf3ceacc2f4425",
   "entries": [
+    {
+      "sha": "c40c6bbc00147f94fd730a1280bf3ceacc2f4425",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-16T12:14:35+09:00",
+      "date": "2026-12-16T12:14:35+09:00",
+      "message": "v464：武神器－ヘツカの補足見出しを修正し、冒頭に案内を追加",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-ha-20261022.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5e34654322ce70c10be3c59cd9e03859757f88bc",
       "author": "igaiundine",
