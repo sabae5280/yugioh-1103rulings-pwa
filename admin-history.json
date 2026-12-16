@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "024a5da788a711e2a1452373179779ecfe416895",
+  "sourceCommit": "c90f7ff3b5ad1b7be0497183750279a6541c00ff",
   "entries": [
+    {
+      "sha": "c90f7ff3b5ad1b7be0497183750279a6541c00ff",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T00:49:41+09:00",
+      "date": "2026-12-17T00:49:41+09:00",
+      "message": "v467：《安全地帯》から破壊耐性の重複に関するQ&Aを１件削除\n\n実装担当：Codex（よんふ氏の依頼）\r\n変更内容：《安全地帯》のR-S7GK9Q2Dと対応する難解⑤の索引を削除。《武神器－サグサ》《閃珖竜 スターダスト》のQ&Aは維持。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "024a5da788a711e2a1452373179779ecfe416895",
       "author": "よんふ",

@@ -1,6 +1,13 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./swords-of-concealing-light-fet-jp042.webp": [4,8,11,6],
+    "./messenger-of-peace-dl1-086.webp": [1,5,0,0],
+    "./intercept-wave-tshd-jp050.webp": [2,6,1,3],
+    "./nobleman-of-extermination-be1-jp089.webp": [1,5,0,0],
+    "./spell-shattering-arrow-gb7-004.webp": [2,8,5,1],
+    "./de-fusion-be2-jp029.webp": [5,4,4,5],
+    "./cunning-of-the-six-samurai-glas-jp061.webp": [2,4,6,7],
     "./venom-swamp-taev-jp051.webp": [0,4,0,0],
     "./closed-forest-ydt1-jp002.webp": [0,5,1,0],
     "./system-down-crv-jp041.jpg": [0,5,2,2],
