@@ -5,50 +5,239 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>マスタールール２　ダメージステップ＋α　完全解説マニュアル</title>
-<link href="./damage-table.css?v=446" rel="stylesheet"/><link href="./damage-manual.css?v=422" rel="stylesheet"/></head>
+<link rel="stylesheet" href="./damage-table.css?v=469">
+<link rel="stylesheet" href="./damage-manual.css?v=469">
+<link rel="stylesheet" href="./damage-rules.css?v=469">
+</head>
 <body>
-<header class="manualTop"><h1 id="principles"><span>マスタールール２</span>　<span>ダメージステップ＋α</span>　<span>完全解説マニュアル</span></h1><button aria-haspopup="dialog" id="lawbtn">効果処理の原則<span>・発動優先度</span><i aria-hidden="true"> ›</i></button></header><header class="tools">
-<a aria-label="GB裁定アーカイブに戻る" class="back" href="./#menu"><span>‹</span> GB<span class="wideName">裁定アーカイブ</span></a><div class="findTools"><button aria-haspopup="dialog" id="find">カード検索</button><button aria-haspopup="dialog" id="compare">２枚比較</button></div>
-<nav aria-label="ステップに移動" class="jump34"><button aria-label="Ⓢ 開始" data-jump="opening"><span class="navLong">Ⓢ 開始</span><span class="navShort">Ⓢ</span></button>
-<button aria-label="⓪ 待機" data-jump="wait"><span class="navLong">⓪ 待機</span><span class="navShort">⓪</span></button>
-<button aria-label="⓪－ⅰ 宣言時" data-jump="attack"><span class="navLong">⓪－ⅰ 宣言時</span><span class="navShort">ⅰ</span></button>
-<button aria-label="⓪－ⅱ 宣言後" data-jump="free"><span class="navLong">⓪－ⅱ 宣言後</span><span class="navShort">ⅱ</span></button>
-<button aria-label="① ダメステ開始" data-jump="start"><span class="navLong">① ダメステ開始</span><span class="navShort">①</span></button>
-<button aria-label="② 計算前" data-jump="before"><span class="navLong">② 計算前</span><span class="navShort">②</span></button>
-<button aria-label="③ 計算時" data-jump="calc"><span class="navLong">③ 計算時</span><span class="navShort">③</span></button>
-<button aria-label="④ 計算後" data-jump="post"><span class="navLong">④ 計算後</span><span class="navShort">④</span></button>
-<button aria-label="⑤ 結果" data-jump="s5"><span class="navLong">⑤ 結果</span><span class="navShort">⑤</span></button><button aria-label="⑥ 終了" data-jump="s6"><span class="navLong">⑥ 終了</span><span class="navShort">⑥</span></button><button aria-label="Ｅ 終了" data-jump="end"><span class="navLong">Ｅ 終了</span><span class="navShort">Ｅ</span></button></nav><div class="scale-tools">
+<header class="tools">
+<a class="back" href="./#menu" aria-label="GB裁定アーカイブに戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>戻る</span></a>
+<button aria-haspopup="dialog" id="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span><span class="fullName">カード</span>検索</span></button>
+<button aria-haspopup="dialog" id="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>移動</button>
+<div id="here"></div>
+<div class="scale-tools" aria-label="表示倍率">
 <button aria-label="縮小" id="minus">−</button>
 <button aria-label="原寸に戻す" id="percent" title="原寸に戻す">100%</button>
 <button aria-label="拡大" id="plus">＋</button>
-<button id="fit">全体</button>
-<button id="print" title="A3横で印刷">印刷</button>
+<button id="fit" title="表全体と読み取りサイズを切り替え">全体</button>
+</div></header>
+<div hidden id="selectedCards"><button id="showMatches" aria-haspopup="dialog"></button><button id="nextHit">次の位置</button><button aria-label="選択を解除" id="clearSearch">解除 ×</button></div>
+<dialog class="" id="navigatorPanel" aria-labelledby="navigatorPanel-title">
+<div class="modalhead"><div><div class="when">バトルフェイズ</div><h2 id="navigatorPanel-title">ステップに移動</h2></div>
+<form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
+<div class="modalbody"><nav class="stepList" aria-label="ステップ"><button id="toTop">↑　効果処理の原則</button><button data-jump="opening"><b>Ⓢ</b>スタートステップ</button>
+<button data-jump="wait"><b>⓪</b>バトルステップ・待機</button>
+<button data-jump="attack"><b>⓪－ⅰ</b>攻撃宣言時</button>
+<button data-jump="free"><b>⓪－ⅱ</b>攻撃宣言後</button>
+<button data-jump="start"><b>①</b>ダメステ開始時</button>
+<button data-jump="before"><b>②</b>ダメージ計算前</button>
+<button data-jump="calc"><b>③</b>ダメージ計算時</button>
+<button data-jump="post"><b>④</b>ダメージ計算後</button>
+<button data-jump="s5"><b>⑤</b>戦闘結果解決時</button>
+<button data-jump="s6"><b>⑥</b>ダメステ終了時</button>
+<button data-jump="end"><b>Ｅ</b>エンドステップ</button>
+</nav><h3>列に移動</h3><div class="columnList"><button data-col="0">進行</button><button data-col="456">該当カード</button><button data-col="1608">処理と注意点</button><button data-col="2080">限定・攻守</button><button data-col="2438">無効系</button><button data-col="2850">追加誘発</button></div><div class="navOptions"><button id="ranges" aria-haspopup="dialog">発動範囲を見る</button><button id="print">印刷（A3横）</button></div></div></dialog>
+<dialog class="rulesLayer" id="triggerOrder" aria-labelledby="triggerOrder-title">
+<div class="modalhead"><div><div class="when">効果処理の原則 １</div><h2 id="triggerOrder-title">同時に発動する誘発効果の発動順</h2></div>
+<form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
+<div class="modalbody"><p class="abbreviations"><b>TP</b> ターンプレイヤー　<b>NTP</b> 非ターンプレイヤー</p>
+<div class="ruleLinks"><button data-layer="negation" aria-haspopup="dialog">無効にできる発動と直接チェーン<i aria-hidden="true">›</i></button></div>
+<p>複数の誘発効果が同じタイミングで発動条件を満たしたら、<strong>強制の効果から先に</strong>チェーンを組みます。①〜④のうち、該当する効果がある枠だけを順に使います。</p><div class="orderLine" aria-label="誘発効果の発動順">
+<span><b>① TP</b>強制</span><i>→</i><span><b>② NTP</b>強制</span><i>→</i>
+<span><b>③ TP</b>任意<small>（公開）</small></span><i>→</i><span><b>④ NTP</b>任意<small>（公開）</small></span></div><p class="sub">誘発効果と同じ扱いの魔法・罠の効果も含みます。手札などの非公開領域で発動する任意の誘発効果と、任意の誘発即時効果は、原則２の「優先度３」に該当します。</p>
+<h3>同じ枠に複数の効果がある場合</h3><p>その枠の中での発動順は、効果を発動するプレイヤーが選びます。</p>
+<p>例えば、TPの強制誘発効果が２つ、NTPの強制誘発効果が１つある場合、TPは①の２つを好きな順に続けて発動します。その後、NTPが②の効果を発動します。</p>
+<p><b>チェーン１　TPの強制Ａ<br/>チェーン２　TPの強制Ｂ<br/>チェーン３　NTPの強制Ｃ</b></p>
+<p>ＡとＢの順番は入れ替えられます。ＡとＢの間にNTPのＣが入ることはありません。</p>
+<div class="reverse"><h3>発動と処理は逆の順番</h3><p>チェーンを組み終えたら、<strong>最後に発動した効果から</strong>処理します。処理の途中で別のカードや効果を発動することはできません。</p><p class="reverseLine"><b>発動順</b>　<span class="nowrap">１ → ２ → ３</span>　　<b>処理順</b>　<span class="nowrap">３ → ２ → １</span></p></div></div></dialog>
+<dialog class="rulesLayer" id="negation" aria-labelledby="negation-title">
+<div class="modalhead"><div><div class="when">効果処理の原則 １</div><h2 id="negation-title">発動を無効にできるのはどの効果？</h2></div>
+<form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
+<div class="modalbody">
+<p>①〜④の途中で、ほかのカードを割り込ませることはできません。《朱光の宣告者》のような任意の誘発即時効果や、カウンター罠の《天罰》でモンスター効果の発動を無効にするには、その効果に<strong>直接チェーン</strong>する必要があります。</p>
+<p>例えば、《クリッター》をリリースして《氷帝メビウス》をアドバンス召喚し、両方の効果を発動すると、チェーン１が《クリッター》、チェーン２が《氷帝メビウス》です。チェーン３で《天罰》を発動して無効にできるのは、《氷帝メビウス》の発動だけです。</p>
+<h4>強制の誘発即時効果がある場合</h4>
+<p>モンスター効果の発動に反応して必ず発動する《死霊騎士デスカリバー・ナイト》は、①〜④を組み終えたところで、任意のチェーンより先に発動します。上の例ではこの効果がチェーン３になるため、《氷帝メビウス》に《天罰》を直接チェーンする機会はありません。</p>
+<p>双方の強制の誘発即時効果が同時に条件を満たした場合は、TP、NTPの順に組みます。この確認は、新たな発動で条件を満たしたときにも行います。</p>
+<h4>フリーチェーンのカードの場合</h4>
+<p>ダメージステップ外で《サイクロン》などを使う場合も、①〜④を組み終えてから優先権に従って発動します。《サイクロン》の対象には、直前の効果と関係のない魔法・罠も選べます。</p>
+</div></dialog>
+<dialog class="rulesLayer" id="priorityNotes" aria-labelledby="priorityNotes-title">
+<div class="modalhead"><div><div class="when">効果処理の原則 ２</div><h2 id="priorityNotes-title">発動優先度と公開・非公開</h2></div>
+<form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
+<div class="modalbody"><p class="abbreviations"><b>TP</b> ターンプレイヤー　<b>NTP</b> 非ターンプレイヤー</p><div class="where">
+<p><b>公開領域</b><span>フィールドの表側表示のカード、墓地のカード、表側で除外されているカードなど。</span></p>
+<p><b>非公開領域</b><span>フィールドのセットされたカード、手札、デッキ、裏側で除外されているカードなど。</span></p>
 </div>
-</header>
-<div class="tracking"><div id="here"></div><button aria-haspopup="dialog" id="ranges">発動範囲 ›</button></div><div hidden="" id="selectedCards"><button id="showMatches"></button><button id="nextHit">次の位置</button><button aria-label="選択を解除" id="clearSearch">解除 ×</button></div><div class="pan"><button data-col="0">進行</button><button data-col="456">カード</button><button data-col="840">中央</button><button data-col="1224">右</button><button data-col="1608">処理後</button><button data-col="2080">限定・攻守</button><button data-col="2438">無効</button><button data-col="2850">追加誘発</button></div>
-<div class="paperIntro"><div class="mast">
-<h1><span>マスタールール２</span><span class="mast-space">　</span><span>ダメージステップ＋α　完全解説マニュアル</span></h1>
-<div class="by">遊戯王GB裁定アーカイブ　<span>1103　／　1209　／　1402</span></div></div><section class="law">
-<div class="law-title"><h2>効果処理の原則</h2><b>TP（ターンプレイヤー）　／　NTP（非ターンプレイヤー）</b><span>2012年のルールを採用</span></div>
-<div class="laws">
-<div class="simul"><h3>同時に発動した誘発効果の処理順</h3>
-<p>同じタイミングで発動条件を満たした場合、次の順にチェーンを組む。</p>
-<div class="sequence"><b>TPの強制</b><i>→</i><b>NTPの強制</b><i>→</i><b>TPの任意<small>公開領域</small></b><i>→</i><b>NTPの任意<small>公開領域</small></b></div>
-<p>同じ枠の効果が複数ある場合は、そのプレイヤーが発動順を選ぶ。</p>
-<p>発動を終えたら、<em>最後に発動した効果から逆順に処理する。</em></p>
+<p>この表では、チェーンを組む順序を説明するために「優先度０〜３」という番号を使っています。強制の誘発即時効果は、条件を満たしたときに⑤・⑥で確認します。</p><p>優先度１と２は原則１の順にチェーンを組みます。優先度３では、優先権を持つプレイヤーから１つずつ発動を確認します。</p>
+<div class="rank zero"><b>優先度０</b><div><h3>チェーンを作らずに行う処理</h3>
+<p>ルールによる処理や永続効果などを、この表では便宜上「０」と表します。チェーンの途中でも、条件を満たした時点で適用されるものがあります。</p>
+<h3>ルールによる破壊とカードの効果による破壊</h3>
+<p>装備モンスターがフィールドを離れ、装備対象を失った装備魔法は、ルールによって破壊されます。</p>
+<p>《リビングデッドの呼び声》や《安全地帯》の効果が既に適用され、対象との関係が続いている状態で、その罠がフィールドを離れた場合、対象のモンスターは<strong>罠の効果</strong>で破壊されます。</p>
+<p>どちらの破壊も新たなチェーンを作りません。例えば、チェーン２の《サイクロン》で適用中の《安全地帯》を破壊すると、その対象も破壊されてから、チェーン１の処理に進みます。</p>
+
+<h3>永続効果はいつから適用される？</h3>
+<p>永続効果は、適用条件を満たしている間、チェーンを作らずに適用されます。</p>
+<p>例えば、相手の《激流葬》にチェーンして《リビングデッドの呼び声》を発動し、《人造人間－サイコ・ショッカー》を特殊召喚した場合、その時点から罠を無効にする永続効果が適用されます。そのため、チェーン１の《激流葬》の効果は無効になります。</p>
+</div></div>
+<div class="rank"><b>優先度１</b><div><h3>必ず発動する誘発効果 <span>① → ②</span></h3>
+<p>TPの強制誘発効果をすべて発動してから、NTPの強制誘発効果を発動します。手札で発動する《霞の谷の雷鳥》の強制誘発効果も含みます。</p></div></div>
+<div class="rank"><b>優先度２</b><div><h3>公開されているカードの任意誘発効果 <span>③ → ④</span></h3>
+<p>TPが発動したい任意誘発効果をすべて選んで順に発動し、その後、NTPも同様に発動します。</p></div></div>
+<div class="rank"><b>優先度３</b><div><h3>優先権に従って発動する効果</h3>
+<p>手札などの非公開の任意誘発効果、場や手札の任意の誘発即時効果、セットされた速攻魔法・罠、TPの手札の速攻魔法、表側の永続罠のクイックエフェクト（《血の代償》の通常召喚効果など）が該当します。</p>
+</div></div>
+</div></dialog>
+<dialog class="rulesLayer" id="rights" aria-labelledby="rights-title">
+<div class="modalhead"><div><div class="when">マスタールール２（2012年５月末以降）</div><h2 id="rights-title">チェーンを組む手順と優先権</h2></div>
+<form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
+<div class="modalbody">
+
+<p class="abbreviations"><b>TP</b> ターンプレイヤー　<b>NTP</b> 非ターンプレイヤー</p>
+<div class="flowDetails"><ol class="flowList">
+<li><b>①〜④</b><div><strong>同時に誘発した効果</strong><p>強制は① TP → ② NTP、公開領域の任意は③ TP → ④ NTPの順です。該当する枠だけを使います。</p></div></li>
+<li><b>⑤ → ⑥</b><div><strong>強制の誘発即時効果</strong><p>条件を満たしていれば、⑤ TP → ⑥ NTP の順に発動します。</p></div></li>
+<li><b>⑦</b><div><strong>優先度３の発動を確認</strong><p>まだ発動がなければ<b>TP</b>から。すでに発動があれば<b>最後に発動した人の相手</b>から。</p></div></li>
+<li><b>⑧</b><div><strong>見送ったら、相手に確認</strong><p>どちらかが発動するたびに⑤へ戻ります。</p></div></li>
+</ol>
+<p class="conclude">２人が続けて見送ったら、チェーンを逆順で処理します。発動がなければ次の手順へ進みます。</p>
+</div><h3 class="turn">優先度３では、どちらが先に発動できる？</h3>
+<p>優先度１・２の発動を終えた時点で、条件を満たした<strong>強制の誘発即時効果</strong>があれば、その効果もチェーンに加えます。そのうえで、最後に発動した人を確認します。</p>
+<table><thead><tr><th>直前の状況</th><th>先に発動を選べる人</th></tr></thead>
+<tbody><tr><td>まだ何も発動していない</td><td class="tp">TP</td></tr>
+<tr><td>最後に発動したのがTP</td><td class="ntp">NTP</td></tr>
+<tr><td>最後に発動したのがNTP</td><td class="tp">TP</td></tr></tbody></table>
+<p>強制の誘発即時効果がなければ、１つ発動するか、発動を見送るたびに、優先権は相手に移ります。<strong>自分が見送っても、相手が発動すれば、再び自分に発動の機会が回ってきます。</strong></p>
+<p>お互いが続けて見送った場合、既に組んだチェーンを逆順で処理します。何も発動していなければ、次の手順に進みます。</p>
+<p class="alert">優先権があっても、ダメージステップ中は各タイミングの発動制限に従います。</p><h3>スペルスピードと発動の制限</h3>
+<p>例えば、レベル４のモンスターを召喚した時に手札で発動する《カゲトカゲ》の誘発効果はスペルスピード１ですが、条件を満たしたタイミングであれば、例外的にスペルスピード２の効果にもチェーンできます。</p>
+<p>任意の誘発即時効果、速攻魔法、通常罠・永続罠のカードの発動はスペルスピード２です。カウンター罠はスペルスピード３で、これにチェーンできるのは発動条件を満たしたカウンター罠だけです。</p>
+
+</div></dialog>
+<dialog class="rulesLayer" id="battleCases" aria-labelledby="battleCases-title">
+<div class="modalhead"><div><div class="when">効果処理の原則 ２　／　③－ⅰ</div><h2 id="battleCases-title">ダメージ計算時の３例</h2></div>
+<form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
+<div class="modalbody">
+<div class="exampleIntro">
+<p><strong>《オネスト》で上がる攻撃力は、効果を処理する時点の戦闘相手の攻撃力で決まります。</strong>その後、相手の攻撃力が変わっても、上昇した数値は変わりません。</p>
+<p>マスタールール２では《オネスト》をダメージ計算時にも発動できます。③－ⅰで攻撃力を変えるために任意に組めるチェーンは１つです。《お注射天使リリー》と《オネスト》を両方使うなら、同じチェーンで発動します。リリーの攻撃力が上がったのを見てから、新たに《オネスト》を発動することはできません。</p>
+<p class="sub">以下は自分がTPで、両方のモンスターが攻撃表示の場合です。他の効果はなく、《オネスト》はダメージ計算時に手札から１枚だけ使い、《お注射天使リリー》の発動に必要なLPは十分にあるものとします。</p>
 </div>
-<div class="priority"><h3>発動優先度</h3>
-<div><b>１</b><p>そのタイミングで必ず発動する効果。</p></div>
-<div><b>２</b><p>フィールド上の表側表示のカードや墓地のカードなど、公開領域で任意に発動する誘発効果。</p></div>
-<div><b>３</b><p>手札など非公開領域の任意の誘発効果、表側表示のモンスターや手札の任意の誘発即時効果、セットされた魔法・罠、TPの手札の速攻魔法など。</p></div>
-<p>永続効果はチェーンを組まず、適用条件を満たしている間、効果を適用する。</p>
+<div class="caseTabs" role="group" aria-label="戦闘例を選択"><button aria-pressed="true">例１　強制誘発</button><button aria-pressed="false">例２　リリーが先</button><button aria-pressed="false">例３　オネストが先</button></div><div class="cases">
+<article>
+<h3><span>例1</span>強制誘発が先に発動する場合</h3>
+<p class="intro">自分の《Ｅ・ＨＥＲＯ アナザー・ネオス》で相手の《サイファー・スカウター》を攻撃し、自分が《オネスト》を発動します。</p>
+<div class="ranks">
+<p><b>優先度０</b><span>攻撃力に影響する処理なし</span></p>
+<p><b>優先度１</b><span>相手の《サイファー・スカウター》</span></p>
+<p><b>優先度２</b><span>なし</span></p>
+<p><b>優先度３</b><span>自分の《オネスト》</span></p>
 </div>
-<div class="response"><h3>優先度３で先に発動できるのは？</h3>
-<p>１・２で発動がなければ<em>TP</em>から。既にチェーンを組んでいる場合は<em>最後に発動したプレイヤーの相手</em>から。発動しなければ相手に機会が移る。</p>
-<p>お互いに発動しなければチェーンを解決する。各カードの発動条件、スペルスピード、ダメージステップ中の制限に従う。</p>
-<p><b>③－ⅰ</b>　戦士族と戦闘を行う《サイファー・スカウター》の強制効果が先。《お注射天使リリー》と《オネスト》はいずれも優先度３。</p></div>
+<p>《Ｅ・ＨＥＲＯ アナザー・ネオス》は戦士族です。戦士族と戦闘を行う《サイファー・スカウター》の効果は必ず発動するため、NTP側でもチェーン１になります。</p>
+<div class="cast"><h4>発動順</h4>
+<p><b>チェーン１</b>　相手の《サイファー・スカウター》</p>
+<p><b>チェーン２</b>　自分の《オネスト》</p></div>
+<div class="resolve"><h4>逆順処理</h4>
+<p><b>チェーン２</b>　《オネスト》の処理時には、《サイファー・スカウター》の攻撃力はまだ1350です。《Ｅ・ＨＥＲＯ アナザー・ネオス》の攻撃力は<span class="nowrap">1900＋1350＝<b>3250</b></span>になります。</p>
+<p><b>チェーン１</b>　《サイファー・スカウター》の攻撃力は<span class="nowrap">1350＋2000＝<b>3350</b></span>になります。</p></div>
+<div class="result"><div class="score"><span>自分 <b>3250</b></span><i>対</i><span>相手 <b>3350</b></span></div><p>自分の《Ｅ・ＨＥＲＯ アナザー・ネオス》が戦闘で破壊され、自分は100の戦闘ダメージを受けます。</p></div>
+<div class="flip"><h4>攻撃する側が逆なら？</h4><p>相手の《サイファー・スカウター》から攻撃した場合も、強制誘発が先です。発動順も戦闘結果も変わりません。攻撃力が3350になった後に《オネスト》を発動する機会は、このダメージ計算時にはもうありません。</p></div>
+</article>
+<article>
+<h3><span>例2</span>《お注射天使リリー》を先に発動</h3>
+<p class="intro">自分の《お注射天使リリー》で相手の《Ｅ・ＨＥＲＯ アナザー・ネオス》を攻撃し、相手が《オネスト》を発動します。</p>
+<div class="ranks">
+<p><b>優先度０</b><span>攻撃力に影響する処理なし</span></p>
+<p><b>優先度１</b><span>なし</span></p>
+<p><b>優先度２</b><span>なし</span></p>
+<p><b>優先度３</b><span>自分の《お注射天使リリー》と相手の《オネスト》</span></p>
 </div>
-</section><div class="key"><b>表の見方</b><p><strong class="yes">○</strong> 処理後も同じタイミングで任意に次のチェーンを組める</p><p><strong class="no">×</strong> 任意には組めない。新たな誘発効果は右端の列へ</p><p><strong>―</strong> 発動機会のない手順</p><p><button aria-label="フリーチェーン一覧" class="fc-symbol fc" data-timing="バトルフェイズ中の発動例"></button> フリーチェーン</p><p class="screen-only">画像で効果を確認　／　＋ で一覧を開く</p><p class="paper-only">灰色は発動範囲外　／　各カードの発動条件に従う</p></div></div><main aria-label="ダメージステップ表。左右にスクロールできます。" id="viewport" tabindex="0">
+<p>どちらも優先度３の任意の誘発即時効果です。①〜④に該当する効果がなく、TPの自分が先に発動するかどうかを選べます。ここでは自分が先に2000LPを払って発動します。</p>
+<div class="cast"><h4>発動順</h4>
+<p><b>チェーン１</b>　自分の《お注射天使リリー》</p>
+<p><b>チェーン２</b>　相手の《オネスト》</p></div>
+<div class="resolve"><h4>逆順処理</h4>
+<p><b>チェーン２</b>　《オネスト》が参照する《お注射天使リリー》の攻撃力はまだ400です。《Ｅ・ＨＥＲＯ アナザー・ネオス》の攻撃力は<span class="nowrap">1900＋400＝<b>2300</b></span>になります。</p>
+<p><b>チェーン１</b>　《お注射天使リリー》の攻撃力は<span class="nowrap">400＋3000＝<b>3400</b></span>になります。</p></div>
+<div class="result"><div class="score"><span>自分 <b>3400</b></span><i>対</i><span>相手 <b>2300</b></span></div><p>相手の《Ｅ・ＨＥＲＯ アナザー・ネオス》が戦闘で破壊され、相手は1100の戦闘ダメージを受けます。</p></div>
+<div class="flip"><h4>自分が見送り、相手が先に《オネスト》を発動したら？</h4><p>自分は《お注射天使リリー》をチェーン２で発動できます。その場合、先にリリーの攻撃力が3400になり、《オネスト》は3400を加算します。自分の3400に対して相手は<span class="nowrap">1900＋3400＝5300</span>となり、自分が1900の戦闘ダメージを受けます。リリーの効果を使わなければ400対2300です。受ける戦闘ダメージは同じで、2000LPを払わずに済みます。</p></div>
+</article>
+<article>
+<h3><span>例3</span>《オネスト》を先に発動</h3>
+<p class="intro">自分の《Ｅ・ＨＥＲＯ アナザー・ネオス》で相手の《お注射天使リリー》を攻撃し、自分が《オネスト》を発動します。</p>
+<div class="ranks">
+<p><b>優先度０</b><span>攻撃力に影響する処理なし</span></p>
+<p><b>優先度１</b><span>なし</span></p>
+<p><b>優先度２</b><span>なし</span></p>
+<p><b>優先度３</b><span>自分の《オネスト》と相手の《お注射天使リリー》</span></p>
+</div>
+<p>例２と同じく、どちらも優先度３の任意の誘発即時効果です。TPの自分が先に《オネスト》を発動し、相手が2000LPを払って《お注射天使リリー》の効果をチェーンします。</p>
+<div class="cast"><h4>発動順</h4>
+<p><b>チェーン１</b>　自分の《オネスト》</p>
+<p><b>チェーン２</b>　相手の《お注射天使リリー》</p></div>
+<div class="resolve"><h4>逆順処理</h4>
+<p><b>チェーン２</b>　《お注射天使リリー》の攻撃力は<span class="nowrap">400＋3000＝<b>3400</b></span>になります。</p>
+<p><b>チェーン１</b>　《オネスト》は上昇後の3400を参照します。《Ｅ・ＨＥＲＯ アナザー・ネオス》の攻撃力は<span class="nowrap">1900＋3400＝<b>5300</b></span>になります。</p></div>
+<div class="result"><div class="score"><span>自分 <b>5300</b></span><i>対</i><span>相手 <b>3400</b></span></div><p>相手の《お注射天使リリー》が戦闘で破壊され、相手は1900の戦闘ダメージを受けます。発動時に払った2000LPは戦闘ダメージに含めません。</p></div>
+<div class="flip"><h4>自分が見送り、相手が先にリリーの効果を発動したら？</h4><p>自分は《オネスト》をチェーン２で発動できます。ただし、《オネスト》が先に処理されるため、加算できるのは400です。自分の2300に対して相手は3400となり、自分が1100の戦闘ダメージを受けます。</p></div>
+</article></div></div></dialog>
+<dialog class="rulesLayer" id="readingGuide" aria-labelledby="readingGuide-title">
+<div class="modalhead"><div><div class="when">ダメージステップ表</div><h2 id="readingGuide-title">表の見方</h2></div>
+<form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
+<div class="modalbody"><p>「移動」からステップや列を選べます。表は上下左右に動かせます。２本指で拡大・縮小し、「全体」で表全体を見渡せます。</p><p>カードの画像を押すと、そのタイミングでの処理を確認できます。「検索」で１枚選ぶと、表の該当箇所が強調されます。</p><p>画像の下の数字は発動優先度です。永続効果や身代わりの適用など、チェーンを作らない処理には数字が付きません。◆のあるカードは、詳細に裁定の補足があります。</p><p>「処理後」は同じタイミングで、任意に次のチェーンを組めるかを示します。○は可能、×は不可、―は発動の機会を設けない手順です。新たに発動条件を満たした誘発効果は右端の列を参照してください。</p><p>FCからフリーチェーンのカード一覧、＋から各項目の全カードを開けます。</p><p>「強制即時」は、条件を満たしたときに必ず発動する誘発即時効果です。発動順は⑤・⑥を確認してください。</p><p>ダメージステップでは、各タイミングの発動制限と個別の発動条件に従います。</p></div></dialog>
+<main aria-label="ダメージステップ表。上下左右にスクロールできます。" id="viewport" tabindex="0">
+<section id="principles" aria-label="効果処理の原則">
+<h1><img alt="マスタールール２　ダメージステップ＋α　完全解説マニュアル" width="2172" height="391" src="./mr2-02-spaced.webp?v=469"></h1>
+<div class="compactRules">
+<button data-layer="triggerOrder" aria-haspopup="dialog"><span>効果処理の原則 <b>１</b></span>誘発効果の発動順<i aria-hidden="true">›</i></button>
+<button data-layer="priorityNotes" aria-haspopup="dialog"><span>効果処理の原則 <b>２</b></span>発動優先度<i aria-hidden="true">›</i></button>
+<button data-layer="rights" aria-haspopup="dialog">チェーンを組む手順<i aria-hidden="true">›</i></button>
+<button data-layer="battleCases" aria-haspopup="dialog">ダメージ計算時の３例<i aria-hidden="true">›</i></button>
+</div>
+<section class="overview first">
+<h2><span>効果処理の原則 <b>１</b></span>同時に発動する誘発効果の発動順</h2>
+<div class="overviewText">
+<p class="abbreviations"><b>TP</b> ターンプレイヤー　<b>NTP</b> 非ターンプレイヤー</p>
+<div class="orderLine" aria-label="誘発効果の発動順">
+<span><b>① TP</b>強制</span><i>→</i><span><b>② NTP</b>強制</span><i>→</i>
+<span><b>③ TP</b>任意<small>（公開）</small></span><i>→</i><span><b>④ NTP</b>任意<small>（公開）</small></span></div>
+<p class="brief">同じ枠の発動順は、そのプレイヤーが選びます。<br>すべての発動を終えたら、<strong>逆順で処理</strong>します。</p>
+</div>
+<div class="ruleLinks"><button data-layer="triggerOrder" aria-haspopup="dialog">同じ枠に複数ある場合<i aria-hidden="true">›</i></button><button data-layer="negation" aria-haspopup="dialog">無効にできる発動<i aria-hidden="true">›</i></button></div>
+</section>
+<section class="overview second">
+<h2><span>効果処理の原則 <b>２</b></span>発動優先度について</h2>
+<div class="overviewText">
+<dl class="rankList">
+<dt>０</dt><dd>ルールによる処理・永続効果など（チェーンなし）</dd>
+<dt>１</dt><dd>強制の誘発効果（手札なども含む）</dd>
+<dt>２</dt><dd>公開領域の任意の誘発効果</dd>
+<dt>３</dt><dd>非公開領域の任意の誘発効果、任意の誘発即時効果、速攻魔法・罠など</dd>
+</dl>
+</div>
+<div class="ruleLinks"><button data-layer="priorityNotes" aria-haspopup="dialog">優先度と公開・非公開<i aria-hidden="true">›</i></button><button data-layer="battleCases" aria-haspopup="dialog">ダメージ計算時の３例<i aria-hidden="true">›</i></button></div>
+</section>
+<section class="overview flow">
+<h2>チェーンを組む手順<span>マスタールール２（2012年５月末以降）</span></h2>
+<ol class="flowList">
+<li><b>①〜④</b><div><strong>同時に誘発した効果</strong><p>原則１の順に、該当する枠だけを使います。</p></div></li>
+<li><b>⑤ → ⑥</b><div><strong>強制の誘発即時効果</strong><p>条件を満たしていれば、⑤ TP → ⑥ NTP の順に発動します。</p></div></li>
+<li><b>⑦</b><div><strong>優先度３の発動を確認</strong><p>まだ発動がなければ<b>TP</b>から。すでに発動があれば<b>最後に発動した人の相手</b>から。</p></div></li>
+<li><b>⑧</b><div><strong>見送ったら、相手に確認</strong><p>どちらかが発動するたびに⑤へ戻ります。</p></div></li>
+</ol>
+<p class="conclude">２人が続けて見送ったら、チェーンを逆順で処理します。発動がなければ次の手順へ進みます。</p>
+<div class="ruleLinks"><button data-layer="rights" aria-haspopup="dialog">優先権とスペルスピード<i aria-hidden="true">›</i></button></div>
+</section>
+<div class="tableKey">
+<b>処理後</b><span><strong class="yes">○</strong> 次のチェーン可</span><span><strong class="no">×</strong> 任意では不可</span><span><strong>―</strong> 発動機会なし</span>
+<button aria-label="フリーチェーン一覧" class="fc" data-timing="バトルフェイズ中の発動例"><i class="fc-symbol" aria-hidden="true"></i> フリーチェーン</button>
+<span class="swipeNote">↔ 左右にスクロール</span>
+<span class="keyNote">カード下の数字は発動優先度　◆ 裁定の補足　＋ 一覧</span>
+<span class="paper-only">各タイミングの発動制限と、個別の発動条件に従います。</span>
+<button data-layer="readingGuide" aria-haspopup="dialog">表の見方<i aria-hidden="true">›</i></button>
+</div>
+</section>
 <article id="sheet">
 <section aria-label="バトルフェイズの進行" class="chart-page">
 
@@ -224,30 +413,13 @@
 <p class="callout"><b>「処理後」が×の場合</b>　条件を満たした誘発効果などは新たなチェーンで発動できます。直前と同じタイミングを指定するカードを任意に発動し直すことはできません。</p>
 <h3>召喚・特殊召喚をきっかけに発動する効果</h3></div>
 <div class="entries" id="triggers-list"></div><section hidden="" id="tasks"></section></div></dialog>
-<dialog aria-labelledby="rules-title" id="rules"><div class="modalhead"><div><div class="when">2012年のルールを採用</div><h2 id="rules-title">効果処理の原則・発動優先度</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><p>TP（ターンプレイヤー）<br/>NTP（非ターンプレイヤー）</p><div class="laws">
-<div class="simul"><h3>同時に発動した誘発効果の処理順</h3>
-<p>同じタイミングで発動条件を満たした場合、次の順にチェーンを組む。</p>
-<div class="sequence"><b>TPの強制</b><i>→</i><b>NTPの強制</b><i>→</i><b>TPの任意<small>公開領域</small></b><i>→</i><b>NTPの任意<small>公開領域</small></b></div>
-<p>同じ枠の効果が複数ある場合は、そのプレイヤーが発動順を選ぶ。</p>
-<p>発動を終えたら、<em>最後に発動した効果から逆順に処理する。</em></p>
-</div>
-<div class="priority"><h3>発動優先度</h3>
-<div><b>１</b><p>そのタイミングで必ず発動する効果。</p></div>
-<div><b>２</b><p>フィールド上の表側表示のカードや墓地のカードなど、公開領域で任意に発動する誘発効果。</p></div>
-<div><b>３</b><p>手札など非公開領域の任意の誘発効果、表側表示のモンスターや手札の任意の誘発即時効果、セットされた魔法・罠、TPの手札の速攻魔法など。</p></div>
-<p>永続効果はチェーンを組まず、適用条件を満たしている間、効果を適用する。</p>
-</div>
-<div class="response"><h3>優先度３で先に発動できるのは？</h3>
-<p>１・２で発動がなければ<em>TP</em>から。既にチェーンを組んでいる場合は<em>最後に発動したプレイヤーの相手</em>から。発動しなければ相手に機会が移る。</p>
-<p>お互いに発動しなければチェーンを解決する。各カードの発動条件、スペルスピード、ダメージステップ中の制限に従う。</p>
-<p><b>③－ⅰ</b>　戦士族と戦闘を行う《サイファー・スカウター》の強制効果が先。《お注射天使リリー》と《オネスト》はいずれも優先度３。</p></div>
-</div><div class="glossary"><h3>表の見方</h3><p>画像の下の数字は発動優先度です。永続効果や身代わりの適用など、チェーンを作らない処理には数字が付きません。◆のあるカードは、詳細に裁定の補足があります。</p><p>「処理後」は同じタイミングで、任意に次のチェーンを組めるかを示します。○は可能、×は不可、―は発動の機会を設けない手順です。新たに発動条件を満たした誘発効果は右端の列を参照してください。</p><p>FCからフリーチェーンのカード一覧、＋から各項目の全カードを開けます。</p></div></div></dialog>
 <dialog aria-labelledby="list-title" id="list"><div class="modalhead"><div><div class="when"></div><h2 id="list-title"></h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><p></p><div class="entries"></div></div></dialog>
 <dialog aria-labelledby="card-title" id="preview"><div class="modalhead"><div><div class="when"></div><h2 id="card-title"></h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div>
-<div class="modalbody"><div id="effectTags"></div><section class="explainer"><h3>該当タイミングでの処理と補足</h3><p id="explanation"></p><div id="notices"></div></section><div class="actions"><button id="locate">表で位置を確認</button><button id="versus">このカードと比較</button></div><div class="identity"><a id="detail"><span id="portrait"></span><b>詳細を見る ›</b></a><div><small id="env"></small><h3>カードテキスト</h3><p id="card-text"></p></div></div>
+<div class="modalbody"><div id="effectTags"></div><section class="explainer"><h3>該当タイミングでの処理と補足</h3><p id="explanation"></p><div id="notices"></div></section><div class="actions"><button id="locate">表で位置を確認</button></div><div class="identity"><a id="detail"><span id="portrait"></span><b>詳細を見る ›</b></a><div><small id="env"></small><h3>カードテキスト</h3><p id="card-text"></p></div></div>
 <div id="related"></div></div></dialog>
-<dialog aria-labelledby="finderTitle" id="finder"><div class="modalhead"><div><div class="when">ダメージステップ表</div><h2 id="finderTitle">カード検索</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="searchSlots"></div><input aria-label="カード名・読み・英語名" autocapitalize="off" autocomplete="off" id="query" placeholder="カード名・読み・英語名" type="search"/><p aria-live="polite" id="quantity"></p><div id="results"></div></div></dialog><dialog aria-labelledby="matchesTitle" id="matches"><div class="modalhead"><div><div class="when">掲載箇所と効果の種類</div><h2 id="matchesTitle">２枚比較</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="comparison"></div></div></dialog><dialog aria-labelledby="afterTitle" id="after"><div class="modalhead"><div><div class="when">処理後</div><h2 id="afterTitle">同じタイミングでの発動</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="afterInfo"></div><button class="moreHelp">追加の誘発効果について ›</button></div></dialog><dialog aria-labelledby="rangeHelpTitle" id="rangeHelp"><div class="modalhead"><div><div class="when">発動条件を満たした場合</div><h2 id="rangeHelpTitle">発動範囲</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="rangeInfo"></div></div></dialog><main hidden="" id="supplement"><button class="return">‹ ダメステ表に戻る</button><article></article></main>
+<dialog aria-labelledby="finderTitle" id="finder"><div class="modalhead"><div><div class="when">ダメージステップ表</div><h2 id="finderTitle">カード検索</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><input aria-label="カード名・読み・英語名" autocapitalize="off" autocomplete="off" id="query" placeholder="カード名・読み・英語名" type="search"/><p aria-live="polite" id="quantity"></p><div id="results"></div></div></dialog><dialog aria-labelledby="matchesTitle" id="matches"><div class="modalhead"><div><div class="when">掲載タイミングと効果の種類</div><h2 id="matchesTitle">掲載タイミング</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="occurrences"></div></div></dialog><dialog aria-labelledby="afterTitle" id="after"><div class="modalhead"><div><div class="when">処理後</div><h2 id="afterTitle">同じタイミングでの発動</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="afterInfo"></div><button class="moreHelp">追加の誘発効果について ›</button></div></dialog><dialog aria-labelledby="rangeHelpTitle" id="rangeHelp"><div class="modalhead"><div><div class="when">発動条件を満たした場合</div><h2 id="rangeHelpTitle">発動範囲</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="rangeInfo"></div></div></dialog><main hidden="" id="supplement"><button class="return">‹ ダメステ表に戻る</button><article></article></main>
 <script src="./card-margins.js?v=468"></script>
 <script src="./damage-data.js?v=459"></script>
-<script src="./damage-effects.js?v=446"></script><script src="./damage-table.js?v=468"></script><script src="./damage-manual.js?v=444"></script></body>
+<script src="./damage-effects.js?v=446"></script><script src="./damage-table.js?v=469"></script><script src="./damage-manual.js?v=469"></script>
+<script src="./damage-rules.js?v=469"></script></body>
 </html>

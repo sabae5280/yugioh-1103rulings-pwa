@@ -10,15 +10,14 @@ function el(tag,txt,cls){
 function action(label,fn,cls){const b=el('button',label,cls);b.onclick=fn;return b;}
 const phaseTitles=['Ⓢ スタートステップ','⓪ バトルステップ・待機','⓪－ⅰ 攻撃宣言時','⓪－ⅱ 攻撃宣言後','① ダメージステップ開始時','② ダメージ計算前','③ ダメージ計算時','④ ダメージ計算後','⑤ 戦闘結果解決時','⑥ ダメージステップ終了時','Ｅ エンドステップ'];
 const phases=[1,2,2,2,2,3,4,5,5,5,6,6,6,6,6,7,7,7,7,7,0,0,8,9,9,9,10];
-const jumpers=all('[data-jump]'), heads=sheet.querySelector('.columns');
+const jumpers=all('nav [data-jump]'), heads=sheet.querySelector('.columns');
 const grids=all('.grid',sheet), rows=all('.groups[data-row]',sheet);
 const timingNames=['攻撃の選択','攻撃条件・永続効果','誘発効果','TPの発動例','NTPの発動例','フリータイミング','表にする前','リバース','攻守の変動','計算前の最終確認','ⅰ 効果処理','ⅱ 攻守確定','ⅲ ダメージ確定','ⅳ ダメージ発生','ⅴ 戦闘破壊確定','身代わりなど','ダメージを与えた時','ダメージを受けた時など','戦闘を行った後','自壊・連続攻撃など','開始直後','最初の攻撃宣言前','リバース・戦闘後','戦闘破壊','関連する効果','終了時の確認','交代・破壊など'];
 const names=['Ⓢ','⓪','⓪－ⅰ','⓪－ⅱ','①','②','③','④','⑤','⑥','Ｅ'];
-const abc=['A','B'];
 const category={
  W:['強制①','強制の誘発効果',1],V:['任意②','任意の誘発効果',2],H:['手札③','任意の誘発効果',3],
  Q:['即時③','誘発即時効果',3],J:['手札③','誘発即時効果',3],G:['墓地③','誘発即時効果',3],
- R:['応答③','誘発即時効果',3],K:['強制①','強制の誘発即時効果',1],T:['罠③','罠カードの発動',3],
+ R:['応答③','誘発即時効果',3],K:['強制即時','強制の誘発即時効果'],T:['罠③','罠カードの発動',3],
  M:['速攻③','速攻魔法',3],S:['速攻③','速攻魔法',3],C:['罠③','カウンター罠',3],
  L:['罠③','罠の発動・墓地の効果',3],I:['罠③','罠の効果の発動',3],
  B:['強制①','必ず発動する効果',1],F:['任意②','任意に発動する効果',2],
@@ -31,7 +30,6 @@ groups.forEach((group,k)=>group[4].forEach(([id])=>hitList[id].push(k)));
 const itemFor=(k,id)=>groups[k][4].find(t=>t[0]===id);
 const typeFor=(k,id)=>occurrenceInfo[k][id][0];
 const isResponse=t=>'RCKS'.includes(t);
-const passive=t=>!category[t][2];
 const shortRange=k=>['①～③－ⅰ','Ⓢ～②・Ｅ','直接チェーン','直接チェーン','新たに誘発','Ⓢ・⓪・Ｅ'][k-81];
 function timing(k,id){
  if(k===25||k===26)return [106,110].includes(id)?'①～③－ⅰ':id===108?'②':'①～②';
@@ -63,11 +61,15 @@ function refresh(){
    rail.classList.toggle('compact',available<[330,520,520,760][k-81]);
  }
  const here=$('here');
+ const inOverview=rect(sheet).top>rect(viewport).top+2;
  let txt=phaseTitles[active]+'　／　'+(r<0?'巻き戻し':timingNames[r]);
- if(mode==='fit')txt='全体表示　／　Ⓢ ～ Ｅ';
+ if(matchMedia('(max-width: 820px)').matches)txt=phaseTitles[active];
+ if(matchMedia('(max-width: 620px)').matches)txt=names[active];
+ if(mode==='fit')txt='全体表示';
+ if(inOverview)txt=matchMedia('(max-width: 620px)').matches?'':'効果処理の原則';
  if(here.textContent!==txt)here.textContent=txt;
  jumpers.forEach((b,i)=>{
-   const on=i===active && mode!=='fit';
+   const on=i===active && mode!=='fit' && !inOverview;
    b.classList.toggle('selected',on);
    if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
  });
@@ -81,6 +83,7 @@ window.manualJump=id=>{
 viewport.addEventListener('scroll',schedule,{passive:true});
 new ResizeObserver(()=>{schedule();updateCol()}).observe(sheet);
 window.addEventListener('resize',schedule);
+new ResizeObserver(schedule).observe(overview);
 window.addEventListener('pageshow',schedule);
 $('fit').addEventListener('click',()=>{pin=null;schedule()});
 const rails=all('.rail',sheet);
@@ -99,13 +102,14 @@ const rangeSets=[
 ];
 $('ranges').onclick=()=>{
  const body=$('rangeInfo');body.replaceChildren();
- $('rangeHelp').querySelector('.when').textContent=mode==='fit'?'各カードの発動条件に従います':$('here').textContent;
+ const general=mode==='fit'||rect(sheet).top>rect(viewport).top+2;
+ $('rangeHelp').querySelector('.when').textContent=general?'各カードの発動条件に従います':phaseTitles[active];
  for(const [label,k,note] of rangeSets){
-  const recommended=mode!=='fit'&&(k===81?activeRow>=6&&activeRow<=10:k===82?active<=5||active===10:false);
+  const recommended=!general&&(k===81?activeRow>=6&&activeRow<=10:k===82?active<=5||active===10:false);
   body.append(action(label+'　›',()=>k===85?modal($('trigger')):openList(k),recommended?'rangeActive':''),el('p',note));
  }
  for(const [k,p] of [[52,7],[67,8],[71,9]]){
-  if(active===p||mode==='fit')body.append(action(names[p]+'　'+groups[k][1]+' ›',()=>openList(k)));
+  if(active===p||general)body.append(action(names[p]+'　'+groups[k][1]+' ›',()=>openList(k)));
  }
  modal($('rangeHelp'));
 };
@@ -138,7 +142,7 @@ window.addArtLabel=button=>{
  const k=+button.dataset.group,id=+button.dataset.card;
  const code=typeFor(k,id),[badge,kind,p]=category[code];
  button.dataset.badge=badge;
- button.dataset.priority=p||0;
+ if(code!=='K')button.dataset.priority=p||0;
  if(rulingFlags[id])button.classList.add('flagged');
  button.setAttribute('aria-label','《'+catalog[id].name+'》 '+kind+(p?' 優先度'+p:'')+(rulingFlags[id]?' 裁定補足あり':'')+'の処理と補足');
 };
@@ -146,10 +150,11 @@ all('.art,.entry[data-card]').forEach(window.addArtLabel);
 function closeDialogs(){for(const d of all('dialog[open]').reverse())d.close();}
 window.decoratePreview=(k,id)=>{
  const [code,loc,parts]=occurrenceInfo[k][id], [,type,p]=category[code];
- const tags=[timing(k,id),type];
- if(p)tags.push('優先度 '+p,loc,isResponse(code)?'直接チェーン':'チェーンを作る');
- else tags.push('チェーンを作らない');
- $('effectTags').replaceChildren(...tags.filter(Boolean).map(t=>el('span',t)));
+ const tags=new Set([timing(k,id),type]);
+ if(p)tags.add('優先度 '+p);
+ if(p||code==='K')tags.add(loc).add(isResponse(code)?'直接チェーン':'チェーンを作る');
+ else tags.add('チェーンを作らない');
+ $('effectTags').replaceChildren(...[...tags].filter(Boolean).map(t=>el('span',t)));
  const card=catalog[id],text=$('card-text');text.replaceChildren();
  let n=0;
  for(const part of card.text.split(/([^。\n]+[。]?)/g)){
@@ -162,40 +167,22 @@ window.decoratePreview=(k,id)=>{
    }
  }
  const notes=$('notices');notes.replaceChildren();
- if(isResponse(code)){
+ if(code==='K'){
+   notes.append(el('p','発動条件を満たすと、該当する発動に直接チェーンします。同時に誘発した効果の発動順を決める「強制」の枠には含めません。','responseNote'));
+ }else if(isResponse(code)){
    notes.append(el('p','該当する発動に直接チェーンします。優先度の数字だけで発動順は決まりません。','responseNote'));
  }
  if(code==='Y')notes.append(el('p','ここでは表側表示にします。リバースした場合の効果を発動するのは⑤です。','responseNote'));
  for(const [name,detail] of rulingFlags[id]||[]){
    const d=el('details');d.append(el('summary',name),el('p',detail));notes.append(d);
  }
- $('locate').onclick=()=>{closeDialogs();setSelection(chosen.includes(id)?chosen:[id]);goTo(k,id)};
- $('versus').onclick=()=>{closeDialogs();pick([id])};
+ $('locate').onclick=()=>{setSelection(id);goTo(k,id)};
 };
-// Distinguish a new activation from a condition check or application of an earlier effect.
-const flow=[0,1,2,3,4,5,6,7,8,9,10],free=[0,1,2,3,10];
-function positions(k,id){
+function highlightedPhases(k,id){
  if(k===81)return [4,5,6];
- if(k===82)return [...free,4,5];
- if(k>=83&&k<=85)return flow;
- if(k===86)return free;
+ if(k===82)return [0,1,2,3,4,5,10];
  if(k===25||k===26)return [106,110].includes(id)?[4,5,6]:id===108?[5]:[4,5];
- return [phases[Math.floor(k/3)]];
-}
-function matrixFor(id){
- const data=flow.map(()=>new Set());
- for(const k of hitList[id]){
-  const code=typeFor(k,id);
-  for(const i of positions(k,id)){
-   const label=k===85?'誘発':isResponse(code)?'応答':passive(code)?'適用等':'発動';
-   let which='';
-   if(i===6&&k!==85)which=k===81||k===25?'ⅰ':k<81?timing(k,id).split('－')[1]:'';
-   data[i].add(label+(which?' '+which:''));
-  }
- }
- if(freeids.includes(id))for(const i of free)data[i].add('発動');
- if(id===337)data[9]=new Set(['発動（1402）']);
- return data.map(labels=>[...labels].join('・'));
+ return [];
 }
 const cardsIndex=catalog.map((c,i)=>({id:i,keys:[c.name,...(chartReadings[i]||[])].flat().filter(Boolean).map(normalize)}));
 function normalize(value){
@@ -212,7 +199,7 @@ function jumpNode(node,phase){
  const target=phase===undefined?node:$(jumpers[phase].dataset.jump);
  const v=rect(viewport),r=rect(target);
  const offset=phase===undefined?Math.max(0,(v.height-rect(heads).height-r.height)*.38):0;
- viewport.scrollTop+=r.top-topMargin()-offset-2;
+ viewport.scrollTop=Math.max(sheetTop(),viewport.scrollTop+r.top-topMargin()-offset-2);
  if(phase!==undefined)refresh();
  const x=rect(node);
  viewport.scrollLeft+=x.left+x.width/2-v.left-v.width/2;
@@ -222,10 +209,10 @@ function jumpNode(node,phase){
  refresh();
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)node.animate([{outline:'7px solid #fcba33'},{outline:'3px solid transparent'}],{duration:950});
 }
-let chosen=[],occurrences=[],cursor=-1;
+let selectedId=null,cursor=-1;
 function goTo(k,id){
  closeDialogs();
- cursor=occurrences.findIndex(a=>a.k===k&&a.id===id);
+ cursor=hitList[id].indexOf(k);
  const place=locateNode(k,id);
  const phase=k>=81?[4,5,4,4,7,0][k-81]:undefined;
  jumpNode(place,phase);
@@ -237,105 +224,83 @@ function goTo(k,id){
  }
 }
 function nextResult(){
- if(!occurrences.length)return;
- const a=occurrences[(cursor+1)%occurrences.length];goTo(a.k,a.id);
+ const hits=hitList[selectedId];
+ if(hits?.length)goTo(hits[(cursor+1)%hits.length],selectedId);
 }
-const hitClass=i=>i===0?'hitA':'hitB';
 function resetHits(){
  for(const n of all('.tempHit',sheet))n.remove();
- for(const n of all('.hitA,.hitB,.hideHit,.rowA,.rowB,.lit',sheet))n.classList.remove('hitA','hitB','hideHit','rowA','rowB','lit');
- for(const n of $('freeart').children)n.classList.remove('hitA','hitB');
+ for(const n of all('.searchHit,.hideHit,.matchedRow,.lit',sheet))n.classList.remove('searchHit','hideHit','matchedRow','lit');
+ for(const n of $('freeart').children)n.classList.remove('searchHit');
 }
-function paint(id,i){
- const cls=hitClass(i);
+function paint(id){
  for(const k of hitList[id]){
    const holder=sheet.querySelector('.group[data-group="'+k+'"], .stack[data-group="'+k+'"]');
    holder?.classList.add('lit');
    let n=locateNode(k,id);
    if(n?.classList.contains('more') && holder?.classList.contains('group')){
-     const old=all('.art',holder).reverse().find(b=>!chosen.includes(+b.dataset.card)&&!b.classList.contains('hideHit'));
+     const old=all('.art',holder).at(-1);
      if(old){
        old.classList.add('hideHit');
        n=cardButton(k,itemFor(k,id));n.classList.add('tempHit');n.title=catalog[id].name;old.before(n);
      }
    }
-   n?.classList.add(cls);
-   if(k<81)rowByNum(Math.floor(k/3)).classList.add(i?'rowB':'rowA');
-   if(k===81||k===82||k===25||k===26){
-    for(const row of rows){
+   n?.classList.add('searchHit');
+   if(k<81)rowByNum(Math.floor(k/3)).classList.add('matchedRow');
+   const covered=highlightedPhases(k,id);
+   if(covered.length)for(const row of rows){
      const nr=rowNum(row);
-     if(positions(k,id).includes(phases[nr])&&(nr<11||nr>14))row.classList.add(i?'rowB':'rowA');
-    }
+     if(covered.includes(phases[nr])&&(nr<11||nr>14))row.classList.add('matchedRow');
    }
  }
  if(freeids.includes(id)){
-   for(const button of all('.fc',sheet))button.classList.add(cls);
-   $('freeart').children[freeids.indexOf(id)].classList.add(cls);
+   for(const button of all('.fc',sheet))button.classList.add('searchHit');
+   $('freeart').children[freeids.indexOf(id)].classList.add('searchHit');
  }
 }
-function setSelection(ids){
+const timingsFor=id=>[...new Set(hitList[id].map(k=>timing(k,id)))];
+function setSelection(id=null){
  resetHits();
- chosen=ids.slice(0,2);cursor=-1;
- occurrences=chosen.flatMap(id=>hitList[id].map(k=>({id,k})));
- sheet.classList.toggle('filtering',!!chosen.length);
- $('selectedCards').hidden=!chosen.length;
- $('nextHit').hidden=occurrences.length<=1;
+ selectedId=id;cursor=-1;
+ sheet.classList.toggle('filtering',id!==null);
+ $('selectedCards').hidden=id===null;
+ $('nextHit').hidden=id===null||hitList[id].length<=1;
  const summary=$('showMatches');summary.replaceChildren();
- chosen.forEach((id,i)=>{
-   paint(id,i);
-   summary.append(el('span',(chosen.length===2?abc[i]+'　':'')+catalog[id].name,i?'labelB':'labelA'));
- });
- if(chosen.length===1){
-   const id=chosen[0];
-   const phasesShown=[...new Set(hitList[id].map(k=>timing(k,id)))];
-   const range=phasesShown.join('・');
-   summary.append(el('small',range.length<=12?range:phasesShown.length+'箇所'));
- }
- summary.append(' ›');
+ if(id===null)return;
+ paint(id);
+ const range=timingsFor(id).join('・');
+ summary.append(el('span',catalog[id].name,'cardLabel'),el('small',range.length<=12?range:hitList[id].length+'箇所'),' ›');
 }
-window.savedCards=()=>chosen;
-window.restoreSelection=ids=>setSelection(Array.isArray(ids)?ids.filter(id=>Number.isInteger(id)&&catalog[id]):[]);
+window.savedCards=()=>selectedId===null?[]:[selectedId];
+window.restoreSelection=ids=>setSelection(Array.isArray(ids)?ids.find(id=>Number.isInteger(id)&&catalog[id]):null);
 window.initialCard=()=>{
  const name=new URLSearchParams(location.search).get('card');
  if(!name)return false;
  const id=catalog.findIndex(c=>c.name===name);
  if(id<0)return false;
- setSelection([id]);nextResult();return true;
+ setSelection(id);nextResult();return true;
 };
 $('nextHit').onclick=nextResult;
-$('clearSearch').onclick=()=>setSelection([]);
-let compareMode=false,first;
-function pick(initial=null){
- compareMode=Array.isArray(initial);first=initial?.[0];
- $('finderTitle').textContent=compareMode?first===undefined?'比較する１枚目を選択':'比較する２枚目を選択':'カード検索';
- const slots=$('searchSlots');slots.replaceChildren();
- if(first!==undefined)slots.append(action('Ａ　'+catalog[first].name+'　×',()=>pick([]),'labelA'));
+$('clearSearch').onclick=()=>setSelection();
+$('find').onclick=()=>{
  $('query').value='';renderResults();modal($('finder'));$('query').focus();
-}
-$('find').onclick=()=>pick();
-$('compare').onclick=()=>pick(chosen.slice(0,1));
+};
 $('query').oninput=renderResults;
 $('query').onkeydown=e=>{
- if(e.key==='Enter'&&!e.isComposing&&$('results').childElementCount===1)$('results').firstChild.click();
+ if(e.key==='Enter'&&!e.isComposing&&$('results').childElementCount===1){e.preventDefault();$('results').firstChild.click();}
 };
 function renderResults(){
  const s=normalize($('query').value),defaultOrder=[139,119,3,140,133,137];
- const scored=cardsIndex.filter(x=>x.id!==first).map(({id,keys})=>{
+ const scored=cardsIndex.map(({id,keys})=>{
    const rank=s?Math.min(...keys.map(t=>t===s?0:t.startsWith(s)?1:t.includes(s)?2:3)):defaultOrder.includes(id)?0:1;
    return {rank,id};
  }).filter(x=>x.rank<3).sort((a,b)=>a.rank-b.rank||(s?0:defaultOrder.indexOf(a.id)-defaultOrder.indexOf(b.id))||catalog[a.id].name.localeCompare(catalog[b.id].name,'ja'));
  $('quantity').textContent=scored.length?scored.length+'枚　／　全'+catalog.length+'枚':'該当するカードがありません。カード名の一部でも検索できます。';
- const results=$('results');results.replaceChildren();
+ const results=$('results');results.replaceChildren();results.scrollTop=0;
  let offset=0;
  function more(){
    for(const {id} of scored.slice(offset,offset+40)){
-    const b=action('',()=>{
-      if(compareMode&&first===undefined){pick([id]);return;}
-      $('finder').close();
-      setSelection(compareMode?[first,id]:[id]);
-      if(compareMode)showMatches();else nextResult();
-    },'result');
-    const text=el('span');text.append(el('b',catalog[id].name),el('small',[...new Set(hitList[id].map(k=>timing(k,id)))].join(' ／ ')));
+    const b=action('',()=>{setSelection(id);nextResult()},'result');
+    const text=el('span');text.append(el('b',catalog[id].name),el('small',timingsFor(id).join(' ／ ')));
     b.append(tile(id),text,'›');results.append(b);
    }
    offset+=40;
@@ -343,41 +308,21 @@ function renderResults(){
  }
  more();
 }
-function goPhase(i){
- closeDialogs();
- jumpers[i].click();
-}
 function showMatches(){
- if(!chosen.length)return;
- const pair=chosen.length>1,body=$('comparison');body.replaceChildren();
- $('matchesTitle').textContent=pair?'２枚の掲載タイミング':'掲載タイミング';
- const cards=el('div',undefined,'compareHeads');
- chosen.forEach((id,i)=>{
-   const b=action('',()=>{const k=hitList[id][0];openCard(k,itemFor(k,id));},i?'labelB':'labelA');
-   b.append(tile(id),el('span',abc[i]+'　'+catalog[id].name));cards.append(b);
- });
- body.append(cards);
- const table=el('div',undefined,'matrix');
- const sets=chosen.map(matrixFor);
- flow.forEach(i=>{
-  const sides=sets.map(data=>data[i]);
-  const common=pair&&sides.every(Boolean);
-  const row=action('',()=>goPhase(i),'matrixRow'+(pair?' pair':'')+(common?' overlap':''));
-  row.append(el('span',phaseTitles[i]+' ›'));
-  sides.forEach((t,j)=>row.append(el('b',t||'―',t?j?'labelB':'labelA':'empty')));
-  table.append(row);
- });
- body.append(table,el('p',(pair?'緑の行は両方のカードを掲載しているステップです。同じ行でも、発動条件や処理の順番は異なる場合があります。':'')+'「応答」は直接チェーンする例、「適用等」は発動を伴わない処理です。―はこの表に掲載例がないことを示します。','guide'));
- chosen.forEach((id,i)=>{
-   body.append(el('h3',abc[i]+'　'+catalog[id].name,i?'labelB':'labelA'));
-   for(const k of hitList[id]){
-     const line=el('div',undefined,'occur');
-     line.append(action(timing(k,id)+'　'+groups[k][1]+' ›',()=>openCard(k,itemFor(k,id))),action('位置へ',()=>goTo(k,id)));
-     body.append(line);
-   }
-   if(rulingFlags[id])body.append(el('p',rulingFlags[id].map(t=>t[0]).join('・'),'noteFlag'));
- });
- body.append(action(pair?'比較するカードを変更':'２枚目を選んで比較',()=>{$('matches').close();pick(pair?[]:chosen)},'changeCards'));
+ const id=selectedId;
+ if(id===null)return;
+ $('matchesTitle').textContent=catalog[id].name;
+ const body=$('occurrences');body.replaceChildren();
+ for(const k of hitList[id]){
+   const line=el('div',undefined,'occur');
+   const label=timing(k,id)+'　'+groups[k][1];
+   const detail=action(label+' ›',()=>openCard(k,itemFor(k,id)));
+   detail.setAttribute('aria-haspopup','dialog');
+   const jump=action('表へ',()=>goTo(k,id));
+   jump.setAttribute('aria-label',label+'の位置へ');
+   line.append(detail,jump);body.append(line);
+ }
+ if(rulingFlags[id])body.append(el('p',rulingFlags[id].map(t=>t[0]).join('・'),'noteFlag'));
  modal($('matches'));
 }
 $('showMatches').onclick=showMatches;

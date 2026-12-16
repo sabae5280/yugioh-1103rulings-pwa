@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "c90f7ff3b5ad1b7be0497183750279a6541c00ff",
+  "sourceCommit": "9fbfc395232600f4024f357152981c2e19f5a1cb",
   "entries": [
+    {
+      "sha": "9fbfc395232600f4024f357152981c2e19f5a1cb",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T01:14:10+09:00",
+      "date": "2026-12-17T01:14:10+09:00",
+      "message": "魔法カード画像追加ラスト",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "cunning-of-the-six-samurai-glas-jp061.webp",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "de-fusion-be2-jp029.webp",
+        "index.html",
+        "intercept-wave-tshd-jp050.webp",
+        "messenger-of-peace-dl1-086.webp",
+        "nobleman-of-extermination-be1-jp089.webp",
+        "recent-updates.js",
+        "rulings-1103-v453.js",
+        "site-release.js",
+        "spell-shattering-arrow-gb7-004.webp",
+        "sw.js",
+        "swords-of-concealing-light-fet-jp042.webp"
+      ]
+    },
     {
       "sha": "c90f7ff3b5ad1b7be0497183750279a6541c00ff",
       "author": "よんふ",

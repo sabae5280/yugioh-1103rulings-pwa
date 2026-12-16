@@ -1,77 +1,12 @@
-/* The heading and controls are siblings of the independently zoomed manual. */
-.manualTop,.tracking,.findTools,#selectedCards,.actions,#effectTags,.compareHeads{display:flex;align-items:center}
-.paperIntro,.navShort,body.standalone :is(.manualTop,.tracking,#selectedCards,.paperIntro),#selectedCards[hidden]{display:none}
-.manualTop,.tracking,#selectedCards{flex:none;justify-content:space-between;gap:8px;padding:5px 16px}
-.manualTop{background:#122d41;color:white;padding-block:8px}
-.manualTop h1{color:white;font-size:clamp(15px,1.45vw,22px);font-weight:750;letter-spacing:.045em;line-height:1.32}
-.manualTop h1 span{white-space:nowrap}
-.manualTop #lawbtn i{font-style:normal}
-.manualTop h1 span:first-child{color:#bee5f5;font-size:.8em}
-.manualTop #lawbtn{font-size:14px;border:1px solid #9cbaca;padding:6px 14px;border-radius:5px;flex:none;line-height:1.3}
-.tracking{background:#e3edf3;border-bottom:1px solid #99b1c1;font-size:14px;color:#102f44;font-weight:750;padding-block:0}
-#ranges{flex:none;padding:6px 5px;color:#164765;text-decoration:underline;text-underline-offset:3px}
-body .tools{padding:4px 12px;gap:4px;flex-wrap:wrap}
-body .tools .back{font-size:13px!important}
-body .tools .back:after{display:none}
-body .tools .back span:first-child{font-size:23px}
-body .tools .back .wideName{font:inherit}
-.findTools{gap:4px}
-.findTools button{background:#e7f3f8;color:#0a4567;border:1px solid #93b3c5}
-.findTools #find{background:#144865;color:#fff;border-color:#144865}
-body .tools .jump34{display:flex;flex-wrap:nowrap;flex:1;order:0;gap:3px;justify-content:center;min-width:0}
-body .tools .jump34 button{flex:1 1 auto;padding:6px 2px!important;line-height:1.25;background:#edf3f7;font-size:13px}
-body .tools .jump34 button.selected{color:white;background:#165777}
-#selectedCards{background:white;font-size:14px;padding-block:3px;font-weight:700;border-bottom:1px solid #a6b9c3}
+#selectedCards,.actions,#effectTags{display:flex;align-items:center}
+#selectedCards[hidden]{display:none}
+#selectedCards{flex:none;gap:8px;padding:4px 12px;font-size:14px;font-weight:700;border-bottom:1px solid #a6b9c3}
 #selectedCards button{min-height:30px;flex:none}
 #selectedCards #showMatches{flex:1;min-width:0;display:flex;gap:6px;align-items:center}
 #selectedCards #showMatches small{flex:none;color:#31556d;font-weight:700;font-size:12px}
 #selectedCards #showMatches span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #nextHit{background:#e4eef3;padding:3px 10px;border-radius:4px}
 #clearSearch{padding-inline:6px}
-@media screen and (max-width:1500px){
- body .tools .jump34{order:3;flex-basis:100%}
-}
-@media screen and (max-width:800px){
- .navLong,.wideName{display:none}
- .navShort{display:inline}
- .manualTop,.tracking,#selectedCards{padding-inline:8px}
- .manualTop h1{font-size:15px;letter-spacing:0}
- .manualTop h1 span:first-child{display:block}
- .manualTop #lawbtn{padding:5px 7px;font-size:12px}
- body .tools .jump34 button{height:32px;font-size:17px;padding:0!important;flex:1;min-width:0}
- body .tools .jump34{overflow:visible}
- body .tools .back{font-size:13px!important;gap:1px}
- .tools .findTools button,.tools .scale-tools button{padding:0 6px;font-size:12px;height:31px}
- .tracking,#selectedCards{font-size:12px;line-height:1.25;gap:3px}
- #ranges{padding:8px 1px}
- body .tools{padding:3px 6px}
-}
-@media screen and (max-width:585px){
- .manualTop h1{font-size:clamp(10px,3.17vw,16px);white-space:nowrap;line-height:1.4}
- .manualTop h1 span:first-child{font-size:1em}
- .manualTop #lawbtn span{display:block}
- .manualTop #lawbtn{font-size:clamp(10px,3vw,13px);padding:4px 6px}
- .manualTop #lawbtn i{display:none}
- .manualTop{padding-block:4px}
- .tools .scale-tools{gap:1px}
- .tools .scale-tools button{min-width:29px;padding:0 4px}
- .tools .findTools{gap:2px}
- .tools .findTools button{padding:0 4px}
- .tools #percent{min-width:35px}
-}
-@media screen and (max-width:365px){
- .tools .scale-tools button{min-width:24px;padding-inline:3px}
- .tools .findTools button,.tools .scale-tools button,.tools #percent{font-size:11px}
- .tracking,#selectedCards{font-size:11px}
-}
-@media screen and (max-height:510px){
- .manualTop h1{font-size:12px}.manualTop h1 span:first-child{display:inline}
- .manualTop{padding-block:2px}.manualTop #lawbtn{padding:3px 6px}
- body .tools .jump34{flex-basis:38%;order:0}
- .navLong{display:none}.navShort{display:inline}
- body .tools .jump34 button{font-size:14px;height:28px}
- body .pan button{padding-block:4px}
-}
 @media screen{
  .columns{position:sticky;top:0;z-index:8;height:54px;box-shadow:0 2px 1px #18324755;border-bottom:2px solid #142e42}
  #sheet .mark{cursor:pointer}
@@ -101,16 +36,13 @@ body .tools .jump34 button.selected{color:white;background:#165777}
  #sheet .side.c5 .rail .pile .art{width:43px;height:43px}
  .rail .art:hover{z-index:3}
  #sheet.filtering .group:not(.lit) .category{opacity:.56}
- #sheet.filtering .art:not(.hitA,.hitB){filter:grayscale(70%);opacity:.38}
- .rowA{background:#e2f2ff!important}.rowB{background:#fff0db!important}.rowA.rowB{background:#ddf4e6!important}
+ #sheet.filtering .art:not(.searchHit){filter:grayscale(70%);opacity:.38}
+ .matchedRow{background:#e2f2ff!important}
  #sheet .hideHit{display:none}
- .hitA,.located{outline:4px solid #0066af!important;outline-offset:1px;z-index:2}
- .hitB{outline:4px solid #bf5004!important;outline-offset:1px;z-index:2}
- .hitA.hitB{outline-color:#05694a!important}
+ .searchHit,.located{outline:4px solid #0066af!important;outline-offset:1px;z-index:2}
  .entry.located{outline-offset:-4px}
- #freeart .hitA,#freeart .hitB{outline-offset:-3px}
+ #freeart .searchHit{outline-offset:-3px}
 }
-#rules .glossary{border-top:2px solid #18354c;padding-top:12px}
 .glossary p,#afterInfo p,#rangeInfo p{margin:5px 0 15px;line-height:1.7}
 #effectTags{flex-wrap:wrap;gap:4px;font-size:13px;font-weight:700}
 #effectTags span{padding:4px 7px;background:#e7eff4;color:#193e55;border-radius:3px}
@@ -123,47 +55,26 @@ body .tools .jump34 button.selected{color:white;background:#165777}
 #notices details p{white-space:pre-line;line-height:1.65;margin:6px 0;color:#192c3a}
 #notices summary{cursor:pointer;font-weight:750}
 .actions{gap:6px}
-.actions button,.moreHelp,.changeCards,.expandResults,#rangeInfo button{padding:9px 12px;background:#e4eff6;color:#0b405f;font-size:14px;font-weight:750;border-radius:4px}
+.actions button,.moreHelp,.expandResults,#rangeInfo button{padding:9px 12px;background:#e4eff6;color:#0b405f;font-size:14px;font-weight:750;border-radius:4px}
 .actions button{flex:1;padding-inline:3px}
 #rangeInfo .rangeActive,.actions button:first-child{background:#153e57;color:white}
 #query{width:100%;padding:12px;font:inherit;font-size:16px;color:#172f40;border:1.5px solid #5a7486;border-radius:5px}
 #quantity,.guide{font-size:13px;margin:9px 0;color:#475e6e;line-height:1.5}
-#searchSlots button{margin-bottom:8px;padding:6px;background:#e7f3fa}
 #finder,#matches{width:min(96vw,650px)}
-#results .result,.compareHeads button{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:15px;font-weight:650;text-align:left}
+#results .result{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:15px;font-weight:650;text-align:left}
 #results .result{border-bottom:1px solid #cad7df;width:100%}
 #results .result span:nth-child(2){flex:1}
 #results .result small{display:block;color:#4c6373;margin-top:4px;font-size:13px}
-#results .result:hover,.occur button:hover,.matrixRow:hover{background:#eef6fa}
-#results .result .tile,.compareHeads .tile{width:46px;height:46px;flex:none}
-.compareHeads{gap:6px;margin-bottom:10px;align-items:stretch}
-.compareHeads button{flex:1;min-width:0;background:#edf5fc;padding:8px;overflow-wrap:anywhere;line-height:1.3}
-.compareHeads button:nth-child(2){background:#fff0df}
-.labelA{color:#005b9a}.labelB{color:#9c3a00}
-.matrix{border:1px solid #b6c4cf;border-bottom:0}
-.matrixRow{display:grid;grid-template-columns:1fr 32%;text-align:left;width:100%;padding:7px 6px;line-height:1.3;font-size:14px;border-bottom:1px solid #bdcdd7;align-items:center}
-.matrixRow.pair{grid-template-columns:1fr 24% 24%}
-.matrixRow b{text-align:center;font-variant-numeric:tabular-nums}
-.matrixRow .empty{color:#8195a4}
-.matrixRow.overlap{background:#def4e9}
+#results .result:hover,.occur button:hover{background:#eef6fa}
+#results .result .tile{width:46px;height:46px;flex:none}
+.cardLabel{color:#005b9a}
 .occur{display:flex;gap:4px;justify-content:space-between;align-items:center;border-bottom:1px solid #d8e0e6}
 .occur button{text-align:left;padding:9px 4px;font-size:14px}
 .occur button:last-child{flex:none;color:#004d76;font-weight:700}
-#comparison h3{font-size:16px;margin-top:14px}
 .noteFlag{color:#813900;font-size:13px}
-.changeCards,.expandResults{margin-top:13px;width:100%}
-@media screen and (max-width:500px){
- .compareHeads button{padding:4px;font-size:13px;gap:5px}
- .compareHeads .tile{width:34px;height:34px}
- .matrixRow{font-size:12px;padding:8px 3px}
- #comparison h3{font-size:14px}
-}
+.expandResults{margin-top:13px;width:100%}
 @media print{
- .paperIntro{display:block;width:3898px;zoom:.393}
- .paperIntro .laws{display:grid;grid-template-columns:1fr 1.12fr 1fr;font-size:21px;line-height:1.3}
- .paperIntro .laws>div{padding:7px 18px}
- .paperIntro .laws>div+div{border-left:2px solid #526c7d}
- .manualTop,.tracking,#selectedCards,.railHead,.tempHit,dialog[open]{display:none!important}
+ #selectedCards,.railHead,.tempHit,dialog[open]{display:none!important}
  .rail{display:contents}
  #sheet .note{font-size:21px}
  #sheet .category b,#sheet .timing b,#sheet .step h3{font-size:22px}
@@ -183,13 +94,7 @@ body .tools .jump34 button.selected{color:white;background:#165777}
  .side .rail.compact~p,.side .rail.compact~strong{visibility:hidden}
 }
 @media print{
- .paperIntro .key p{gap:7px}
- .paperIntro .key{padding-block:4px}
  #sheet .side.c5 .stack .pile .namelink{font-size:16px;line-height:1.15}
 }
 #notices .responseNote{margin:10px 0 0;font-size:14px;line-height:1.55;color:#304e61}
-#rules .modalhead h2{font-size:clamp(15px,4.6vw,21px)}
-@media screen and (max-height:510px){
- .manualTop h1{letter-spacing:0}.manualTop #lawbtn{font-size:12px}
- body .tools .jump34{min-width:268px}.tracking #ranges{padding-block:5px}
-}
+

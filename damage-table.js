@@ -100,8 +100,6 @@ if(examples.length){
  q.textContent=x.question;a.textContent=x.answer;dt.append(q,a);row.append(dt)}
 }
 for(const b of sheet.querySelectorAll('.exbtn'))b.onclick=()=>modal(byId('trigger'));
-const rules=byId('rules');
-byId('lawbtn').onclick=()=>modal(rules);
 for(const b of document.querySelectorAll('.fc')){
  b.setAttribute('aria-haspopup','dialog');
  b.onclick=()=>{
@@ -131,7 +129,7 @@ function leaveForCard(event){
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=468&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=469&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -196,7 +194,7 @@ function showSupplement(card){
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=468&resume=1');
+    else location.replace('./damage-step.html?v=469&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));
@@ -213,6 +211,9 @@ function showSupplement(card){
 const supplemental=catalog.find(card=>card.cid===Number(destination));
 if(supplemental) showSupplement(supplemental);
 const sheetWidth = sheet.offsetWidth;
+const overview = byId('principles');
+const navigatorPanel = byId('navigatorPanel');
+const sheetTop = () => sheet.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop;
 let mode = 'auto';
 let scale = 1;
 
@@ -222,16 +223,18 @@ function fitWidth() {
 }
 function setScale(value, center = true) {
   const x = (viewport.scrollLeft + viewport.clientWidth / 2) / scale;
-  const y = (viewport.scrollTop + viewport.clientHeight / 2) / scale;
+  const inTable = viewport.scrollTop >= sheetTop() - 1;
+  const y = (viewport.scrollTop - sheetTop() + viewport.clientHeight / 2) / scale;
   scale = Math.min(2.5, Math.max(Math.min(.2,fitWidth(),(viewport.clientHeight-15)/sheet.offsetHeight), value));
   sheet.style.zoom = String(scale);
   byId('percent').textContent = Math.round(scale * 100) + '%';
   byId('plus').disabled = scale >= 2.5;
   byId('minus').disabled = scale <= Math.min(.2,fitWidth(),(viewport.clientHeight-15)/sheet.offsetHeight) + .001;
+  byId('fit').textContent = mode === 'fit' ? '戻す' : '全体';
   byId('fit').setAttribute('aria-pressed',String(mode === 'fit'));
   if (center) {
     viewport.scrollLeft = x * scale - viewport.clientWidth / 2;
-    viewport.scrollTop = y * scale - viewport.clientHeight / 2;
+    if(inTable) viewport.scrollTop = Math.max(sheetTop(), sheetTop() + y * scale - viewport.clientHeight / 2);
   }
 }
 function sizeToScreen() {
@@ -248,12 +251,21 @@ function zoom(value) {
 byId('minus').onclick = () => zoom(scale-.1);
 byId('plus').onclick = () => zoom(scale+.1);
 byId('percent').onclick = () => zoom(1);
+let reading;
 byId('fit').onclick = () => {
-  mode = mode === 'fit' ? 'auto' : 'fit';
-  sizeToScreen();
-  viewport.scrollTo(0,0);
+  if(mode === 'fit'){
+    mode = reading?.mode || 'auto';
+    if(mode === 'manual')setScale(reading.scale,false);
+    else sizeToScreen();
+    viewport.scrollTo(reading?.x||0,reading?.y??sheetTop());
+  }else{
+    reading={mode,scale,x:viewport.scrollLeft,y:viewport.scrollTop};
+    mode='fit';
+    sizeToScreen();
+    viewport.scrollTo(0,sheetTop());
+  }
 };
-byId('print').onclick = () => window.print();
+byId('print').onclick = () => { navigatorPanel.close(); window.print(); };
 function restoreReadingSize() {
   if(mode === 'fit' || scale < .56) {
     mode = 'auto';
@@ -262,18 +274,21 @@ function restoreReadingSize() {
 }
 document.querySelectorAll('[data-jump]').forEach(button => {
   button.onclick = () => {
+    navigatorPanel.close();
     restoreReadingSize();
     const target = byId(button.dataset.jump);
     document.querySelectorAll('nav [data-jump]').forEach(b=>b.classList.toggle('selected',b.dataset.jump===target.id));
     const top = target.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - sheet.querySelector(".columns").getBoundingClientRect().height - 2;
     viewport.scrollTo({top:Math.max(0,top),left:0});
     window.manualJump?.(button.dataset.jump);
-    target.animate([{backgroundColor:'#ffd479'},{backgroundColor:getComputedStyle(target).backgroundColor}],{duration:650});
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) target.animate([{backgroundColor:'#ffd479'},{backgroundColor:getComputedStyle(target).backgroundColor}],{duration:650});
   };
 });
 document.querySelectorAll('[data-col]').forEach(button => {
   button.onclick = () => {
+    navigatorPanel.close();
     restoreReadingSize();
+    viewport.scrollTop = Math.max(viewport.scrollTop,sheetTop());
     viewport.scrollLeft = Number(button.dataset.col) * scale;
   };
 });
@@ -333,7 +348,7 @@ function applyZoom(start,point,value){
   viewport.scrollTop+=rect.top+start.y*scale-point.y;
 }
 viewport.addEventListener('touchstart',event=>{
-  if(event.touches.length!==2)return;
+  if(event.touches.length!==2 || overview.contains(event.target))return;
   event.preventDefault();
   pinch=anchor(center(event.touches));
   hideTip();
@@ -363,6 +378,7 @@ function openStage(){
   const id=location.hash.slice(1);
   const button=Array.from(document.querySelectorAll('nav [data-jump]')).find(b=>b.dataset.jump===id);
   if(button)button.click();
+  else if(id==='principles')byId('toTop').click();
 }
 function restore(){
   if(supplemental)return;
