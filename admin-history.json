@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "c40c6bbc00147f94fd730a1280bf3ceacc2f4425",
+  "sourceCommit": "4c7d53cf52e4bb218a5e377a58ea7626e09a864c",
   "entries": [
+    {
+      "sha": "4c7d53cf52e4bb218a5e377a58ea7626e09a864c",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-16T17:11:27+09:00",
+      "date": "2026-12-16T17:11:27+09:00",
+      "message": "v465：Q&Aの見出しに《カード名》を追加し、質問文の表示幅を拡大\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：Q・難解マーク・カード名・開閉記号・お気に入りを上段にまとめ、質問文は下段の全幅で表示。見出しと回答末尾の両方からカードの先頭へ戻れるように変更。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "favorites.css",
+        "index.html",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "c40c6bbc00147f94fd730a1280bf3ceacc2f4425",
       "author": "よんふ",
