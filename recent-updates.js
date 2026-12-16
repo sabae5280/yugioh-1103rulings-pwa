@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-17","batch":"2026-12-17-v467","implementer":"Codex","card":"安全地帯","change":"Q&A削除","summary":"《閃珖竜 スターダスト》との破壊耐性の重複に関するQ&Aを《安全地帯》のページから削除。"},
   {"date": "2026-12-16", "batch": "2026-12-16-v466", "implementer": "Codex", "card": "武神器－サグサ", "change": "Q&A追加", "summary": "《閃珖竜 スターダスト》や《安全地帯》と破壊耐性が重複する場合の２件を追加。"},
   {"date": "2026-12-16", "batch": "2026-12-16-v466", "implementer": "Codex", "card": "閃珖竜 スターダスト", "change": "Q&A追加", "summary": "《安全地帯》で破壊を防いだ後、自身の破壊耐性が残るかを追加。"},
   {"date": "2026-12-16", "batch": "2026-12-16-v466", "implementer": "Codex", "card": "安全地帯", "change": "Q&A追加", "summary": "《ブラック・ホール》の後にこのカードが破壊された場合の《閃珖竜 スターダスト》の処理を追加。"},

@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "4c7d53cf52e4bb218a5e377a58ea7626e09a864c",
+  "sourceCommit": "024a5da788a711e2a1452373179779ecfe416895",
   "entries": [
+    {
+      "sha": "024a5da788a711e2a1452373179779ecfe416895",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-16T23:40:03+09:00",
+      "date": "2026-12-16T23:40:03+09:00",
+      "message": "v466：武神器－サグサ、閃珖竜 スターダスト、安全地帯に破壊耐性の重複に関するQ&Aを４件追加\n\n実装担当：Codex（よんふ氏の依頼）\r\n変更内容：サグサに２件、スターダストと安全地帯に各１件を追加。うち３件を難解⑤に分類し、根拠を綴じ込みに掲載。更新履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4c7d53cf52e4bb218a5e377a58ea7626e09a864c",
       "author": "sabae5280",
