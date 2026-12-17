@@ -30,7 +30,7 @@ function cardButton(group,item,expanded=false){
   el.dataset.card=id;
   el.dataset.group=group;
   if(typeof window.addArtLabel==='function')window.addArtLabel(el);
-  el.setAttribute('aria-label','《'+name+'》の処理と補足');
+  if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label','《'+name+'》の処理と補足');
   el.setAttribute('aria-haspopup','dialog');
   el.append(tile(id));
   if(expanded) el.append(name,'›');
@@ -40,14 +40,24 @@ function cardButton(group,item,expanded=false){
 function openList(group){
   const [stage,title,,note,items]=groups[group];
   list.querySelector('.when').textContent=stage;
-  byId('list-title').textContent=title+'　全'+items.length+'枚';
+  byId('list-title').textContent=title;
   list.querySelector('p').textContent=note;
   list.querySelector('.entries').replaceChildren(...items.map(item=>cardButton(group,item,true)));
   list.showModal();
   list.scrollTop=0;
 }
-for(const row of sheet.querySelectorAll('.groups')){
-  for(let g=row.dataset.row*3;g<row.dataset.row*3+3;g++){
+// Each line lists the category IDs for one timing, in display order (up to four).
+// The IDs stay stable for the card index and the effect notes.
+const rowGroups=[
+  [], [3,4,5], [6,7,8], [9,10,11], [12,13,14], [15,16,17],
+  [18,19,20], [21,22,23], [24,25,26], [27,28,29],
+  [30,31,32], [33,34,35], [36,37,38], [39,40,41], [42,43,44],
+  [45,46,47], [48,49,50], [51,52,53], [54,55,56], [57,58,59],
+  [60,61,62], [63,65], [66,67,68], [69,70,71], [72,73,74], [75,76,77], [78,79,80]
+];
+const groupRows=new Map(rowGroups.flatMap((ids,row)=>ids.map(id=>[id,row])));
+for(const row of sheet.querySelectorAll('.groups[data-row]')){
+  for(const g of rowGroups[row.dataset.row]){
     const [stage,title,sub,,items,tag]=groups[g];
     const box=document.createElement('section');
     box.className='group';box.dataset.group=g;
@@ -57,8 +67,8 @@ for(const row of sheet.querySelectorAll('.groups')){
     first.firstChild.textContent=title;
     first.lastChild.textContent=sub;
     first.onclick=last.onclick=()=>openList(g);
-    last.setAttribute('aria-label',title+'の解説と全カード');
-    last.lastChild.textContent='全'+items.length+'枚';
+    last.setAttribute('aria-label',title+'の解説と掲載例');
+    last.lastChild.textContent='一覧';
     for(const item of items.slice(0,3)) last.before(cardButton(g,item));
     last.style.gridColumn='5';if(items.length<=3){last.remove();box.classList.add('short')}
     row.append(box);
@@ -83,7 +93,7 @@ for (const el of sheet.querySelectorAll('.stack')){
  });
  if(all.length>cap){
   const b=document.createElement('button');b.className='more';b.setAttribute('aria-haspopup','dialog');
-  b.innerHTML='<span class="plus">＋</span><span class="total">全'+all.length+'枚</span>';b.setAttribute('aria-label',group[1]+'を全て表示');b.onclick=()=>openList(k);el.append(b);
+  b.innerHTML='<span class="plus">＋</span><span class="total">一覧</span>';b.setAttribute('aria-label',group[1]+'の掲載例を見る');b.onclick=()=>openList(k);el.append(b);
  }
 }
 for(const box of sheet.querySelectorAll('.one')){
@@ -129,7 +139,7 @@ function leaveForCard(event){
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=470&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=480&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -194,7 +204,7 @@ function showSupplement(card){
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=470&resume=1');
+    else location.replace('./damage-step.html?v=480&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));
@@ -208,7 +218,7 @@ function showSupplement(card){
   link.href='https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.cid;
   link.target='_blank';link.rel='noopener';link.textContent='公式カードデータベースで現行の情報を見る ↗';article.append(link);
 }
-const supplemental=catalog.find(card=>card.cid===Number(destination));
+const supplemental=catalog.find(card=>card?.cid===Number(destination));
 if(supplemental) showSupplement(supplemental);
 const sheetWidth = sheet.offsetWidth;
 const overview = byId('principles');
@@ -240,7 +250,7 @@ function setScale(value, center = true) {
 function sizeToScreen() {
   if(mode === 'manual') return;
   const width = fitWidth();
-  const normal = viewport.clientWidth>=1050 ? Math.min(1.12,Math.max(.68,(viewport.clientWidth-30)/2090)) : Math.min(.92,Math.max(.66,(viewport.clientWidth-18)/456));
+  const normal = viewport.clientWidth>=1050 ? Math.min(1.12,Math.max(.68,(viewport.clientWidth-30)/2806)) : Math.min(.92,Math.max(.66,(viewport.clientWidth-18)/520));
   const entire = Math.min(width,(viewport.clientHeight-12)/sheet.offsetHeight);
   setScale(mode === 'fit' ? entire : normal, false);
 }
@@ -284,12 +294,16 @@ document.querySelectorAll('[data-jump]').forEach(button => {
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches) target.animate([{backgroundColor:'#ffd479'},{backgroundColor:getComputedStyle(target).backgroundColor}],{duration:650});
   };
 });
+function columnOffset(button){
+  const column=sheet.querySelector('.columns').children[Number(button.dataset.col)];
+  return column.getBoundingClientRect().left - sheet.getBoundingClientRect().left;
+}
 document.querySelectorAll('[data-col]').forEach(button => {
   button.onclick = () => {
     navigatorPanel.close();
     restoreReadingSize();
     viewport.scrollTop = Math.max(viewport.scrollTop,sheetTop());
-    viewport.scrollLeft = Number(button.dataset.col) * scale;
+    viewport.scrollLeft = columnOffset(button);
   };
 });
 for(const modal of document.querySelectorAll('dialog')) {
@@ -319,7 +333,7 @@ function updateCol(){
   let nearest=null,dist=Infinity;
   const limit=viewport.scrollWidth-viewport.clientWidth;
   for(const btn of document.querySelectorAll('[data-col]')){
-   const dx=Math.abs(Math.min(limit,Number(btn.dataset.col)*scale)-viewport.scrollLeft);
+   const dx=Math.abs(Math.min(limit,columnOffset(btn))-viewport.scrollLeft);
    if(dx<dist){nearest=btn;dist=dx;}
   }
   document.querySelectorAll('[data-col]').forEach(b=>b.classList.toggle('current',b===nearest))

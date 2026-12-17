@@ -265,27 +265,23 @@ body.menu-open .notice-track{animation-play-state:paused}
   gap: 12px;
   padding: 2px 14px;
 }
-.credit-dialog-head { background: #1d2c44; color: #fff9e9; }
-.credit-era { font-size: 14px; font-weight: 700; letter-spacing: .06em; }
-.credit-dialog .credit-close { color: #fff; padding: 0 10px; }
-.credit-art {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: stretch;
-  background: #f1eadb;
+.credit-dialog-head {
+  padding-block: 9px;
+  background: #1d2c44;
+  color: #fff;
+  border-bottom: 1px solid #ffffff20;
 }
-.credit-spine {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  justify-self: stretch;
-  align-content: center;
-  text-align: center;
-  padding: 5px;
-  font-size: clamp(15px, 3.5vw, 22px);
-  letter-spacing: .06em;
-  border-inline-start: 2px solid #b39a62;
+.credit-heading { display: grid; gap: 2px; line-height: 1.35; }
+.credit-era { font-size: 14px; font-weight: 600; letter-spacing: .025em; color: #c4cfd6; }
+#creditDeck { font-size: clamp(16px, 4.6vw, 21px); margin-left: -.45em; text-wrap: balance; }
+.credit-dialog .credit-close { flex: none; color: #fff; padding: 0 10px; }
+@media (max-width: 390px) {
+  .credit-dialog-head { padding-inline: 12px; gap: 6px; }
+  .credit-dialog .credit-close { padding: 0 4px; font-size: 14px; }
+  .credit-era { font-size: 13px; letter-spacing: 0; }
 }
-.credit-art img { border-radius: 6px; width: 100%; height: auto; align-self: center; display: block; }
+.credit-art { background: #f1eadb; }
+.credit-art img { width: 100%; height: auto; display: block; }
 .credit-signature, .credit-links { padding: 0 16px; }
 .credit-signature { margin: 13px 0 6px; }
 .credit-signature strong { font-size: clamp(21px, 4vw, 29px); }

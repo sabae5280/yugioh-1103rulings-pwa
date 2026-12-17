@@ -234,3 +234,75 @@
  #sheet{zoom:.39!important}
  :root{--rh:65px;--bh:35px}
 }
+
+/* The two rows of pictograms remain at reading size when the sheet zooms. */
+#effectLegend{grid-column:1/-1;display:grid;grid-template-columns:1.4fr repeat(4,1fr);min-width:0;border:1px solid var(--line-color);background:#fff;color:#153e57}
+#effectLegend>*{display:flex;align-items:center;gap:.7em;min-width:0;padding:.55em .85em;font-weight:750;text-align:left;line-height:1.32}
+#effectLegend>*+*{border-left:1px solid #c2d1d9}
+#effectLegend>:nth-child(6){border-left:0}
+#effectLegend>:nth-child(n+6){border-top:1px solid #c2d1d9}
+#effectLegend .fc{color:#0b496b;background:#f0f7fa}
+#effectLegend .fc:hover{background:#d7ebf5}
+#effectLegend img,#effectLegend .plainMark{width:2.7em;height:2.7em;flex:none;object-fit:contain}
+#effectLegend .plainMark{display:grid;place-items:center;border:1px dashed #78909d;color:#40576a}
+#effectLegend small{display:block;font-size:.86em;color:#364f61;font-weight:550;margin-top:.16em}
+#sheet .fc-symbol{object-fit:contain;border:none;background:none;box-shadow:none}
+.entry[data-card]{position:relative}
+.artMarks{display:flex;gap:1px;position:absolute;top:-7px;left:-4px;z-index:1;pointer-events:none}
+.artMarks img,.entry .artMarks img{width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
+.entry .artMarks{top:6px;left:-2px}
+.side .artMarks{top:-4px;left:-2px}
+.side .artMarks img{width:18px;height:18px}
+@media screen and (max-width:960px){
+ #effectLegend{grid-template-columns:230px repeat(4,165px);overflow-x:auto;scroll-snap-type:x proximity;font-size:13px}
+ #effectLegend>*{padding:.48em .65em;gap:.52em;scroll-snap-align:start}
+ #effectLegend .fc small{font-size:11.5px}
+ #effectLegend .fc{position:relative}
+ #effectLegend .fc:after{content:'›';font-size:18px}
+}
+
+/* Four fixed slots: an unused slot never stretches the others. */
+:root{--columns:112px 204px 204px 1728px 548px;--main:2796px;--rowHeading:520px}
+#sheet{width:calc(var(--main) + 1076px + 4px)}
+#sheet .band h2{width:var(--rowHeading)}
+#sheet .groups{grid-template-columns:repeat(4,minmax(0,1fr));border-right:1px solid #455b6c}
+#sheet .group,#sheet .group.short{grid-template-columns:156px repeat(3,minmax(0,1fr)) 54px;min-width:0}
+#sheet .group .category{padding-inline:5px}
+#sheet .category b,#sheet .group.short .category b{font-size:17px}
+#sheet .category span{white-space:normal;text-wrap:balance}
+#sheet .category span:empty{display:none}
+#sheet .waitChoices>*{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;height:100%;padding:0 1em;border-right:1px solid #a5b7c3;text-align:left;line-height:1.35;font-size:17px;font-weight:540}
+#sheet .waitChoices b{color:#0e425e;font-size:1.1em}
+#sheet .waitChoices button{background:#f2f8fb}
+#sheet .waitChoices button:hover{background:#deedf6}
+#sheet .waitChoices button b{text-decoration:underline;text-underline-offset:3px}
+/* A separate return path runs alongside the red rewind diagram. */
+#sheet .cell.flow{padding-left:30px}
+#sheet .flow svg path[stroke-width],#sheet .flow svg g[stroke-width]{stroke-width:5.4}
+#sheet .flow>span{display:block;font:900 49px/1 Arial;-webkit-text-stroke:1.8px}
+#sheet .returnFlow{grid-area:5/1/16/2;align-self:stretch;justify-self:start;position:relative;z-index:1;pointer-events:none;color:#086854;box-sizing:border-box;width:31px;margin:calc(var(--rh)*.5) 0 calc(var(--rh)*1.5) 12px;border:6px solid currentColor;border-right:none;border-radius:12px 0 0 12px}
+#sheet .returnFlow:before{content:'';position:absolute;top:-13px;right:-7px;border-block:10px solid transparent;border-left:15px solid currentColor}
+#sheet .returnWait{font-size:19px;font-weight:800;line-height:1.35;color:#086854;border:2px solid currentColor;background:#effaf5;padding:.4em .32em;border-radius:5px}
+#sheet .returnWait:hover{color:white;background:#086854}
+@media print{
+ :root{--columns:108px 280px 312px 2160px 852px;--main:3712px;--rowHeading:700px;--rh:78px;--bh:39px;--paperScale:.325}
+ #sheet,#principles{zoom:var(--paperScale)!important;width:4700px}
+ #principles{gap:13px}
+ #effectLegend{grid-template-columns:1.55fr repeat(9,1fr);border-width:2px}
+ #effectLegend>*{padding:.4em .6em;gap:.6em}
+ #effectLegend>:nth-child(6){border-left:1px solid #c2d1d9}
+ #effectLegend>:nth-child(n+6){border-top:0}
+ #sheet .group,#sheet .group.short{grid-template-columns:218px repeat(3,minmax(0,1fr)) 61px}
+ #sheet .category b,#sheet .group.short .category b{font-size:21px}
+ #sheet .category span{font-size:18px}
+ #sheet .group .category{gap:2px}
+ #sheet .waitChoices>*{font-size:19px;line-height:1.2;gap:0;padding:0 10px}
+ #sheet .waitChoices button b{text-decoration:none}
+ #sheet .groups .artMarks{top:-4px}
+ .artMarks img{filter:none}
+ #sheet .words p{display:block;padding:0}
+ #sheet .extension .note{font-size:19px;line-height:1.22}
+ #sheet .step small{margin-top:0}
+ #sheet .step h3 br{display:none}
+ #sheet .returnWait{font-size:20px}
+}

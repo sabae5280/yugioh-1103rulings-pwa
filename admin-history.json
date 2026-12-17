@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "14742c13c1e05dfbbd4b1ff52d65bb5fd733d0e7",
+  "sourceCommit": "c6fb68212e07361332a5e65e1fe10bb4ea155722",
   "entries": [
+    {
+      "sha": "c6fb68212e07361332a5e65e1fe10bb4ea155722",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T22:11:21+09:00",
+      "date": "2026-12-17T22:11:21+09:00",
+      "message": "v479：【破壊耐性と身代わり効果】を追加\n\n実装担当：Codex\r\n保存者：よんふ（YNF45450721）\r\n変更内容：破壊耐性と身代わり効果の適用順、真六武衆－シエンのQ&Aを綴じ込みなしで掲載。更新履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v479.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "14742c13c1e05dfbbd4b1ff52d65bb5fd733d0e7",
       "author": "igaiundine",

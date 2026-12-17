@@ -8,12 +8,12 @@ function el(tag,txt,cls){
  return n;
 }
 function action(label,fn,cls){const b=el('button',label,cls);b.onclick=fn;return b;}
-const phaseTitles=['Ⓢ スタートステップ','⓪ バトルステップ・待機','⓪－ⅰ 攻撃宣言時','⓪－ⅱ 攻撃宣言後','① ダメージステップ開始時','② ダメージ計算前','③ ダメージ計算時','④ ダメージ計算後','⑤ 戦闘結果解決時','⑥ ダメージステップ終了時','Ｅ エンドステップ'];
+const phaseTitles=['Ⓢ スタートステップ','⓪ バトルステップ・待機','⓪－ⅰ 攻撃宣言時','⓪－ⅱ 攻撃宣言後','① ダメージステップ開始時','② ダメージ計算前','③ ダメージ計算時','④ ダメージ計算後','⑤ 戦闘結果解決時','⑥ ダメージステップ終了時','⑦ エンドステップ'];
 const phases=[1,2,2,2,2,3,4,5,5,5,6,6,6,6,6,7,7,7,7,7,0,0,8,9,9,9,10];
 const jumpers=all('nav [data-jump]'), heads=sheet.querySelector('.columns');
 const grids=all('.grid',sheet), rows=all('.groups[data-row]',sheet);
-const timingNames=['攻撃の選択','攻撃条件・永続効果','誘発効果','TPの発動例','NTPの発動例','フリータイミング','表にする前','リバース','攻守の変動','計算前の最終確認','ⅰ 効果処理','ⅱ 攻守確定','ⅲ ダメージ確定','ⅳ ダメージ発生','ⅴ 戦闘破壊確定','身代わりなど','ダメージを与えた時','ダメージを受けた時など','戦闘を行った後','自壊・連続攻撃など','開始直後','最初の攻撃宣言前','リバース・戦闘後','戦闘破壊','関連する効果','終了時の確認','交代・破壊など'];
-const names=['Ⓢ','⓪','⓪－ⅰ','⓪－ⅱ','①','②','③','④','⑤','⑥','Ｅ'];
+const timingNames=['攻撃宣言前の選択','攻撃条件・永続効果','誘発効果','TPの発動例','NTPの発動例','フリータイミング','表にする前','リバース','攻守の変動','計算前の最終確認','ⅰ 効果処理','ⅱ 攻守確定','ⅲ ダメージ確定','ⅳ ダメージ発生','ⅴ 戦闘破壊確定','身代わりなど','ダメージを与えた時','ダメージを受けた時など','戦闘を行った後','自壊・連続攻撃など','開始直後','最初の攻撃宣言前','リバース・戦闘後','戦闘破壊','関連する効果','終了時の確認','交代・破壊など'];
+const names=['Ⓢ','⓪','⓪－ⅰ','⓪－ⅱ','①','②','③','④','⑤','⑥','⑦'];
 const category={
  W:['強制①','強制の誘発効果',1],V:['任意②','任意の誘発効果',2],H:['手札③','任意の誘発効果',3],
  Q:['即時③','誘発即時効果',3],J:['手札③','誘発即時効果',3],G:['墓地③','誘発即時効果',3],
@@ -30,11 +30,11 @@ groups.forEach((group,k)=>group[4].forEach(([id])=>hitList[id].push(k)));
 const itemFor=(k,id)=>groups[k][4].find(t=>t[0]===id);
 const typeFor=(k,id)=>occurrenceInfo[k][id][0];
 const isResponse=t=>'RCKS'.includes(t);
-const shortRange=k=>['①～③－ⅰ','Ⓢ～②・Ｅ','直接チェーン','直接チェーン','新たに誘発','Ⓢ・⓪・Ｅ'][k-81];
+const shortRange=k=>['①～③－ⅰ','Ⓢ～②・⑦','直接チェーン','直接チェーン','新たに誘発','Ⓢ・⓪・⑦'][k-81];
 function timing(k,id){
  if(k===25||k===26)return [106,110].includes(id)?'①～③－ⅰ':id===108?'②':'①～②';
- if(k>=81)return shortRange(k);
- const r=Math.floor(k/3);
+ if(!groupRows.has(k))return shortRange(k);
+ const r=groupRows.get(k);
  return phases[r]===6?'③－'+['ⅰ','ⅱ','ⅲ','ⅳ','ⅴ'][r-10]:names[phases[r]];
 }
 let active=0,activeRow=20,pin,scheduled=false;
@@ -95,7 +95,7 @@ for(const side of rails){
 }
 const rangeSets=[
  ['① ～ ③－ⅰ　ダメステ限定',81,'③－ⅰでは最初のチェーンまで。'],
- ['Ⓢ ～ ②・Ｅ　攻守変動の魔法・罠',82,'ダメージステップ中は原則として②まで。計算時の指定があるカードは③－ⅰの欄を参照してください。'],
+ ['Ⓢ ～ ②・⑦　攻守変動の魔法・罠',82,'ダメージステップ中は原則として②まで。計算時の指定があるカードは③－ⅰの欄を参照してください。'],
  ['カウンター罠',83,'発動条件を満たした場合、該当する発動に直接チェーンします。'],
  ['無効系の誘発即時効果',84,'カウンター罠にはチェーンできません。'],
  ['追加の誘発効果',85,'一連の処理後に発動条件を確認します。']
@@ -138,13 +138,33 @@ grids.forEach((grid,i)=>{
   };
  });
 });
+const equipEffects=new Set([36,70,83,104,123,148,164,184,188,200,202,203,245,331,332]);
+function artMarks(k,id){
+ const [code,location]=occurrenceInfo[k][id],marks=[];
+ if('QRKJG'.includes(code))marks.push('quick');
+ if(code==='P')marks.push('continuous');
+ if(code==='D')marks.push('lingering');
+ if('ZU'.includes(code))marks.push('replace');
+ if(equipEffects.has(id))marks.push('equip');
+ if(location==='手札')marks.push('hand');
+ if(location.includes('墓地'))marks.push('grave');
+ if(rulingFlags[id]||catalog[id].proof)marks.push('note');
+ return marks;
+}
+const legendImages=new Map(all('#effectLegend img').map(img=>[img.dataset.icon,img]));
 window.addArtLabel=button=>{
  const k=+button.dataset.group,id=+button.dataset.card;
  const code=typeFor(k,id),[badge,kind,p]=category[code];
  button.dataset.badge=badge;
  if(code!=='K')button.dataset.priority=p||0;
- if(rulingFlags[id])button.classList.add('flagged');
- button.setAttribute('aria-label','《'+catalog[id].name+'》 '+kind+(p?' 優先度'+p:'')+(rulingFlags[id]?' 裁定補足あり':'')+'の処理と補足');
+ const marks=artMarks(k,id);
+ if(marks.length){
+   const strip=el('span',undefined,'artMarks');
+   strip.setAttribute('aria-hidden','true');
+   for(const mark of marks)strip.append(legendImages.get(mark).cloneNode());
+   button.append(strip);
+ }
+ button.setAttribute('aria-label','《'+catalog[id].name+'》 '+kind+(p?' 優先度'+p:'')+marks.filter(m=>['hand','grave','equip','note'].includes(m)).map(m=>'・'+legendImages.get(m).alt).join('')+'の処理と補足');
 };
 all('.art,.entry[data-card]').forEach(window.addArtLabel);
 function closeDialogs(){for(const d of all('dialog[open]').reverse())d.close();}
@@ -184,7 +204,7 @@ function highlightedPhases(k,id){
  if(k===25||k===26)return [106,110].includes(id)?[4,5,6]:id===108?[5]:[4,5];
  return [];
 }
-const cardsIndex=catalog.map((c,i)=>({id:i,keys:[c.name,...(chartReadings[i]||[])].flat().filter(Boolean).map(normalize)}));
+const cardsIndex=catalog.flatMap((c,i)=>c&&hitList[i].length?[{id:i,keys:[c.name,...(chartReadings[i]||[])].flat().filter(Boolean).map(normalize)}]:[]);
 function normalize(value){
  return String(value).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-96)).replace(/[\s・《》.－‐−―、'’!-]/gu,'');
 }
@@ -214,7 +234,7 @@ function goTo(k,id){
  closeDialogs();
  cursor=hitList[id].indexOf(k);
  const place=locateNode(k,id);
- const phase=k>=81?[4,5,4,4,7,0][k-81]:undefined;
+ const phase=!groupRows.has(k)?[4,5,4,4,7,0][k-81]:undefined;
  jumpNode(place,phase);
  if(k===86){place.click();const icon=$('freeart').children[freeids.indexOf(id)];icon?.focus();}
  else if(!place||place.classList.contains('more')||rect(place).top<topMargin()-2||rect(place).bottom>rect(viewport).bottom){
@@ -245,7 +265,7 @@ function paint(id){
      }
    }
    n?.classList.add('searchHit');
-   if(k<81)rowByNum(Math.floor(k/3)).classList.add('matchedRow');
+   if(groupRows.has(k))rowByNum(groupRows.get(k)).classList.add('matchedRow');
    const covered=highlightedPhases(k,id);
    if(covered.length)for(const row of rows){
      const nr=rowNum(row);
@@ -275,7 +295,7 @@ window.restoreSelection=ids=>setSelection(Array.isArray(ids)?ids.find(id=>Number
 window.initialCard=()=>{
  const name=new URLSearchParams(location.search).get('card');
  if(!name)return false;
- const id=catalog.findIndex(c=>c.name===name);
+ const id=catalog.findIndex(c=>c?.name===name);
  if(id<0)return false;
  setSelection(id);nextResult();return true;
 };
@@ -294,7 +314,7 @@ function renderResults(){
    const rank=s?Math.min(...keys.map(t=>t===s?0:t.startsWith(s)?1:t.includes(s)?2:3)):defaultOrder.includes(id)?0:1;
    return {rank,id};
  }).filter(x=>x.rank<3).sort((a,b)=>a.rank-b.rank||(s?0:defaultOrder.indexOf(a.id)-defaultOrder.indexOf(b.id))||catalog[a.id].name.localeCompare(catalog[b.id].name,'ja'));
- $('quantity').textContent=scored.length?scored.length+'枚　／　全'+catalog.length+'枚':'該当するカードがありません。カード名の一部でも検索できます。';
+ $('quantity').textContent=scored.length?'表の掲載例　'+scored.length+'件':'該当するカードがありません。カード名の一部でも検索できます。';
  const results=$('results');results.replaceChildren();results.scrollTop=0;
  let offset=0;
  function more(){

@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v479";
+const CACHE_NAME = "rulings-1103-v480";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./morphtronic-repair-unit-rgbt-jp054.webp",
@@ -196,11 +196,11 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=479",
+  "./site-release.js?v=480",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=479",
+  "./recent-updates.js?v=480",
   "./management-ids.js?v=461",
-  "./contributors.js?v=475",
+  "./contributors.js?v=480",
   "./card-margins.js?v=478",
   "./card-margins.js?v=470",
   "./card-image-previews.js?v=400",
@@ -379,11 +379,11 @@ const CORE = [
   "./dark-ruler-ha-des-preview.webp",
   "./revived-king-ha-des-csoc-jp044.jpg",
   "./revived-king-ha-des-preview.webp",
-  "./damage-links.js?v=446",
-  "./damage-effects.js?v=446",
+  "./damage-links.js?v=480",
+  "./damage-effects.js?v=480",
   "./damage-manual.css?v=469",
-  "./damage-manual.js?v=469",
-  "./damage-rules.css?v=469",
+  "./damage-manual.js?v=480",
+  "./damage-rules.css?v=480",
   "./damage-rules.js?v=469",
   "./mr2-02-spaced.webp?v=469",
   "./rulings-update-v430.js?v=442",
@@ -461,12 +461,22 @@ const CORE = [
   "./end-of-anubis-309-056.webp",
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
-  "./credit-cards.js?v=475",
-  "./app.js?v=476",
-  "./damage-step.html?v=470",
+  "./credit-cards.js?v=480",
+  "./app.js?v=480",
+  "./icons/ds-continuous.png",
+  "./icons/ds-equip.png",
+  "./icons/ds-free.png",
+  "./icons/ds-grave.png",
+  "./icons/ds-hand.png",
+  "./icons/ds-lingering.png",
+  "./icons/ds-note.png",
+  "./icons/ds-quick.png",
+  "./icons/ds-replace.png",
+  "./tdgs-jp019.jpg",
+  "./damage-step.html?v=480",
   "./damage-table.css?v=469",
-  "./damage-table.js?v=470",
-  "./damage-data.js?v=459",
+  "./damage-table.js?v=480",
+  "./damage-data.js?v=480",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
   "./decision-flow.js?v=478",
@@ -479,8 +489,8 @@ const CORE = [
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./styles.css?v=465",
-  "./menu-update.css?v=474",
-  "./charcoal.css?v=376",
+  "./menu-update.css?v=480",
+  "./charcoal.css?v=480",
   "./admin-mode.css?v=319",
   "./icons/icon-512.png",
   "./fonts/gb-title.woff2",
@@ -546,9 +556,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470", "480"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=470"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=480"))));
     return;
   }
   if (isMedia(url)) {

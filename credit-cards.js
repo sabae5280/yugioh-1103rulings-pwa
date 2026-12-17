@@ -97,7 +97,7 @@ const gearRecipe = {
   ]
 };
 
-// Enamel, shaded edge, metal and light. A theme is independent of a verified card list.
+// Case colour, shaded side, control accent and opening flash.
 const colors = {
   "代行天使": ["#ffffff","#a9bfd5","#ffdc8a","#a6e5ff"],
   "ラギア": ["#fb6139","#8b1c19","#ffc25b","#fd7331"],
@@ -127,58 +127,45 @@ const colors = {
   "征竜": ["#277ac3","#1c3152","#ffcd78","#fb9967"]
 };
 
-// Keep lid, opening, and clasp separate so the cards can emerge from the seam.
-function caseArt(angels, gear) {
-  return `<svg class="case" viewBox="0 0 260 260" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+// The lid opens independently of the case and the top of the card stack.
+const caseArt = `<svg class="case" viewBox="0 0 260 260" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="enamel" x2=".88" y2="1"><stop stop-color="var(--shade)"/><stop offset=".24" stop-color="var(--shell)"/><stop offset=".57" stop-color="var(--shell)"/><stop offset="1" stop-color="var(--shade)"/></linearGradient>
-    <linearGradient id="light" x2=".35" y2="1"><stop stop-color="#fff" stop-opacity=".56"/><stop offset=".4" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="var(--shade)" stop-opacity=".45"/></linearGradient>
-    <linearGradient id="gold" x2=".91" y2=".27"><stop stop-color="#805338"/><stop offset=".18" stop-color="var(--metal)"/><stop offset=".35" stop-color="#fff6d1"/><stop offset=".52" stop-color="#ad7437"/><stop offset=".8" stop-color="var(--metal)"/><stop offset="1" stop-color="#b07a45"/></linearGradient>
-    <linearGradient id="edge" x2=".96" y2=".24"><stop stop-color="var(--shade)"/><stop offset=".6" stop-color="var(--shell)"/><stop offset="1" stop-color="var(--shade)"/></linearGradient>
-    <path id="front" d="M25 72L181 83V235Q181 246 170 244L35 228Q25 227 25 217Z"/>
-    <path id="cover" d="M22 51Q22 42 32 43L174 52Q185 53 185 63V119Q185 125 178 127L108 144Q102 146 96 143L27 115Q22 113 22 106Z"/>
-    <path id="feather" d="M-5 4C-18-15-39-4-59-20Q-55-6-34-2L-15 3Q-34 0-48-3Q-41 6-22 7L-14 7Q-24 9-36 8Q-31 16-13 13L-6 10Z"/>
+    <linearGradient id="front" x2=".25" y2="1">
+      <stop offset=".36" stop-color="var(--shell)"/><stop offset="1" stop-color="var(--shade)"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2="0" y2="1">
+      <stop offset=".44" stop-color="#090e17" stop-opacity=".32"/><stop offset="1" stop-color="#090e17" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".92" y2=".36">
+      <stop stop-color="var(--shell)"/><stop offset="1" stop-color="var(--shade)"/>
+    </linearGradient>
+    <linearGradient id="matte" x2=".28" y2="1">
+      <stop stop-color="#fff" stop-opacity=".19"/><stop offset=".68" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".09"/>
+    </linearGradient>
+    <path id="body" d="M27 47L181 60V234Q181 246 169 244L36 228Q27 227 27 217Z"/>
+    <path id="flap" d="M23 49Q23 40 33 41L176 54Q185 55 185 64V125Q185 134 175 133L127 129C121 107 89 104 81 125L32 121Q23 120 23 111Z"/>
   </defs>
-  <g stroke="#111926" stroke-linejoin="round" stroke-width="2">
-    <path d="M165 85L233 63 231 208Q231 214 225 217L177 243Z" fill="url(#edge)"/>
-    <path d="M165 85L233 63 231 208Q231 214 225 217L177 243Z" fill="#0a1b39" fill-opacity=".43" stroke="none"/>
-    <use href="#front" fill="url(#enamel)"/>
-    <path d="M25 74L24 49 79 27 233 37 233 75 182 98Z" fill="#131a2a"/>
-    <path d="M31 54L80 34 221 42 178 70Z" fill="#867256" stroke="url(#gold)"/>
-    <path d="M34 59L181 71M42 55L189 68M52 51L199 64M62 47L209 60M72 43L219 56" stroke="#fff6d5" stroke-width="2.6"/>
-    <path d="M30 76L174 87V230L31 214Z" fill="url(#light)" stroke="none"/>
-    <g fill="none" stroke="url(#gold)" stroke-width="3">
-      <path d="M32 97V206L46 222 160 235 174 222V104M189 103V228L224 209 226 92"/>
-      <path d="M26 202L51 228M153 242L180 216M186 220L200 228M215 213L230 193" stroke-width="5"/>
-      <path d="M39 126V204L49 215 156 227 167 216V135M96 202L103 195 110 203 103 210Z" stroke-width="1.3"/>
-      <path d="M57 198L91 201M115 204L151 208M102 158V187" stroke-width="1.4"/>
-    </g>
-    <path d="M27 96L182 101V132L104 157 26 120Z" fill="#0e1e35" opacity=".2" stroke="none"/>
+  <g stroke-linejoin="round">
+    <path d="M170 67L232 41V207Q232 215 225 219L178 243Z" fill="var(--shade)"/>
+    <path d="M170 67L232 41V207Q232 215 225 219L178 243Z" fill="url(#side)" opacity=".45"/>
+    <use href="#body" fill="var(--shell)"/>
+    <use href="#body" fill="url(#front)" opacity=".53"/>
+    <path d="M28 47L79 25 232 40 181 60Z" fill="#11171c"/>
+    <path d="M38 46L80 31 218 43 178 55Z" fill="#a8b4c2"/>
+    <path d="M47 43L185 54M57 40L193 51M67 36L203 47" stroke="#f8fafc" stroke-width="2.4"/>
+    <path d="M0 0H154V47H0Z" transform="translate(27 98) skewY(5)" fill="url(#shadow)"/>
     <g class="lid">
-      <path d="M23 50Q23 45 30 41L77 21Q82 19 88 20L228 29Q236 30 236 39L234 99 183 125 168 72Z" fill="url(#edge)"/>
-      <path d="M181 57L235 34 234 99 182 125Z" fill="#102140" opacity=".35" stroke="none"/>
-      <path d="M29 43L82 21 232 31 179 55Z" fill="var(--shell)" stroke="var(--metal)" stroke-width="1.6"/>
-      <path d="M46 41L85 25 215 33 176 50Z" fill="url(#light)" stroke="url(#gold)" stroke-width="1.8"/>
-      <path d="M182 63L230 41 229 93 183 116" fill="none" stroke="url(#gold)" stroke-width="3"/>
-      <use href="#cover" fill="url(#enamel)"/>
-      <use href="#cover" fill="url(#light)" stroke="none"/>
-      <path d="M28 108V54Q28 49 34 50L174 59Q179 59 179 65V120L102 139Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
-      <path d="M33 80V56L64 58M145 63L174 65V88M32 72L50 57M157 64L174 79" fill="none" stroke="url(#gold)" stroke-width="2"/>
-      <g transform="translate(103 88) skewY(4.4)" fill="url(#gold)" stroke="#855d2a" stroke-width=".75">
-        ${gear ? '<path d="M-52-3H-26L-30 1H-49ZM-43 5H-26L-30 8H-40ZM52-3H26L30 1H49ZM43 5H26L30 8H40Z"/><g transform="translate(0 2)" stroke="#603b1c"><circle r="18" fill="#664331"/><circle r="17" fill="none" stroke="url(#gold)" stroke-width="10" stroke-dasharray="6.68 6.68"/><circle r="16"/><circle r="11" fill="#513820"/></g>' : angels ? '<use href="#feather"/><use href="#feather" transform="scale(-1 1)"/><ellipse cy="-18" rx="13" ry="3.4" fill="none" stroke="#bd8b41" stroke-width="2"/>' :
-          '<path d="M-45-14L-11-8 -20 7 -10 17 -28 10ZM45-14L11-8 20 7 10 17 28 10Z"/>'}
-        ${gear ? '<circle cy="2" r="7" fill="#ffde8d" />' : '<path d="M0-15L15 3 0 21 -15 3Z"/>'}
-        ${gear ? '<circle cy="2" r="4.5" fill="#50341c"/>' : '<path d="M0-11Q1 1 11 3Q2 5 0 17Q-1 5-11 3Q-2 1 0-11Z" fill="#fff8db" stroke="none"/>'}
-      </g>
-      <path d="M88 122L118 125V148L103 159 88 145Z" fill="#5c402d" stroke="#724c28"/>
-      <path d="M89 120L117 123V145L103 155 89 143Z" fill="url(#gold)" stroke="var(--metal)"/>
-      <path d="M103 126L113 137 103 149 93 135Z" fill="#15364a" stroke="#ffffe9" stroke-width="1.3"/>
-      <path d="M103 129L110 137 103 146 96 136Z" fill="var(--glow)" stroke="none"/>
-      <path d="M103 129V138L96 136Z" fill="#fff" stroke="none"/>
+      <path d="M24 46Q25 42 31 40L76 21Q81 19 87 20L227 32Q236 33 236 41V102Q236 109 230 112L180 132 176 61Z" fill="var(--shell)"/>
+      <path d="M182 58L235 36 236 42V102Q236 109 230 112L180 132Z" fill="url(#side)"/>
+      <path d="M182 58L235 36 236 42V102Q236 109 230 112L180 132Z" opacity=".16"/>
+      <path d="M26 43L76 21Q81 19 87 20L227 32Q232 32 234 35L182 57Z" fill="#e6edf3" opacity=".29"/>
+      <use href="#flap" fill="var(--shell)"/>
+      <use href="#flap" fill="url(#matte)"/>
+      <path d="M24 56V50Q24 41 33 42L175 55Q184 56 184 65V123" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.5"/>
     </g>
   </g>
-  </svg>`;
-}
+</svg>`;
 
 const tap = `<span class="cue" aria-hidden="true">
   <svg viewBox="0 0 74 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -191,15 +178,15 @@ const tap = `<span class="cue" aria-hidden="true">
 </span>`;
 
 const styles = `
-:host{display:block;--ink:#080f1b;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP",sans-serif;color:#fff;text-align:left}
+:host{display:block;--ink:#171e23;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP",sans-serif;color:#fff;text-align:left}
 :host([hidden]),[hidden]{display:none!important}
 *{box-sizing:border-box}
 button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none}
 button{border:0;background:none;padding:0}
 button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offset:1px}
-.showcase{isolation:isolate;position:relative;background:var(--ink);overflow:hidden;container-type:inline-size;border-bottom:1px solid #e6c07466}
-#stage{position:relative;height:clamp(222px,58cqw,55svh);overflow:hidden;container-type:size}
-.bar{display:flex;align-items:center;gap:9px;padding:0 15px;height:47px;border-bottom:1px solid #ffffff1f;background:#111d2a}
+.showcase{isolation:isolate;position:relative;background:var(--ink);overflow:hidden;container-type:inline-size;border-bottom:1px solid #ffffff24}
+#stage{position:relative;height:clamp(222px,58cqw,55svh);overflow:hidden;container-type:size;background:linear-gradient(160deg,#222c33,#171e23 85%)}
+.bar{display:flex;align-items:center;gap:9px;padding:0 15px;height:47px;border-bottom:1px solid #ffffff1f;background:#151b20}
 .bar strong{font-size:15px;letter-spacing:.05em}
 .bar>svg,#count{color:var(--metal)}
 #count{font-size:14px;white-space:nowrap}
@@ -209,41 +196,26 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 #repack,#skip{margin-left:auto}
 #skip{padding:0 9px;color:var(--metal)}
 #enlarge{margin-right:-8px}
-.sky,.launch,.idle,.flash,.particles{position:absolute;inset:0;display:grid;place-items:center}
-.sky,.flash,.particles{pointer-events:none}
-.sky{background:radial-gradient(ellipse 78% 104% at 50% 47%,#203952,#0d1a2c 47%,#050a13 85%);overflow:hidden}
-.sky:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 64%,var(--glow),transparent);opacity:.31}
-.sky:after{content:"";position:absolute;bottom:2%;width:80%;height:10%;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.33;filter:blur(3px)}
-.dial{height:114%;aspect-ratio:1;position:absolute;top:-6%;left:50%;transform:translateX(-50%);opacity:.63;color:var(--metal)}
-.dial svg{width:100%;height:100%}
-.starfield{position:absolute;inset:0;width:100%;height:100%;fill:var(--metal)}
-.starfield .bright{fill:white;animation:twinkle 2.65s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.22}to{opacity:1}}
-.idle{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.8cqh}
-.launch{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8cqh;outline-offset:-3px!important}
-.deck{position:relative;display:block;width:min(62cqw,67cqh,260px);aspect-ratio:1;flex:none;filter:drop-shadow(0 8px 12px #02081799)}
+.launch,.idle,.flash,.particles{position:absolute;inset:0;display:grid;place-items:center}
+.flash,.particles{pointer-events:none}
+.launch{width:100%;height:100%;outline-offset:-3px!important}
+.deck{position:relative;display:block;width:min(56cqw,67cqh,260px);aspect-ratio:1;flex:none;filter:drop-shadow(0 8px 12px #0208178c)}
 .case{width:100%;height:100%;display:block;overflow:visible}
 .lid{transform-box:fill-box;transform-origin:50% 0}
 .launch .case{animation:arrive .58s cubic-bezier(.24,.98,.27,1.25) both}
 @keyframes arrive{from{opacity:0;transform:translateY(19%) rotate(-8deg) scale(.7)}to{opacity:1;transform:none}}
-.deck-name{position:relative;display:flex;align-items:center;justify-content:center;gap:.65em;line-height:1.35;font:700 clamp(19px,9cqh,34px)/1.3 var(--serif);letter-spacing:.17em;text-indent:.17em;text-shadow:0 2px 6px #000b,0 0 14px #fff8c866;color:#fff9e8}
-.deck-name:before,.deck-name:after{content:"";width:1.75em;height:1px;background:linear-gradient(90deg,transparent,var(--metal))}
-.deck-name:after{transform:rotate(180deg)}
 .cue{position:absolute;right:-25%;bottom:6%;width:58%;color:#fff;transform:rotate(-10deg);transform-origin:21% 25%;animation:beat 1.36s ease-in-out infinite;filter:drop-shadow(0 3px 1px #000b)}
 .cue svg{display:block;width:58%;margin-left:4%;transform:rotate(-13deg);transform-origin:30% 24%}
 .cue b{display:block;margin-top:-14%;position:relative;color:#ffdf63;font:italic 1000 clamp(24px,12.8cqh,46px)/1 Arial,sans-serif;letter-spacing:-.035em;paint-order:stroke fill;-webkit-text-stroke:.145em #10121e;text-shadow:0 .07em #f28a1b,0 .13em #181421}
 .pulse{transform-origin:24px 19px;animation:ring 1.36s ease-out infinite;filter:drop-shadow(0 0 3px #fff4a5)}
 @keyframes beat{0%,35%,100%{transform:rotate(-10deg) scale(1)}10%{transform:rotate(-10deg) scale(1.18)}18%{transform:rotate(-10deg) scale(.95)}26%{transform:rotate(-10deg) scale(1.11)}}
 @keyframes ring{0%{transform:scale(.4);opacity:.95}44%,100%{transform:scale(2.3);opacity:0}}
-@media(hover:hover){.launch:hover .deck{filter:drop-shadow(0 0 17px #fff5bd7a)}}
+@media(hover:hover){.launch:hover .deck{filter:drop-shadow(0 10px 12px #020817aa) brightness(1.06)}}
 .launch:active .deck{scale:.96}
 .waiting #stage{height:clamp(116px,29cqw,164px)}
-.waiting .idle{flex-direction:row;gap:4cqw}
+.waiting .idle{display:flex;align-items:center;justify-content:center;gap:4cqw}
 .waiting .deck{width:min(29cqw,85cqh);animation:arrive .45s ease-out both}
-.waiting .sky{opacity:.67}
-.waiting .dial{display:none}
-.waiting .deck-name{display:block;font-size:clamp(16px,4.4cqw,25px);text-indent:0;letter-spacing:.04em;max-width:57cqw;text-wrap:balance}
-.waiting p{margin:.4em 0 0;font-size:clamp(12px,3.3cqw,15px);color:#d1ddeb}
+.waiting p{margin:0;font-size:clamp(12px,3.3cqw,15px);color:#d1ddeb}
 #pack{position:absolute;inset:0;margin:auto;display:grid;grid-template-columns:repeat(var(--columns,10),minmax(0,1fr));width:min(97%,var(--grid-limit));height:max-content;align-content:center;isolation:isolate}
 .card{position:relative;width:100%;aspect-ratio:59/86;display:block;border-radius:4%;user-select:none;touch-action:pan-y}
 .face,.reverse{display:block;position:absolute;inset:3% 4%;border-radius:4%;overflow:hidden;pointer-events:none;background:#172133;box-shadow:0 2px 5px #000b,0 0 0 1px #ffffff30}
@@ -252,10 +224,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .missing b{font:700 19cqw/1.35 var(--serif);text-align:center;color:#fff7db;word-break:break-all;}
 .card:focus-visible .face{outline:2px solid var(--metal)}
 @media(hover:hover){#pack:not([inert]) .card:hover{z-index:4;transform:translateY(-4%) scale(1.09)}.card:hover .face{outline:1px solid var(--metal)}}
-.open .sky{opacity:.33}
-.open .starfield .bright{animation:none}
 .dealing #pack{pointer-events:none}
-.dealing .cue,.dealing .deck-name{visibility:hidden}
+.dealing .cue{visibility:hidden}
 .dealing .lid{animation:flipLid .55s cubic-bezier(.32,.04,.25,1) both}
 .dealing .deck{animation:release .86s ease-out both}
 @keyframes flipLid{0%,14%{transform:none}65%,100%{transform:translate(-5%,-30%) skewX(-12deg) scaleY(-.65)}}
@@ -268,14 +238,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .particles i{position:absolute;top:39%;left:50%;width:3px;height:16cqh;background:linear-gradient(transparent,white 80%,var(--metal));transform-origin:50% 0;animation:ray .73s ease-out both}
 @keyframes ray{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.1)}22%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--d)) scale(.35,1.9)}}
 .recipe:not(.focused) #stage{height:clamp(276px,calc(69cqw + 56px),min(66svh,650px))}
-.recipe .deck-name{font-size:clamp(16px,min(6.5cqw,8cqh),32px);letter-spacing:.07em;text-indent:.07em;white-space:nowrap;gap:.48em}
-.recipe .deck-name:before,.recipe .deck-name:after{width:1.2em}
-.recipe .bar{background:linear-gradient(100deg,#302419,#161820 83%)}
-.recipe .sky{background:radial-gradient(ellipse 78% 104% at 50% 47%,#503820,#211d21 55%,#0a101a 88%)}
-.recipe .sky:before{opacity:.24}
-.recipe .dial{opacity:.46}
-.recipe .sky:after{opacity:.19}
-.recipe .launch .case{filter:drop-shadow(0 0 2px #facb7e55)}
 .recipe #stage{--rail:clamp(46px,7cqw,54px)}
 .recipe #pack{top:var(--rail);width:min(97%,calc((100cqh - var(--rail) - 12px)*var(--fit)))}
 #sections{position:absolute;display:flex;inset:0 0 auto;height:var(--rail);align-items:stretch;justify-content:center;gap:5px;z-index:2;padding:5px max(6px,calc(50% - 238px));background:#10151ef5;border-bottom:1px solid #eeddb530}
@@ -298,7 +260,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .dealing .card{visibility:hidden}
 .dealing .card.flying,.dealing .card.landed{visibility:visible}
 .dealing .card.flying{z-index:2}
-.dealing .starfield .bright{animation:none}
 .dealing .deck,.dealing .case{filter:none}
 .dealing .card .face{box-shadow:0 0 0 1px #fff5}
 .dealing .card.landed:after{content:"";position:absolute;inset:3% 4%;border-radius:4%;pointer-events:none;background:linear-gradient(117deg,#fff3,#fff9dc 42%,#fff2);animation:land .19s ease-out both}
@@ -307,7 +268,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 :host(.expanded) .showcase{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 :host(.expanded) #stage{flex:1}
 :host(.expanded) .bar{flex-shrink:0}
-#detail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;padding:8px 9%;background:radial-gradient(ellipse at 30% 45%,#19324d,#080f1b 80%);overflow:auto}
+#detail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;padding:8px 9%;overflow:auto}
 .focused #stage{height:clamp(330px,57cqw,60svh)}
 .round{position:absolute;top:50%;transform:translateY(-50%);z-index:1;background:#0b1423e3;border:1px solid #96adbf66}
 #prev{left:1.5%}
@@ -361,24 +322,6 @@ const symbols = `
 <symbol id="return" viewBox="0 0 24 24"><path d="M4 7v6h6M5 12a8 8 0 1 1 2 6"/></symbol>
 </defs></svg>`;
 const icon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
-
-function sky() {
-  let stars = "";
-  for (let i = 0; i < 95; i++) {
-    const x = (i*149 + i*i*17) % 809, y = (i*311 + i*i*13) % 503;
-    stars += i % 8 ? `<circle cx="${x}" cy="${y}" r="${.6 + i%4*.45}" opacity="${.3 + i%6*.1}"/>` :
-      `<path class="bright" style="animation-delay:-${i/12}s" transform="translate(${x} ${y})" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10Z"/>`;
-  }
-  return `<div class="sky" aria-hidden="true">
-    <svg class="starfield" viewBox="0 0 810 504" preserveAspectRatio="none">${stars}</svg>
-    <div class="dial"><svg viewBox="-200 -200 400 400" fill="none" stroke="currentColor">
-      <circle r="184" opacity=".45" stroke-width=".6"/><circle r="174" opacity=".46" stroke-width="4" stroke-dasharray=".8 8.31"/>
-      <circle r="166" stroke-width=".6"/><circle r="144" stroke-dasharray="1 4" opacity=".7"/>
-      <g transform="rotate(30)" opacity=".4"><rect x="-117" y="-117" width="234" height="234" stroke-width=".7"/>
-      <rect x="-117" y="-117" width="234" height="234" transform="rotate(45)" stroke-width=".7"/></g>
-      <path d="M-166-10L-160 0 -166 10 -172 0ZM166-10L160 0 166 10 172 0Z" fill="currentColor"/>
-    </svg></div></div>`;
-}
 
 function cardData(name) {
   // The three Gadgets have distinct scans but share a single ruling page.
@@ -526,7 +469,7 @@ window.mountCreditCards = function(host, person, onOpen) {
   const $ = selector => root.querySelector(selector);
   const [shell, shade, metal, glow] = colors[person.deck] || [person.accent || "#8ac3d5","#264562","#ffde8a","#a1e6ff"];
   host.hidden = false;
-  const deck = `<span class="deck">${caseArt(person.deck === "代行天使", !!recipe)}${data.length ? tap : ""}</span>`;
+  const deck = `<span class="deck">${caseArt}${data.length ? tap : ""}</span>`;
   root.innerHTML = `<style>${styles}</style>${symbols}
     <section class="showcase${recipe ? " recipe" : ""}${data.length ? "" : " waiting"}" style="--shell:${shell};--shade:${shade};--metal:${metal};--glow:${glow}" aria-label="${label}">
       <div class="bar" ${data.length ? "" : "hidden"}>
@@ -536,10 +479,9 @@ window.mountCreditCards = function(host, person, onOpen) {
         <button id="enlarge" aria-label="大きく表示" hidden>${icon("expand")}</button>
       </div>
       <div id="stage">
-        ${sky()}
         <div class="idle">
-          ${data.length ? `<button class="launch" type="button" aria-controls="pack"><span class="deck-name"></span>${deck}</button>` :
-             `${deck}<div><strong class="deck-name"></strong><p>監修カードは準備中です</p></div>`}
+          ${data.length ? `<button class="launch" type="button" aria-controls="pack">${deck}</button>` :
+             `${deck}<p>監修カードは準備中です</p>`}
         </div>
         <div class="particles" aria-hidden="true" hidden></div><div class="flash" hidden></div>
         ${switcher}
@@ -555,7 +497,6 @@ window.mountCreditCards = function(host, person, onOpen) {
         </div>
       </div>
     </section>`;
-  $(".deck-name").textContent = person.deck;
   const events = new AbortController();
   const {signal} = events;
   const box = $(".showcase"), launch = $(".launch"), stage = $("#stage"), pack = $("#pack");
@@ -615,7 +556,6 @@ window.mountCreditCards = function(host, person, onOpen) {
     cancelDeal?.();
     cancelDeal = null;
     box.classList.remove("dealing");
-    box.classList.add("open");
     idle.hidden = skip.hidden = particles.hidden = flash.hidden = true;
     particles.replaceChildren();
     if (recipe) sections.hidden = false;
@@ -703,7 +643,6 @@ window.mountCreditCards = function(host, person, onOpen) {
         switchDeck("Main");
       }
       pack.hidden = repack.hidden = enlarge.hidden = true;
-      box.classList.remove("open");
       idle.hidden = idle.inert = false;
       launch.focus({preventScroll:true});
     }

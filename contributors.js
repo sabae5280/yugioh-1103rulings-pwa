@@ -21,7 +21,7 @@
       X: "https://x.com/adsoji3", blog: "https://oo-arashi.hatenablog.com/" } },
     { deck: "HERO", name: "くりすま", image: "xmas8787.webp", preview: "./preview-credit-03caa843b4.webp", links: {
       X: "https://x.com/xmas8787", note: "https://note.com/uenog" } },
-    { deck: "TGガジェット", uprightSpine: true, name: "みらーふぉーす", image: "ayumirrorforce.webp", preview: "./preview-credit-5c4b12382c.webp", links: {
+    { deck: "TGガジェット", name: "みらーふぉーす", image: "ayumirrorforce.webp", preview: "./preview-credit-5c4b12382c.webp", links: {
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
     { deck: "デブリ・ジャンド", name: "冥府", accent: "#6edbc8",
@@ -59,7 +59,7 @@
       deck: "ヴェルズ", name: "momo", preview: "./preview-credit-229857d295.webp", detail: "./preview-credit-full-3364fcf73f.webp",
       links: { X: "https://x.com/momo_4u?s=20", note: "https://note.com/momo_4u", blog: "https://ameblo.jp/momoleon4u/" }
     }, {
-      deck: "S・F・X", name: "AXL", uprightSpine: true, accent: "#ffca65",
+      deck: "S・F・X", name: "AXL", accent: "#ffca65",
       links: { X: "https://x.com/axl_yugioh?s=11", note: "https://note.com/axl_yugioh" }
     }, powagucho],
     "1402": [{
@@ -141,13 +141,16 @@
         <div class="credit-grid"></div>
         <p class="credit-empty" hidden>後日追加予定です。</p>
       </section>
-      <dialog class="credit-dialog" aria-labelledby="creditName creditHonorific">
+      <dialog class="credit-dialog" aria-labelledby="creditSpeaker creditDeck">
         <div class="credit-dialog-head">
-          <span class="credit-era"></span>
+          <div class="credit-heading">
+            <span class="credit-era" id="creditSpeaker"></span>
+            <strong id="creditDeck"></strong>
+          </div>
           <button type="button" class="credit-close" autofocus>閉じる</button>
         </div>
         <div class="credit-gallery" hidden></div>
-        <div class="credit-art"><strong class="credit-spine"></strong><img alt=""></div>
+        <div class="credit-art"><img alt=""></div>
         <div class="credit-signature" aria-live="polite" aria-atomic="true">
           <strong id="creditName"></strong> <span id="creditHonorific">氏</span>
         </div>
@@ -202,10 +205,9 @@
     function showPerson(position) {
       index = (position + current.length) % current.length;
       const person = current[index];
-      dialog.querySelector(".credit-era").textContent = environment + "環境" + (person.gallery ? "　" + person.name + " 氏" : "");
-      const spine = dialog.querySelector(".credit-spine");
-      spine.textContent = person.deck;
-      spine.style.textOrientation = person.uprightSpine ? "upright" : "";
+      const speaker = person.name + (person.members ? "" : " 氏");
+      dialog.querySelector("#creditSpeaker").textContent = environment + "環境　" + speaker;
+      dialog.querySelector("#creditDeck").textContent = "【" + person.deck + "】";
       unmount?.();
       gallery.classList.toggle("pending", !person.gallery);
       unmount = window.mountCreditCards?.(gallery, person, (name, view) => {
@@ -222,7 +224,7 @@
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
       banner.src = person.detail || "./images/links/" + person.image;
-      banner.alt = person.deck + "　" + person.name + (person.members ? "" : " 氏") + "の監修バナー" + (person.accent ? "（画像準備中です）" : "");
+      banner.alt = person.deck + "　" + speaker + "の監修バナー" + (person.accent ? "（画像準備中です）" : "");
       dialog.querySelector("#creditName").textContent = person.name;
       dialog.querySelector("#creditHonorific").hidden = Boolean(person.members);
       const links = dialog.querySelector(".credit-links");
