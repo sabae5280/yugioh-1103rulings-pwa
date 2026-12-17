@@ -830,7 +830,12 @@ function visibleQaEntries(item) {
 function displayedAnswers(entry, item) {
   if (!entry.answers?.length) return [entry];
   if (!entry.filterAnswersByEnvironment || environmentMode === "all") return entry.answers;
-  const visible = entry.answers.filter(answer => environmentMatches(qaEnvironments(answer, item)));
+  const visible = entry.answers.filter(answer => {
+    const formats = qaEnvironments(answer, item);
+    return entry.filterAnswersByEnvironment === "exact"
+      ? formats.includes(environmentMode.split("-")[0])
+      : environmentMatches(formats);
+  });
   return visible.length ? visible : entry.answers;
 }
 

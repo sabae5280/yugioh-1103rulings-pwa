@@ -79,7 +79,9 @@ window.CARD_METADATA = {
   },
   "浅すぎた墓穴": {
     "environments": [
-      "1103"
+      "1103",
+      "1209",
+      "1402"
     ],
     "spellType": "通常魔法"
   },

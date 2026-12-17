@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "09361fe062b24b1dd6c8816cae8df52896f14abe",
+  "sourceCommit": "66ae2c10e090baea28e7d070156f07be79088009",
   "entries": [
+    {
+      "sha": "66ae2c10e090baea28e7d070156f07be79088009",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-17T20:20:12+09:00",
+      "date": "2026-12-17T20:20:12+09:00",
+      "message": "v475：おーさん氏の【歯車街・ギミック系】にサンプルレシピを追加\n\n実装担当　Codex（さばえ氏の依頼）\nMain・Side・Extra のアイコンで切り替え、枚数表記を省いて採用枚数分の画像を配置。各色ガジェットから共通裁定へ移動し、元のデッキとカードに復帰できるよう対応。デッキケースの展開を軽量化し、整列間隔を調整。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "index.html",
+        "menu-update.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "09361fe062b24b1dd6c8816cae8df52896f14abe",
       "author": "sabae5280",

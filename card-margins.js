@@ -1,6 +1,20 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./icarus-attack-eoj-jp055.webp": [5,8,7,5],
+    "./stygian-dirge-sovr-jp078.jpg": [0,1,3,4],
+    "./miraculous-descent-ee04-jp238.webp": [6,10,13,6],
+    "./wild-tornado-ysd5-jp031.webp": [0,1,1,0],
+    "./pulling-the-rug-ston-jp060.webp": [6,7,4,5],
+    "./xing-zhen-hu-rds-jp051.jpg": [4,5,5,4],
+    "./grave-of-the-super-ancient-organism-rgbt-jp078.webp": [4,6,3,2],
+    "./heros-rule-2-dp06-jp030.webp": [3,7,7,5],
+    "./rainbow-life-ptdn-jp064.webp": [7,12,10,7],
+    "./seven-tools-of-the-bandit-dl4-058.webp": [5,6,8,6],
+    "./spell-shield-type-8-302-043.webp": [7,9,3,2],
+    "./the-selection-le8-jp003.webp": [9,13,20,10],
+    "./proof-of-powerlessness-rgbt-jp076.webp": [5,7,4,4],
+    "./six-style-dual-wield-exvc-jp073.webp": [0,5,2,0],
     "./chivalry-drev-jp079.webp": [0,5,0,0],
     "./karma-cut-ee04-jp173.webp": [0,7,0,0],
     "./chaos-trap-hole-tshd-jp080.webp": [2,4,0,1],
