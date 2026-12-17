@@ -9,6 +9,7 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "7000:v1": [1585055331,2893002559,[["装備条件",[0],{"targets":true,"activation":true,"chain":true,"location":"魔法＆罠ゾーン","damageStep":false,"length":24}],["効果の適用",[],{"chain":false,"length":29}],["破壊の身代わり",[4],{"chain":false}]]], // 漆黒の名馬
   "6708:v1": [2874740767,387680017,[["カードの発動",[3,4],{"targets":false,"location":"魔法＆罠ゾーン","damageStep":false}]]], // ライフチェンジャー
   "6444:v1": [1075172399,1743191753,[["カードの発動",[1,3,4,5],{"targets":false,"location":"魔法＆罠ゾーン","damageStep":false}]]], // マジカル・エクスプロージョン
   "4431:v1": [662227749,90949676,[["起動効果",[2,5],{"chain":true,"targets":false,"location":"手札","cost":"手札からこのカードを捨て"}]]], // サンダー・ドラゴン

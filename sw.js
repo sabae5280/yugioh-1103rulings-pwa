@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v483";
+const CACHE_NAME = "rulings-1103-v484";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./legendary-ebon-steed-ston-jp040.png",
@@ -245,7 +245,7 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=483",
+  "./site-release.js?v=484",
   "./menu-content.js?v=461",
   "./recent-updates.js?v=483",
   "./management-ids.js?v=461",
@@ -262,11 +262,11 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=461",
   "./card-profile.css?v=432",
   "./card-records.js?v=472",
-  "./card-effect-rows.js?v=482",
+  "./card-effect-rows.js?v=484",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
-  "./card-profile.js?v=470",
+  "./card-profile.js?v=484",
   "./rulings-negation-overlap.js?v=458",
   "./rulings-negation-topic.js?v=461",
   "./effect-negation.jpg",
