@@ -9,6 +9,8 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "6708:v1": [2874740767,387680017,[["カードの発動",[3,4],{"targets":false,"location":"魔法＆罠ゾーン","damageStep":false}]]], // ライフチェンジャー
+  "6444:v1": [1075172399,1743191753,[["カードの発動",[1,3,4,5],{"targets":false,"location":"魔法＆罠ゾーン","damageStep":false}]]], // マジカル・エクスプロージョン
   "4431:v1": [662227749,90949676,[["起動効果",[2,5],{"chain":true,"targets":false,"location":"手札","cost":"手札からこのカードを捨て"}]]], // サンダー・ドラゴン
   "4431:v2": [3088156370,90949676,[["起動効果",[2,5],{"chain":true,"targets":false,"location":"手札","cost":"手札からこのカードを捨てる事で"}]]], // サンダー・ドラゴン
   "4431:v3": [2093266583,90949676,[["起動効果",[2,5],{"chain":true,"targets":false,"location":"手札","cost":"手札からこのカードを捨てる事で"}]]], // サンダー・ドラゴン

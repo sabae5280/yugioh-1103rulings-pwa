@@ -42,6 +42,7 @@ function openList(group){
   list.querySelector('.when').textContent=stage;
   byId('list-title').textContent=title;
   list.querySelector('p').textContent=note;
+  window.decorateDamageReferences?.(list.querySelector('p'));
   list.querySelector('.entries').replaceChildren(...items.map(item=>cardButton(group,item,true)));
   list.showModal();
   list.scrollTop=0;
@@ -139,7 +140,7 @@ function leaveForCard(event){
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=480&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=482&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -149,6 +150,7 @@ function openCard(group,[id,note]){
   byId('card-text').textContent=card.text;
   byId('env').textContent=card.env;
   byId('explanation').textContent=note;
+  window.decorateDamageReferences?.(byId('explanation'));
   addRecords(preview.querySelector('.explainer'),card);
   const link=byId('detail');
   link.href=detailURL(id);
@@ -183,6 +185,7 @@ function openCard(group,[id,note]){
   });
   if(related.childElementCount)related.prepend('ほかの掲載箇所');
   window.decoratePreview(group,id);
+  for(const p of byId('notices').querySelectorAll('p'))window.decorateDamageReferences?.(p);
   if(!preview.open)preview.showModal();
   preview.scrollTop=0;
 }
@@ -204,7 +207,7 @@ function showSupplement(card){
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=480&resume=1');
+    else location.replace('./damage-step.html?v=482&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));

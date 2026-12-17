@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "1a462d9fae9c1d5a1cc625bac9934f72e7a2add6",
+  "sourceCommit": "1c928c13e4820aa9181b134c68952676384ad853",
   "entries": [
+    {
+      "sha": "1c928c13e4820aa9181b134c68952676384ad853",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T23:24:52+09:00",
+      "date": "2026-12-17T23:24:52+09:00",
+      "message": "裁定決定フローチャート修正、新規カード3枚",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "decision-flow.css",
+        "decision-flow.js",
+        "destiny-hero-plasma-wc07-jpb01.webp",
+        "index.html",
+        "obsidian-dragon-ptdn-jp023.webp",
+        "recent-updates.js",
+        "rulings-update-v481.js",
+        "site-release.js",
+        "sw.js",
+        "thunder-dragon-dl4-031.webp"
+      ]
+    },
     {
       "sha": "1a462d9fae9c1d5a1cc625bac9934f72e7a2add6",
       "author": "sabae5280",

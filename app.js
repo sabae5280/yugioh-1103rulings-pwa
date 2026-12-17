@@ -1469,7 +1469,7 @@ function renderCardBody(item, sharedEntry = null) {
 
   return `${jump}${content}
     <div class="full-width-content">
-      ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=480&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
+      ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=482&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
       ${damageStepReferencePanel(item)}
       ${supplementalImagesPanel(item)}
       ${qaPanel(item, entries)}
@@ -1521,7 +1521,7 @@ function returnToDamageTable() {
   if (document.referrer.split('?')[0] === new URL('./damage-step.html', location.href).href) {
     history.back();
   } else {
-    location.replace('./damage-step.html?v=480&resume=1');
+    location.replace('./damage-step.html?v=482&resume=1');
   }
 }
 backToDamage?.addEventListener('click', returnToDamageTable);
@@ -2107,7 +2107,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 function openLinkedLocation() {
-  const credit = /^#credit=(1103-(?:agents|gear|gimmicks))$/.exec(location.hash);
+  const credit = /^#credit=(1103-[a-z0-9-]+)$/.exec(location.hash);
   if (credit) {
     // Wait for the initial loader dialog to close before presenting a profile.
     if (document.readyState === 'loading') {

@@ -13,22 +13,22 @@
     { deck: "代行天使", name: "きょろろ", gallery: "1103-agents", image: "kyororo.webp?v=310", preview: "./preview-credit-9da532e527.webp", links: {
       X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
       主催: organizer("MW8fT") } },
-    { deck: "ラギア", name: "すたーみー", preview: "./preview-credit-30d996af91.webp", detail: "./preview-credit-full-23c837d71d.webp", links: {
+    { deck: "ラギア", name: "すたーみー", gallery: "1103-laggia", preview: "./preview-credit-30d996af91.webp", detail: "./preview-credit-full-23c837d71d.webp", links: {
       X: "https://x.com/starlink5?s=11", YouTube: "https://youtu.be/CmZhC-brsGg?si=gsjnnVk3AZaxAO-z" } },
-    { newRow: true, deck: "暗黒界", name: "ふぉる", image: "T_Morikawa_F.webp", preview: "./preview-credit-bca38730f2.webp", links: {
+    { newRow: true, deck: "暗黒界", name: "ふぉる", gallery: "1103-darkworld", image: "T_Morikawa_F.webp", preview: "./preview-credit-bca38730f2.webp", links: {
       X: "https://x.com/T_Morikawa_F", note: "https://note.com/t_fort_morikawa", 主催: organizer("9W04L") } },
-    { deck: "六武衆", name: "大嵐", image: "adsoji3.webp", preview: "./preview-credit-3f703a9e7a.webp", links: {
+    { deck: "六武衆", name: "大嵐", gallery: "1103-samurai", image: "adsoji3.webp", preview: "./preview-credit-3f703a9e7a.webp", links: {
       X: "https://x.com/adsoji3", blog: "https://oo-arashi.hatenablog.com/" } },
-    { deck: "HERO", name: "くりすま", image: "xmas8787.webp", preview: "./preview-credit-03caa843b4.webp", links: {
+    { deck: "HERO", name: "くりすま", gallery: "1103-hero", image: "xmas8787.webp", preview: "./preview-credit-03caa843b4.webp", links: {
       X: "https://x.com/xmas8787", note: "https://note.com/uenog" } },
-    { deck: "TGガジェット", name: "みらーふぉーす", image: "ayumirrorforce.webp", preview: "./preview-credit-5c4b12382c.webp", links: {
+    { deck: "TGガジェット", name: "みらーふぉーす", gallery: "1103-tggadget", image: "ayumirrorforce.webp", preview: "./preview-credit-5c4b12382c.webp", links: {
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
     { deck: "デブリ・ジャンド", name: "冥府", accent: "#6edbc8",
       links: { X: "https://x.com/meihu_arrows_xx?s=11" } },
-    { deck: "カラクリ", name: "キャリア", image: "PZFace.webp", preview: "./preview-credit-7a16f6b8cd.webp", links: {
+    { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", image: "PZFace.webp", preview: "./preview-credit-7a16f6b8cd.webp", links: {
       X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") } },
-    { deck: "BF", name: "みんまや", image: "minmaya_.webp", preview: "./preview-credit-b06471ef36.webp", links: {
+    { deck: "BF", name: "みんまや", gallery: "1103-blackwing", image: "minmaya_.webp", preview: "./preview-credit-b06471ef36.webp", links: {
       X: "https://x.com/minmaya_", note: "https://note.com/proper_stilt9947" } },
     { deck: "ドラグニティ", name: "ジグザグ", image: "zigzag8225.webp", preview: "./preview-credit-395951f73f.webp", links: {
       X: "https://x.com/zigzag8225", note: "https://note.com/zigzag8225" } },
@@ -50,7 +50,7 @@
     { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
     { deck: "天変地異", name: "へびいちご", accent: "#ffcf69", links: hebiichigoLinks },
     { deck: "インヴェルズ", name: "へびいちご", accent: "#c39bff", links: hebiichigoLinks },
-    { deck: "特殊ギミック・難解系", name: "どろーん", anchor: "1103-gimmicks", accent: "#8dd6e3", links: {
+    { deck: "特殊ギミック・難解系", name: "どろーん", gallery: "1103-gimmicks", accent: "#8dd6e3", links: {
       X: "https://x.com/doromoco?s=11" } }
   ];
   const byEnvironment = {

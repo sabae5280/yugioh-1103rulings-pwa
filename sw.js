@@ -1,6 +1,49 @@
-const CACHE_NAME = "rulings-1103-v481";
+const CACHE_NAME = "rulings-1103-v482";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
+  "./life-equalizer-eoj-jp049.jpg",
+  "./magical-explosion-crv-jp055.jpg",
+  "./recipe-4895.png",
+  "./recipe-6975.png",
+  "./recipe-6974.png",
+  "./recipe-6672.png",
+  "./recipe-9499.png",
+  "./recipe-9339.png",
+  "./recipe-9760.png",
+  "./recipe-4514.png",
+  "./recipe-4049.png",
+  "./ds-parchment.jpg",
+  "./ds-mr2-title.png",
+  "./rulings-mr2-life-explosion.js?v=482",
+  "./damage-illustrations.js?v=482",
+  "./damage-illustrations.css?v=482",
+  "./thumb376-567.webp",
+  "./preview-card-f4a3f47669.webp",
+  "./thumb376-276.webp",
+  "./thumb376-598.webp",
+  "./thumb376-369.webp",
+  "./thumb376-768.webp",
+  "./preview-card-fcb0e39aab.webp",
+  "./thumb376-288.webp",
+  "./jinzo-preview.webp",
+  "./preview-card-ada41ea716.webp",
+  "./thumb376-580.webp",
+  "./thumb376-172.webp",
+  "./thumb376-171.webp",
+  "./thumb376-126.webp",
+  "./thumb376-320.webp",
+  "./thumb376-006.webp",
+  "./thumb376-361.webp",
+  "./preview-card-49d231bde3.webp",
+  "./thumb376-536.webp",
+  "./thumb376-401.webp",
+  "./mist-valley-thunderbird.png",
+  "./kozaky.png",
+  "./preview-card-d06c62f419.webp",
+  "./preview-card-0fb33461fa.webp",
+  "./thumb376-330.webp",
+  "./thumb376-161.webp",
+
   "./thunder-dragon-dl4-031.webp",
   "./obsidian-dragon-ptdn-jp023.webp",
   "./destiny-hero-plasma-wc07-jpb01.webp",
@@ -199,13 +242,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=481",
+  "./site-release.js?v=482",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=481",
+  "./recent-updates.js?v=482",
   "./management-ids.js?v=461",
-  "./contributors.js?v=480",
-  "./card-margins.js?v=481",
-  "./card-margins.js?v=470",
+  "./contributors.js?v=482",
+  "./card-margins.js?v=482",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -217,7 +259,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=461",
   "./card-profile.css?v=432",
   "./card-records.js?v=472",
-  "./card-effect-rows.js?v=481",
+  "./card-effect-rows.js?v=482",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -465,8 +507,8 @@ const CORE = [
   "./end-of-anubis-309-056.webp",
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
-  "./credit-cards.js?v=480",
-  "./app.js?v=480",
+  "./credit-cards.js?v=482",
+  "./app.js?v=482",
   "./icons/ds-continuous.png",
   "./icons/ds-equip.png",
   "./icons/ds-free.png",
@@ -477,9 +519,9 @@ const CORE = [
   "./icons/ds-quick.png",
   "./icons/ds-replace.png",
   "./tdgs-jp019.jpg",
-  "./damage-step.html?v=480",
+  "./damage-step.html?v=482",
   "./damage-table.css?v=469",
-  "./damage-table.js?v=480",
+  "./damage-table.js?v=482",
   "./damage-data.js?v=480",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
@@ -560,9 +602,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470", "480"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470", "480", "482"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=480"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=482"))));
     return;
   }
   if (isMedia(url)) {

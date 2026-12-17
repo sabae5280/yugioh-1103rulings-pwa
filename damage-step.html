@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="./damage-table.css?v=469">
 <link rel="stylesheet" href="./damage-manual.css?v=469">
 <link rel="stylesheet" href="./damage-rules.css?v=480">
+<link rel="stylesheet" href="./damage-illustrations.css?v=482">
 </head>
 <body>
 <header class="tools">
@@ -188,10 +189,10 @@
 <dialog class="rulesLayer" id="readingGuide" aria-labelledby="readingGuide-title">
 <div class="modalhead"><div><div class="when">ダメージステップ表</div><h2 id="readingGuide-title">表の見方</h2></div>
 <form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
-<div class="modalbody"><p>「移動」からステップや列を選べます。表は上下左右に動かせます。２本指で拡大・縮小し、「全体」で表全体を見渡せます。</p><p>カードの画像を押すと、そのタイミングでの処理を確認できます。「検索」で１枚選ぶと、表の該当箇所が強調されます。</p><p>画像の下の数字は発動優先度です。永続効果や身代わりの適用など、チェーンを作らない処理には数字が付きません。アイコンはその欄で扱う効果を表します。通常の誘発効果には種類のアイコンが付きません。手札・墓地の印や特記事項は別に表示します。CBはチェーンブロック、Spはスペルスピードの略です。</p><p>「処理後」は同じタイミングで、任意に次のチェーンを組めるかを示します。○は可能、×は不可、―は発動の機会を設けない手順です。新たに発動条件を満たした誘発効果は右端の列を参照してください。</p><p>「Free Chain」でフリーチェーンの例を、「＋」で各項目の掲載例を開けます。</p><p>「強制即時」は、条件を満たしたときに必ず発動する誘発即時効果です。発動順は⑤・⑥を確認してください。</p><p>ダメージステップでは、各タイミングの発動制限と個別の発動条件に従います。</p></div></dialog>
+<div class="modalbody"><p>「移動」からステップや列を選べます。表は上下左右に動かせます。２本指で拡大・縮小し、「全体」で表全体を見渡せます。</p><p>「検索」で１枚選ぶと、表の該当箇所が強調されます。表のカードを押すと、そのタイミングでの処理や発動の優先度を確認できます。解説に添えたカード画像や下線付きのカード名を押すと、カードの詳細が別のタブで開きます。</p><p>アイコンはその欄で扱う効果を表します。通常の誘発効果には種類のアイコンが付きません。手札・墓地の印や特記事項は別に表示します。CBはチェーンブロック、Spはスペルスピードの略です。</p><p>「処理後」は同じタイミングで、任意に次のチェーンを組めるかを示します。○は可能、×は不可、―は発動の機会を設けない手順です。新たに発動条件を満たした誘発効果は右端の列を参照してください。</p><p>「Free Chain」でフリーチェーンの例を、「＋」で各項目の掲載例を開けます。</p><p>「強制即時」は、条件を満たしたときに必ず発動する誘発即時効果です。発動順は⑤・⑥を確認してください。</p><p>ダメージステップでは、各タイミングの発動制限と個別の発動条件に従います。</p></div></dialog>
 <main aria-label="ダメージステップ表。上下左右にスクロールできます。" id="viewport" tabindex="0">
 <section id="principles" aria-label="効果処理の原則">
-<h1><img alt="マスタールール２　ダメージステップ＋α　完全解説マニュアル" width="2172" height="391" src="./mr2-02-spaced.webp?v=469"></h1>
+<h1><img alt="マスタールール２　ダメージステップ＋α　完全解説マニュアル" width="2048" height="682" src="./ds-mr2-title.png"></h1>
 <div class="compactRules">
 <button data-layer="triggerOrder" aria-haspopup="dialog"><span>効果処理の原則 <b>１</b></span>誘発効果の発動順<i aria-hidden="true">›</i></button>
 <button data-layer="priorityNotes" aria-haspopup="dialog"><span>効果処理の原則 <b>２</b></span>発動優先度<i aria-hidden="true">›</i></button>
@@ -224,10 +225,10 @@
 <section class="overview flow">
 <h2>チェーンを組む手順<span>マスタールール２（2012年５月末以降）</span></h2>
 <ol class="flowList">
-<li><b>①〜④</b><div><strong>同時に誘発した効果</strong><p>原則１の順に、該当する枠だけを使います。</p></div></li>
-<li><b>⑤ → ⑥</b><div><strong>強制の誘発即時効果</strong><p>条件を満たしていれば、⑤ TP → ⑥ NTP の順に発動します。</p></div></li>
-<li><b>⑦</b><div><strong>優先度３の発動を確認</strong><p>まだ発動がなければ<b>TP</b>から。すでに発動があれば<b>最後に発動した人の相手</b>から。</p></div></li>
-<li><b>⑧</b><div><strong>見送ったら、相手に確認</strong><p>どちらかが発動するたびに⑤へ戻ります。</p></div></li>
+<li><b>①〜④</b><div><strong>同時に誘発した効果</strong><p>原則１の順で発動。</p></div></li>
+<li><b>⑤ → ⑥</b><div><strong>強制の誘発即時効果</strong><p>TP、NTPの順で発動。</p></div></li>
+<li><b>⑦</b><div><strong>優先度３の発動を確認</strong><p>最後に発動した人の相手から。発動がなければTPから。</p></div></li>
+<li><b>⑧</b><div><strong>見送ったら、相手に確認</strong><p>発動したら⑤へ戻ります。</p></div></li>
 </ol>
 <p class="conclude">２人が続けて見送ったら、チェーンを逆順で処理します。発動がなければ次の手順へ進みます。</p>
 <div class="ruleLinks"><button data-layer="rights" aria-haspopup="dialog">優先権とスペルスピード<i aria-hidden="true">›</i></button></div>
@@ -247,7 +248,7 @@
 <div class="tableKey">
 <b>処理後</b><span><strong class="yes">○</strong> 次のチェーン可</span><span><strong class="no">×</strong> 任意では不可</span><span><strong>―</strong> 発動機会なし</span>
 <span class="swipeNote">↔ 左右にスクロール</span>
-<span class="keyNote">カード下の数字は発動優先度　＋ 掲載例の一覧</span>
+<span class="keyNote">カードを押すと処理を表示　＋ 掲載例の一覧</span>
 <span class="paper-only">各タイミングの発動制限と、個別の発動条件に従います。</span>
 <button data-layer="readingGuide" aria-haspopup="dialog">表の見方<i aria-hidden="true">›</i></button>
 </div>
@@ -438,8 +439,8 @@
 <div class="modalbody"><div id="effectTags"></div><section class="explainer"><h3>該当タイミングでの処理と補足</h3><p id="explanation"></p><div id="notices"></div></section><div class="actions"><button id="locate">表で位置を確認</button></div><div class="identity"><a id="detail"><span id="portrait"></span><b>詳細を見る ›</b></a><div><small id="env"></small><h3>カードテキスト</h3><p id="card-text"></p></div></div>
 <div id="related"></div></div></dialog>
 <dialog aria-labelledby="finderTitle" id="finder"><div class="modalhead"><div><div class="when">ダメージステップ表</div><h2 id="finderTitle">カード検索</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><input aria-label="カード名・読み・英語名" autocapitalize="off" autocomplete="off" id="query" placeholder="カード名・読み・英語名" type="search"/><p aria-live="polite" id="quantity"></p><div id="results"></div></div></dialog><dialog aria-labelledby="matchesTitle" id="matches"><div class="modalhead"><div><div class="when">掲載タイミングと効果の種類</div><h2 id="matchesTitle">掲載タイミング</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="occurrences"></div></div></dialog><dialog aria-labelledby="afterTitle" id="after"><div class="modalhead"><div><div class="when">処理後</div><h2 id="afterTitle">同じタイミングでの発動</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="afterInfo"></div><button class="moreHelp">追加の誘発効果について ›</button></div></dialog><dialog aria-labelledby="rangeHelpTitle" id="rangeHelp"><div class="modalhead"><div><div class="when">発動条件を満たした場合</div><h2 id="rangeHelpTitle">発動範囲</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="rangeInfo"></div></div></dialog><main hidden="" id="supplement"><button class="return">‹ ダメステ表に戻る</button><article></article></main>
-<script src="./card-margins.js?v=470"></script>
+<script src="./card-margins.js?v=482"></script>
 <script src="./damage-data.js?v=480"></script>
-<script src="./damage-effects.js?v=480"></script><script src="./damage-table.js?v=480"></script><script src="./damage-manual.js?v=480"></script>
-<script src="./damage-rules.js?v=469"></script></body>
+<script src="./damage-effects.js?v=480"></script><script src="./damage-table.js?v=482"></script><script src="./damage-manual.js?v=480"></script>
+<script src="./damage-rules.js?v=469"></script><script src="./damage-illustrations.js?v=482"></script></body>
 </html>
