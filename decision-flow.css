@@ -83,22 +83,9 @@
 }
 #menuPageBody #decisionFlow .df-dates p {padding:0 0 10px;}
 #decisionFlow .df-dates strong {color:var(--flow);}
-#decisionFlow .df-dates table {
-  width:100%; border:1px solid var(--flow-border); border-radius:6px;
-  border-spacing:0; overflow:hidden; background:#0c1922; color:#eef8fb;
-  text-align:left; font-size:14px; line-height:1.5; font-variant-numeric:tabular-nums;
-}
-#decisionFlow .df-dates :is(th,td) {padding:7px 10px; vertical-align:middle; text-align:left;}
-#decisionFlow .df-dates thead th {font-size:12px; color:#c4d8e2; background:#203945;}
-#decisionFlow .df-dates th:first-child {width:4.8em; text-align:center; border-right:1px solid var(--flow-border);}
-#decisionFlow .df-dates tbody th {color:var(--flow); letter-spacing:.04em;}
-#decisionFlow .df-dates tbody :is(th,td) {border-top:1px solid #293e4b;}
-#decisionFlow .df-dates td small {display:block; color:#b5cbd9; font-size:12px; margin-left:-.5em;}
 #menuPageBody #decisionFlow .df-dates .df-dates-note {
-  padding:10px 0 0 1em; text-indent:-1em; font-size:12px; line-height:1.6; color:#b5cbd9;
+  border-top:1px solid var(--flow-border); padding:10px 0 0 1em; text-indent:-1em; font-size:12px; line-height:1.6; color:#b5cbd9;
 }
 @media (max-width:400px) {
   #decisionFlow .df-dates {padding:13px 12px;}
-  #decisionFlow .df-dates :is(th,td) {padding:6px 7px;}
-  #decisionFlow .df-dates th:first-child {width:4em;}
 }

@@ -9,6 +9,14 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "4431:v1": [662227749,90949676,[["起動効果",[2,5],{"chain":true,"targets":false,"location":"手札","cost":"手札からこのカードを捨て"}]]], // サンダー・ドラゴン
+  "4431:v2": [3088156370,90949676,[["起動効果",[2,5],{"chain":true,"targets":false,"location":"手札","cost":"手札からこのカードを捨てる事で"}]]], // サンダー・ドラゴン
+  "4431:v3": [2093266583,90949676,[["起動効果",[2,5],{"chain":true,"targets":false,"location":"手札","cost":"手札からこのカードを捨てる事で"}]]], // サンダー・ドラゴン
+  "4431:v4": [1401144003,90949676,[["起動効果",[2,5],{"chain":true,"targets":false,"location":"手札","cost":"このカードを手札から捨てて"}]]], // サンダー・ドラゴン
+  "7425:v1": [538040682,2483195479,[["永続効果",[2,3],{"chain":false}]]], // 黒曜岩竜
+  "7425:v2": [2083651843,2483195479,[["永続効果",[2,3],{"chain":false}]]], // 黒曜岩竜
+  "7096:v1": [2391664525,3488426515,[["召喚条件",[],{"chain":false}],["特殊召喚の手順",[4,5],{"chain":false}],["起動効果",[13,14,15,16],{"chain":true,"targets":true,"location":"モンスターゾーン"}],["永続効果",[19],{"chain":false}],["永続効果",[9,10],{"chain":false}]]], // Ｄ－ＨＥＲＯ Ｂｌｏｏ－Ｄ
+  "7096:v2": [641421017,3488426515,[["召喚条件",[],{"chain":false}],["特殊召喚の手順",[4,5],{"chain":false}],["起動効果",[13,14,15,16],{"chain":true,"targets":true,"location":"モンスターゾーン"}],["永続効果",[19],{"chain":false}],["永続効果",[9,10],{"chain":false}]]], // Ｄ－ＨＥＲＯ Ｂｌｏｏ－Ｄ
   "8206:v1": [1072713800,734891970,[["カードの発動",[1,5,6],{"chain":true,"targets":true,"activation":true,"location":"魔法＆罠ゾーン","cost":"手札から「Ｄ」と名のついたモンスター１体を墓地へ送り","damageStep":false,"length":90}],["効果の適用",[8],{"chain":false,"length":24}],["効果の適用",[13],{"chain":false}]]], // D・リペアユニット
   "7782:v1": [1158454819,819576091,[["分類されない効果：召喚ルール",[],{"chain":false,"length":58}],["起動効果",[8],{"chain":true,"targets":true,"location":"モンスターゾーン","length":59}],["分類されない効果：存在できる枚数",[12],{"chain":false}]]], // 神禽王アレクトール
   "6619:v1": [2596059905,2096411578,[["カードの発動",[5,6,7],{"chain":true,"targets":true,"location":"フィールド","cost":"手札を１枚捨てる","damageStep":false}]]], // 因果切断
