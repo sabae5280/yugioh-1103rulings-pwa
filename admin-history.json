@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "5a151ff5d1ce44354861fd271b45b223ed3dbe6d",
+  "sourceCommit": "14742c13c1e05dfbbd4b1ff52d65bb5fd733d0e7",
   "entries": [
+    {
+      "sha": "14742c13c1e05dfbbd4b1ff52d65bb5fd733d0e7",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T21:51:19+09:00",
+      "date": "2026-12-17T21:51:19+09:00",
+      "message": "リペアユニット、アレクトール",
+      "files": [
+        "admin-history.json",
+        "alector-yr05-jp001.webp",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "decision-flow.css",
+        "decision-flow.js",
+        "index.html",
+        "morphtronic-repair-unit-rgbt-jp054.webp",
+        "recent-updates.js",
+        "rulings-update-v478.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5a151ff5d1ce44354861fd271b45b223ed3dbe6d",
       "author": "igaiundine",

@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v478";
+const CACHE_NAME = "rulings-1103-v479";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./morphtronic-repair-unit-rgbt-jp054.webp",
@@ -196,9 +196,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=478",
+  "./site-release.js?v=479",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=478",
+  "./recent-updates.js?v=479",
   "./management-ids.js?v=461",
   "./contributors.js?v=475",
   "./card-margins.js?v=478",
@@ -423,6 +423,7 @@ const CORE = [
   "./rulings-update-v460.js?v=461",
   "./rulings-update-v461.js?v=461",
   "./rulings-update-v478.js?v=478",
+  "./rulings-update-v479.js?v=479",
   "./advanced-ritual-art-ston-jp045.webp",
   "./ally-of-justice-quarantine-dtc2-jp081.webp",
   "./broww-huntsman-of-dark-world-een-jp021.webp",
