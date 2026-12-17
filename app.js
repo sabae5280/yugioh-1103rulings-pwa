@@ -343,6 +343,30 @@ window.applyEndPhaseResidualEffects(allRulings);
 window.applyNegationTopic(allRulings, previousManagementIds);
 window.applyCardUpdates430(allRulings);
 window.applyCardUpdates442(allRulings);
+allRulings.find(item => item.name === "武神器－ムラクモ").qa.push({
+  "question": "このカードの効果の発動にチェーンして《強制脱出装置》が発動し、効果処理時に自分フィールド上に表側表示の獣戦士族「武神」モンスターが存在しなくなった場合、対象のカードを破壊しますか？",
+  "answer": "はい、破壊します。獣戦士族「武神」モンスターが自分フィールド上に表側表示で存在する必要があるのは、この効果の発動時のみです。",
+  "environments": [
+    "1402"
+  ],
+  "managementId": "R-M9K3Z27D"
+});
+allRulings.find(item => item.name === "武神器－ハチ").qa.push({
+  "question": "このカードの効果の発動にチェーンして《強制脱出装置》が発動し、効果処理時に自分フィールド上に表側表示の獣戦士族「武神」モンスターが存在しなくなった場合、対象の魔法・罠カードを破壊しますか？",
+  "answer": "はい、破壊します。獣戦士族「武神」モンスターが自分フィールド上に表側表示で存在する必要があるのは、この効果の発動時のみです。",
+  "environments": [
+    "1402"
+  ],
+  "managementId": "R-H8C4F5WP"
+});
+allRulings.find(item => item.name === "武神器－ヤサカニ").qa.push({
+  "question": "このカードの効果の発動にチェーンして、相手が墓地の《ライオウ》を対象に《リビングデッドの呼び声》を発動しました。\n\nこの時、さらにチェーンして自分はその《リビングデッドの呼び声》を対象に《サイクロン》を発動できますか？",
+  "answer": "いいえ、発動できません。このカードの効果を発動するターン、自分は「武神」カード以外の魔法・罠・効果モンスターの効果を発動できないため、このカードの効果処理が完了する前であっても《サイクロン》を発動することはできません。",
+  "environments": [
+    "1402"
+  ],
+  "managementId": "R-Y5N7DA3J"
+});
 allRulings.find(item => item.name === "武神器－サグサ").qa.push({
   "question": "《武神－ヤマト》を対象に、このカードと《閃珖竜 スターダスト》の効果を適用しました。このターン、《武神－ヤマト》は２回まで破壊されなくなりますか？",
   "answer": "いいえ、１度だけ破壊されません。\n破壊される処理を行う前に両方の効果を適用した場合、最初に破壊される際に両方の効果が適用されます。\nなお、どちらか一方の効果で１度破壊を防いだ後、もう一方の効果を適用することで、次の破壊を防ぐことは可能です。",

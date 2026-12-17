@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "116c298401e472ecb552713b6ecca805dee90a2d",
+  "sourceCommit": "131a0c62d461022a125f57bc4b7c379b23ad751b",
   "entries": [
+    {
+      "sha": "131a0c62d461022a125f57bc4b7c379b23ad751b",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T07:26:04+09:00",
+      "date": "2026-12-17T07:26:04+09:00",
+      "message": "罠画像追加その１、ファルコンQA追加",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "chaos-trap-hole-tshd-jp080.webp",
+        "chivalry-drev-jp079.webp",
+        "damage-step-full.html",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "karma-cut-ee04-jp173.webp",
+        "mask-of-restrict-be1-jp221.webp",
+        "recent-updates.js",
+        "rulings-1103-v453.js",
+        "rulings-falcon-big-bang-shooting-star-20261110.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "116c298401e472ecb552713b6ecca805dee90a2d",
       "author": "sabae5280",
