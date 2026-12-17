@@ -174,7 +174,7 @@
     const art = dialog.querySelector(".credit-art img");
 
     function moveBanner(tile, returning) {
-      if (!gallery.hidden || reducedMotion.matches || !dialog.animate || !tile?.isConnected) return null;
+      if ((!gallery.hidden && !gallery.classList.contains("pending")) || reducedMotion.matches || !dialog.animate || !tile?.isConnected) return null;
       const from = tile.querySelector("img").getBoundingClientRect();
       const to = art.getBoundingClientRect();
       if (!from.width || !to.width || from.bottom <= 0 || from.top >= window.innerHeight) return null;
@@ -207,17 +207,17 @@
       spine.textContent = person.deck;
       spine.style.textOrientation = person.uprightSpine ? "upright" : "";
       unmount?.();
-      unmount = person.gallery && environment === "1103"
-        ? window.mountCreditCards?.(gallery, person, (name, view) => {
-            motion?.cancel();
-            dialog.close();
-            closeMenu();
-            const linkedHash = location.hash;
-            navigateToCard(name);
-            Object.assign(cardNavigationStack.at(-1), { linkedHash, creditOrigin: { ...view, name, gallery: person.gallery } });
-            const back = document.querySelector("[data-reference-back]");
-            if (back) back.textContent = "監修カードに戻る";
-          }) : null;
+      gallery.classList.toggle("pending", !person.gallery);
+      unmount = window.mountCreditCards?.(gallery, person, (name, view) => {
+        motion?.cancel();
+        dialog.close();
+        closeMenu();
+        const linkedHash = location.hash;
+        navigateToCard(name);
+        Object.assign(cardNavigationStack.at(-1), { linkedHash, creditOrigin: { ...view, name, gallery: person.gallery } });
+        const back = document.querySelector("[data-reference-back]");
+        if (back) back.textContent = "監修カードに戻る";
+      });
       const banner = art;
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };

@@ -354,7 +354,8 @@ body.menu-open .notice-track{animation-play-state:paused}
   @keyframes credit-reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 
-.credit-dialog:has(.credit-gallery:not([hidden])) { overflow-anchor: none; width: min(94vw, 880px); max-height: 94dvh; }
+.credit-dialog:has(.credit-gallery:not([hidden])) { overflow-anchor: none; max-height: 94dvh; }
+.credit-dialog:has(.credit-gallery:not([hidden], .pending)) { width: min(94vw, 880px); }
 .credit-dialog:has(.credit-gallery:not([hidden])) .credit-dialog-head { position: sticky; top: 0; z-index: 5; }
 .credit-dialog:has(.credit-gallery.expanded) {
   width: 100vw; height: 100dvh; max-width: none; max-height: none;

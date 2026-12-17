@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "2bfcbad51d1e9b7698c2d861c3c676e2948e1bfd",
+  "sourceCommit": "41e824f44b3432c773069c4192b8688a905a5e6e",
   "entries": [
+    {
+      "sha": "41e824f44b3432c773069c4192b8688a905a5e6e",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T12:15:17+09:00",
+      "date": "2026-12-17T12:15:17+09:00",
+      "message": "v473：《武神帝－カグツチ》に《武神器－サグサ》の破壊耐性に関するQ&Aを追加\n\n実装担当：Codex（よんふ氏の依頼）\r\n変更内容：《武神器－サグサ》の破壊耐性を温存して身代わり効果を適用できるかについて、1402環境のQ&Aを１件追加。更新履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "2bfcbad51d1e9b7698c2d861c3c676e2948e1bfd",
       "author": "よんふ",
