@@ -383,18 +383,9 @@ allRulings.find(item => item.name === "武神器－サグサ").qa.push({
   ],
   "managementId": "R-S7GK9Q2A"
 });
-allRulings.find(item => item.name === "武神器－サグサ").qa.push({
-  "question": "既に自分の《安全地帯》の対象となっている《武神－ヤマト》に、このカードの効果を適用しました。\n\nその後、相手が《ブラック・ホール》を発動し、《武神－ヤマト》は破壊されませんでした。\n\n同じターンに《サイクロン》によって《安全地帯》が破壊された場合、《安全地帯》の効果によって《武神－ヤマト》は破壊されますか？",
-  "answer": "いいえ、《安全地帯》は破壊されますが、《武神－ヤマト》はこのカードの効果によって破壊されず、フィールド上に残ります。\n[[補足:回数制限のある破壊耐性と回数制限のない破壊耐性の重複について]]\nこのサイトでは以下の根拠から、このように整理して案内します。\n▷回数制限のある破壊耐性が重複した場合、破壊処理時にそれぞれの破壊耐性が同時に適用される裁定記録が確認できます。\n▷一方、適用中は何度でも破壊を防ぐことができる効果と、回数制限のある破壊耐性が重複した場合の処理については、当時の裁定記録を確認できませんでした。\n▷現代のカードを用いた類似事例については、事務局への問い合わせによって同様の処理となることを確認しています。\n▷また、TF6及びマスターデュエルでの検証においても、回数制限のない破壊耐性によって破壊を防ぐことができる場合、回数制限のある破壊耐性は消費されないことを確認しています。\n▷以上のことから、《ブラック・ホール》による破壊は《安全地帯》の効果によって防がれ、《武神器－サグサ》の破壊耐性は消費されずに残るものとして扱います。\n[[/補足]]",
-  "environments": [
-    "1402"
-  ],
-  "managementId": "R-S7GK9Q2B",
-  "difficult": true
-});
-allRulings.find(item => item.name === "閃珖竜 スターダスト").qa.push({
-  "question": "自分の《安全地帯》の対象となっているこのカードが、自身を対象に効果を発動しました。\n\nその後、相手が《ブラック・ホール》を発動し、このカードは破壊されませんでした。\n\n同じターンに《サイクロン》によって《安全地帯》が破壊された場合、《安全地帯》の効果によってこのカードは破壊されますか？",
-  "answer": "いいえ、《安全地帯》は破壊されますが、このカードは自身の効果によって破壊されず、フィールド上に残ります。\n[[補足:回数制限のある破壊耐性と回数制限のない破壊耐性の重複について]]\nこのサイトでは以下の根拠から、このように整理して案内します。\n▷回数制限のある破壊耐性が重複した場合、破壊処理時にそれぞれの破壊耐性が同時に適用される裁定記録が確認できます。\n▷一方、適用中は何度でも破壊を防ぐことができる効果と、回数制限のある破壊耐性が重複した場合の処理については、当時の裁定記録を確認できませんでした。\n▷現代のカードを用いた類似事例については、事務局への問い合わせによって同様の処理となることを確認しています。\n▷また、TF6及びマスターデュエルでの検証においても、回数制限のない破壊耐性によって破壊を防ぐことができる場合、回数制限のある破壊耐性は消費されないことを確認しています。\n▷以上のことから、《ブラック・ホール》による破壊は《安全地帯》の効果によって防がれ、《閃珖竜 スターダスト》の破壊耐性は消費されずに残るものとして扱います。\n[[/補足]]",
+allRulings.find(item => item.name === "【破壊耐性と身代わり効果】").qa.push({
+  "question": "自分の《安全地帯》の対象となっている《閃珖竜 スターダスト》が、自身を対象に効果を発動しました。\n\nその後、相手が《ブラック・ホール》を発動し、《閃珖竜 スターダスト》は破壊されませんでした。\n\n同じターンに《サイクロン》によって《安全地帯》が破壊された場合、《安全地帯》の効果によって《閃珖竜 スターダスト》は破壊されますか？",
+  "answer": "いいえ、《安全地帯》は破壊されますが、《閃珖竜 スターダスト》は自身の効果によって破壊されず、フィールド上に残ります。\n[[補足:回数制限のある破壊耐性と回数制限のない破壊耐性の重複について]]\nこのサイトでは以下の根拠から、このように整理して案内します。\n▷回数制限のある破壊耐性が重複した場合、破壊処理時にそれぞれの破壊耐性が同時に適用される裁定記録が確認できます。\n▷一方、適用中は何度でも破壊を防ぐことができる効果と、回数制限のある破壊耐性が重複した場合の処理については、当時の裁定記録を確認できませんでした。\n▷現代のカードを用いた類似事例については、事務局への問い合わせによって同様の処理となることを確認しています。\n▷また、TF6及びマスターデュエルでの検証においても、回数制限のない破壊耐性によって破壊を防ぐことができる場合、回数制限のある破壊耐性は消費されないことを確認しています。\n▷以上のことから、《ブラック・ホール》による破壊は《安全地帯》の効果によって防がれ、《閃珖竜 スターダスト》の破壊耐性は消費されずに残るものとして扱います。\n[[/補足]]",
   "environments": [
     "1209",
     "1402"
@@ -422,6 +413,7 @@ allRulings.find(item => item.name === "武神－ヒルメ").qa.splice(2, 0, {
 });
 // Keep the original names through ID assignment and the historical data revisions.
 applyCategoryTitles(allRulings);
+window.applyDestructionLinks(allRulings);
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
 window.RulingFavorites?.resolveMovedQuestions();
 
@@ -447,6 +439,7 @@ const archiveTotals = `全${registeredCards.length.toLocaleString('ja-JP')}枚�
 const commonEffectTitles = new Set(allRulings
   .filter(item => item.type === "category" && /^《[^》]+》共通効果$/.test(item.name))
   .map(item => item.name));
+categoryReferenceTitles.set("【破壊耐性と身代わり効果】", "【破壊耐性と身代わり効果】");
 const categorySpellings = [...categoryReferenceTitles.keys()].sort((a, b) => b.length - a.length)
   .map(spelling => spelling.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
 const referencePattern = new RegExp(`(${categorySpellings.join("|")})|《([^《》]+)》(の?共通効果)?`, "g");
@@ -1287,6 +1280,11 @@ function renderOverviewBody(value, links = []) {
   };
   for (const line of lines) {
     const trimmed = line.trim();
+    if (trimmed === "■回数制限のある破壊耐性が重複する例") {
+      flushPoint();
+      flushProse();
+      output.push('<img src="./destruction-resistance.png" alt="レーザーを紙一重でかわすモンスター" width="1200" height="1200" style="display:block;width:100%;max-width:480px;height:auto;margin:1rem auto">');
+    }
     const table = trimmed.match(/^\u0000OVERVIEW_TABLE_(\d+)\u0000$/);
     if (table) {
       flushPoint();
