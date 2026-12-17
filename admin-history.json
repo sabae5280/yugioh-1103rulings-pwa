@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "131a0c62d461022a125f57bc4b7c379b23ad751b",
+  "sourceCommit": "8dc79644ff4ed563df09a136482f88d117553e1c",
   "entries": [
+    {
+      "sha": "8dc79644ff4ed563df09a136482f88d117553e1c",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T11:01:54+09:00",
+      "date": "2026-12-17T11:01:54+09:00",
+      "message": "v471：武神器－ムラクモ、武神器－ハチ、武神器－ヤサカニにQ&Aを各１件追加\n\n実装担当：Codex（よんふ氏の依頼）\r\n変更内容：ムラクモとハチの効果処理時に獣戦士族「武神」が存在しない場合と、ヤサカニの効果にチェーンした《リビングデッドの呼び声》に対する《サイクロン》の発動可否を追加。更新履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "131a0c62d461022a125f57bc4b7c379b23ad751b",
       "author": "igaiundine",
