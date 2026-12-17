@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v476";
+const CACHE_NAME = "rulings-1103-v477";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./icarus-attack-eoj-jp055.webp",
@@ -194,9 +194,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=476",
+  "./site-release.js?v=477",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=476",
+  "./recent-updates.js?v=477",
   "./management-ids.js?v=461",
   "./contributors.js?v=475",
   "./card-margins.js?v=476",
@@ -212,7 +212,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=461",
   "./card-profile.css?v=432",
   "./card-records.js?v=472",
-  "./card-effect-rows.js?v=476",
+  "./card-effect-rows.js?v=477",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",

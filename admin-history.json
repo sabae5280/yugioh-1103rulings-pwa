@@ -1,6 +1,42 @@
 {
-  "sourceCommit": "66ae2c10e090baea28e7d070156f07be79088009",
+  "sourceCommit": "3aac0449d2a6924488918038b1da76a05bb26c7d",
   "entries": [
+    {
+      "sha": "3aac0449d2a6924488918038b1da76a05bb26c7d",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T21:00:37+09:00",
+      "date": "2026-12-17T21:00:37+09:00",
+      "message": "未登録画像追加完了、浅すぎた墓穴修正",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "card-metadata.js",
+        "grave-of-the-super-ancient-organism-rgbt-jp078.webp",
+        "heros-rule-2-dp06-jp030.webp",
+        "icarus-attack-eoj-jp055.webp",
+        "index.html",
+        "miraculous-descent-ee04-jp238.webp",
+        "proof-of-powerlessness-rgbt-jp076.webp",
+        "pulling-the-rug-ston-jp060.webp",
+        "rainbow-life-ptdn-jp064.webp",
+        "recent-updates.js",
+        "rulings-1103-v453.js",
+        "rulings-1103-v455.js",
+        "rulings-darkworld-grave-20261109.js",
+        "seven-tools-of-the-bandit-dl4-058.webp",
+        "site-release.js",
+        "six-style-dual-wield-exvc-jp073.webp",
+        "spell-shield-type-8-302-043.webp",
+        "stygian-dirge-sovr-jp078.jpg",
+        "sw.js",
+        "the-selection-le8-jp003.webp",
+        "wild-tornado-ysd5-jp031.webp",
+        "xing-zhen-hu-rds-jp051.jpg"
+      ]
+    },
     {
       "sha": "66ae2c10e090baea28e7d070156f07be79088009",
       "author": "sabae5280",
