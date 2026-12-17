@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "8dc79644ff4ed563df09a136482f88d117553e1c",
+  "sourceCommit": "2bfcbad51d1e9b7698c2d861c3c676e2948e1bfd",
   "entries": [
+    {
+      "sha": "2bfcbad51d1e9b7698c2d861c3c676e2948e1bfd",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T11:06:43+09:00",
+      "date": "2026-12-17T11:06:43+09:00",
+      "message": "v472：《武神器－ハチ》のカードテキストに「獣戦士族」の「族」を補記\n\n実装担当：Codex（よんふ氏の依頼）\r\n変更内容：《武神器－ハチ》の日本語テキストの「獣戦士モンスター」を「獣戦士族モンスター」に修正。概要・Q&Aは維持。",
+      "files": [
+        "admin-history.json",
+        "card-records.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "8dc79644ff4ed563df09a136482f88d117553e1c",
       "author": "よんふ",

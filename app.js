@@ -343,6 +343,14 @@ window.applyEndPhaseResidualEffects(allRulings);
 window.applyNegationTopic(allRulings, previousManagementIds);
 window.applyCardUpdates430(allRulings);
 window.applyCardUpdates442(allRulings);
+allRulings.find(item => item.name === "武神帝－カグツチ").qa.splice(4, 0, {
+  "question": "このカードを対象に《武神器－サグサ》の効果を適用しました。\n\nこのターン、このカードが最初に戦闘・効果で破壊される際に、《武神器－サグサ》の効果を温存し、代わりにこのカードのエクシーズ素材を１つ取り除くことはできますか？",
+  "answer": "いいえ、できません。\n《武神器－サグサ》の効果によってこのカードは破壊されないため、このカードの身代わり効果を適用することはできません。",
+  "environments": [
+    "1402"
+  ],
+  "managementId": "R-KG7M3Z9T"
+});
 allRulings.find(item => item.name === "武神器－ムラクモ").qa.push({
   "question": "このカードの効果の発動にチェーンして《強制脱出装置》が発動し、効果処理時に自分フィールド上に表側表示の獣戦士族「武神」モンスターが存在しなくなった場合、対象のカードを破壊しますか？",
   "answer": "はい、破壊します。獣戦士族「武神」モンスターが自分フィールド上に表側表示で存在する必要があるのは、この効果の発動時のみです。",
