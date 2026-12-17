@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v474";
+const CACHE_NAME = "rulings-1103-v475";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./favorites.css?v=465",
@@ -179,11 +179,11 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=474",
+  "./site-release.js?v=475",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=473",
+  "./recent-updates.js?v=475",
   "./management-ids.js?v=461",
-  "./contributors.js?v=474",
+  "./contributors.js?v=475",
   "./card-margins.js?v=470",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
@@ -441,7 +441,7 @@ const CORE = [
   "./end-of-anubis-309-056.webp",
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
-  "./credit-cards.js?v=474",
+  "./credit-cards.js?v=475",
   "./app.js?v=473",
   "./damage-step.html?v=470",
   "./damage-table.css?v=469",
@@ -453,7 +453,7 @@ const CORE = [
   "./decision-flow.css?v=379",
   "./reference-library.js?v=421",
   "./menu-guide.js?v=353",
-  "./menu-update.js?v=473",
+  "./menu-update.js?v=475",
   "./admin-config.js?v=319",
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",

@@ -28,13 +28,17 @@
   if(!entry.removed){
    if(entry.menuPage==='damageStep'){
     heading.href=document.getElementById('damageStepLink').href;
-   }else heading.href=entry.menuPage?'#'+entry.menuPage:'#card='+encodeURIComponent(entry.card);
+   }else if(entry.credit) heading.href='#credit='+encodeURIComponent(entry.credit);
+   else heading.href=entry.menuPage?'#'+entry.menuPage:'#card='+encodeURIComponent(entry.card);
    heading.addEventListener('click',event=>{
     if(entry.menuPage==='damageStep'||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
     if(entry.menuPage){
      menuOrigin=heading;
-     openMenu(entry.menuPage);
+     if(entry.credit){
+      window.history.replaceState(window.history.state,'',heading.hash);
+      openLinkedLocation();
+     }else openMenu(entry.menuPage);
      return;
     }
     closeMenu();

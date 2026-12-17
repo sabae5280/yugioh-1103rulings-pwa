@@ -43,7 +43,7 @@
     powagucho,
     { deck: "ワーム", name: "以外", image: "igai-worm.webp", preview: "./preview-credit-53b1d3efc0.webp", newRow: true, links: igaiLinks },
     { deck: "D", name: "以外", image: "igai-d.webp", preview: "./preview-credit-6b89728b4a.webp", links: igaiLinks },
-    { deck: "歯車街・ギミック系", name: "おーさん", anchor: "1103-gear", accent: "#e5b66b", newRow: true, links: {
+    { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", accent: "#e5b66b", newRow: true, links: {
       X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },
     { deck: "スクラップ", name: "へびいちご", accent: "#94cced", newRow: true, links: hebiichigoLinks },
     { deck: "ラヴァル", name: "へびいちご", accent: "#ff9263", links: hebiichigoLinks },
@@ -216,7 +216,7 @@
         navigateToCard(name);
         Object.assign(cardNavigationStack.at(-1), { linkedHash, creditOrigin: { ...view, name, gallery: person.gallery } });
         const back = document.querySelector("[data-reference-back]");
-        if (back) back.textContent = "監修カードに戻る";
+        if (back) back.textContent = view.section ? "サンプルレシピに戻る" : "監修カードに戻る";
       });
       const banner = art;
       banner.style.backgroundImage = `url("${person.preview}")`;

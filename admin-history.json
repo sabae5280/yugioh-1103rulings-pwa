@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "41e824f44b3432c773069c4192b8688a905a5e6e",
+  "sourceCommit": "09361fe062b24b1dd6c8816cae8df52896f14abe",
   "entries": [
+    {
+      "sha": "09361fe062b24b1dd6c8816cae8df52896f14abe",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-17T19:46:27+09:00",
+      "date": "2026-12-17T19:46:27+09:00",
+      "message": "v474：監修カードをテーマ別デッキケースから開く一覧に統一\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：周回・ウェーブを外し、代行天使の白いケースをタップすると31枚が飛び出し、左上から横10枚ずつ整列する演出を追加。スキップと動きを減らす設定に対応。ほかのテーマにも専用色のケースを用意し、監修カード未登録時は準備中と表示。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "index.html",
+        "menu-update.css",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "41e824f44b3432c773069c4192b8688a905a5e6e",
       "author": "よんふ",

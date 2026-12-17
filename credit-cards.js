@@ -1,4 +1,4 @@
-// 1103環境 【代行天使】 きょろろ氏の監修カード（表示順）。
+// 1103環境　監修カードとサンプルレシピ（表示順）。
 (() => {
 "use strict";
 const galleries = {
@@ -37,6 +37,66 @@ const galleries = {
   ]
 };
 
+const gearRecipe = {
+  Main: [
+    ["マシンナーズ・カノン", 1],
+    ["マシンナーズ・フォートレス", 2],
+    ["マシンナーズ・ギアフレーム", 3],
+    ["グリーン・ガジェット", 2],
+    ["レッド・ガジェット", 2],
+    ["イエロー・ガジェット", 2],
+    ["トラゴエディア", 1],
+    ["エフェクト・ヴェーラー", 1],
+    ["ＴＧ ストライカー", 1],
+    ["魔導戦士ブレイカー", 1],
+    ["古代の機械巨竜", 2],
+    ["強欲で謙虚な壺", 3],
+    ["貪欲な壺", 1],
+    ["月の書", 1],
+    ["歯車街", 3],
+    ["ブラック・ガーデン", 1],
+    ["ブラック・ホール", 1],
+    ["死者蘇生", 1],
+    ["サイクロン", 2],
+    ["血の代償", 1],
+    ["マジカルシルクハット", 1],
+    ["王宮のお触れ", 1],
+    ["奈落の落とし穴", 1],
+    ["神の警告", 1],
+    ["スキル・サクセサー", 2],
+    ["激流葬", 1],
+    ["聖なるバリア －ミラーフォース－", 1],
+    ["リビングデッドの呼び声", 1]
+  ],
+  Side: [
+    ["魔導戦士ブレイカー", 2],
+    ["スノーマンイーター", 3],
+    ["D.D.クロウ", 2],
+    ["エフェクト・ヴェーラー", 1],
+    ["パペット・プラント", 3],
+    ["強制転移", 2],
+    ["王宮の弾圧", 1],
+    ["砂塵の大竜巻", 1]
+  ],
+  Extra: [
+    ["氷結界の龍 トリシューラ", 1],
+    ["スクラップ・ドラゴン", 1],
+    ["氷結界の龍 ブリューナク", 1],
+    ["ナチュル・パルキオン", 1],
+    ["A・O・J カタストル", 1],
+    ["アームズ・エイド", 1],
+    ["ブラック・ローズ・ドラゴン", 1],
+    ["No.16 色の支配者ショック・ルーラー", 1],
+    ["イビリチュア・メロウガイスト", 1],
+    ["No.39 希望皇ホープ", 1],
+    ["インヴェルズ・ローチ", 1],
+    ["発条機甲ゼンマイスター", 1],
+    ["ジェムナイト・パール", 1],
+    ["Ｎｏ．１７ リバイス・ドラゴン", 1],
+    ["ヴァイロン・ディシグマ", 1]
+  ]
+};
+
 // Enamel, shaded edge, metal and light. A theme is independent of a verified card list.
 const colors = {
   "代行天使": ["#ffffff","#a9bfd5","#ffdc8a","#a6e5ff"],
@@ -68,7 +128,7 @@ const colors = {
 };
 
 // Keep lid, opening, and clasp separate so the cards can emerge from the seam.
-function caseArt(angels) {
+function caseArt(angels, gear) {
   return `<svg class="case" viewBox="0 0 260 260" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="enamel" x2=".88" y2="1"><stop stop-color="var(--shade)"/><stop offset=".24" stop-color="var(--shell)"/><stop offset=".57" stop-color="var(--shell)"/><stop offset="1" stop-color="var(--shade)"/></linearGradient>
@@ -105,10 +165,10 @@ function caseArt(angels) {
       <path d="M28 108V54Q28 49 34 50L174 59Q179 59 179 65V120L102 139Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
       <path d="M33 80V56L64 58M145 63L174 65V88M32 72L50 57M157 64L174 79" fill="none" stroke="url(#gold)" stroke-width="2"/>
       <g transform="translate(103 88) skewY(4.4)" fill="url(#gold)" stroke="#855d2a" stroke-width=".75">
-        ${angels ? '<use href="#feather"/><use href="#feather" transform="scale(-1 1)"/><ellipse cy="-18" rx="13" ry="3.4" fill="none" stroke="#bd8b41" stroke-width="2"/>' :
+        ${gear ? '<path d="M-52-3H-26L-30 1H-49ZM-43 5H-26L-30 8H-40ZM52-3H26L30 1H49ZM43 5H26L30 8H40Z"/><g transform="translate(0 2)" stroke="#603b1c"><circle r="18" fill="#664331"/><circle r="17" fill="none" stroke="url(#gold)" stroke-width="10" stroke-dasharray="6.68 6.68"/><circle r="16"/><circle r="11" fill="#513820"/></g>' : angels ? '<use href="#feather"/><use href="#feather" transform="scale(-1 1)"/><ellipse cy="-18" rx="13" ry="3.4" fill="none" stroke="#bd8b41" stroke-width="2"/>' :
           '<path d="M-45-14L-11-8 -20 7 -10 17 -28 10ZM45-14L11-8 20 7 10 17 28 10Z"/>'}
-        <path d="M0-15L15 3 0 21 -15 3Z"/>
-        <path d="M0-11Q1 1 11 3Q2 5 0 17Q-1 5-11 3Q-2 1 0-11Z" fill="#fff8db" stroke="none"/>
+        ${gear ? '<circle cy="2" r="7" fill="#ffde8d" />' : '<path d="M0-15L15 3 0 21 -15 3Z"/>'}
+        ${gear ? '<circle cy="2" r="4.5" fill="#50341c"/>' : '<path d="M0-11Q1 1 11 3Q2 5 0 17Q-1 5-11 3Q-2 1 0-11Z" fill="#fff8db" stroke="none"/>'}
       </g>
       <path d="M88 122L118 125V148L103 159 88 145Z" fill="#5c402d" stroke="#724c28"/>
       <path d="M89 120L117 123V145L103 155 89 143Z" fill="url(#gold)" stroke="var(--metal)"/>
@@ -184,8 +244,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .waiting .dial{display:none}
 .waiting .deck-name{display:block;font-size:clamp(16px,4.4cqw,25px);text-indent:0;letter-spacing:.04em;max-width:57cqw;text-wrap:balance}
 .waiting p{margin:.4em 0 0;font-size:clamp(12px,3.3cqw,15px);color:#d1ddeb}
-#pack{position:absolute;inset:0;margin:auto;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));width:min(97%,var(--grid-limit));height:max-content;align-content:center;isolation:isolate}
-.card{position:relative;width:100%;aspect-ratio:59/86;display:block;border-radius:4%;user-select:none;touch-action:pan-y;perspective:700px}
+#pack{position:absolute;inset:0;margin:auto;display:grid;grid-template-columns:repeat(var(--columns,10),minmax(0,1fr));width:min(97%,var(--grid-limit));height:max-content;align-content:center;isolation:isolate}
+.card{position:relative;width:100%;aspect-ratio:59/86;display:block;border-radius:4%;user-select:none;touch-action:pan-y}
 .face,.reverse{display:block;position:absolute;inset:3% 4%;border-radius:4%;overflow:hidden;pointer-events:none;background:#172133;box-shadow:0 2px 5px #000b,0 0 0 1px #ffffff30}
 .face img{position:absolute;display:block;top:0;left:0;width:100%;height:100%;max-width:none;-webkit-user-drag:none}
 .missing{container-type:inline-size;background:linear-gradient(154deg,#795265,#361a3c);border:1px solid #e7ce94;display:grid;place-items:center}
@@ -200,15 +260,50 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .dealing .deck{animation:release .86s ease-out both}
 @keyframes flipLid{0%,14%{transform:none}65%,100%{transform:translate(-5%,-30%) skewX(-12deg) scaleY(-.65)}}
 @keyframes release{0%{transform:none}12%{transform:translateY(4%) scale(1.08,.88)}33%{transform:translateY(6%) scale(1.04)}60%{opacity:1}100%{transform:translateY(38%) scale(.62);opacity:0}}
-.flash{background:radial-gradient(ellipse closest-side at 50% 39%,#fff 0 8%,var(--metal) 17%,transparent 75%);mix-blend-mode:screen;animation:burst .64s .12s ease-out both}
+.flash{background:radial-gradient(ellipse closest-side at 50% 39%,#fff 0 8%,var(--metal) 17%,transparent 75%);animation:burst .64s .12s ease-out both}
 @keyframes burst{0%{opacity:0;transform:scale(.12)}27%{opacity:.96}100%{opacity:0;transform:scale(1.9)}}
 .particles{color:var(--metal);overflow:hidden}
 .particles:before{content:"";position:absolute;top:39%;left:50%;width:24cqh;aspect-ratio:1;border-radius:50%;border:3px solid #fff8ce;box-shadow:0 0 22px var(--glow),inset 0 0 17px var(--metal);animation:shock .73s .18s ease-out both}
 @keyframes shock{from{opacity:.99;transform:translate(-50%,-50%) scale(.1)}to{opacity:0;transform:translate(-50%,-50%) scale(5.4)}}
-.particles i{position:absolute;top:39%;left:50%;width:3px;height:16cqh;background:linear-gradient(transparent,white 80%,var(--metal));transform-origin:50% 0;box-shadow:0 1px 9px var(--metal);animation:ray .73s ease-out both}
+.particles i{position:absolute;top:39%;left:50%;width:3px;height:16cqh;background:linear-gradient(transparent,white 80%,var(--metal));transform-origin:50% 0;animation:ray .73s ease-out both}
 @keyframes ray{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.1)}22%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--d)) scale(.35,1.9)}}
-.dealing .card:after{content:"";position:absolute;inset:2% 3%;border-radius:4%;pointer-events:none;background:linear-gradient(117deg,#fff3,white 42%,#fff2);box-shadow:0 0 9px 2px var(--metal);animation:land .25s var(--impact) ease-out both}
-@keyframes land{0%,100%{opacity:0}22%{opacity:.85}}
+.recipe:not(.focused) #stage{height:clamp(276px,calc(69cqw + 56px),min(66svh,650px))}
+.recipe .deck-name{font-size:clamp(16px,min(6.5cqw,8cqh),32px);letter-spacing:.07em;text-indent:.07em;white-space:nowrap;gap:.48em}
+.recipe .deck-name:before,.recipe .deck-name:after{width:1.2em}
+.recipe .bar{background:linear-gradient(100deg,#302419,#161820 83%)}
+.recipe .sky{background:radial-gradient(ellipse 78% 104% at 50% 47%,#503820,#211d21 55%,#0a101a 88%)}
+.recipe .sky:before{opacity:.24}
+.recipe .dial{opacity:.46}
+.recipe .sky:after{opacity:.19}
+.recipe .launch .case{filter:drop-shadow(0 0 2px #facb7e55)}
+.recipe #stage{--rail:clamp(46px,7cqw,54px)}
+.recipe #pack{top:var(--rail);width:min(97%,calc((100cqh - var(--rail) - 12px)*var(--fit)))}
+#sections{position:absolute;display:flex;inset:0 0 auto;height:var(--rail);align-items:stretch;justify-content:center;gap:5px;z-index:2;padding:5px max(6px,calc(50% - 238px));background:#10151ef5;border-bottom:1px solid #eeddb530}
+#sections button{--tab:#ffcf7a;position:relative;display:flex;justify-content:center;align-items:center;gap:7px;flex:1;min-width:0;font-size:15px;font-weight:750;letter-spacing:.025em;border:1px solid #93a6b338;border-radius:6px;color:#e8edf3;background:linear-gradient(#242d3c,#1a212e)}
+#sections button[data-deck=Side]{--tab:#71e3df}
+#sections button[data-deck=Extra]{--tab:#c9b0ff}
+#sections button .icon{width:25px;height:25px;color:var(--tab);stroke-width:1.7}
+#sections button[aria-pressed=true]{border-color:var(--tab);background:linear-gradient(135deg,#fff6,var(--tab) 72%),var(--tab);color:#121622;box-shadow:inset 0 1px #fffffff0}
+#sections button[aria-pressed=true] .icon{color:inherit}
+#sections button:focus-visible{outline-color:#fff}
+@media(hover:hover){#sections button:hover{border-color:var(--tab)}}
+@media(max-width:420px){
+ #sections button{font-size:14px;gap:5px}
+ #sections button .icon{width:22px;height:22px}
+ .recipe .bar{gap:4px}
+ .recipe #repack{font-size:12px;gap:2px;white-space:nowrap}
+ .recipe .bar strong{font-size:13px;white-space:nowrap}
+}
+@media(max-width:355px){.recipe .bar>svg{display:none}}
+.dealing .card{visibility:hidden}
+.dealing .card.flying,.dealing .card.landed{visibility:visible}
+.dealing .card.flying{z-index:2}
+.dealing .starfield .bright{animation:none}
+.dealing .deck,.dealing .case{filter:none}
+.dealing .card .face{box-shadow:0 0 0 1px #fff5}
+.dealing .card.landed:after{content:"";position:absolute;inset:3% 4%;border-radius:4%;pointer-events:none;background:linear-gradient(117deg,#fff3,#fff9dc 42%,#fff2);animation:land .19s ease-out both}
+@keyframes land{0%,100%{opacity:0}22%{opacity:.75}}
+
 :host(.expanded) .showcase{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 :host(.expanded) #stage{flex:1}
 :host(.expanded) .bar{flex-shrink:0}
@@ -218,7 +313,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 #prev{left:1.5%}
 #next{right:1.5%}
 #next svg{transform:rotate(180deg)}
-#zoom{width:min(42cqw,58cqh);flex:none;transform-style:preserve-3d}
+#zoom{perspective:700px;width:min(42cqw,58cqh);flex:none;transform-style:preserve-3d}
 #zoom .face,#zoom .reverse{backface-visibility:hidden;transition:transform .36s ease}
 .reverse{background:#202020 url("./museum-card-back.webp") center / cover;transform:rotateY(-180deg)}
 #zoom.turned .face{transform:rotateY(180deg)}
@@ -260,6 +355,9 @@ const symbols = `
 <symbol id="shrink" viewBox="0 0 24 24"><path d="M20 9h-5V4M4 9h5V4m11 11h-5v5M4 15h5v5"/></symbol>
 <symbol id="cards" viewBox="0 0 24 24"><rect x="9.5" y="4.5" width="11" height="16" rx="1.7" transform="rotate(10 15 12)"/><path d="M5.7 18.3 2.4 5.8Q2 4.5 3.6 4L12 2"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="Main" viewBox="0 0 24 24"><path d="M8 4H3a1 1 0 0 0-1 1v12M12 2H7a1 1 0 0 0-1 1v16"/><rect x="10" y="4.5" width="12" height="17" rx="1.7"/><path d="M16 8.5 19 13l-3 4.5-3-4.5Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="Side" viewBox="0 0 24 24"><rect x="1.5" y="4" width="8.5" height="11.5" rx="1.4"/><rect x="14" y="8.5" width="8.5" height="11.5" rx="1.4"/><path d="M13 4h8m-3-3 3 3-3 3M11 20H3l3-3m-3 3 3 3"/></symbol>
+<symbol id="Extra" viewBox="0 0 24 24"><path d="m12 1 10.5 6.5L12 14 1.5 7.5Z"/><path d="m2 12 10 6 10-6M2 16.4l10 6 10-6"/><path fill="currentColor" stroke="none" d="M12 3.4q.45 3.65 4.65 4.1Q12.45 8 12 11.6 11.55 8 7.35 7.5 11.55 7 12 3.4Z"/></symbol>
 <symbol id="return" viewBox="0 0 24 24"><path d="M4 7v6h6M5 12a8 8 0 1 1 2 6"/></symbol>
 </defs></svg>`;
 const icon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -283,14 +381,20 @@ function sky() {
 }
 
 function cardData(name) {
-  const card = findCard(name);
-  const record = window.GBCardRecords?.[card?.name]?.[0];
+  // The three Gadgets have distinct scans but share a single ruling page.
+  const shared = /^(グリーン|レッド|イエロー)・ガジェット$/.test(name);
+  const card = findCard(shared ? "《ガジェット》共通効果" : name);
+  const records = window.GBCardRecords?.[card?.name] || [];
+  const index = shared ? records.findIndex(item => item.name === name) : 0;
+  const record = records[index];
   const s = record?.stats || {};
-  const stats = card?.type === "monster"
+  const type = s.type || card?.type;
+  const stats = type === "monster"
     ? [s.attribute, s.race, s.rank ? "ランク"+s.rank : s.level != null ? "レベル"+s.level : ""].filter(Boolean).join("　")
-    : card?.type === "spell" ? "魔法カード" : card?.type === "trap" ? "罠カード" : "";
-  return { name: card?.name || name, en:record?.en || "", kind:s.kind || "", stats, qa:card?.qa?.length || 0,
-    img:card?.imageVariants?.[0]?.src || card?.image || card?.cardImages?.[0] };
+    : type === "spell" ? "魔法カード" : type === "trap" ? "罠カード" : "";
+  const img = shared ? card?.cardImages?.[index] : card?.imageVariants?.[0]?.src || card?.image || card?.cardImages?.[0];
+  return { name:shared ? name : card?.name || name, target:card?.name || name,
+    en:record?.en || "", kind:s.kind || "", stats, qa:card?.qa?.length || 0, img };
 }
 
 // Show the card name for missing scans. Reserve full-resolution requests for the zoomed card.
@@ -328,62 +432,105 @@ function showFace(face, card, full = false, retried = false) {
   img.src = src;
 }
 
-// The grid stays in normal reading order. Animate the actual buttons back from the
-// case, through a radial burst and a stack, then deal onto their measured cells.
-function deal(cards, stage, deck) {
-  const bounds = stage.getBoundingClientRect();
-  const origin = deck.getBoundingClientRect();
-  const x0 = origin.x + origin.width*.5, y0 = origin.y + origin.height*.23;
-  const w = bounds.width, h = bounds.height;
-  const x = bounds.x + w/2, y = bounds.y + h/2;
-  const rects = cards.map(el => el.getBoundingClientRect());
-  const interval = Math.min(70, 2100 / cards.length);
-  return cards.map((node, i) => {
-    const rect = rects[i], cx = rect.x+rect.width/2, cy = rect.y+rect.height/2;
-    const angle = i*2.39996 - Math.PI/2, layer = .57 + (i%4)*.13;
-    const dx = Math.cos(angle)*layer*w*.455, dy = Math.sin(angle)*layer*h*.415;
-    const spin = (i%2 ? -1 : 1) * (18 + i*23%39);
-    const start = 165 + i%7*14;
-    const flight = 1220 + i*interval;
-    const finish = flight + 392;
-    const top = 120 - i;
-    const pose = (time, px, py, rotation, scale, zIndex, opacity=1, easing="ease-out") => ({
-      offset: time/finish,
-      transform: `translate3d(${px-cx}px,${py-cy}px,0) rotate(${rotation}deg) scale(${scale})`,
-      zIndex, opacity, easing
+// Only the first few cards take part in the burst. The others stay hidden until
+// their turn. Read layout once and keep each movement on transform and opacity.
+function deal(cards, stage, deck, columns, done) {
+  const bounds = stage.getBoundingClientRect(), origin = deck.getBoundingClientRect();
+  const grid = cards[0].parentElement.getBoundingClientRect();
+  const w = bounds.width, h = bounds.height, cell = grid.width/columns;
+  const rowHeight = grid.height / Math.ceil(cards.length/columns);
+  const x = bounds.x + w/2, y = grid.y + grid.height/2;
+  const x0 = origin.x + origin.width*.5, y0 = origin.y + origin.height*.26;
+  const sx = x + w*.29, sy = y + h*.22;
+  const burstCount = Math.min(cards.length, w < 600 ? 10 : 14);
+  const delay = 80, start = 880;
+  const active = new Set();
+  let timer;
+  function fly(i) {
+    const node = cards[i];
+    const cx = grid.left + (i%columns + .5)*cell;
+    const cy = grid.top + (Math.floor(i/columns) + .5)*rowHeight;
+    const burst = i < burstCount;
+    const wait = burst ? start + i*delay : 0;
+    const duration = wait + 365;
+    const angle = i*2.399963 - Math.PI/2;
+    const spin = (i%2 ? -1 : 1) * (16 + i*23%37);
+    const pose = (time, px, py, rotation, scale, opacity=1, easing="ease-out") => ({
+      offset: time/duration, opacity, easing,
+      transform: `translate(${px-cx}px,${py-cy}px) rotate(${rotation}deg) scale(${scale})`
     });
-    const sx = x+w*.29-i*.23, sy = y+h*.26-i*.33;
-    node.style.setProperty("--impact",(flight+220)+"ms");
-    const frames = [
-      pose(0,x0,y0,0,.18,top,0),
-      pose(start,x0,y0,-spin,.25,top,0),
-      pose(start+92,x0+dx*.35,y0-h*.15+dy*.2,spin*.4,.96,top),
-      pose(618,x+dx,y+dy,spin,1.46,top),
-      pose(845,x+dx*.94,y+dy*.96,spin*.76,1.29,top,1,"cubic-bezier(.58,0,.28,1)"),
-      pose(1195,sx,sy,-9+i%5,1.04,top),
-      pose(flight,sx,sy,-9+i%5,1.04,top),
-      pose(flight+8,sx,sy,-9,1.08,160),
-      pose(flight+133,(sx+cx)/2,(sy+cy)/2-h*.13,spin*.22,1.22,170),
-      pose(flight+254,cx,cy,0,.91,170),
-      pose(flight+317,cx,cy,0,1.055,2),
-      pose(finish,cx,cy,0,1,1)
-    ];
-    return node.animate(frames,{duration:finish,fill:"backwards"});
-  });
+    const frames = [];
+    if (burst) {
+      const dx = Math.cos(angle)*w*(.28 + (i%4)*.045);
+      const dy = Math.sin(angle)*grid.height*.32;
+      frames.push(
+        pose(140+i%5*14,x0,y0,-spin,.2,0),
+        pose(320,x0+dx*.43,y0-h*.08+dy*.42,spin*.4,.95),
+        pose(500,x+dx,y+dy,spin,1.39),
+        pose(628,x+dx*.96,y+dy*.97,spin*.77,1.25,1,"ease-in-out"),
+        pose(870,sx,sy,-8+i%5,1)
+      );
+      // Start fully transparent at the seam, even during the lid opening.
+      frames.unshift({...frames[0], offset:0});
+    }
+    frames.push(
+      pose(wait,sx,sy,-8,1,burst ? 1 : .05),
+      pose(wait+138,(sx+cx)/2,(sy+cy)/2-h*.105,spin*.2,1.16),
+      pose(wait+268,cx,cy,0,.93),
+      pose(wait+321,cx,cy,0,1.04),
+      pose(duration,cx,cy,0,1)
+    );
+    node.classList.add("flying");
+    const flight = node.animate(frames,{duration});
+    active.add(flight);
+    flight.onfinish = () => {
+      active.delete(flight);
+      node.classList.remove("flying");
+      node.classList.add("landed");
+      if (i === cards.length-1) done();
+    };
+  }
+  for (let i=0; i<burstCount; i++) fly(i);
+  let next = burstCount;
+  function launchNext() {
+    fly(next++);
+    if (next < cards.length) timer = setTimeout(launchNext,delay);
+  }
+  if (next < cards.length) timer = setTimeout(launchNext,start + next*delay);
+  return () => {
+    clearTimeout(timer);
+    for (const flight of active) {
+      flight.onfinish = null;
+      flight.cancel();
+    }
+    for (const card of cards) card.classList.remove("flying","landed");
+    active.clear();
+  };
 }
 
 window.mountCreditCards = function(host, person, onOpen) {
-  const data = (galleries[person.gallery] || []).map(cardData);
+  const recipe = person.gallery === "1103-gear" ? gearRecipe : null;
+  const label = recipe ? "サンプルレシピ" : "監修カード";
+  const groups = recipe ? Object.keys(recipe) : [];
+  let section = groups[0];
+  function sectionData(key) {
+    if (!recipe) return (galleries[person.gallery] || []).map(cardData);
+    return recipe[key].flatMap(([name, copies]) => Array(copies).fill(cardData(name)));
+  }
+  let data = sectionData(section);
+  const switcher = recipe ? `<div id="sections" role="group" aria-label="デッキ切り替え" hidden>
+    ${groups.map(key => `<button type="button" data-deck="${key}" aria-pressed="${key===section}" aria-controls="pack">${icon(key)}${key}</button>`).join("")}
+  </div>` : "";
   const root = host.shadowRoot || host.attachShadow({mode:"open"});
   const dialog = host.closest("dialog");
   const $ = selector => root.querySelector(selector);
   const [shell, shade, metal, glow] = colors[person.deck] || [person.accent || "#8ac3d5","#264562","#ffde8a","#a1e6ff"];
   host.hidden = false;
-  const deck = `<span class="deck">${caseArt(person.deck === "代行天使")}${data.length ? tap : ""}</span>`;
+  const deck = `<span class="deck">${caseArt(person.deck === "代行天使", !!recipe)}${data.length ? tap : ""}</span>`;
   root.innerHTML = `<style>${styles}</style>${symbols}
-    <section class="showcase${data.length ? "" : " waiting"}" style="--shell:${shell};--shade:${shade};--metal:${metal};--glow:${glow}" aria-label="監修カード">
+    <section class="showcase${recipe ? " recipe" : ""}${data.length ? "" : " waiting"}" style="--shell:${shell};--shade:${shade};--metal:${metal};--glow:${glow}" aria-label="${label}">
       <div class="bar" ${data.length ? "" : "hidden"}>
-        ${icon("cards")}<strong>監修カード</strong><span id="count">${data.length}枚</span>
+        ${icon("cards")}<strong>${label}</strong>${recipe ? "" : `<span id="count">${data.length}枚</span>`}
         <button id="skip" hidden>スキップ ${icon("arrow")}</button>
         <button id="repack" hidden>${icon("return")}ケースに戻す</button>
         <button id="enlarge" aria-label="大きく表示" hidden>${icon("expand")}</button>
@@ -395,7 +542,8 @@ window.mountCreditCards = function(host, person, onOpen) {
              `${deck}<div><strong class="deck-name"></strong><p>監修カードは準備中です</p></div>`}
         </div>
         <div class="particles" aria-hidden="true" hidden></div><div class="flash" hidden></div>
-        <div id="pack" role="group" aria-label="監修カード一覧" hidden></div>
+        ${switcher}
+        <div id="pack" role="group" aria-label="${label}一覧" hidden></div>
         <div id="detail" hidden>
           <button class="round" id="prev" aria-label="前のカード">${icon("chev")}</button>
           <button class="card" id="zoom"><span class="face"></span><span class="reverse"></span></button>
@@ -414,10 +562,11 @@ window.mountCreditCards = function(host, person, onOpen) {
   const idle = $(".idle"), skip = $("#skip"), repack = $("#repack"), enlarge = $("#enlarge");
   const particles = $(".particles"), flash = $(".flash"), zoom = $("#zoom");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let flights = [], selected = -1, expanded = false;
+  const sections = $("#sections");
+  let cancelDeal, selected = -1, expanded = false, cards = [], columns = 10;
   const cleanup = () => {
     events.abort();
-    flights.forEach(animation => animation.cancel());
+    cancelDeal?.();
     delete host.restoreView;
     root.replaceChildren();
     host.hidden = true;
@@ -425,29 +574,51 @@ window.mountCreditCards = function(host, person, onOpen) {
   };
   if (!data.length) return cleanup;
 
-  launch.setAttribute("aria-label",person.deck+"のデッキケースを開く　監修カード"+data.length+"枚");
-  pack.style.setProperty("--grid-limit", 96*10*59/86/Math.ceil(data.length/10)+"cqh");
-  const cards = data.map((card,i) => {
-    const node = document.createElement("button");
-    node.type = "button";
-    node.className = "card";
-    node.dataset.i = i;
-    node.title = card.name;
-    node.setAttribute("aria-label",card.name+"を拡大");
-    node.innerHTML = '<span class="face"></span>';
-    showFace(node.firstChild,card);
-    node.onclick = () => inspect(i);
-    pack.append(node);
-    return node;
-  });
+  launch.setAttribute("aria-label",person.deck+"のデッキケースを開く　"+label+(recipe ? "" : data.length+"枚"));
+
+  function drawCards() {
+    columns = recipe && section !== "Main" ? 5 : 10;
+    const fit = columns * 59 / 86 / Math.ceil(data.length / columns);
+    pack.style.setProperty("--columns",columns);
+    pack.style.setProperty("--fit",fit);
+    pack.style.setProperty("--grid-limit",96*fit+"cqh");
+    pack.setAttribute("aria-label",section || "監修カード一覧");
+    cards = data.map((card,i) => {
+      const node = document.createElement("button");
+      node.type = "button";
+      node.className = "card";
+      node.dataset.i = i;
+      node.title = card.name;
+      node.setAttribute("aria-label",card.name+"を拡大");
+      node.innerHTML = '<span class="face"></span>';
+      showFace(node.firstChild,card);
+      node.onclick = () => inspect(i);
+      return node;
+    });
+    pack.replaceChildren(...cards);
+  }
+
+  function switchDeck(key) {
+    if (!recipe || !groups.includes(key) || key === section) return;
+    if (cancelDeal) finish();
+    section = key;
+    data = sectionData(section);
+    for (const tab of sections.children) tab.setAttribute("aria-pressed",String(tab.dataset.deck===key));
+    drawCards();
+  }
+  if (recipe) {
+    for (const tab of sections.children) tab.onclick = () => switchDeck(tab.dataset.deck);
+  }
+  drawCards();
 
   function finish(moveFocus = false) {
-    flights.forEach(animation => animation.cancel());
-    flights = [];
+    cancelDeal?.();
+    cancelDeal = null;
     box.classList.remove("dealing");
     box.classList.add("open");
     idle.hidden = skip.hidden = particles.hidden = flash.hidden = true;
     particles.replaceChildren();
+    if (recipe) sections.hidden = false;
     repack.hidden = enlarge.hidden = pack.hidden = pack.inert = false;
     if (moveFocus) cards[0].focus({preventScroll:true});
   }
@@ -455,26 +626,26 @@ window.mountCreditCards = function(host, person, onOpen) {
   function openCase(event) {
     if (!pack.hidden) return;
     const keyboard = !event.detail;
+    if (recipe) sections.hidden = false;
     pack.hidden = false;
     if (reduced.matches || !stage.animate) return finish(keyboard);
     pack.inert = idle.inert = true;
     particles.hidden = flash.hidden = skip.hidden = false;
-    for (let i=0;i<28;i++) {
+    const rays = stage.clientWidth < 600 ? 10 : 16;
+    for (let i=0;i<rays;i++) {
       const ray = document.createElement("i");
-      ray.style.cssText = `--a:${i*360/28}deg;--d:${36+i%5*12}cqh;animation-delay:${160+i%4*38}ms`;
+      ray.style.cssText = `--a:${i*360/rays}deg;--d:${36+i%5*12}cqh;animation-delay:${160+i%4*38}ms`;
       particles.append(ray);
     }
-    flights = deal(cards,stage,$(".deck"));
     box.classList.add("dealing");
     if (keyboard) skip.focus({preventScroll:true});
-    const last = flights.at(-1);
-    last.onfinish = () => {
-      if (!signal.aborted && flights.at(-1) === last) finish(root.activeElement === skip);
-    };
+    cancelDeal = deal(cards,stage,$(".deck"),columns,() => {
+      if (!signal.aborted) finish(root.activeElement === skip);
+    });
   }
   launch.onclick = openCase;
   skip.onclick = () => finish(true);
-  const endMotion = () => { if (flights.length) finish(root.activeElement === skip); };
+  const endMotion = () => { if (cancelDeal) finish(root.activeElement === skip); };
   reduced.addEventListener?.("change",endMotion,{signal});
   window.addEventListener("resize",endMotion,{signal});
   document.addEventListener("visibilitychange",() => { if (document.hidden) endMotion(); },{signal});
@@ -498,17 +669,18 @@ window.mountCreditCards = function(host, person, onOpen) {
     const card = data[i], opening = selected < 0;
     selected = i;
     box.classList.add("focused");
+    if (recipe) sections.hidden = true;
     pack.hidden = true;
     $("#detail").hidden = false;
     repack.innerHTML = icon("chev")+"一覧に戻る";
     showFace($("#zoom .face"),card,true);
     flip(false);
-    $("#meta").textContent = (i+1)+" / "+data.length+"　"+card.kind;
+    $("#meta").textContent = (recipe ? section : (i+1)+" / "+data.length)+"　"+card.kind;
     $("#details h2").textContent = card.name;
     $("#en").textContent = card.en;
     $("#stats").textContent = card.stats;
-    $("#ruling").href = "#card="+encodeURIComponent(card.name);
-    $("#ruling span").textContent = card.qa ? "裁定を見る（"+card.qa+"件）" : "カード情報を見る";
+    $("#ruling").href = "#card="+encodeURIComponent(card.target);
+    $("#ruling span").textContent = card.target !== card.name ? "共通の裁定を見る" : card.qa ? "裁定を見る（"+card.qa+"件）" : "カード情報を見る";
     if (opening) {
       dialog.scrollTop = 0;
       repack.focus({preventScroll:true});
@@ -521,10 +693,15 @@ window.mountCreditCards = function(host, person, onOpen) {
       box.classList.remove("focused");
       $("#detail").hidden = true;
       repack.innerHTML = icon("return")+"ケースに戻す";
+      if (recipe) sections.hidden = false;
       pack.hidden = false;
       item.focus({preventScroll:true});
     } else {
       setExpanded(false);
+      if (recipe) {
+        sections.hidden = true;
+        switchDeck("Main");
+      }
       pack.hidden = repack.hidden = enlarge.hidden = true;
       box.classList.remove("open");
       idle.hidden = idle.inert = false;
@@ -538,10 +715,11 @@ window.mountCreditCards = function(host, person, onOpen) {
   $("#ruling").onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || selected<0) return;
     event.preventDefault();
-    onOpen(data[selected].name,{expanded});
+    onOpen(data[selected].target,{expanded, section, index:selected});
   };
   host.restoreView = view => {
-    const i = data.findIndex(card => card.name === view.name);
+    switchDeck(view.section);
+    const i = data[view.index]?.target === view.name ? view.index : data.findIndex(card => card.target === view.name);
     if (i<0) return;
     finish();
     setExpanded(!!view.expanded);
@@ -549,14 +727,14 @@ window.mountCreditCards = function(host, person, onOpen) {
   };
   dialog.addEventListener("keydown",event => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === "Escape" && (selected>=0 || expanded || flights.length)) {
+    if (event.key === "Escape" && (selected>=0 || expanded || cancelDeal)) {
       event.preventDefault();
-      if (flights.length) finish(true);
+      if (cancelDeal) finish(true);
       else if (selected>=0) back();
       else setExpanded(false);
       return;
     }
-    const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-10,ArrowDown:10}[event.key];
+    const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[event.key];
     if (!step) return;
     if (selected>=0 && Math.abs(step)===1) {
       event.preventDefault();
