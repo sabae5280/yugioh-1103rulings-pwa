@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "3aac0449d2a6924488918038b1da76a05bb26c7d",
+  "sourceCommit": "5a151ff5d1ce44354861fd271b45b223ed3dbe6d",
   "entries": [
+    {
+      "sha": "5a151ff5d1ce44354861fd271b45b223ed3dbe6d",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-17T21:12:30+09:00",
+      "date": "2026-12-17T21:12:30+09:00",
+      "message": "ハチ警告解消",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3aac0449d2a6924488918038b1da76a05bb26c7d",
       "author": "igaiundine",

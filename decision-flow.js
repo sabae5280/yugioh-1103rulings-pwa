@@ -209,6 +209,20 @@
       }
     }
     root.innerHTML = `
+      <section class="df-dates" aria-labelledby="df-dates-title">
+        <h3 id="df-dates-title">各環境における裁定の採用時期</h3>
+        <p>環境名から誤解されやすい点ですが、当サイトでは、原則として<strong>各環境の終了時期に最も近い裁定</strong>を優先して採用しています。</p>
+        <p>例えば、1103環境は2011年3月から同年8月末までの環境です。3月時点から裁定が変更されていた場合は、2011年9月付近の裁定を優先して採用しています。</p>
+        <table aria-labelledby="df-dates-title">
+          <thead><tr><th scope="col">環境</th><th scope="col">最優先する裁定の時期</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1103</th><td>2011年9月付近</td></tr>
+            <tr><th scope="row">1209</th><td>2013年3月付近</td></tr>
+            <tr><th scope="row">1402</th><td>2014年3月20日時点<small>（マスタールール2終了時点）</small></td></tr>
+          </tbody>
+        </table>
+        <p class="df-dates-note">※各環境で使用できるカードの収録期限と、裁定を採用する際の基準日は異なります。</p>
+      </section>
       <div class="df-intro">
         <div class="df-formats">対象環境 <b>1103</b><b>1209</b><b>1402</b></div>
         <p>上から順に確認し、条件を満たせばその段階で採用します。判断できない場合は次へ進みます。</p>

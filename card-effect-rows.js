@@ -9,6 +9,8 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "8206:v1": [1072713800,734891970,[["カードの発動",[1,5,6],{"chain":true,"targets":true,"activation":true,"location":"魔法＆罠ゾーン","cost":"手札から「Ｄ」と名のついたモンスター１体を墓地へ送り","damageStep":false,"length":90}],["効果の適用",[8],{"chain":false,"length":24}],["効果の適用",[13],{"chain":false}]]], // D・リペアユニット
+  "7782:v1": [1158454819,819576091,[["分類されない効果：召喚ルール",[],{"chain":false,"length":58}],["起動効果",[8],{"chain":true,"targets":true,"location":"モンスターゾーン","length":59}],["分類されない効果：存在できる枚数",[12],{"chain":false}]]], // 神禽王アレクトール
   "6619:v1": [2596059905,2096411578,[["カードの発動",[5,6,7],{"chain":true,"targets":true,"location":"フィールド","cost":"手札を１枚捨てる","damageStep":false}]]], // 因果切断
   "8855:v1": [2287452428,4177645721,[["カードの発動",[4,6,7],{"chain":true,"targets":false,"location":"フィールド","cost":"２０００ライフポイントを払って"}]]], // 混沌の落とし穴
   "5106:v1": [1347374676,3784920164,[["カードの発動・効果の適用",[3,4,8],{"chain":true,"targets":false,"location":"フィールド","damageStep":false}]]], // 生贄封じの仮面
