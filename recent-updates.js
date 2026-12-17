@@ -1,4 +1,10 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-18","batch":"2026-12-18-v485","implementer":"Codex","card":"【ドラグニティ】","menuPage":"credits","credit":"1103-dragunity","change":"サンプルレシピ追加","summary":"ジグザグ 氏の紹介にメイン40枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v485","implementer":"Codex","card":"【ワーム】","menuPage":"credits","credit":"1103-worm","change":"サンプルレシピ追加","summary":"以外 氏の紹介にメイン40枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v485","implementer":"Codex","card":"【ディフォーマー】","menuPage":"credits","credit":"1103-morphtronic","change":"サンプルレシピ追加","summary":"以外 氏の紹介にメイン40枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v485","implementer":"Codex","card":"【墓守】","menuPage":"credits","credit":"1103-gravekeeper","change":"サンプルレシピ追加","summary":"墓守村3名の紹介にメイン41枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v485","implementer":"Codex","card":"【インフェルニティ】","menuPage":"credits","credit":"1103-infernity","change":"サンプルレシピ追加","summary":"1103環境のぽわぐちょ 氏の紹介にメイン41枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v485","implementer":"Codex","card":"【デブリ・ジャンド】","menuPage":"credits","credit":"1103-debris","change":"サンプルレシピ追加","summary":"冥府 氏の紹介にメイン43枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
   {"date":"2026-12-18","batch":"2026-12-18-v483","implementer":"Codex","card":"漆黒の名馬","change":"カード追加","summary":"装備した「六武衆」が他の「六武衆」の身代わりになる場合の処理を掲載。"},
   {"date":"2026-12-18","batch":"2026-12-18-v483","implementer":"Codex","card":"【破壊耐性と身代わり効果】","change":"裁定修正","summary":"回数制限のある破壊耐性の例を整理し、挿絵と《閃珖竜 スターダスト》の難解Q&Aを追加。"},
   {"date":"2026-12-18","batch":"2026-12-18-v483","implementer":"Codex","card":"【ユニオンの共通効果】","change":"概要修正","summary":"身代わり効果の説明に【破壊耐性と身代わり効果】へのリンクを追加。"},

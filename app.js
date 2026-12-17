@@ -1576,7 +1576,7 @@ function goBackToCard() {
     if (previous.creditOrigin) {
       openMenu("credits");
       const view = previous.creditOrigin;
-      menuPageBody.querySelector('[data-gallery="' + view.gallery + '"]')?.click();
+      menuPageBody.querySelector('[data-gallery="' + (view.gallery || view.recipeKey) + '"]')?.click();
       menuPageBody.querySelector(".credit-gallery")?.restoreView?.(view);
     }
     if (previous.flowOrigin) {
@@ -1659,7 +1659,11 @@ function openMenu(page = null, favoriteCard = null) {
   menuPageBody.innerHTML = content?.html || '';
   if (page === "decision") window.DecisionFlow.render(menuPageBody.querySelector('#decisionFlow'));
   if (page === "favorites") window.RulingFavorites?.openSaved(favoriteCard);
-  if (page === "credits") window.openContributorDirectory(menuPageBody.querySelector("#contributorDirectory"));
+  if (page === "credits") {
+    const directory = menuPageBody.querySelector("#contributorDirectory");
+    window.openContributorDirectory(directory);
+    window.bindCreditRecipes?.(directory);
+  }
   siteMenu.hidden = false;
   siteMenu.setAttribute('aria-labelledby', onHome ? 'menuLabel' : 'menuPageTitle');
   document.body.classList.add("menu-open");

@@ -304,6 +304,154 @@ const recipes = {
       ["イビリチュア・メロウガイスト",1], ["ジェムナイト・パール",1], ["No.16 色の支配者ショック・ルーラー",1],
     ],
   },
+  "1103-dragunity": {
+    Main: [
+      ["ドラグニティ－レギオン",3], ["ドラグニティ-アキュリス",3], ["ドラグニティ－ファランクス",2],
+      ["BF－精鋭のゼピュロス",1], ["ドラグニティ－ドゥクス",2], ["デブリ・ドラゴン",2],
+      ["シールド・ウィング",3], ["竜の渓谷",3], ["テラ・フォーミング",2],
+      ["調和の宝札",2], ["サイクロン",2], ["ブラック・ホール",1],
+      ["禁じられた聖槍",1], ["貪欲な壺",1], ["奈落の落とし穴",2],
+      ["神の警告",2], ["神の宣告",1], ["リビングデッドの呼び声",1],
+      ["聖なるバリア －ミラーフォース－",1], ["王家の呪い",1], ["くず鉄のかかし",1],
+      ["激流葬",1], ["強制脱出装置",1], ["ゴッドバードアタック",1],
+    ],
+    Side: [
+      ["コアキメイル・ドラゴ",3], ["D.D.クロウ",1], ["スノーマンイーター",2],
+      ["ハリケーン",1], ["禁じられた聖槍",1], ["砂塵の大竜巻",2],
+      ["御前試合",2], ["王宮の弾圧",1], ["強制脱出装置",1],
+      ["ダスト・シュート",1],
+    ],
+    Extra: [
+      ["ドラグニティナイト-ガジャルグ",1], ["ドラグニティナイト-ヴァジュランダ",3], ["スターダスト・ドラゴン",1],
+      ["スクラップ・ドラゴン",1], ["メンタルスフィア・デーモン",1], ["トライデント・ドラギオン",1],
+      ["氷結界の龍 トリシューラ",1], ["ブラック・ローズ・ドラゴン",1], ["A・O・J カタストル",1],
+      ["ＴＧハイパー・ライブラリアン",1], ["アームズ・エイド",1], ["インヴェルズ・ローチ",1],
+      ["ダイガスタ・フェニクス",1],
+    ],
+  },
+  "1103-worm": {
+    Main: [
+      ["ワーム・ゼクス",3], ["ワーム・ヤガン",3], ["ワーム・カルタロス",3],
+      ["オネスト",1], ["ワーム・キング",2], ["魂を削る死霊",1],
+      ["強欲で謙虚な壺",3], ["ブラック・ホール",1], ["死者蘇生",1],
+      ["サイクロン",2], ["禁じられた聖槍",1], ["W星雲隕石",3],
+      ["毒蛇の供物",3], ["次元幽閉",3], ["奈落の落とし穴",2],
+      ["聖なるバリア －ミラーフォース－",1], ["激流葬",1], ["マインド・クラッシュ",1],
+      ["盗賊の七つ道具",2], ["神の警告",2], ["神の宣告",1],
+    ],
+    Side: [
+      ["D.D.クロウ",2], ["N・グラン・モール",1], ["エレキタリス",1],
+      ["フォッシル・ダイナ パキケファロ",1], ["ライオウ",1], ["サイバー・ドラゴン",2],
+      ["冥府の使者ゴーズ",1], ["つり天井",1], ["砂塵の大竜巻",2],
+      ["ダスト・シュート",1], ["御前試合",2],
+    ],
+    Extra: [
+      ["キメラテック・フォートレス・ドラゴン",2], ["氷結界の龍 ブリューナク",1], ["ブラック・ローズ・ドラゴン",1],
+      ["氷結界の龍 トリシューラ",1], ["Ｎｏ．１７ リバイス・ドラゴン",1], ["インヴェルズ・ローチ",1],
+      ["発条機甲ゼンマイスター",1], ["イビリチュア・メロウガイスト",1], ["カチコチドラゴン",1],
+      ["No.39 希望皇ホープ",2], ["ジェムナイト・パール",1], ["No.16 色の支配者ショック・ルーラー",1],
+      ["ヴァイロン・ディシグマ",1],
+    ],
+  },
+  "1103-morphtronic": {
+    Main: [
+      ["D・モバホン",3], ["D・ラジカッセン",3], ["Ｄ・ラジオン",3],
+      ["Ｄ・ステープラン",1], ["D・リモコン",3], ["D・ボードン",3],
+      ["Ｄ・スコープン",3], ["マジック・ストライカー",1], ["団結の力",3],
+      ["D・リペアユニット",3], ["ジャンクBOX",3], ["ハリケーン",1],
+      ["機械複製術",3], ["ワン・フォー・ワン",1], ["死者蘇生",1],
+      ["二重召喚",1], ["名推理",1], ["おろかな埋葬",1],
+      ["封印の黄金櫃",1], ["リミッター解除",1],
+    ],
+    Side: [
+      ["ヂェミナイ・デビル",3], ["D.D.クロウ",2], ["パペット・プラント",1],
+      ["シャイニング・アブソーブ",2], ["サイクロン",2], ["禁じられた聖杯",1],
+      ["禁止令",1], ["王宮のお触れ",2], ["邪神の大災害",1],
+    ],
+    Extra: [
+      ["アームズ・エイド",2], ["ナチュル・ビースト",1], ["氷結界の龍 ブリューナク",1],
+      ["ナチュル・パルキオン",1], ["パワー・ツール・ドラゴン",2], ["ナチュル・ランドオルス",1],
+      ["ブラック・ローズ・ドラゴン",1], ["スクラップ・ドラゴン",1], ["氷結界の龍 トリシューラ",1],
+      ["虚空海竜リヴァイエール",2], ["Ｎｏ．１７ リバイス・ドラゴン",1], ["No.39 希望皇ホープ",1],
+    ],
+  },
+  "1103-gravekeeper": {
+    Main: [
+      ["墓守の番兵",1], ["墓守の偵察者",3], ["墓守の末裔",2],
+      ["墓守の暗殺者",1], ["墓守の司令官",3], ["魔導戦士ブレイカー",2],
+      ["D.D.アサイラント",1], ["ライオウ",2], ["ブラック・ホール",1],
+      ["強欲で謙虚な壺",3], ["墓守の石版",3], ["王家の眠る谷-ネクロバレー",3],
+      ["サイクロン",2], ["月の書",1], ["激流葬",1],
+      ["奈落の落とし穴",2], ["聖なるバリア －ミラーフォース－",1], ["次元幽閉",3],
+      ["王宮の弾圧",1], ["盗賊の七つ道具",2], ["神の警告",2],
+      ["神の宣告",1],
+    ],
+    Side: [
+      ["フォッシル・ダイナ パキケファロ",2], ["ニュードリュア",2], ["ライオウ",1],
+      ["王家の生け贄",2], ["禁じられた聖杯",1], ["超融合",2],
+      ["くず鉄のかかし",2], ["強制脱出装置",2], ["ダスト・シュート",1],
+    ],
+    Extra: [
+      ["キメラテック・フォートレス・ドラゴン",1], ["E・HERO The シャイニング",1], ["E・HERO ガイア",1],
+      ["Ｅ・ＨＥＲＯ エスクリダオ",1], ["E・HERO アブソルートZero",1], ["V・HERO アドレイション",1],
+      ["インヴェルズ・ローチ",1], ["発条機甲ゼンマイスター",1], ["カチコチドラゴン",1],
+      ["イビリチュア・メロウガイスト",1], ["No.39 希望皇ホープ",1], ["ジェムナイト・パール",2],
+      ["No.16 色の支配者ショック・ルーラー",1], ["ヴァイロン・ディシグマ",1],
+    ],
+  },
+  "1103-infernity": {
+    Main: [
+      ["インフェルニティ・デーモン",3], ["インフェルニティ・ネクロマンサー",3], ["インフェルニティ・ビートル",3],
+      ["インフェルニティ・リベンジャー",1], ["ダーク・グレファー",2], ["終末の騎士",1],
+      ["ヘルウェイ・パトロール",1], ["ZERO-MAX",3], ["シンクロキャンセル",2],
+      ["インフェルニティ・ガン",1], ["増援",1], ["死者蘇生",1],
+      ["ハリケーン",1], ["サイクロン",2], ["おろかな埋葬",1],
+      ["月の書",1], ["インフェルニティ・インフェルノ",3], ["インフェルニティ・ブレイク",3],
+      ["聖なるバリア －ミラーフォース－",1], ["激流葬",1], ["奈落の落とし穴",2],
+      ["強制脱出装置",2], ["砂塵の大竜巻",2],
+    ],
+    Side: [
+      ["キラー・トマト",1], ["ニュードリュア",1], ["スノーマンイーター",2],
+      ["ブラック・ホール",1], ["精神操作",1], ["ソウルテイカー",1],
+      ["砂塵の大竜巻",1], ["次元幽閉",1], ["御前試合",1],
+      ["デモンズ・チェーン",1], ["神の警告",2], ["神の宣告",1],
+      ["ダスト・シュート",1],
+    ],
+    Extra: [
+      ["A・O・J カタストル",1], ["氷結界の龍 ブリューナク",1], ["スターダスト・ドラゴン",1],
+      ["インフェルニティ・デス・ドラゴン",1], ["氷結界の龍 トリシューラ",1], ["虚空海竜リヴァイエール",1],
+      ["発条機甲ゼンマイスター",1], ["イビリチュア・メロウガイスト",1], ["No.16 色の支配者ショック・ルーラー",1],
+      ["No.39 希望皇ホープ",1], ["ＴＧハイパー・ライブラリアン",2], ["フレムベル・ウルキサス",1],
+      ["アーカナイト・マジシャン",1], ["ガチガチガンテツ",1],
+    ],
+  },
+  "1103-debris": {
+    Main: [
+      ["カオス・ソーサラー",3], ["ライトロード・ハンター ライコウ",3], ["ローンファイア・ブロッサム",2],
+      ["カードガンナー",2], ["エフェクト・ヴェーラー",2], ["ライトロード・マジシャン ライラ",1],
+      ["BF－精鋭のゼピュロス",1], ["終末の騎士",1], ["キラー・トマト",1],
+      ["ジャンク・シンクロン",1], ["素早いビッグハムスター",1], ["デブリ・ドラゴン",1],
+      ["クリッター",1], ["ドッペル・ウォリアー",1], ["スポーア",1],
+      ["ダンディライオン",1], ["グローアップ・バルブ",1], ["おろかな埋葬",1],
+      ["死者蘇生",1], ["スケープ・ゴート",1], ["ハリケーン",1],
+      ["光の援軍",1], ["ブラック・ホール",1], ["ワン・フォー・ワン",1],
+      ["貪欲な壺",1], ["サイクロン",2], ["神の宣告",1],
+      ["激流葬",1], ["聖なるバリア －ミラーフォース－",1], ["リビングデッドの呼び声",1],
+      ["神の警告",1], ["デモンズ・チェーン",1], ["リミット・リバース",3],
+    ],
+    Side: [
+      ["エフェクト・ヴェーラー",1], ["グレイブ・スクワーマー",2], ["D.D.クロウ",2],
+      ["ダスト・シュート",1], ["神の警告",1], ["強制脱出装置",1],
+      ["次元幽閉",2], ["奈落の落とし穴",2], ["砂塵の大竜巻",3],
+    ],
+    Extra: [
+      ["フォーミュラ・シンクロン",2], ["アームズ・エイド",1], ["A・O・J カタストル",1],
+      ["ＴＧハイパー・ライブラリアン",2], ["氷結界の龍 ブリューナク",1], ["C・ドラゴン",1],
+      ["アーカナイト・マジシャン",1], ["ブラック・ローズ・ドラゴン",1], ["スクラップ・ドラゴン",1],
+      ["氷結界の龍 トリシューラ",1], ["虚空海竜リヴァイエール",1], ["No.39 希望皇ホープ",1],
+      ["エンシェント・フェアリー・ドラゴン",1],
+    ],
+  },
 };
 
 // 未掲載のカードは公式DBの見本画像と詳細ページを使う。サイトに登録されたらそちらを優先。
@@ -317,6 +465,14 @@ const recipeOnly = {
   "No.20 蟻岩土ブリリアント": {"cid":9760,"en":"Number 20: Giga-Brilliant","kind":"エクシーズ／効果","stats":"光　昆虫族　ランク3"},
   "メカ・ザウルス": {"cid":4514,"en":"Cyber Saurus","kind":"融合","stats":"地　機械族　レベル5"},
   "カルボナーラ戦士": {"cid":4049,"en":"Karbonala Warrior","kind":"融合","stats":"地　戦士族　レベル4"},
+  "ドラグニティ－レギオン": {"cid":8389,"en":"Dragunity Legionnaire","kind":"効果","stats":"風　鳥獣族　レベル3"},
+  "ドラグニティ－ドゥクス": {"cid":8388,"en":"Dragunity Dux","kind":"効果","stats":"風　鳥獣族　レベル4"},
+  "テラ・フォーミング": {"cid":5537,"en":"Terraforming","kind":"通常魔法","stats":"魔法カード"},
+  "調和の宝札": {"cid":8656,"en":"Cards of Consonance","kind":"通常魔法","stats":"魔法カード"},
+  "マジック・ストライカー": {"cid":7093,"en":"Spell Striker","kind":"効果","stats":"地　戦士族　レベル3"},
+  "墓守の番兵": {"cid":5511,"en":"Gravekeeper's Guard","kind":"リバース／効果","stats":"闇　魔法使い族　レベル4"},
+  "墓守の石版": {"cid":8667,"en":"Gravekeeper's Stele","kind":"通常魔法","stats":"魔法カード"},
+  "C・ドラゴン": {"cid":7899,"en":"Iron Chain Dragon","kind":"シンクロ／効果","stats":"地　ドラゴン族　レベル6"},
 };
 
 // Case colour, shaded side, control accent and opening flash.
@@ -335,7 +491,7 @@ const colors = {
   "墓守": ["#452a70","#1b132f","#ffd373","#b586fd"],
   "インフェルニティ": ["#4e5261","#181526","#ff806c","#fd5146"],
   "ワーム": ["#d6e78a","#54714c","#fff4a8","#c9fb8a"],
-  "D": ["#f9b929","#854322","#ffeca3","#ff783b"],
+  "ディフォーマー": ["#f9b929","#854322","#ffeca3","#ff783b"],
   "歯車街・ギミック系": ["#a26d42","#38251f","#eac480","#ffb467"],
   "スクラップ": ["#7da7ba","#293e4c","#eac498","#a4e0ff"],
   "ラヴァル": ["#ff572a","#741a10","#ffdb88","#ff6b30"],
@@ -679,8 +835,51 @@ function deal(cards, stage, deck, columns, done) {
   };
 }
 
+// レシピの有無を環境別に管理。複数の環境で共用する監修者データには書き込まない。
+const recipes1103 = new Map([
+  ["ドラグニティ", "1103-dragunity"], ["ワーム", "1103-worm"],
+  ["D", "1103-morphtronic"], ["墓守", "1103-gravekeeper"],
+  ["インフェルニティ", "1103-infernity"], ["デブリ・ジャンド", "1103-debris"],
+]);
+const deckTitle = name => name === "D" ? "ディフォーマー" : name;
+const active1103 = root => root.querySelector("#creditTab1103")?.getAttribute("aria-selected") === "true";
+
+window.bindCreditRecipes = function(directory) {
+  const tabs = directory.querySelector(".credit-tabs");
+  function bindTiles() {
+    if (!active1103(directory)) return;
+    for (const tile of directory.querySelectorAll(".credit-tile:not([data-gallery])")) {
+      const caption = tile.querySelector(".credit-caption strong");
+      const name = caption.textContent.slice(1, -1);
+      const key = recipes1103.get(name);
+      if (!key) continue;
+      tile.dataset.gallery = key;
+      tile.dataset.credit = key;
+      const label = "【" + deckTitle(name) + "】";
+      tile.setAttribute("aria-label", tile.getAttribute("aria-label").replace(caption.textContent, label));
+      caption.textContent = label;
+    }
+  }
+  bindTiles();
+  // タブの切替時に一覧が作り直される。
+  tabs.addEventListener("click", bindTiles);
+  tabs.addEventListener("keydown", bindTiles);
+  directory.querySelector(".credit-dialog").addEventListener("close", () => {
+    if ([...recipes1103.values()].some(key => location.hash === "#credit=" + key)) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  });
+};
+
 window.mountCreditCards = function(host, person, onOpen) {
-  const recipe = recipes[person.gallery];
+  const directory = host.closest("#contributorDirectory");
+  const recipeKey = person.gallery || (directory && active1103(directory) && recipes1103.get(person.deck));
+  const recipe = recipes[recipeKey];
+  const deckName = recipe ? deckTitle(person.deck) : person.deck;
+  if (recipe) {
+    host.classList.remove("pending");
+    directory.querySelector("#creditDeck").textContent = "【" + deckName + "】";
+  }
   const label = recipe ? "サンプルレシピ" : "監修カード";
   const groups = recipe ? Object.keys(recipe) : [];
   let section = groups[0];
@@ -695,7 +894,7 @@ window.mountCreditCards = function(host, person, onOpen) {
   const root = host.shadowRoot || host.attachShadow({mode:"open"});
   const dialog = host.closest("dialog");
   const $ = selector => root.querySelector(selector);
-  const [shell, shade, metal, glow] = colors[person.deck] || [person.accent || "#8ac3d5","#264562","#ffde8a","#a1e6ff"];
+  const [shell, shade, metal, glow] = colors[deckName] || [person.accent || "#8ac3d5","#264562","#ffde8a","#a1e6ff"];
   host.hidden = false;
   const deck = `<span class="deck">${caseArt}${data.length ? tap : ""}</span>`;
   root.innerHTML = `<style>${styles}</style>${symbols}
@@ -743,7 +942,7 @@ window.mountCreditCards = function(host, person, onOpen) {
   };
   if (!data.length) return cleanup;
 
-  launch.setAttribute("aria-label",person.deck+"のデッキケースを開く　"+label+(recipe ? "" : data.length+"枚"));
+  launch.setAttribute("aria-label",deckName+"のデッキケースを開く　"+label+(recipe ? "" : data.length+"枚"));
 
   function drawCards() {
     columns = recipe && section !== "Main" ? 5 : 10;
@@ -887,7 +1086,7 @@ window.mountCreditCards = function(host, person, onOpen) {
   $("#ruling").onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || selected<0 || data[selected].url) return;
     event.preventDefault();
-    onOpen(data[selected].target,{expanded, section, index:selected});
+    onOpen(data[selected].target,{expanded, section, index:selected, recipeKey});
   };
   host.restoreView = view => {
     switchDeck(view.section);
