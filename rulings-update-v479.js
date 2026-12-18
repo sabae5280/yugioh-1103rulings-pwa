@@ -8,6 +8,8 @@
   window.CARD_TITLE_RUBY[name] = [["【"], ["破壊", "はかい"], ["耐性", "たいせい"], ["と"], ["身", "み"], ["代", "が"], ["わり"], ["効果", "こうか"], ["】"]];
   window.RULINGS.push({
     name, reading, type: "category", environments: ["1103", "1209", "1402"],
+    coverImage: "./destruction-resistance.png",
+    coverImageAlt: "破壊耐性と身代わり効果のイラスト",
     basicHeading: "基本情報", overviewManagementId: "47931", damageStepGuide: false,
     overview: `■この項目で扱う効果について
 ▷戦闘やカードの効果で破壊されない効果や、戦闘やカードの効果で破壊される場合に、代わりに他のカードを破壊する等の効果について説明する。

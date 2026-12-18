@@ -1280,11 +1280,6 @@ function renderOverviewBody(value, links = []) {
   };
   for (const line of lines) {
     const trimmed = line.trim();
-    if (trimmed === "■回数制限のある破壊耐性が重複する例") {
-      flushPoint();
-      flushProse();
-      output.push('<img src="./destruction-resistance.png" alt="レーザーを紙一重でかわすモンスター" width="1200" height="1200" style="display:block;width:100%;max-width:480px;height:auto;margin:1rem auto">');
-    }
     const table = trimmed.match(/^\u0000OVERVIEW_TABLE_(\d+)\u0000$/);
     if (table) {
       flushPoint();
