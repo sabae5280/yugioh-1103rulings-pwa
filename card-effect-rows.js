@@ -9,6 +9,13 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "4310:v1": [377561886,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"モンスター１体を生け贄に捧げ"}]]], // デーモンの斧
+  "4310:v2": [2069090211,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"モンスター１体を生け贄に捧げ"}]]], // デーモンの斧
+  "4310:v3": [2614292246,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"自分フィールド上に存在するモンスター１体をリリースする"}]]], // デーモンの斧
+  "4310:v4": [850680597,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"自分フィールド上に存在するモンスター１体をリリースする"}]]], // デーモンの斧
+  "4905:v1": [2129844459,1345872639,[["カードの発動",[1,3,4],{"location":"魔法＆罠ゾーン","chain":true,"targets":true,"damageStep":"12"}]]], // 突進
+  "4905:v2": [3565290066,1345872639,[["カードの発動",[1,3,4],{"location":"魔法＆罠ゾーン","chain":true,"targets":true,"damageStep":"12"}]]], // 突進
+  "4905:v3": [2013581730,1345872639,[["カードの発動",[1,3,4],{"location":"魔法＆罠ゾーン","chain":true,"targets":true,"damageStep":"12"}]]], // 突進
   "11043:v1": [2023687258,3361383243,[["分類されない効果：魔法カードとしてセット",[0,"魔法カード扱いでセットする際にチェーンブロックは作らない。"]],["誘発効果（強制）",["同時に複数枚が破壊され墓地へ送られた場合、それぞれの効果がチェーンを組んで発動する。"],{"location":"墓地","targets":false,"damageStep":true,"chain":true}],["誘発効果（強制）",[4,5],{"location":"フィールド","targets":false,"damageStep":true,"chain":true}]]], // アーティファクト－アイギス
   "11042:v1": [1783529016,191114458,[["分類されない効果：魔法カードとしてセット",[0,"魔法カード扱いでセットする際にチェーンブロックは作らない。"]],["誘発効果（強制）",["同時に複数枚が破壊され墓地へ送られた場合、それぞれの効果がチェーンを組んで発動する。"],{"location":"墓地","targets":false,"damageStep":true,"chain":true}],["誘発効果（任意）",[3,5,6],{"location":"フィールド","targets":true,"damageStep":true,"chain":true,"timing":"場合の任意"}]]], // アーティファクト－フェイルノート
   "11045:v1": [3752437504,491834895,[["分類されない効果：魔法カードとしてセット",[0,"魔法カード扱いでセットする際にチェーンブロックは作らない。"]],["誘発効果（強制）",["同時に複数枚が破壊され墓地へ送られた場合、それぞれの効果がチェーンを組んで発動する。"],{"location":"墓地","targets":false,"damageStep":true,"chain":true}],["誘発効果（任意）",[3,5,6],{"location":"手札","targets":false,"damageStep":false,"chain":true,"timing":"時の任意"}]]], // アーティファクト－ラブリュス

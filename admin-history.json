@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "45b953d98d4c985a255a594519de40a4d31817e1",
+  "sourceCommit": "ec119e6c1c2c23d75eab2daade120cc917e95626",
   "entries": [
+    {
+      "sha": "ec119e6c1c2c23d75eab2daade120cc917e95626",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-19T07:10:01+09:00",
+      "date": "2026-12-19T07:10:01+09:00",
+      "message": "v504 代行天使・デブリ・ジャンドのレシピと5テーマのデッキ背景を更新\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：1103のきょろろ氏の監修カード一覧を代行天使40枚のレシピに変更。冥府氏のデブリ・ジャンドはデブリ・ドラゴン2枚採用の43枚構成に差し替え。いずれもサイド・エクストラ各15枚。暗黒界、六武衆、ラギア、デブリ・ジャンド、TGガジェットに指定の背景を設定。履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "credit-cards.js",
+        "credit-darkworld.webp",
+        "credit-debris.jpg",
+        "credit-laggia.png",
+        "credit-samurai.png",
+        "credit-tggadget.jpg",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "45b953d98d4c985a255a594519de40a4d31817e1",
       "author": "よんふ",
