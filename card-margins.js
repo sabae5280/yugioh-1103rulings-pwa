@@ -1,6 +1,14 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./ufo-turtle-be1-jp047.webp": [3,4,3,4],
+    "./laval-forest-sprite-dtc3-jp071.webp": [10,12,16,8],
+    "./laval-miller-dtc3-jp067.webp": [6,8,10,6],
+    "./surface-genf-jp049.webp": [1,7,0,0],
+    "./blaze-fenix-pp13-jp004.webp": [3,6,0,0],
+    "./steelswarm-caller-dtc4-jp016.webp": [2,7,4,0],
+    "./steelswarm-moth-dtc4-jp018.webp": [2,7,4,0],
+    "./alien-shocktrooper-taev-jp001.webp": [3,6,10,5],
     "./gladiator-beast-equeste-tdgs-jp024.webp": [4,6,3,4],
     "./gladiator-beast-hoplomus-glas-jp022.webp": [3,6,4,3],
     "./gladiator-beast-murmillo-glas-jp019.webp": [6,6,6,5],

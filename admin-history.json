@@ -1,6 +1,36 @@
 {
-  "sourceCommit": "908359592e213e05845ec0bbdf1d3b9b381af546",
+  "sourceCommit": "e09dba628151af6da95d9796f9fa465e7796a6b8",
   "entries": [
+    {
+      "sha": "e09dba628151af6da95d9796f9fa465e7796a6b8",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-18T19:10:22+09:00",
+      "date": "2026-12-18T19:10:22+09:00",
+      "message": "v496：へびいちご氏の5レシピ、きょろろ氏の神殿背景、ミュージアム共通の裏面を反映\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：1103のスクラップ・ラヴァル・エーリアン・天変地異・インヴェルズに計359枚を収録。代行天使の背景のみ神殿画像に白を重ねて表示。全レシピのお試しドローからデッキ名と裏面の独自装飾を削除。ミュージアムと共通の背景を使用。履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "credit-agents-sanctuary.jpg",
+        "credit-cards.js",
+        "credit-draw.js",
+        "gallery.css",
+        "index.html",
+        "recent-updates.js",
+        "recipe-4917.png",
+        "recipe-7190.png",
+        "recipe-8187.png",
+        "recipe-8899.png",
+        "recipe-8903.png",
+        "recipe-8978.png",
+        "recipe-9170.png",
+        "recipe-9173.png",
+        "recipe-9175.png",
+        "recipe-9256.png",
+        "recipe-9666.png",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "908359592e213e05845ec0bbdf1d3b9b381af546",
       "author": "igaiundine",
