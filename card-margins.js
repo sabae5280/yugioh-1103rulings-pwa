@@ -1,6 +1,14 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./upstart-goblin-dl1-022.webp": [1,5,3,1],
+    "./gren-ston-jp019.webp": [4,9,8,2],
+    "./kahkki-ston-jp018.webp": [6,6,2,4],
+    "./elder-exvc-jp028.webp": [1,6,2,1],
+    "./smoke-signal-stor-jp048.webp": [1,5,1,1],
+    "./emergency-call-eoj-jp039.webp": [5,6,5,4],
+    "./giga-brilliant-phsw-jp042.webp": [1,5,1,1],
+    "./iron-chain-dragon-csoc-jp040.webp": [5,8,8,6],
     "./legendary-ebon-steed-ston-jp040.png": [6,7,3,4],
     "./life-equalizer-eoj-jp049.jpg": [15,20,20,6],
     "./magical-explosion-crv-jp055.jpg": [3,8,3,2],

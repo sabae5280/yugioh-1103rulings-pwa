@@ -414,6 +414,7 @@ allRulings.find(item => item.name === "武神－ヒルメ").qa.splice(2, 0, {
 // Keep the original names through ID assignment and the historical data revisions.
 applyCategoryTitles(allRulings);
 window.applyDestructionLinks(allRulings);
+window.applyRulingUpdates490(allRulings);
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
 window.RulingFavorites?.resolveMovedQuestions();
 

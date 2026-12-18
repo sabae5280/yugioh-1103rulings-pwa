@@ -1,6 +1,98 @@
 {
-  "sourceCommit": "82507c31524de7fd7f8e91560bbf0ca605413b4c",
+  "sourceCommit": "f31dfb4f8fb8e5d17ad8334e22cf64a3799f48b9",
   "entries": [
+    {
+      "sha": "f31dfb4f8fb8e5d17ad8334e22cf64a3799f48b9",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T10:54:01+09:00",
+      "date": "2026-12-18T10:54:01+09:00",
+      "message": "v489：閃珖竜と安全地帯の概要からQ&Aへリンクし、現代の類似カードの裁定を明記",
+      "files": [
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v479.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "3c921017c2044ae83e6b82ac58d4a80f871de767",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T10:37:42+09:00",
+      "date": "2026-12-18T10:37:42+09:00",
+      "message": "v488：閃珖竜と安全地帯の難解Q&A・綴じ込みと採用決定フローチャートをv486の状態に復元",
+      "files": [
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v479.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "3d8201b5060323ab59e2b5e8d05aaede51a43bec",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T09:33:30+09:00",
+      "date": "2026-12-18T09:33:30+09:00",
+      "message": "v487：閃珖竜と安全地帯の難解裁定を概要に集約し、採用決定フローチャートと旧URLの移動先を変更",
+      "files": [
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v479.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "452d8731da593ade82ed68dc95e70e4f333d24e6",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T09:16:20+09:00",
+      "date": "2026-12-18T09:16:20+09:00",
+      "message": "v486：【破壊耐性と身代わり効果】のイラストを概要からページ上部のカード画像欄へ移動",
+      "files": [
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v479.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "75df26c7c878252ef662ac89985869769a228a6b",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-18T07:59:28+09:00",
+      "date": "2026-12-18T07:59:28+09:00",
+      "message": "v485：1103の監修者紹介にサンプルレシピ6件を追加\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：ドラグニティ、ワーム、ディフォーマー、墓守、インフェルニティ、デブリ・ジャンド計425枚を収録。未掲載の8種類は公式DBの見本画像と詳細へのリンクで表示。インフェルニティの追加は1103のみに適用。更新履歴、管理履歴、キャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "credit-cards.js",
+        "index.html",
+        "recent-updates.js",
+        "recipe-5511.png",
+        "recipe-5537.png",
+        "recipe-7093.png",
+        "recipe-7899.png",
+        "recipe-8388.png",
+        "recipe-8389.png",
+        "recipe-8656.png",
+        "recipe-8667.png",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "82507c31524de7fd7f8e91560bbf0ca605413b4c",
       "author": "よんふ",
