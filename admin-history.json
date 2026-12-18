@@ -1,6 +1,32 @@
 {
-  "sourceCommit": "3aa852179adb713601107d2321a985e061893ac7",
+  "sourceCommit": "23f8a4d567bf1cbeab2e24ef2e50981a2d85c69a",
   "entries": [
+    {
+      "sha": "23f8a4d567bf1cbeab2e24ef2e50981a2d85c69a",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T21:05:19+09:00",
+      "date": "2026-12-18T21:05:19+09:00",
+      "message": "新規カード4枚",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "cross-porter-lodt-jp002.webp",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "recent-updates.js",
+        "reptilianne-gardna-abpf-jp016.webp",
+        "reptilianne-naga-abpf-jp017.webp",
+        "reptilianne-viper-sovr-jp023.webp",
+        "rulings-update-v498.js",
+        "rulings-update-v500.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3aa852179adb713601107d2321a985e061893ac7",
       "author": "よんふ",

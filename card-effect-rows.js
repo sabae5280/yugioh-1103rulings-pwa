@@ -9,6 +9,12 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "10656:v1": [2809621057,149705893,[["起動効果",[4],{"chain":true,"location":"フィールド","targets":true,"damageStep":false,"cost":"このカードのエクシーズ素材を１つ取り除き"}],["永続効果",[9,10,11,12],{"chain":false}]]], // No.102 光天使グローリアス・ヘイロー
+  "11073:v1": [3553933183,3336038948,[["永続効果",[3,4,5],{"chain":false}],["誘発効果（強制）",[8],{"chain":true,"location":"フィールド","targets":false,"damageStep":true}],["効果を得る条件",[10],{"chain":false}],["起動効果",[15,16,17,18,19],{"chain":true,"location":"フィールド","targets":true,"damageStep":false,"cost":"このカードのエクシーズ素材を１つ取り除いて"}]]], // CNo.102 光堕天使ノーブル・デーモン
+  "11072:v1": [2761937268,2265635682,[["誘発即時効果",[5,6,7,8,9],{"chain":true,"location":"フィールド","targets":true,"damageStep":false,"cost":"このカードのエクシーズ素材を１つ取り除き"}],["誘発効果（任意）",[12,13],{"chain":true,"location":"墓地","targets":false,"damageStep":true,"timing":"時の任意"}]]], // CNo.103 神葬零嬢ラグナ・インフィニティ
+  "10658:v1": [1014246652,1960833963,[["誘発即時効果",[2,5,6],{"chain":true,"location":"フィールド","targets":false,"damageStep":true,"cost":"このカードのエクシーズ素材を１つ取り除いて"}],["起動効果",[],{"chain":true,"location":"フィールド","targets":false,"damageStep":false}]]], // No.104 仮面魔踏士シャイニング
+  "10659:v1": [404349657,1002077244,[["誘発効果（任意）",[4],{"chain":true,"location":"フィールド","targets":true,"damageStep":true,"timing":"時の任意"}],["効果を得る条件",[6],{"chain":false}],["誘発即時効果",[9,12,13,14,15],{"chain":true,"location":"フィールド","targets":false,"damageStep":true,"cost":"このカードのエクシーズ素材を１つ取り除いて"}]]], // CNo.104 仮面魔踏士アンブラル
+  "10684:v1": [3234752359,1371610079,[["効果を得る条件",[1],{"chain":false}],["誘発即時効果",[4,5,6,7,8,9,10],{"chain":true,"location":"フィールド","targets":false,"damageStep":true}]]], // CNo.106 溶岩掌ジャイアント・ハンド・レッド
   "8627:v1": [3928243639,2669968390,[["誘発効果（強制）",[2,3,5],{"chain":true,"location":"墓地","targets":false,"damageStep":true}]]], // レプティレス・ガードナー
   "8627:v2": [4025208294,2669968390,[["誘発効果（強制）",[2,3,5],{"chain":true,"location":"墓地","targets":false,"damageStep":true}]]], // レプティレス・ガードナー
   "8628:v1": [3627118762,3000238773,[["永続効果",[],{"chain":false}],["誘発効果（強制）",[5,6],{"chain":true,"location":"モンスターゾーン","targets":false}],["誘発効果（強制）",["自分のエンドフェイズごとに１度だけ発動する。"],{"chain":true,"location":"モンスターゾーン","targets":false}]]], // レプティレス・ナージャ
