@@ -1,6 +1,62 @@
 {
-  "sourceCommit": "2313f66f596341ce434c94f6e16a698d9544a093",
+  "sourceCommit": "685dbb7b9ff232ebea28e2920d87dfdfe4f43394",
   "entries": [
+    {
+      "sha": "685dbb7b9ff232ebea28e2920d87dfdfe4f43394",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T13:05:50+09:00",
+      "date": "2026-12-18T13:05:50+09:00",
+      "message": "v492：武神・水精鱗・バルムンクなど20枚の概要とQ&Aを整理し、アビスリンデに戦闘例を移動",
+      "files": [
+        "app.js",
+        "card-effect-rows.js",
+        "card-records.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v492.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "718856cccb4b3c95e31e7d940167fc35b05aefb2",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T13:01:16+09:00",
+      "date": "2026-12-18T13:01:16+09:00",
+      "message": "監修者未登録実装、エクリプスワイバーン、シンクロフュージョニスト",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "cards-of-consonance-abpf-jp045.webp",
+        "cyber-saurus-dl4-038.webp",
+        "damage-data.js",
+        "damage-illustrations.js",
+        "damage-step.html",
+        "damage-table.js",
+        "dragunity-dux-dt06-jp009.webp",
+        "dragunity-legionnaire-dt06-jp010.webp",
+        "eclipse-wyvern-sd22-jp003.webp",
+        "foolish-burial-sd13-jp019.webp",
+        "giant-trunade-be1-jp032.webp",
+        "gravekeepers-guard-301-009.webp",
+        "gravekeepers-stele-abpf-jp056.webp",
+        "index.html",
+        "karbonala-warrior-tp02-jp008.webp",
+        "mr2-34.js",
+        "mystical-space-typhoon-dl1-036.webp",
+        "recent-updates.js",
+        "rulings-update-v491.js",
+        "site-release.js",
+        "spell-striker-sd17-jp005.webp",
+        "sw.js",
+        "synchro-fusionist-drev-jp035.webp",
+        "terraforming-301-036.webp"
+      ]
+    },
     {
       "sha": "2313f66f596341ce434c94f6e16a698d9544a093",
       "author": "igaiundine",

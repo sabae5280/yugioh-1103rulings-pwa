@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-18","batch":"2026-12-18-v493","implementer":"Codex","card":"【剣闘獣】","menuPage":"credits","credit":"1103-gladiator","change":"サンプルレシピ追加","summary":"あんだるぽ 氏の「1103_アライブ剣」を掲載。メイン42枚、サイド15枚、エクストラ15枚。全レシピにお試しドローとサイド・エクストラの展開演出を追加。"},
   {"date":"2026-12-18","batch":"2026-12-18-v492","implementer":"Codex","card":"武神－アラスダ","change":"裁定修正","summary":"同名カードの枚数制限が手札等でも適用されることを明記。"},
   {"date":"2026-12-18","batch":"2026-12-18-v492","implementer":"Codex","card":"武神－ヒルメ","change":"裁定修正","summary":"同名カードの枚数制限が手札等でも適用されることを明記。"},
   {"date":"2026-12-18","batch":"2026-12-18-v492","implementer":"Codex","card":"武神－ミカヅチ","change":"裁定修正","summary":"同名カードの枚数制限が手札等でも適用されることを明記。"},

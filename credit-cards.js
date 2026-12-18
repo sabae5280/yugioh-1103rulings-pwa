@@ -399,6 +399,30 @@ const recipes = {
       ["No.16 色の支配者ショック・ルーラー",1], ["ヴァイロン・ディシグマ",1],
     ],
   },
+  "1103-gladiator": {
+    Main: [
+      ["サイバー・ドラゴン",2], ["E・HERO プリズマー",3], ["剣闘獣エクイテ",2],
+      ["剣闘獣ダリウス",2], ["剣闘獣ベストロウリィ",1], ["剣闘獣ホプロムス",1],
+      ["剣闘獣ラクエル",2], ["スレイブタイガー",3], ["剣闘獣ムルミロ",1],
+      ["剣闘獣レティアリィ",1], ["ハリケーン",1], ["ヒーローアライブ",2],
+      ["ブラック・ホール",1], ["死者蘇生",1], ["サイクロン",2],
+      ["禁じられた聖槍",3], ["月の書",1], ["くず鉄のかかし",1],
+      ["トラップ・スタン",2], ["激流葬",1], ["聖なるバリア －ミラーフォース－",1],
+      ["奈落の落とし穴",2], ["剣闘獣の戦車",2], ["神の宣告",1],
+      ["リビングデッドの呼び声",1], ["盗賊の七つ道具",2],
+    ],
+    Side: [
+      ["サイバー・ドラゴン",1], ["スノーマンイーター",3], ["ライトロード・ハンター ライコウ",3],
+      ["グレイブ・スクワーマー",1], ["D.D.クロウ",3], ["ヒーローアライブ",1],
+      ["超融合",2], ["剣闘獣の戦車",1],
+    ],
+    Extra: [
+      ["Ｅ・ＨＥＲＯ エスクリダオ",1], ["V・HERO アドレイション",1], ["キメラテック・フォートレス・ドラゴン",2],
+      ["剣闘獣ヘラクレイノス",1], ["剣闘獣ガイザレス",2], ["No.16 色の支配者ショック・ルーラー",1],
+      ["ジェムナイト・パール",1], ["No.39 希望皇ホープ",1], ["インヴェルズ・ローチ",2],
+      ["Ｎｏ．１７ リバイス・ドラゴン",1], ["No.30 破滅のアシッド・ゴーレム",1], ["虚空海竜リヴァイエール",1],
+    ],
+  },
   "1103-infernity": {
     Main: [
       ["インフェルニティ・デーモン",3], ["インフェルニティ・ネクロマンサー",3], ["インフェルニティ・ビートル",3],
@@ -456,6 +480,10 @@ const recipes = {
 
 // 未掲載のカードは公式DBの見本画像と詳細ページを使う。サイトに登録されたらそちらを優先。
 const recipeOnly = {
+  "剣闘獣エクイテ": {"cid":7722,"en":"Gladiator Beast Equeste","kind":"効果","stats":"風　鳥獣族　レベル4"},
+  "剣闘獣ホプロムス": {"cid":7287,"en":"Gladiator Beast Hoplomus","kind":"効果","stats":"地　岩石族　レベル4"},
+  "剣闘獣ムルミロ": {"cid":7284,"en":"Gladiator Beast Murmillo","kind":"効果","stats":"水　魚族　レベル3"},
+  "剣闘獣レティアリィ": {"cid":8083,"en":"Gladiator Beast Retiari","kind":"効果","stats":"水　水族　レベル3"},
   "成金ゴブリン": {"cid":4895,"en":"Upstart Goblin","kind":"通常魔法","stats":"魔法カード"},
   "暗黒界の策士 グリン": {"cid":6975,"en":"Gren, Tactician of Dark World","kind":"効果","stats":"闇　悪魔族　レベル2"},
   "暗黒界の刺客 カーキ": {"cid":6974,"en":"Kahkki, Guerilla of Dark World","kind":"効果","stats":"闇　悪魔族　レベル2"},
@@ -762,15 +790,16 @@ function showFace(face, card, full = false, retried = false) {
 // Only the first few cards take part in the burst. The others stay hidden until
 // their turn. Read layout once and keep each movement on transform and opacity.
 function deal(cards, stage, deck, columns, done) {
-  const bounds = stage.getBoundingClientRect(), origin = deck.getBoundingClientRect();
+  const bounds = stage.getBoundingClientRect(), origin = deck?.getBoundingClientRect() || bounds;
   const grid = cards[0].parentElement.getBoundingClientRect();
   const w = bounds.width, h = bounds.height, cell = grid.width/columns;
   const rowHeight = grid.height / Math.ceil(cards.length/columns);
   const x = bounds.x + w/2, y = grid.y + grid.height/2;
   const x0 = origin.x + origin.width*.5, y0 = origin.y + origin.height*.26;
   const sx = x + w*.29, sy = y + h*.22;
-  const burstCount = Math.min(cards.length, w < 600 ? 10 : 14);
-  const delay = 80, start = 880;
+  // A tab switch deals from the stack without reopening the case.
+  const burstCount = deck ? Math.min(cards.length, w < 600 ? 10 : 14) : 0;
+  const delay = deck ? 80 : Math.min(68, 1200 / cards.length), start = deck ? 880 : 0;
   const active = new Set();
   let timer;
   function fly(i) {
@@ -839,6 +868,7 @@ function deal(cards, stage, deck, columns, done) {
 const recipes1103 = new Map([
   ["ドラグニティ", "1103-dragunity"], ["ワーム", "1103-worm"],
   ["D", "1103-morphtronic"], ["墓守", "1103-gravekeeper"],
+  ["剣闘獣", "1103-gladiator"],
   ["インフェルニティ", "1103-infernity"], ["デブリ・ジャンド", "1103-debris"],
 ]);
 const deckTitle = name => name === "D" ? "ディフォーマー" : name;
@@ -942,6 +972,10 @@ window.mountCreditCards = function(host, person, onOpen) {
   };
   if (!data.length) return cleanup;
 
+  const trial = recipe && window.mountCreditDraw({
+    box, main:data, deckName:recipeKey === "1103-gladiator" ? "1103_アライブ剣" : deckName,
+    showFace, icon, reduced, signal
+  });
   launch.setAttribute("aria-label",deckName+"のデッキケースを開く　"+label+(recipe ? "" : data.length+"枚"));
 
   function drawCards() {
@@ -966,16 +1000,17 @@ window.mountCreditCards = function(host, person, onOpen) {
     pack.replaceChildren(...cards);
   }
 
-  function switchDeck(key) {
+  function switchDeck(key, animate = false) {
     if (!recipe || !groups.includes(key) || key === section) return;
     if (cancelDeal) finish();
     section = key;
     data = sectionData(section);
     for (const tab of sections.children) tab.setAttribute("aria-pressed",String(tab.dataset.deck===key));
     drawCards();
+    if (animate) startDeal(null);
   }
   if (recipe) {
-    for (const tab of sections.children) tab.onclick = () => switchDeck(tab.dataset.deck);
+    for (const tab of sections.children) tab.onclick = () => switchDeck(tab.dataset.deck,true);
   }
   drawCards();
 
@@ -985,30 +1020,39 @@ window.mountCreditCards = function(host, person, onOpen) {
     box.classList.remove("dealing");
     idle.hidden = skip.hidden = particles.hidden = flash.hidden = true;
     particles.replaceChildren();
-    if (recipe) sections.hidden = false;
+    if (recipe) {
+      sections.hidden = false;
+      trial.hidden = section !== "Main";
+    }
     repack.hidden = enlarge.hidden = pack.hidden = pack.inert = false;
     if (moveFocus) cards[0].focus({preventScroll:true});
   }
 
+  function startDeal(source, keyboard = false) {
+    if (recipe) {
+      sections.hidden = false;
+      trial.hidden = true;
+    }
+    pack.hidden = skip.hidden = false;
+    if (reduced.matches || !stage.animate) return finish(keyboard);
+    repack.hidden = enlarge.hidden = pack.inert = idle.inert = true;
+    box.classList.add("dealing");
+    if (keyboard) skip.focus({preventScroll:true});
+    cancelDeal = deal(cards,stage,source,columns,() => {
+      if (!signal.aborted) finish(root.activeElement === skip);
+    });
+  }
   function openCase(event) {
     if (!pack.hidden) return;
-    const keyboard = !event.detail;
-    if (recipe) sections.hidden = false;
-    pack.hidden = false;
-    if (reduced.matches || !stage.animate) return finish(keyboard);
-    pack.inert = idle.inert = true;
-    particles.hidden = flash.hidden = skip.hidden = false;
+    startDeal($(".deck"), !event.detail);
+    if (!cancelDeal) return;
+    particles.hidden = flash.hidden = false;
     const rays = stage.clientWidth < 600 ? 10 : 16;
     for (let i=0;i<rays;i++) {
       const ray = document.createElement("i");
       ray.style.cssText = `--a:${i*360/rays}deg;--d:${36+i%5*12}cqh;animation-delay:${160+i%4*38}ms`;
       particles.append(ray);
     }
-    box.classList.add("dealing");
-    if (keyboard) skip.focus({preventScroll:true});
-    cancelDeal = deal(cards,stage,$(".deck"),columns,() => {
-      if (!signal.aborted) finish(root.activeElement === skip);
-    });
   }
   launch.onclick = openCase;
   skip.onclick = () => finish(true);
@@ -1036,7 +1080,7 @@ window.mountCreditCards = function(host, person, onOpen) {
     const card = data[i], opening = selected < 0;
     selected = i;
     box.classList.add("focused");
-    if (recipe) sections.hidden = true;
+    if (recipe) sections.hidden = trial.hidden = true;
     pack.hidden = true;
     $("#detail").hidden = false;
     repack.innerHTML = icon("chev")+"一覧に戻る";
@@ -1065,13 +1109,16 @@ window.mountCreditCards = function(host, person, onOpen) {
       box.classList.remove("focused");
       $("#detail").hidden = true;
       repack.innerHTML = icon("return")+"ケースに戻す";
-      if (recipe) sections.hidden = false;
+      if (recipe) {
+        sections.hidden = false;
+        trial.hidden = section !== "Main";
+      }
       pack.hidden = false;
       item.focus({preventScroll:true});
     } else {
       setExpanded(false);
       if (recipe) {
-        sections.hidden = true;
+        sections.hidden = trial.hidden = true;
         switchDeck("Main");
       }
       pack.hidden = repack.hidden = enlarge.hidden = true;
