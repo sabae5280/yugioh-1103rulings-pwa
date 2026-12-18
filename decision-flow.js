@@ -1,6 +1,6 @@
 // Q&A IDs stay stable across reordering. 2–5/X = the adopted decision step, t/w/y/m = games,
 // h = player interviews, ? = evidence not identified. A comparison may disagree
-// with the adopted ruling. Entries are checked against the current difficult flag.
+// with the adopted ruling. Q&A and individual overview cases share the same evidence index.
 (() => {
   const evidence = {
     "R-S7GK9Q2C": ["5tm", "現代の類似事例に関する事務局回答とTF6・マスターデュエルの検証から、回数制限のない耐性で破壊を防げる場合、１度限りの耐性は消費されないと判断。"],
@@ -156,7 +156,7 @@
   function buildIndex() {
     const groups = new Map();
     for (const item of allRulings) {
-      for (const entry of item.qa || []) {
+      for (const entry of [...(item.qa || []), ...(item.overviewCases || [])]) {
         if (!entry.difficult) continue;
         const record = evidence[entry.managementId];
         if (!record) continue;
@@ -200,7 +200,7 @@
       results.innerHTML = [...cards].map(([name, rows]) => `
         <details class="df-card"><summary>${cardArt(name)}<span>${escapeHtml(displayBfText(name))}</span></summary>
           ${rows.map(({entry, reason}) => `<a data-flow-qa="${escapeHtml(entry.managementId)}" href="${escapeHtml(qaShareUrl(name, entry.managementId, '', 'all'))}">
-          <span>${escapeHtml(displayBfText(cleanQaText(entry.question)))}</span>
+          <span>${escapeHtml(displayBfText(entry.flowTitle || cleanQaText(entry.question)))}</span>
           <small>${escapeHtml(reason)}</small><strong>この裁定を開く <span aria-hidden="true">↗</span></strong></a>`).join('')}
         </details>`).join('');
       for (const image of results.querySelectorAll('.df-art img')) {
