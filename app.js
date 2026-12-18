@@ -415,6 +415,7 @@ allRulings.find(item => item.name === "武神－ヒルメ").qa.splice(2, 0, {
 applyCategoryTitles(allRulings);
 window.applyDestructionLinks(allRulings);
 window.applyRulingUpdates490(allRulings);
+window.applyRulingUpdates492(allRulings);
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
 window.RulingFavorites?.resolveMovedQuestions();
 
@@ -916,7 +917,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
                   ${entry.difficult ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}
                   ${qaCardLink(item)}
                 </span>
-                <span class="qa-question">${linkedQaText(entry.question)}</span>
+                <span class="qa-question">${entry.managementId === "R-7IW4A57R" ? linkedText(cleanQaText(entry.question), null, true) : linkedQaText(entry.question)}</span>
               </summary>
               ${displayedAnswers(entry, item).map(answerEntry => {
                 const key = qaAnswerKey(answerEntry, item, answers);
