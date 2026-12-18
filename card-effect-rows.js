@@ -9,6 +9,17 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "11043:v1": [2023687258,3361383243,[["分類されない効果：魔法カードとしてセット",[0,"魔法カード扱いでセットする際にチェーンブロックは作らない。"]],["誘発効果（強制）",["同時に複数枚が破壊され墓地へ送られた場合、それぞれの効果がチェーンを組んで発動する。"],{"location":"墓地","targets":false,"damageStep":true,"chain":true}],["誘発効果（強制）",[4,5],{"location":"フィールド","targets":false,"damageStep":true,"chain":true}]]], // アーティファクト－アイギス
+  "11042:v1": [1783529016,191114458,[["分類されない効果：魔法カードとしてセット",[0,"魔法カード扱いでセットする際にチェーンブロックは作らない。"]],["誘発効果（強制）",["同時に複数枚が破壊され墓地へ送られた場合、それぞれの効果がチェーンを組んで発動する。"],{"location":"墓地","targets":false,"damageStep":true,"chain":true}],["誘発効果（任意）",[3,5,6],{"location":"フィールド","targets":true,"damageStep":true,"chain":true,"timing":"場合の任意"}]]], // アーティファクト－フェイルノート
+  "11045:v1": [3752437504,491834895,[["分類されない効果：魔法カードとしてセット",[0,"魔法カード扱いでセットする際にチェーンブロックは作らない。"]],["誘発効果（強制）",["同時に複数枚が破壊され墓地へ送られた場合、それぞれの効果がチェーンを組んで発動する。"],{"location":"墓地","targets":false,"damageStep":true,"chain":true}],["誘発効果（任意）",[3,5,6],{"location":"手札","targets":false,"damageStep":false,"chain":true,"timing":"時の任意"}]]], // アーティファクト－ラブリュス
+  "9846:v1": [2765556783,2407372334,[["起動効果",[4],{"location":"フィールド","targets":true,"damageStep":false,"chain":true,"cost":"このカードのエクシーズ素材を１つ取り除き"}]]], // 終焉の守護者アドレウス
+  "10544:v1": [3098361182,347795435,[["カードの発動",[2,3,4,5,7,9,11,12,13],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true}],["名称ターン1",[15]]]], // 魔導書の神判
+  "4951:v1": [1216253769,108980759,[["カードの発動",[1,3,4,5],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true}]]], // DNA改造手術
+  "10581:v1": [3574501216,3375004,[["起動効果",[4],{"location":"手札","targets":false,"damageStep":false,"chain":true,"cost":"ドラゴン族または炎属性のモンスター１体とこのカードを手札から捨てて"}],["名称ターン1",[6]]]], // 炎征竜－バーナー
+  "10577:v1": [262223777,1030920050,[["起動効果",[4],{"location":"手札","targets":false,"damageStep":false,"chain":true,"cost":"ドラゴン族または水属性のモンスター１体とこのカードを手札から捨てて"}],["名称ターン1",[6]]]], // 水征竜－ストリーム
+  "10576:v1": [833133934,3919181961,[["起動効果",[4],{"location":"手札","targets":false,"damageStep":false,"chain":true,"cost":"ドラゴン族または地属性のモンスター１体とこのカードを手札から捨てて"}],["名称ターン1",[6]]]], // 地征竜－リアクタン
+  "10582:v1": [3392927804,350227679,[["起動効果",[4],{"location":"手札","targets":false,"damageStep":false,"chain":true,"cost":"ドラゴン族または風属性のモンスター１体とこのカードを手札から捨てて"}],["名称ターン1",[6]]]], // 風征竜－ライトニング
+  "7633:v1": [1407306331,1308578336,[["効果の適用",[2,3],{"chain":false}],["効果外テキスト",[5,6,7,8],{"chain":false}]]], // デッキロック
   "6772:v1": [1524360508,4093732040,[["起動効果",[2,3,4,5],{"chain":true,"location":"モンスターゾーン","targets":true}]]], // N・ブラック・パンサー
   "6772:v2": [1377927838,4093732040,[["起動効果",[2,3,4,5],{"chain":true,"location":"モンスターゾーン","targets":true}]]], // N・ブラック・パンサー
   "7159:v1": [1635869619,4234540682,[["カードの発動",[1,2,3,5,7],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}]]], // コンバート・コンタクト

@@ -1,6 +1,41 @@
 {
-  "sourceCommit": "ff2eb6c450c80a9936bee3e28add68f0fc1a02d2",
+  "sourceCommit": "5337138704198da915dd3c2c66546ed6b47ecdfb",
   "entries": [
+    {
+      "sha": "5337138704198da915dd3c2c66546ed6b47ecdfb",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T23:28:45+09:00",
+      "date": "2026-12-18T23:28:45+09:00",
+      "message": "新規12枚",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "convert-contact-taev-jp047.webp",
+        "damage-step.html",
+        "damage-table.js",
+        "decision-flow.js",
+        "deep-dark-trap-hole-phsw-jp078.webp",
+        "gagaga-girl-orcs-jp003.webp",
+        "grandsoil-the-elemental-lord-redu-jp038.webp",
+        "index.html",
+        "magnum-shield-ltgy-jp058.webp",
+        "morphtronic-accelerator-csoc-jp050.webp",
+        "neo-spacian-dark-panther-potd-jp005.jpg",
+        "pyrorex-the-elemental-lord-cblz-jp040.webp",
+        "recent-updates.js",
+        "rulings-ha-20261022.js",
+        "rulings-update-v502.js",
+        "scary-moth-anpr-jp023.webp",
+        "site-release.js",
+        "summon-limit-lodt-jp079.webp",
+        "sw.js",
+        "windrose-the-elemental-lord-ltgy-jp037.webp",
+        "zombie-world-tt01-jpc08.webp"
+      ]
+    },
     {
       "sha": "ff2eb6c450c80a9936bee3e28add68f0fc1a02d2",
       "author": "よんふ",

@@ -420,6 +420,7 @@ window.applyRulingUpdates494(allRulings);
 window.applyRulingUpdates495(allRulings);
 window.applyRulingUpdates497(allRulings);
 window.applyRulingUpdates499(allRulings);
+window.applyRulingUpdates503(allRulings);
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
 window.RulingFavorites?.resolveMovedQuestions();
 
@@ -1470,7 +1471,7 @@ function renderCardBody(item, sharedEntry = null) {
 
   return `${jump}${content}
     <div class="full-width-content">
-      ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=502&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
+      ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=503&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
       ${damageStepReferencePanel(item)}
       ${supplementalImagesPanel(item)}
       ${qaPanel(item, entries)}
@@ -1522,7 +1523,7 @@ function returnToDamageTable() {
   if (document.referrer.split('?')[0] === new URL('./damage-step.html', location.href).href) {
     history.back();
   } else {
-    location.replace('./damage-step.html?v=502&resume=1');
+    location.replace('./damage-step.html?v=503&resume=1');
   }
 }
 backToDamage?.addEventListener('click', returnToDamageTable);

@@ -1,6 +1,17 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./card-prio-jp014.jpeg": [4,8,13,6],
+    "./card-prio-jp013.jpeg": [7,9,12,6],
+    "./card-prio-jp016.jpeg": [5,9,15,7],
+    "./card-ep12-jp017.jpeg": [6,9,9,3],
+    "./card-ltgy-jp063.jpeg": [4,11,13,3],
+    "./card-be01-jp073.jpeg": [3,4,3,4],
+    "./card-pr03-jp011.jpeg": [4,7,7,4],
+    "./card-pr03-jp002.jpeg": [8,9,8,5],
+    "./card-pr03-jp001.jpeg": [8,9,12,8],
+    "./card-pr03-jp012.jpeg": [4,6,10,8],
+    "./card-lodt-jp060.jpeg": [9,10,11,7],
     "./neo-spacian-dark-panther-potd-jp005.jpg": [8,8,6,6],
     "./convert-contact-taev-jp047.webp": [5,2,4,6],
     "./morphtronic-accelerator-csoc-jp050.webp": [4,6,5,4],
