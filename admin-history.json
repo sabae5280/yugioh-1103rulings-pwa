@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "f31dfb4f8fb8e5d17ad8334e22cf64a3799f48b9",
+  "sourceCommit": "2313f66f596341ce434c94f6e16a698d9544a093",
   "entries": [
+    {
+      "sha": "2313f66f596341ce434c94f6e16a698d9544a093",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T11:41:24+09:00",
+      "date": "2026-12-18T11:41:24+09:00",
+      "message": "隕石QA整理、罠モンスター一時除外修正、新規カード8枚",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "elder-exvc-jp028.webp",
+        "emergency-call-eoj-jp039.webp",
+        "giga-brilliant-phsw-jp042.webp",
+        "gren-ston-jp019.webp",
+        "index.html",
+        "iron-chain-dragon-csoc-jp040.webp",
+        "kahkki-ston-jp018.webp",
+        "recent-updates.js",
+        "rulings-update-v490.js",
+        "site-release.js",
+        "smoke-signal-stor-jp048.webp",
+        "sw.js",
+        "upstart-goblin-dl1-022.webp"
+      ]
+    },
     {
       "sha": "f31dfb4f8fb8e5d17ad8334e22cf64a3799f48b9",
       "author": "よんふ",

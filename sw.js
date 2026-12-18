@@ -1,6 +1,21 @@
-const CACHE_NAME = "rulings-1103-v490";
+const CACHE_NAME = "rulings-1103-v491";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
+  "./rulings-update-v491.js?v=491",
+  "./cyber-saurus-dl4-038.webp",
+  "./karbonala-warrior-tp02-jp008.webp",
+  "./dragunity-dux-dt06-jp009.webp",
+  "./dragunity-legionnaire-dt06-jp010.webp",
+  "./terraforming-301-036.webp",
+  "./cards-of-consonance-abpf-jp045.webp",
+  "./gravekeepers-guard-301-009.webp",
+  "./gravekeepers-stele-abpf-jp056.webp",
+  "./spell-striker-sd17-jp005.webp",
+  "./eclipse-wyvern-sd22-jp003.webp",
+  "./synchro-fusionist-drev-jp035.webp",
+  "./foolish-burial-sd13-jp019.webp",
+  "./giant-trunade-be1-jp032.webp",
+  "./mystical-space-typhoon-dl1-036.webp",
   "./rulings-update-v490.js?v=490",
   "./upstart-goblin-dl1-022.webp",
   "./gren-ston-jp019.webp",
@@ -35,7 +50,7 @@ const CORE = [
   "./ds-parchment.jpg",
   "./ds-mr2-title.png",
   "./rulings-mr2-life-explosion.js?v=482",
-  "./damage-illustrations.js?v=482",
+  "./damage-illustrations.js?v=491",
   "./damage-illustrations.css?v=482",
   "./thumb376-567.webp",
   "./preview-card-f4a3f47669.webp",
@@ -262,12 +277,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=490",
+  "./site-release.js?v=491",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=490",
+  "./recent-updates.js?v=491",
   "./management-ids.js?v=461",
   "./contributors.js?v=482",
-  "./card-margins.js?v=490",
+  "./card-margins.js?v=491",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -279,7 +294,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=461",
   "./card-profile.css?v=432",
   "./card-records.js?v=472",
-  "./card-effect-rows.js?v=490",
+  "./card-effect-rows.js?v=491",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -296,7 +311,7 @@ const CORE = [
   "./rulings-parshath-and-jinzo.js?v=461",
   "./rulings-ha-des.js?v=450",
   "./mr2-battle-cards.js?v=461",
-  "./mr2-34.js?v=444",
+  "./mr2-34.js?v=491",
   "./mr2-56.js?v=447",
   "./mr2-56-images/5780.webp",
   "./mr2-56-images/4262.webp",
@@ -528,7 +543,7 @@ const CORE = [
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-cards.js?v=485",
-  "./app.js?v=490",
+  "./app.js?v=491",
   "./icons/ds-continuous.png",
   "./icons/ds-equip.png",
   "./icons/ds-free.png",
@@ -539,10 +554,10 @@ const CORE = [
   "./icons/ds-quick.png",
   "./icons/ds-replace.png",
   "./tdgs-jp019.jpg",
-  "./damage-step.html?v=482",
+  "./damage-step.html?v=491",
   "./damage-table.css?v=469",
-  "./damage-table.js?v=482",
-  "./damage-data.js?v=480",
+  "./damage-table.js?v=491",
+  "./damage-data.js?v=491",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
   "./decision-flow.js?v=489",
@@ -622,9 +637,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470", "480", "482"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470", "480", "482", "491"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=482"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=491"))));
     return;
   }
   if (isMedia(url)) {

@@ -1,6 +1,21 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./cyber-saurus-dl4-038.webp": [3,10,10,2],
+    "./karbonala-warrior-tp02-jp008.webp": [7,10,12,6],
+    "./dragunity-dux-dt06-jp009.webp": [2,12,6,1],
+    "./dragunity-legionnaire-dt06-jp010.webp": [0,7,4,0],
+    "./terraforming-301-036.webp": [4,8,5,5],
+    "./cards-of-consonance-abpf-jp045.webp": [0,4,0,1],
+    "./gravekeepers-guard-301-009.webp": [5,7,1,2],
+    "./gravekeepers-stele-abpf-jp056.webp": [0,4,0,0],
+    "./spell-striker-sd17-jp005.webp": [0,4,1,2],
+    "./eclipse-wyvern-sd22-jp003.webp": [0,2,3,0],
+    "./synchro-fusionist-drev-jp035.webp": [3,13,1,0],
+    "./foolish-burial-sd13-jp019.webp": [4,6,2,3],
+    "./giant-trunade-be1-jp032.webp": [6,6,3,3],
+    "./mystical-space-typhoon-dl1-036.webp": [0,5,2,1],
+    "./mr2-battle-mirror-force.jpg": [0,5,0,0],
     "./upstart-goblin-dl1-022.webp": [1,5,3,1],
     "./gren-ston-jp019.webp": [4,9,8,2],
     "./kahkki-ston-jp018.webp": [6,6,2,4],

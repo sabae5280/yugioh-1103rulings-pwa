@@ -24,7 +24,7 @@
   },
   "サイクロン": {
     "name": "サイクロン",
-    "thumb": "./mr2-34-images/4909.webp"
+    "thumb": "./mystical-space-typhoon-dl1-036.webp"
   },
   "リビングデッドの呼び声": {
     "name": "リビングデッドの呼び声",
