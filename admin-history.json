@@ -1,6 +1,32 @@
 {
-  "sourceCommit": "6e992c7f6a72f55de38ddf58ec29041a0308ca08",
+  "sourceCommit": "826f4236be625fe74429c782c37334699a79c36d",
   "entries": [
+    {
+      "sha": "826f4236be625fe74429c782c37334699a79c36d",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T16:00:54+09:00",
+      "date": "2026-12-18T16:00:54+09:00",
+      "message": "裁定修正１",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "damage-data.js",
+        "damage-effects.js",
+        "damage-manual.js",
+        "damage-step.html",
+        "damage-table.js",
+        "decision-flow.js",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "rulings-update-v494.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "6e992c7f6a72f55de38ddf58ec29041a0308ca08",
       "author": "sabae5280",
