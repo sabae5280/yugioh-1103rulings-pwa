@@ -26,7 +26,11 @@ const category={
  U:['身代り','身代わりの処理'],O:['処理','効果の処理']
 };
 const hitList=catalog.map(()=>[]);
-groups.forEach((group,k)=>group[4].forEach(([id])=>hitList[id].push(k)));
+// Visit the new attack bonus group before the damage calculation example.
+groups.forEach((group,k)=>group[4].forEach(([id])=>{
+ if(k===87)hitList[id].unshift(k);
+ else hitList[id].push(k);
+}));
 const itemFor=(k,id)=>groups[k][4].find(t=>t[0]===id);
 const typeFor=(k,id)=>occurrenceInfo[k][id][0];
 const isResponse=t=>'RCKS'.includes(t);

@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "685dbb7b9ff232ebea28e2920d87dfdfe4f43394",
+  "sourceCommit": "6e992c7f6a72f55de38ddf58ec29041a0308ca08",
   "entries": [
+    {
+      "sha": "6e992c7f6a72f55de38ddf58ec29041a0308ca08",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-18T13:27:58+09:00",
+      "date": "2026-12-18T13:27:58+09:00",
+      "message": "v493：あんだるぽ氏のアライブ剣と全15レシピのお試しドローを追加\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：1103の剣闘獣にメイン42枚、サイド15枚、エクストラ15枚を登録。各レシピのタブ切替時にカードを順次展開。メインから初手5枚と追加の1枚を重複なく引けるお試しドロー、手札の拡大、引き直しを追加。更新履歴、管理履歴、キャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "credit-cards.js",
+        "credit-draw.js",
+        "index.html",
+        "recent-updates.js",
+        "recipe-7284.png",
+        "recipe-7287.png",
+        "recipe-7722.png",
+        "recipe-8083.png",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "685dbb7b9ff232ebea28e2920d87dfdfe4f43394",
       "author": "よんふ",
