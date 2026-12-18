@@ -9,6 +9,14 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "8627:v1": [3928243639,2669968390,[["誘発効果（強制）",[2,3,5],{"chain":true,"location":"墓地","targets":false,"damageStep":true}]]], // レプティレス・ガードナー
+  "8627:v2": [4025208294,2669968390,[["誘発効果（強制）",[2,3,5],{"chain":true,"location":"墓地","targets":false,"damageStep":true}]]], // レプティレス・ガードナー
+  "8628:v1": [3627118762,3000238773,[["永続効果",[],{"chain":false}],["誘発効果（強制）",[5,6],{"chain":true,"location":"モンスターゾーン","targets":false}],["誘発効果（強制）",["自分のエンドフェイズごとに１度だけ発動する。"],{"chain":true,"location":"モンスターゾーン","targets":false}]]], // レプティレス・ナージャ
+  "8628:v2": [2346050842,3000238773,[["永続効果",[],{"chain":false}],["誘発効果（強制）",[5,6],{"chain":true,"location":"モンスターゾーン","targets":false}],["誘発効果（強制）",["自分のエンドフェイズごとに１度だけ発動する。"],{"chain":true,"location":"モンスターゾーン","targets":false}]]], // レプティレス・ナージャ
+  "8458:v1": [687992201,1739723323,[["誘発効果（任意）",[2,4,5],{"chain":true,"location":"モンスターゾーン","targets":true,"timing":"時の任意","conditions":[["発動時・処理時","対象の攻撃力・表示形式","発動時と効果処理時の両方で、対象のモンスターが表側表示で攻撃力０である必要がある。"]]}]]], // レプティレス・バイパー
+  "8458:v2": [3730772877,1739723323,[["誘発効果（任意）",[2,4,5],{"chain":true,"location":"モンスターゾーン","targets":true,"timing":"時の任意","conditions":[["発動時・処理時","対象の攻撃力・表示形式","発動時と効果処理時の両方で、対象のモンスターが表側表示で攻撃力０である必要がある。"]]}]]], // レプティレス・バイパー
+  "7575:v1": [3196476139,2699582599,[["起動効果",[2,3,4,5],{"chain":true,"location":"モンスターゾーン","targets":true}],["誘発効果（任意）",[8,9],{"chain":true,"location":"墓地","timing":"時の任意","targets":false,"damageStep":true}]]], // クロス・ポーター
+  "7575:v2": [413648657,2699582599,[["起動効果",[2,3,4,5],{"chain":true,"location":"モンスターゾーン","targets":true}],["誘発効果（任意）",[8,9],{"chain":true,"location":"墓地","timing":"時の任意","targets":false,"damageStep":true}]]], // クロス・ポーター
   "8187:v1": [1864495925,3113377401,[["誘発効果（任意）",[2,3],{"location":"モンスターゾーン","timing":"時の任意","chain":true,"targets":false}]]], // 深海のディーヴァ
   "8187:v2": [144793130,3113377401,[["誘発効果（任意）",[2,3],{"location":"モンスターゾーン","timing":"時の任意","chain":true,"targets":false}]]], // 深海のディーヴァ
   "9638:v1": [3166244544,636764403,[["起動効果",[3,4,5,7,8,9],{"location":"モンスターゾーン","chain":true,"targets":true,"cost":"手札から魚族・海竜族・水族モンスター１体をゲームから除外する"}]]], // エアジャチ

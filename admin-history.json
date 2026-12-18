@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "35eea00cf37dae44656f883791796d3c7a924a5a",
+  "sourceCommit": "3aa852179adb713601107d2321a985e061893ac7",
   "entries": [
+    {
+      "sha": "3aa852179adb713601107d2321a985e061893ac7",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T20:42:48+09:00",
+      "date": "2026-12-18T20:42:48+09:00",
+      "message": "v499 ホーットケーキ・魔導書関連の裁定整理と1209の掲載環境修正\n\n実装担当：ChatGPT（Codex）\r\n保存者：YNF45450721\r\n変更内容：41枚を更新。ホーットケーキのブログ掲載時期を明記し、魔導関連の概要・Q&A、1209未登場34枚と早見表を修正。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-records.js",
+        "damage-data.js",
+        "damage-step.html",
+        "damage-table.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v499.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "35eea00cf37dae44656f883791796d3c7a924a5a",
       "author": "igaiundine",
