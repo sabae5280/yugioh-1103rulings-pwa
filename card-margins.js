@@ -1,6 +1,18 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./neo-spacian-dark-panther-potd-jp005.jpg": [8,8,6,6],
+    "./convert-contact-taev-jp047.webp": [5,2,4,6],
+    "./morphtronic-accelerator-csoc-jp050.webp": [4,6,5,4],
+    "./summon-limit-lodt-jp079.webp": [4,12,10,3],
+    "./zombie-world-tt01-jpc08.webp": [3,4,3,4],
+    "./deep-dark-trap-hole-phsw-jp078.webp": [0,6,2,0],
+    "./scary-moth-anpr-jp023.webp": [3,4,3,4],
+    "./grandsoil-the-elemental-lord-redu-jp038.webp": [11,19,20,6],
+    "./pyrorex-the-elemental-lord-cblz-jp040.webp": [7,10,10,6],
+    "./windrose-the-elemental-lord-ltgy-jp037.webp": [6,9,11,7],
+    "./magnum-shield-ltgy-jp058.webp": [6,11,13,4],
+    "./gagaga-girl-orcs-jp003.webp": [1,6,0,0],
     "./no102-jotl-jp053.png": [3,4,3,4],
     "./cno102-prio-jp044.png": [6,3,4,5],
     "./cno103-prio-jp043.png": [3,6,9,5],

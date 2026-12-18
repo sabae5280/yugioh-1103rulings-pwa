@@ -1,6 +1,34 @@
 {
-  "sourceCommit": "23f8a4d567bf1cbeab2e24ef2e50981a2d85c69a",
+  "sourceCommit": "ff2eb6c450c80a9936bee3e28add68f0fc1a02d2",
   "entries": [
+    {
+      "sha": "ff2eb6c450c80a9936bee3e28add68f0fc1a02d2",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T22:55:53+09:00",
+      "date": "2026-12-18T22:55:53+09:00",
+      "message": "v501 1402環境にNo.・CNo.の6枚とQ&A29件を追加\n\n実装担当：ChatGPT（Codex）\r\n保存者：YNF45450721\r\n変更内容：No.102・104とCNo.102・103・104・106の画像、旧テキスト、概要、効果タグ、Q&Aを追加。CNo.106のダメージ計算時の発動は難解④に登録。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "cno102-prio-jp044.png",
+        "cno103-prio-jp043.png",
+        "cno104-jotl-jp056.png",
+        "cno106-og02-jp001.jpeg",
+        "damage-step.html",
+        "damage-table.js",
+        "decision-flow.js",
+        "index.html",
+        "no102-jotl-jp053.png",
+        "no104-jotl-jp055.png",
+        "recent-updates.js",
+        "rulings-update-v501.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "23f8a4d567bf1cbeab2e24ef2e50981a2d85c69a",
       "author": "igaiundine",
