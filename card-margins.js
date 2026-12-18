@@ -1,6 +1,9 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./deep-sea-diva-rgbt-jp035.webp": [5,8,5,4],
+    "./airorca-genf-jp021.webp": [1,4,0,1],
+    "./reptilianne-vaskii-abpf-jp018.webp": [1,4,0,0],
     "./ufo-turtle-be1-jp047.webp": [3,4,3,4],
     "./laval-forest-sprite-dtc3-jp071.webp": [10,12,16,8],
     "./laval-miller-dtc3-jp067.webp": [6,8,10,6],

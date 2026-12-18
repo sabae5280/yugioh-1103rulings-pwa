@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "e09dba628151af6da95d9796f9fa465e7796a6b8",
+  "sourceCommit": "73a2f6cbf2aa5557fe5e9be33c01ef4c1d15662e",
   "entries": [
+    {
+      "sha": "73a2f6cbf2aa5557fe5e9be33c01ef4c1d15662e",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T19:15:49+09:00",
+      "date": "2026-12-18T19:15:49+09:00",
+      "message": "新規カード追加8枚",
+      "files": [
+        "admin-history.json",
+        "alien-shocktrooper-taev-jp001.webp",
+        "app.js",
+        "blaze-fenix-pp13-jp004.webp",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "laval-forest-sprite-dtc3-jp071.webp",
+        "laval-miller-dtc3-jp067.webp",
+        "recent-updates.js",
+        "rulings-update-v497.js",
+        "site-release.js",
+        "steelswarm-caller-dtc4-jp016.webp",
+        "steelswarm-moth-dtc4-jp018.webp",
+        "surface-genf-jp049.webp",
+        "sw.js",
+        "ufo-turtle-be1-jp047.webp"
+      ]
+    },
     {
       "sha": "e09dba628151af6da95d9796f9fa465e7796a6b8",
       "author": "sabae5280",

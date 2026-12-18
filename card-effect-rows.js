@@ -9,6 +9,11 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "8187:v1": [1864495925,3113377401,[["誘発効果（任意）",[2,3],{"location":"モンスターゾーン","timing":"時の任意","chain":true,"targets":false}]]], // 深海のディーヴァ
+  "8187:v2": [144793130,3113377401,[["誘発効果（任意）",[2,3],{"location":"モンスターゾーン","timing":"時の任意","chain":true,"targets":false}]]], // 深海のディーヴァ
+  "9638:v1": [3166244544,636764403,[["起動効果",[3,4,5,7,8,9],{"location":"モンスターゾーン","chain":true,"targets":true,"cost":"手札から魚族・海竜族・水族モンスター１体をゲームから除外する"}]]], // エアジャチ
+  "8629:v1": [1202586172,1306808321,[["召喚条件",[],{"chain":false}],["特殊召喚の手順",["リリースできるのは表側表示で攻撃力が０のモンスターに限られる。",3,5,6],{"chain":false}],["起動効果",[9],{"location":"モンスターゾーン","chain":true,"targets":true}],["分類されない効果：存在できる枚数",["自分・相手フィールドを合わせて１体まで。"],{"chain":false}]]], // レプティレス・ヴァースキ
+  "8629:v2": [82695073,1306808321,[["召喚条件",[],{"chain":false}],["特殊召喚の手順",["リリースできるのは表側表示で攻撃力が０のモンスターに限られる。",3,5,6],{"chain":false}],["起動効果",[9],{"location":"モンスターゾーン","chain":true,"targets":true}],["分類されない効果：存在できる枚数",["自分・相手フィールドを合わせて１体まで。"],{"chain":false}]]], // レプティレス・ヴァースキ
   "4917:v1": [594651822,3883572326,[["誘発効果（任意）",["特殊召喚するモンスターは効果処理時に選ぶ。"],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]], // UFOタートル
   "4917:v2": [4064148845,3883572326,[["誘発効果（任意）",["特殊召喚するモンスターは効果処理時に選ぶ。"],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]], // UFOタートル
   "4917:v3": [485608421,3883572326,[["誘発効果（任意）",["特殊召喚するモンスターは効果処理時に選ぶ。"],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]], // UFOタートル
