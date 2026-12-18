@@ -1,6 +1,31 @@
 {
-  "sourceCommit": "73a2f6cbf2aa5557fe5e9be33c01ef4c1d15662e",
+  "sourceCommit": "35eea00cf37dae44656f883791796d3c7a924a5a",
   "entries": [
+    {
+      "sha": "35eea00cf37dae44656f883791796d3c7a924a5a",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T19:49:13+09:00",
+      "date": "2026-12-18T19:49:13+09:00",
+      "message": "ディーヴァ、エアジャチ、ヴァースキ",
+      "files": [
+        "admin-history.json",
+        "airorca-genf-jp021.webp",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-step.html",
+        "damage-table.js",
+        "deep-sea-diva-rgbt-jp035.webp",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "reptilianne-vaskii-abpf-jp018.webp",
+        "rulings-update-v498.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "73a2f6cbf2aa5557fe5e9be33c01ef4c1d15662e",
       "author": "igaiundine",
