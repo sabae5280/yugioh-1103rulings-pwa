@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v487";
+const CACHE_NAME = "rulings-1103-v488";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./legendary-ebon-steed-ston-jp040.png",
@@ -253,9 +253,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=487",
+  "./site-release.js?v=488",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=487",
+  "./recent-updates.js?v=488",
   "./management-ids.js?v=461",
   "./contributors.js?v=482",
   "./card-margins.js?v=483",
@@ -479,7 +479,7 @@ const CORE = [
   "./rulings-update-v460.js?v=461",
   "./rulings-update-v461.js?v=461",
   "./rulings-update-v478.js?v=478",
-  "./rulings-update-v479.js?v=487",
+  "./rulings-update-v479.js?v=488",
   "./rulings-update-v481.js?v=481",
   "./advanced-ritual-art-ston-jp045.webp",
   "./ally-of-justice-quarantine-dtc2-jp081.webp",
@@ -519,7 +519,7 @@ const CORE = [
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-cards.js?v=485",
-  "./app.js?v=487",
+  "./app.js?v=488",
   "./icons/ds-continuous.png",
   "./icons/ds-equip.png",
   "./icons/ds-free.png",
@@ -536,7 +536,7 @@ const CORE = [
   "./damage-data.js?v=480",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
-  "./decision-flow.js?v=487",
+  "./decision-flow.js?v=488",
   "./decision-flow.css?v=481",
   "./reference-library.js?v=421",
   "./menu-guide.js?v=353",

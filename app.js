@@ -383,6 +383,16 @@ allRulings.find(item => item.name === "武神器－サグサ").qa.push({
   ],
   "managementId": "R-S7GK9Q2A"
 });
+allRulings.find(item => item.name === "【破壊耐性と身代わり効果】").qa.push({
+  "question": "自分の《安全地帯》の対象となっている《閃珖竜 スターダスト》が、自身を対象に効果を発動しました。\n\nその後、相手が《ブラック・ホール》を発動し、《閃珖竜 スターダスト》は破壊されませんでした。\n\n同じターンに《サイクロン》によって《安全地帯》が破壊された場合、《安全地帯》の効果によって《閃珖竜 スターダスト》は破壊されますか？",
+  "answer": "いいえ、《安全地帯》は破壊されますが、《閃珖竜 スターダスト》は自身の効果によって破壊されず、フィールド上に残ります。\n[[補足:回数制限のある破壊耐性と回数制限のない破壊耐性の重複について]]\nこのサイトでは以下の根拠から、このように整理して案内します。\n▷回数制限のある破壊耐性が重複した場合、破壊処理時にそれぞれの破壊耐性が同時に適用される裁定記録が確認できます。\n▷一方、適用中は何度でも破壊を防ぐことができる効果と、回数制限のある破壊耐性が重複した場合の処理については、当時の裁定記録を確認できませんでした。\n▷現代のカードを用いた類似事例については、事務局への問い合わせによって同様の処理となることを確認しています。\n▷また、TF6及びマスターデュエルでの検証においても、回数制限のない破壊耐性によって破壊を防ぐことができる場合、回数制限のある破壊耐性は消費されないことを確認しています。\n▷以上のことから、《ブラック・ホール》による破壊は《安全地帯》の効果によって防がれ、《閃珖竜 スターダスト》の破壊耐性は消費されずに残るものとして扱います。\n[[/補足]]",
+  "environments": [
+    "1209",
+    "1402"
+  ],
+  "managementId": "R-S7GK9Q2C",
+  "difficult": true
+});
 const updateMerrowExamples = window.prepareMerrowExamples(allRulings);
 updateMerrowExamples(environmentMode);
 allRulings.find(item => item.name === "武神－アラスダ").qa.splice(1, 0, {
@@ -523,7 +533,6 @@ function searchableText(item) {
     item.summary,
     ...(item.details || []),
     ...qaText,
-    ...(item.overviewCases || []).filter(c => environmentMatches(c.environments)).flatMap(c => [c.managementId, c.difficult ? "難解" : ""]),
     item.overviewManagementId,
     ...(item.related || []),
     ...(item.monsterTags || []),
@@ -1240,7 +1249,7 @@ function overviewSegments(value) {
   return segments;
 }
 
-function renderOverviewBody(value, links = [], cases = []) {
+function renderOverviewBody(value, links = []) {
   const disclosures = [];
   const tables = [];
   const text = convertOverviewToPlainStyle(value).replace(/▶/g, "■")
@@ -1261,10 +1270,7 @@ function renderOverviewBody(value, links = [], cases = []) {
     if (!point) return;
     const marker = point.marker;
     const section = marker === "■" && headingCount++ > 0 ? " overview-point--section" : "";
-    const topic = marker === "■" && cases.find(c => c.heading === point.lines[0]);
-    const anchor = topic ? ` data-overview-case="${escapeHtml(topic.managementId)}" tabindex="-1" style="scroll-margin-top:100px"` : "";
-    const badge = topic?.difficult ? '<span class="qa-difficult-badge" style="display:inline-grid;vertical-align:middle;margin-right:.5em" title="難解な裁定" aria-label="難解な裁定">!</span>' : "";
-    output.push(`<div${anchor} class="overview-point overview-point--${marker === "▷" ? "sub" : "main"}${section}"><span class="overview-point__marker">${escapeHtml(marker)}</span><span class="overview-point__text">${badge}${linkedText(point.lines.join("\n"), null, true)}</span></div>`);
+    output.push(`<div class="overview-point overview-point--${marker === "▷" ? "sub" : "main"}${section}"><span class="overview-point__marker">${escapeHtml(marker)}</span><span class="overview-point__text">${linkedText(point.lines.join("\n"), null, true)}</span></div>`);
     point = null;
   };
   const flushProse = () => {
@@ -1297,9 +1303,7 @@ function renderOverviewBody(value, links = [], cases = []) {
       flushPoint();
       flushProse();
       const disclosure = disclosures[Number(inline[1])];
-      const showNotice = cases.some(c => c.difficult && c.disclosure === disclosure.title);
       output.push(`<details class="overview-disclosure${disclosure.title === "英語版の接続詞から分かること" ? " overview-conjunctions" : ""}"><summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(disclosure.title)}</span></summary><div class="overview-disclosure__body">${renderOverviewBody(disclosure.body, links)}</div></details>`);
-      if (showNotice) output.push(`<p class="overview-case-notice">${escapeHtml(difficultRulingNotice)}</p>`);
       continue;
     }
     if (!trimmed) { flushPoint(); flushProse(); continue; }
@@ -1359,7 +1363,7 @@ function renderOverviewText(value, errataNotice = null, links = [], basicHeading
       : basicText.slice(0, start) + guide.text + "\n\n" + basicText.slice(start);
   }
   if (!basicText && !errataNotice) basicText = "後日追加予定";
-  const basic = `<section class="overview-basic"><div class="overview-heading-row"><span class="overview-heading-label"><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(basicHeading)}</span></span></div><div class="overview-basic__body">${errataNoticePanel(errataNotice)}${renderOverviewBody(basicText, links, item?.overviewCases)}</div></section>`;
+  const basic = `<section class="overview-basic"><div class="overview-heading-row"><span class="overview-heading-label"><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(basicHeading)}</span></span></div><div class="overview-basic__body">${errataNoticePanel(errataNotice)}${renderOverviewBody(basicText, links)}</div></section>`;
   const folded = details.filter((segment) => !isBasicHeading(segment.title)).map((segment) => `
     <details class="overview-disclosure">
       <summary><span class="overview-heading-icon" aria-hidden="true">◆</span><span class="overview-heading-text">${escapeHtml(displayBfText(segment.title || "詳細"))}</span></summary>
@@ -2178,16 +2182,6 @@ function navigateToCard(name, sourceCardName = "", shared = null) {
       destination.scrollIntoView({behavior: 'instant', block: 'start'});
       return;
     }
-    // Preserve links to questions now explained under a specific overview heading.
-    const topic = shared && target.overviewCases?.find(c => qaMatchesId(c, normalizedManagementId(shared.get("qa"))));
-    if (topic) {
-      const heading = body.querySelector(`[data-overview-case="${CSS.escape(topic.managementId)}"]`);
-      if (heading) {
-        heading.focus({preventScroll:true});
-        heading.scrollIntoView({behavior:"instant",block:"start"});
-        return;
-      }
-    }
     if (shared) article.previousElementSibling.prepend("共有されたQ&Aが見つかりません。 ");
     article.previousElementSibling?.classList.contains('reference-notice')
       ? article.previousElementSibling.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -2593,7 +2587,7 @@ function filterTagsFor(item) {
   // 統合項目は、表示対象のQAへの明示的な難解登録だけで判定する。
   // 本文・検索タグ・ジャッジ確認フラグや個別カードの例外からは追加しない。
   for (const label of ['難解な裁定・暫定回答', '難解な裁定', 'ジャッジ確認案件', '難解な裁定・ジャッジ確認案件']) tags.delete(label);
-  if (orderedQa(item).some(entry => entry.difficult) || item.overviewCases?.some(c => c.difficult && environmentMatches(c.environments))) tags.add('難解な裁定・ジャッジ確認案件');
+  if (orderedQa(item).some(entry => entry.difficult)) tags.add('難解な裁定・ジャッジ確認案件');
   return [...tags];
 }
 
