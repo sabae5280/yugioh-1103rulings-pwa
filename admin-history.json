@@ -1,6 +1,31 @@
 {
-  "sourceCommit": "826f4236be625fe74429c782c37334699a79c36d",
+  "sourceCommit": "908359592e213e05845ec0bbdf1d3b9b381af546",
   "entries": [
+    {
+      "sha": "908359592e213e05845ec0bbdf1d3b9b381af546",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-18T17:11:36+09:00",
+      "date": "2026-12-18T17:11:36+09:00",
+      "message": "提案整理、剣闘4体追加",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-step.html",
+        "damage-table.js",
+        "gladiator-beast-equeste-tdgs-jp024.webp",
+        "gladiator-beast-hoplomus-glas-jp022.webp",
+        "gladiator-beast-murmillo-glas-jp019.webp",
+        "gladiator-beast-retiari-exp2-jp027.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v495.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "826f4236be625fe74429c782c37334699a79c36d",
       "author": "igaiundine",

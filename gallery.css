@@ -1,3 +1,6 @@
+:root {
+  --museum-card-back: linear-gradient(#0b090638, #0b090638), #472c20 url("./museum-card-back.webp") center / 100% 100% no-repeat;
+}
 .card-museum {
   --museum-line: #354b5b;
   margin: 20px 0 0;
@@ -97,7 +100,7 @@
 .museum-faces img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; background: #171c22; }
 .museum-faces::after {
   content: ""; position: absolute; inset: 0; transform: rotateY(180deg);
-  background: linear-gradient(#0b090638, #0b090638), #472c20 url("./museum-card-back.webp") center / 100% 100% no-repeat;
+  background: var(--museum-card-back);
 }
 .museum-piece.is-center img, .museum-piece:hover img { border-color: #a7d6d9; }
 .museum-stage.is-opening .museum-piece.is-center::after { opacity: 0; }

@@ -1,4 +1,10 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-18","batch":"2026-12-18-v496","implementer":"Codex","card":"【スクラップ】","menuPage":"credits","credit":"1103-scrap","change":"サンプルレシピ追加","summary":"へびいちご 氏の紹介にメイン42枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v496","implementer":"Codex","card":"【ラヴァル】","menuPage":"credits","credit":"1103-laval","change":"サンプルレシピ追加","summary":"へびいちご 氏の紹介にメイン42枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v496","implementer":"Codex","card":"【エーリアン】","menuPage":"credits","credit":"1103-alien","change":"サンプルレシピ追加","summary":"へびいちご 氏の紹介にメイン43枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v496","implementer":"Codex","card":"【天変地異】","menuPage":"credits","credit":"1103-convulsion","change":"サンプルレシピ追加","summary":"へびいちご 氏の紹介にメイン42枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v496","implementer":"Codex","card":"【インヴェルズ】","menuPage":"credits","credit":"1103-steelswarm","change":"サンプルレシピ追加","summary":"へびいちご 氏の紹介にメイン40枚、サイド15枚、エクストラ15枚のレシピを掲載。"},
+  {"date":"2026-12-18","batch":"2026-12-18-v496","implementer":"Codex","card":"【代行天使】","menuPage":"credits","credit":"1103-agents","change":"背景変更","summary":"きょろろ 氏の監修カードの背景に神殿のイラストを使用。"},
   {"date":"2026-12-18","batch":"2026-12-18-v495","implementer":"Codex","card":"剣闘獣エクイテ","change":"カード追加","summary":"墓地の「剣闘獣」カードを手札に加える効果と、戦闘後にデッキから「剣闘獣」を特殊召喚する効果を掲載。"},
   {"date":"2026-12-18","batch":"2026-12-18-v495","implementer":"Codex","card":"剣闘獣ホプロムス","change":"カード追加","summary":"元々の守備力を2400にする効果と、戦闘後にデッキから「剣闘獣」を特殊召喚する効果を掲載。"},
   {"date":"2026-12-18","batch":"2026-12-18-v495","implementer":"Codex","card":"剣闘獣ムルミロ","change":"カード追加","summary":"表側表示モンスターを破壊する効果と、戦闘後にデッキから「剣闘獣」を特殊召喚する効果を掲載。"},

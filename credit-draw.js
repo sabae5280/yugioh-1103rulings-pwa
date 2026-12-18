@@ -14,9 +14,7 @@ const styles = `
 .trial::backdrop{background:#03070de0;backdrop-filter:blur(5px)}
 .trial-head,.trial-foot{display:flex;align-items:center;gap:10px;padding:12px 18px;flex:none;background:linear-gradient(120deg,#1f2a3a,#0e1622)}
 .trial-head{border-bottom:1px solid #ffda8c44}
-.trial-head>div{flex:1;min-width:0}
-.trial-head h2{font-size:18px;letter-spacing:.07em;margin:0}
-.trial-head small{display:block;font-size:13px;color:#ebc78c;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trial-head h2{flex:1;min-width:0;font-size:18px;letter-spacing:.07em;margin:0}
 #drawClose{width:44px;border:1px solid #96a4b44a;border-radius:50%;background:#ffffff08}
 #drawSkip{font-size:13px;color:#ffda93}
 .trial-felt{position:relative;flex:1;min-height:0;isolation:isolate;background:radial-gradient(ellipse at 50% 40%,#2a4157aa,transparent 73%),repeating-linear-gradient(120deg,#fff0 0 4px,#ffffff03 4px 5px),#101e2c}
@@ -39,9 +37,7 @@ const styles = `
 @keyframes draw-star{0%{opacity:0;transform:translateY(35%) scale(.1)}35%{opacity:1}100%{opacity:0;transform:translateY(-60%) rotate(105deg)}}
 @keyframes glint{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
 .trial-foot{justify-content:center;border-top:1px solid #ffda8c44;padding-block:16px 19px;gap:16px}
-.draw-pile,.cut-stack i,.hand-back{background:#1d1a17 url("./museum-card-back.webp") center / cover}
-.cut-stack i:before,.hand-back:before{content:"";position:absolute;inset:5% 7%;border:1px solid #fbd28686;border-radius:4%;background:repeating-conic-gradient(from 15deg,#ffdca914 0 1deg,transparent 1deg 15deg);mask-image:radial-gradient(ellipse,#0000 30%,#000 66%)}
-.cut-stack i:after,.hand-back:after{content:"";position:absolute;inset:32%;border:1px solid #ffdf9b;border-radius:50%;box-shadow:0 0 0 3px #ffcf765c,inset 0 0 14px #e992355c;background:radial-gradient(ellipse closest-side,#fffac9 0 6%,#e99d36 9%,#392814 22%,#151317 68%,#473224);transform:rotate(23deg)}
+.draw-pile,.cut-stack i,.hand-back{background:var(--museum-card-back);border:1px solid #8bd5da70}
 .draw-pile,.cut-stack i{aspect-ratio:59/86;border-radius:5%;box-shadow:0 1px #392719,0 2px #d2bc96,0 3px #453328,0 4px #a0907a,0 5px #453328,0 6px #a0907a,0 9px 10px #0009}
 .draw-pile{width:43px;flex:none;margin-bottom:5px}
 .draw-pile.empty{background:#0002;border:1px dashed #ffdf9255;box-shadow:none}
@@ -88,7 +84,6 @@ const styles = `
  .trial{height:96dvh}
  .trial-head,.trial-foot{padding-block:4px 8px}
  .trial-head h2{font-size:15px}
- .trial-head small{font-size:12px}
  .trial-hand{max-width:calc((96dvh - 150px)*3.35 + 24px);padding-block:10px}
  .trial-preview .preview-image{width:calc((96dvh - 110px)*.686)}
  .draw-pile{width:30px}
@@ -105,14 +100,14 @@ function shuffle(main) {
   return deck;
 }
 
-window.mountCreditDraw = function({box, main, deckName, showFace, icon, reduced, signal}) {
+window.mountCreditDraw = function({box, main, showFace, icon, reduced, signal}) {
   box.insertAdjacentHTML("beforeend",`<style>${styles}</style>
     <div class="try-bar" hidden>
       <button type="button" class="draw-gold" id="tryDraw">${icon("cards")}お試し5枚ドロー${icon("arrow")}</button>
     </div>
-    <dialog class="trial" aria-labelledby="trialTitle" aria-describedby="trialName">
+    <dialog class="trial" aria-labelledby="trialTitle">
       <div class="trial-head">
-        <div><h2 id="trialTitle">お試しドロー</h2><small id="trialName"></small></div>
+        <h2 id="trialTitle">お試しドロー</h2>
         <button type="button" id="drawSkip" hidden>スキップ ${icon("arrow")}</button>
         <button type="button" id="drawClose" aria-label="お試しドローを閉じる" autofocus>${icon("close")}</button>
       </div>
@@ -135,7 +130,6 @@ window.mountCreditDraw = function({box, main, deckName, showFace, icon, reduced,
   const close = $("#drawClose"), skip = $("#drawSkip"), draw = $("#drawOne"), redraw = $("#redraw");
   const pile = $(".draw-pile"), cut = $(".cut-stack"), stack = cut.firstElementChild;
   const preview = $(".trial-preview");
-  $("#trialName").textContent = deckName;
   let deck, held, inspecting;
   const motion = () => !reduced.matches && !!dialog.animate;
   const animations = new Set();
