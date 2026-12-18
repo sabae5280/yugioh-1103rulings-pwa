@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v503";
+const CACHE_NAME = "rulings-1103-v504";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./rulings-update-v491.js?v=491",
@@ -180,6 +180,11 @@ const CORE = [
   "./gallery.css?v=496",
   "./museum-card-back.webp",
   "./credit-agents-sanctuary.jpg",
+  "./credit-darkworld.webp",
+  "./credit-samurai.png",
+  "./credit-laggia.png",
+  "./credit-debris.jpg",
+  "./credit-tggadget.jpg",
   "./gallery.js?v=379",
   "./rulings-volcanic-allure-20261204.js?v=439",
   "./rulings-1209-1402-20261204.js?v=406",
@@ -351,9 +356,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=503",
+  "./site-release.js?v=504",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=503",
+  "./recent-updates.js?v=504",
   "./management-ids.js?v=461",
   "./contributors.js?v=482",
   "./card-margins.js?v=503",
@@ -617,7 +622,7 @@ const CORE = [
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-draw.js?v=496",
-  "./credit-cards.js?v=496",
+  "./credit-cards.js?v=504",
   "./app.js?v=503",
   "./icons/ds-continuous.png",
   "./icons/ds-equip.png",

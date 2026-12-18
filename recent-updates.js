@@ -1,4 +1,10 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-19","batch":"2026-12-19-v504","implementer":"Codex","card":"【代行天使】","menuPage":"credits","credit":"1103-agents","change":"サンプルレシピ追加","summary":"きょろろ 氏の監修カード一覧をサンプルレシピに変更。メイン40枚、サイド15枚、エクストラ15枚。"},
+  {"date":"2026-12-19","batch":"2026-12-19-v504","implementer":"Codex","card":"【デブリ・ジャンド】","menuPage":"credits","credit":"1103-debris","change":"レシピ・背景変更","summary":"冥府 氏のレシピを《デブリ・ドラゴン》2枚採用の構成に更新。メイン43枚、サイド15枚、エクストラ15枚。背景は《ダンディライオン》。"},
+  {"date":"2026-12-19","batch":"2026-12-19-v504","implementer":"Codex","card":"【暗黒界】","menuPage":"credits","credit":"1103-darkworld","change":"背景変更","summary":"ふぉる 氏のデッキ背景を変更。"},
+  {"date":"2026-12-19","batch":"2026-12-19-v504","implementer":"Codex","card":"【六武衆】","menuPage":"credits","credit":"1103-samurai","change":"背景変更","summary":"大嵐 氏のデッキ背景を変更。"},
+  {"date":"2026-12-19","batch":"2026-12-19-v504","implementer":"Codex","card":"【ラギア】","menuPage":"credits","credit":"1103-laggia","change":"背景変更","summary":"すたーみー 氏のデッキ背景を変更。"},
+  {"date":"2026-12-19","batch":"2026-12-19-v504","implementer":"Codex","card":"【TGガジェット】","menuPage":"credits","credit":"1103-tggadget","change":"背景変更","summary":"みらーふぉーす 氏のデッキ背景を変更。"},
   {"date":"2026-12-19","batch":"2026-12-19-v503","implementer":"Codex","card":"アーティファクト－アイギス","change":"カード追加","summary":"効果適用後にフィールドに出た「アーティファクト」モンスターへの耐性の適用を掲載。"},
   {"date":"2026-12-19","batch":"2026-12-19-v503","implementer":"Codex","card":"アーティファクト－フェイルノート","change":"カード追加","summary":"ダメージステップ中の発動と《アーティファクト－デュランダル》のセットについて掲載。"},
   {"date":"2026-12-19","batch":"2026-12-19-v503","implementer":"Codex","card":"アーティファクト－ラブリュス","change":"カード追加","summary":"墓地と手札で発動する効果の発動条件とタイミングを掲載。"},

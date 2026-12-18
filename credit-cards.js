@@ -2,39 +2,6 @@
 (() => {
 "use strict";
 const galleries = {
-  "1103-agents": [
-    "マスター・ヒュペリオン",
-    "神秘の代行者 アース",
-    "創造の代行者 ヴィーナス",
-    "神聖なる球体",
-    "オネスト",
-    "朱光の宣告者",
-    "大天使クリスティア",
-    "ジェルエンデュオ",
-    "ヘカテリス",
-    "クリッター",
-    "冥府の使者ゴーズ",
-    "魔導戦士ブレイカー",
-    "サイバー・ドラゴン",
-    "奇跡の代行者 ジュピター",
-    "ライオウ",
-    "トラゴエディア",
-    "堕天使アスモディウス",
-    "マシュマロン",
-    "紫光の宣告者",
-    "シャインエンジェル",
-    "強欲で謙虚な壺",
-    "禁じられた聖槍",
-    "神の居城－ヴァルハラ",
-    "天空の宝札",
-    "精神操作",
-    "馬の骨の対価",
-    "奇跡の光臨",
-    "ガチガチガンテツ",
-    "ダイガスタ・フェニクス",
-    "エンシェント・ホーリー・ワイバーン",
-    "シャインエルフ"
-  ],
   "1103-gimmicks": [
     "ライフチェンジャー",
     "マジカル・エクスプロージョン",
@@ -573,31 +540,58 @@ const recipes = {
       ["No.39 希望皇ホープ",1], ["ジェムナイト・パール",1], ["キメラテック・フォートレス・ドラゴン",1],
     ],
   },
-  "1103-debris": {
+  "1103-agents": {
     Main: [
-      ["カオス・ソーサラー",3], ["ライトロード・ハンター ライコウ",3], ["ローンファイア・ブロッサム",2],
-      ["カードガンナー",2], ["エフェクト・ヴェーラー",2], ["ライトロード・マジシャン ライラ",1],
-      ["BF－精鋭のゼピュロス",1], ["終末の騎士",1], ["キラー・トマト",1],
-      ["ジャンク・シンクロン",1], ["素早いビッグハムスター",1], ["デブリ・ドラゴン",1],
-      ["クリッター",1], ["ドッペル・ウォリアー",1], ["スポーア",1],
-      ["ダンディライオン",1], ["グローアップ・バルブ",1], ["おろかな埋葬",1],
-      ["死者蘇生",1], ["スケープ・ゴート",1], ["ハリケーン",1],
-      ["光の援軍",1], ["ブラック・ホール",1], ["ワン・フォー・ワン",1],
-      ["貪欲な壺",1], ["サイクロン",2], ["神の宣告",1],
-      ["激流葬",1], ["聖なるバリア －ミラーフォース－",1], ["リビングデッドの呼び声",1],
-      ["神の警告",1], ["デモンズ・チェーン",1], ["リミット・リバース",3],
+      ["大天使クリスティア",2], ["マスター・ヒュペリオン",3], ["創造の代行者 ヴィーナス",3],
+      ["神秘の代行者 アース",3], ["神聖なる球体",3], ["朱光の宣告者",2],
+      ["サイバー・ドラゴン",1], ["ジェルエンデュオ",1], ["オネスト",1],
+      ["ヘカテリス",1], ["魔導戦士ブレイカー",1], ["クリッター",1],
+      ["強欲で謙虚な壺",3], ["サイクロン",2], ["ブラック・ホール",1],
+      ["死者蘇生",1], ["月の書",1], ["神の居城－ヴァルハラ",1],
+      ["禁じられた聖槍",2], ["ハリケーン",1], ["神の警告",2],
+      ["神の宣告",1], ["激流葬",1], ["盗賊の七つ道具",1],
+      ["聖なるバリア －ミラーフォース－",1],
     ],
     Side: [
-      ["エフェクト・ヴェーラー",1], ["グレイブ・スクワーマー",2], ["D.D.クロウ",2],
-      ["ダスト・シュート",1], ["神の警告",1], ["強制脱出装置",1],
-      ["次元幽閉",2], ["奈落の落とし穴",2], ["砂塵の大竜巻",3],
+      ["冥府の使者ゴーズ",1], ["サイバー・ドラゴン",1], ["ライオウ",2],
+      ["スノーマンイーター",2], ["D.D.クロウ",2], ["連鎖除外",1],
+      ["砂塵の大竜巻",2], ["強制脱出装置",2], ["ダスト・シュート",1],
+      ["昇天の黒角笛",1],
+    ],
+    Extra: [
+      ["氷結界の龍 トリシューラ",1], ["スクラップ・ドラゴン",1], ["ブラック・ローズ・ドラゴン",1],
+      ["氷結界の龍 ブリューナク",1], ["大地の騎士ガイアナイト",1], ["A・O・J カタストル",1],
+      ["ＴＧハイパー・ライブラリアン",1], ["アームズ・エイド",1], ["Ｎｏ．１７ リバイス・ドラゴン",1],
+      ["虚空海竜リヴァイエール",1], ["ダイガスタ・フェニクス",2], ["ガチガチガンテツ",1],
+      ["シャインエルフ",1], ["キメラテック・フォートレス・ドラゴン",1],
+    ],
+  },
+  "1103-debris": {
+    Main: [
+      ["カオス・ソーサラー",3], ["ライトロード・ハンター ライコウ",3], ["デブリ・ドラゴン",2],
+      ["ローンファイア・ブロッサム",2], ["カードガンナー",2], ["エフェクト・ヴェーラー",2],
+      ["ライトロード・マジシャン ライラ",1], ["BF－精鋭のゼピュロス",1], ["終末の騎士",1],
+      ["キラー・トマト",1], ["ジャンク・シンクロン",1], ["クリッター",1],
+      ["ドッペル・ウォリアー",1], ["スポーア",1], ["ダンディライオン",1],
+      ["グローアップ・バルブ",1], ["おろかな埋葬",1], ["死者蘇生",1],
+      ["スケープ・ゴート",1], ["ハリケーン",1], ["光の援軍",1],
+      ["ブラック・ホール",1], ["ワン・フォー・ワン",1], ["貪欲な壺",1],
+      ["サイクロン",2], ["神の宣告",1], ["激流葬",1],
+      ["リビングデッドの呼び声",1], ["神の警告",1], ["奈落の落とし穴",1],
+      ["デモンズ・チェーン",1], ["リミット・リバース",3],
+    ],
+    Side: [
+      ["エフェクト・ヴェーラー",1], ["グレイブ・スクワーマー",1], ["D.D.クロウ",1],
+      ["A・ボム",1], ["魔導戦士ブレイカー",1], ["サイバー・ドラゴン",1],
+      ["ダスト・シュート",1], ["神の警告",1], ["奈落の落とし穴",1],
+      ["強制脱出装置",1], ["次元幽閉",2], ["砂塵の大竜巻",3],
     ],
     Extra: [
       ["フォーミュラ・シンクロン",2], ["アームズ・エイド",1], ["A・O・J カタストル",1],
       ["ＴＧハイパー・ライブラリアン",2], ["氷結界の龍 ブリューナク",1], ["C・ドラゴン",1],
       ["アーカナイト・マジシャン",1], ["ブラック・ローズ・ドラゴン",1], ["スクラップ・ドラゴン",1],
-      ["氷結界の龍 トリシューラ",1], ["虚空海竜リヴァイエール",1], ["No.39 希望皇ホープ",1],
-      ["エンシェント・フェアリー・ドラゴン",1],
+      ["氷結界の龍 トリシューラ",1], ["虚空海竜リヴァイエール",1], ["イビリチュア・メロウガイスト",1],
+      ["No.39 希望皇ホープ",1],
     ],
   },
 };
@@ -727,8 +721,8 @@ button{border:0;background:none;padding:0}
 button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offset:1px}
 .showcase{isolation:isolate;position:relative;background:var(--ink);overflow:hidden;container-type:inline-size;border-bottom:1px solid #ffffff24}
 #stage{position:relative;height:clamp(222px,58cqw,55svh);overflow:hidden;container-type:size;background:linear-gradient(160deg,#222c33,#171e23 85%)}
-#stage.sanctuary{background:linear-gradient(#ffffff70,#ffffff70),#e4eff6 url("./credit-agents-sanctuary.jpg") center 10% / cover no-repeat}
-.sanctuary #detail{background:#0c1728d9}
+#stage.illustrated{background:linear-gradient(#ffffff70,#ffffff70),#e4eff6 var(--art) center var(--art-y) / cover no-repeat}
+.illustrated #detail{background:#0c1728d9}
 .bar{display:flex;align-items:center;gap:9px;padding:0 15px;height:47px;border-bottom:1px solid #ffffff1f;background:#151b20}
 .bar strong{font-size:15px;letter-spacing:.05em}
 .bar>svg,#count{color:var(--metal)}
@@ -1043,6 +1037,15 @@ window.bindCreditRecipes = function(directory) {
   });
 };
 
+const backgrounds = {
+  "1103-agents": ["credit-agents-sanctuary.jpg","10%"],
+  "1103-darkworld": ["credit-darkworld.webp","55%"],
+  "1103-samurai": ["credit-samurai.png","75%"],
+  "1103-laggia": ["credit-laggia.png","42%"],
+  "1103-debris": ["credit-debris.jpg","28%"],
+  "1103-tggadget": ["credit-tggadget.jpg","45%"]
+};
+
 window.mountCreditCards = function(host, person, onOpen) {
   const directory = host.closest("#contributorDirectory");
   const recipeKey = person.gallery || (directory && active1103(directory) && recipes1103.get(person.deck));
@@ -1099,7 +1102,13 @@ window.mountCreditCards = function(host, person, onOpen) {
   const events = new AbortController();
   const {signal} = events;
   const box = $(".showcase"), launch = $(".launch"), stage = $("#stage"), pack = $("#pack");
-  if (recipeKey === "1103-agents") stage.classList.add("sanctuary");
+  const background = backgrounds[recipeKey];
+  if (background) {
+    const [image, y] = background;
+    stage.classList.add("illustrated");
+    stage.style.setProperty("--art", 'url("./' + image + '")');
+    stage.style.setProperty("--art-y", y);
+  }
   const idle = $(".idle"), skip = $("#skip"), repack = $("#repack"), enlarge = $("#enlarge");
   const particles = $(".particles"), flash = $(".flash"), zoom = $("#zoom");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");

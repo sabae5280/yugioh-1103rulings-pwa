@@ -1,6 +1,38 @@
 {
-  "sourceCommit": "5337138704198da915dd3c2c66546ed6b47ecdfb",
+  "sourceCommit": "45b953d98d4c985a255a594519de40a4d31817e1",
   "entries": [
+    {
+      "sha": "45b953d98d4c985a255a594519de40a4d31817e1",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-19T01:00:31+09:00",
+      "date": "2026-12-19T01:00:31+09:00",
+      "message": "v503 アーティファクト・魔導書・征竜など11枚とQ&A18件を追加\n\n実装担当：ChatGPT（Codex）\r\n保存者：YNF45450721\r\n変更内容：11枚の画像、旧テキスト、概要、効果タグ、Q&Aを追加。《アーティファクト》共通効果と《No.66 覇鍵甲虫マスター・キー・ビートル》のR-364DDB36を修正。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-be01-jp073.jpeg",
+        "card-effect-rows.js",
+        "card-ep12-jp017.jpeg",
+        "card-lodt-jp060.jpeg",
+        "card-ltgy-jp063.jpeg",
+        "card-margins.js",
+        "card-pr03-jp001.jpeg",
+        "card-pr03-jp002.jpeg",
+        "card-pr03-jp011.jpeg",
+        "card-pr03-jp012.jpeg",
+        "card-prio-jp013.jpeg",
+        "card-prio-jp014.jpeg",
+        "card-prio-jp016.jpeg",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v503.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5337138704198da915dd3c2c66546ed6b47ecdfb",
       "author": "igaiundine",
