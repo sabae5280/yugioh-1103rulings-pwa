@@ -9,6 +9,21 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "5741:v1": [262591350,1244657593,[["カードの発動",[2,3],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true}]]], // 大成仏
+  "9279:v1": [2006549131,2780564867,[["誘発即時効果",[3],{"location":"手札","targets":false,"damageStep":false,"chain":true,"cost":"このカードを手札から墓地へ送って"}]]], // ドロール＆ロックバード
+  "9778:v1": [3573062821,1768821663,[["カードの発動",[1,2,3],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true}]]], // 一時休戦
+  "5474:v1": [486411234,3110175629,[["カードの発動",[2,3],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true}]]], // トゥーンのもくじ
+  "5476:v1": [1028857850,3344490734,[["永続効果",[],{"chain":false}],["永続効果",[4]],["永続効果",[],{"chain":false}],["誘発効果（任意）",[],{"location":"フィールド","targets":false,"damageStep":"4","chain":true,"timing":"時の任意"}]]], // トゥーン・ヂェミナイ・エルフ
+  "8085:v1": [1701142964,982096478,[["誘発効果（強制）",[],{"location":"フィールド","targets":false,"damageStep":false,"chain":true}],["起動効果",[4],{"location":"フィールド","targets":false,"damageStep":false,"chain":true,"cost":"自分の手札を任意の枚数墓地へ送る事で"}],["起動効果",[7],{"location":"フィールド","targets":false,"damageStep":false,"chain":true,"cost":"フィールド上に存在する魔力カウンターを全て取り除く事で"}]]], // マジックテンペスター
+  "5651:v1": [2138080849,3201811778,[["リバース効果",[2,3],{"location":"フィールド","targets":true,"damageStep":"5","chain":true}]]], // 執念深き老魔術師
+  "8716:v1": [252013639,1034455442,[["効果の発動",[2],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":"6","chain":true,"timing":"場合の任意"}]]], // ドラグニティ－コルセスカ
+  "9956:v1": [443154285,2302055626,[["分類されない効果：召喚ルール",[2,3],{"chain":false}],["起動効果",[7],{"location":"フィールド","targets":true,"damageStep":false,"chain":true,"cost":"手札とデッキからドラゴン族モンスターを１体ずつ墓地へ送る事で"}]]], // ダークフレア・ドラゴン
+  "7594:v1": [2519627796,2817788252,[["起動効果",[2,3],{"location":"フィールド","targets":true,"damageStep":false,"chain":true,"cost":"手札を１枚捨てる事で"}],["誘発効果（強制）",[6],{"location":"フィールド","targets":false,"damageStep":false,"chain":true}]]], // ライトロード・サモナー ルミナス
+  "7593:v1": [527060487,2249576954,[["誘発効果（強制）",[2,3,4,5],{"location":"フィールド","targets":false,"damageStep":true,"chain":true}]]], // ライトロード・ウォリアー ガロス
+  "7625:v1": [3746210633,1072444724,[["カードの発動",[1,3],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true,"cost":"手札から「ライトロード」と名のついたモンスターカード１枚を捨てて"}]]], // ソーラー・エクスチェンジ
+  "10185:v1": [2032549790,3171215033,[["効果の適用",[2],{"chain":false}]]], // 先史遺産－ピラミッド・アイ・タブレット
+  "5217:v1": [3806615449,2703307965,[["カードの発動",[2],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true,"cost":"手札を１枚捨てて"}]]], // ライトニング・ボルテックス
+  "8970:v1": [3814388845,3305195770,[["召喚条件",[2]],["永続効果",[],{"chain":false}],["永続効果",[],{"chain":false}],["誘発効果（強制）",[9,10],{"location":"フィールド","targets":false,"damageStep":"6","chain":true}]]], // アルティメットサイキッカー
   "4310:v1": [377561886,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"モンスター１体を生け贄に捧げ"}]]], // デーモンの斧
   "4310:v2": [2069090211,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"モンスター１体を生け贄に捧げ"}]]], // デーモンの斧
   "4310:v3": [2614292246,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"自分フィールド上に存在するモンスター１体をリリースする"}]]], // デーモンの斧

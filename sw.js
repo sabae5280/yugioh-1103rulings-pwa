@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v507";
+const CACHE_NAME = "rulings-1103-v508";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./rulings-update-v491.js?v=491",
@@ -13,6 +13,22 @@ const CORE = [
   "./rulings-update-v502.js?v=502",
   "./rulings-update-v503.js?v=503",
   "./rulings-update-v505.js?v=505",
+  "./rulings-update-v508.js?v=508",
+  "./card-ee1-jp212.webp",
+  "./card-exp4-jp023.webp",
+  "./card-phsw-jp060.webp",
+  "./card-be02-jp095.webp",
+  "./card-be02-jp093.webp",
+  "./card-exp2-jp029.webp",
+  "./card-sd16-jp012.webp",
+  "./card-dt08-jp024.webp",
+  "./card-sd22-jp002.webp",
+  "./card-lodt-jp021.webp",
+  "./card-lodt-jp020.webp",
+  "./card-lodt-jp052.webp",
+  "./card-redu-jp055.webp",
+  "./card-fet-jp040.webp",
+  "./card-drev-jp039.webp",
   "./axe-of-despair-dl1-002.webp",
   "./rush-recklessly-be1-jp027.webp",
   "./card-prio-jp014.jpeg",
@@ -400,12 +416,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=507",
+  "./site-release.js?v=508",
   "./menu-content.js?v=461",
-  "./recent-updates.js?v=507",
+  "./recent-updates.js?v=508",
   "./management-ids.js?v=461",
   "./contributors.js?v=482",
-  "./card-margins.js?v=505",
+  "./card-margins.js?v=508",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -417,7 +433,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=461",
   "./card-profile.css?v=432",
   "./card-records.js?v=499",
-  "./card-effect-rows.js?v=505",
+  "./card-effect-rows.js?v=508",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -667,7 +683,7 @@ const CORE = [
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-draw.js?v=496",
   "./credit-cards.js?v=507",
-  "./app.js?v=505",
+  "./app.js?v=508",
   "./icons/ds-continuous.png",
   "./icons/ds-equip.png",
   "./icons/ds-free.png",
@@ -678,9 +694,9 @@ const CORE = [
   "./icons/ds-quick.png",
   "./icons/ds-replace.png",
   "./tdgs-jp019.jpg",
-  "./damage-step.html?v=505",
+  "./damage-step.html?v=508",
   "./damage-table.css?v=469",
-  "./damage-table.js?v=505",
+  "./damage-table.js?v=508",
   "./damage-data.js?v=499",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
@@ -761,9 +777,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470", "480", "482", "491", "494", "495", "497", "498", "499", "500", "501", "502", "503", "505"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470", "480", "482", "491", "494", "495", "497", "498", "499", "500", "501", "502", "503", "505", "508"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=505"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=508"))));
     return;
   }
   if (isMedia(url)) {
