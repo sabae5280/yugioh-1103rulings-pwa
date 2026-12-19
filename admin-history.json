@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "ec119e6c1c2c23d75eab2daade120cc917e95626",
+  "sourceCommit": "6f60cfe69ed56428d8efa07a985a8641515785a8",
   "entries": [
+    {
+      "sha": "6f60cfe69ed56428d8efa07a985a8641515785a8",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-19T07:46:05+09:00",
+      "date": "2026-12-19T07:46:05+09:00",
+      "message": "突進、デーモンの斧",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "axe-of-despair-dl1-002.webp",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v505.js",
+        "rush-recklessly-be1-jp027.webp",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ec119e6c1c2c23d75eab2daade120cc917e95626",
       "author": "sabae5280",

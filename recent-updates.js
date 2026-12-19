@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-19","batch":"2026-12-19-v506","implementer":"Codex","card":"監修協力者一覧","menuPage":"credits","change":"デッキ背景追加","summary":"【ドラグニティ】に《竜の渓谷》、【ワーム】に《W星雲隕石》など、背景がなかった21枠にテーマを代表する魔法・罠のイラストを追加。"},
   {"date":"2026-12-19","batch":"2026-12-19-v505","implementer":"Codex","card":"デーモンの斧","change":"カード追加","summary":"装備モンスターの攻撃力が１０００アップする効果と、墓地からデッキの一番上に戻す効果の発動条件を掲載。"},
   {"date":"2026-12-19","batch":"2026-12-19-v505","implementer":"Codex","card":"突進","change":"カード追加","summary":"攻撃力を７００アップする効果の適用期間と、ダメージステップ中に発動できるタイミングを掲載。"},
   {"date":"2026-12-19","batch":"2026-12-19-v504","implementer":"Codex","card":"【代行天使】","menuPage":"credits","credit":"1103-agents","change":"サンプルレシピ追加","summary":"きょろろ 氏の監修カード一覧をサンプルレシピに変更。メイン40枚、サイド15枚、エクストラ15枚。"},

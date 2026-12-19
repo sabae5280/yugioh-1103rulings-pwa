@@ -722,7 +722,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .showcase{isolation:isolate;position:relative;background:var(--ink);overflow:hidden;container-type:inline-size;border-bottom:1px solid #ffffff24}
 #stage{position:relative;height:clamp(222px,58cqw,55svh);overflow:hidden;container-type:size;background:linear-gradient(160deg,#222c33,#171e23 85%)}
 #stage.illustrated{background:linear-gradient(#ffffff70,#ffffff70),#e4eff6 var(--art) center var(--art-y) / cover no-repeat}
-.illustrated #detail{background:#0c1728d9}
+/* カード枠の内側を正方形で抜き出し、縦長の拡大表示でも舞台全体を覆う。 */
+#stage.card-art{background:#e4eff6}
+.card-art::before{content:"";position:absolute;pointer-events:none;left:50%;top:var(--art-y);transform:translate(-50%,calc(-1 * var(--art-y)));width:max(100cqw,100cqh);aspect-ratio:1;background:linear-gradient(#ffffff70,#ffffff70),var(--art) 48.5% 42% / 150% auto no-repeat}
+.illustrated #detail,.card-art #detail{background:#0c1728d9}
 .bar{display:flex;align-items:center;gap:9px;padding:0 15px;height:47px;border-bottom:1px solid #ffffff1f;background:#151b20}
 .bar strong{font-size:15px;letter-spacing:.05em}
 .bar>svg,#count{color:var(--metal)}
@@ -753,6 +756,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .waiting .idle{display:flex;align-items:center;justify-content:center;gap:4cqw}
 .waiting .deck{width:min(29cqw,85cqh);animation:arrive .45s ease-out both}
 .waiting p{margin:0;font-size:clamp(12px,3.3cqw,15px);color:#d1ddeb}
+.waiting .card-art .idle p{padding:.4em .75em;border-radius:6px;background:#0c1728d9;color:#fff}
 #pack{position:absolute;inset:0;margin:auto;display:grid;grid-template-columns:repeat(var(--columns,10),minmax(0,1fr));width:min(97%,var(--grid-limit));height:max-content;align-content:center;isolation:isolate}
 .card{position:relative;width:100%;aspect-ratio:59/86;display:block;border-radius:4%;user-select:none;touch-action:pan-y}
 .face,.reverse{display:block;position:absolute;inset:3% 4%;border-radius:4%;overflow:hidden;pointer-events:none;background:#172133;box-shadow:0 2px 5px #000b,0 0 0 1px #ffffff30}
@@ -1046,6 +1050,31 @@ const backgrounds = {
   "1103-tggadget": ["credit-tggadget.jpg","45%"]
 };
 
+// カード名と縦方向の表示位置。ギャラリー未登録の枠はデッキ名で指定する。
+const cardBackgrounds = {
+  "1103-hero": ["ミラクル・フュージョン", 42],
+  "1103-karakuri": ["借カラクリ蔵", 20],
+  "1103-blackwing": ["黒い旋風", 55],
+  "1103-dragunity": ["竜の渓谷", 20],
+  "1103-gladiator": ["剣闘獣の戦車", 59],
+  "1103-gravekeeper": ["王家の眠る谷-ネクロバレー", 43],
+  "1103-worm": ["W星雲隕石", 44],
+  "1103-morphtronic": ["ジャンクBOX", 28],
+  "1103-infernity": ["インフェルニティ・ガン", 45],
+  "1103-gear": ["歯車街", 40],
+  "1103-scrap": ["スクラップ・スコール", 55],
+  "1103-laval": ["真炎の爆発", 38],
+  "1103-alien": ["古代遺跡コードA", 42],
+  "1103-convulsion": ["天変地異", 50],
+  "1103-steelswarm": ["悪夢再び", 28],
+  "1103-gimmicks": ["ライフチェンジャー", 38],
+  "ヴェルズ": ["侵略の汎発感染", 40],
+  "S・F・X": ["簡易融合", 49],
+  "インフェルニティ": ["インフェルニティ・バリア", 35],
+  "マドルチェ": ["マドルチェ・シャトー", 52],
+  "征竜": ["七星の宝刀", 52]
+};
+
 window.mountCreditCards = function(host, person, onOpen) {
   const directory = host.closest("#contributorDirectory");
   const recipeKey = person.gallery || (directory && active1103(directory) && recipes1103.get(person.deck));
@@ -1103,11 +1132,20 @@ window.mountCreditCards = function(host, person, onOpen) {
   const {signal} = events;
   const box = $(".showcase"), launch = $(".launch"), stage = $("#stage"), pack = $("#pack");
   const background = backgrounds[recipeKey];
+  const art = cardBackgrounds[recipeKey || person.deck];
   if (background) {
     const [image, y] = background;
     stage.classList.add("illustrated");
     stage.style.setProperty("--art", 'url("./' + image + '")');
     stage.style.setProperty("--art-y", y);
+  } else if (art) {
+    const [name, y] = art;
+    const {img} = cardData(name);
+    if (img) {
+      stage.classList.add("card-art");
+      stage.style.setProperty("--art", "url(" + JSON.stringify(img) + ")");
+      stage.style.setProperty("--art-y", y + "%");
+    }
   }
   const idle = $(".idle"), skip = $("#skip"), repack = $("#repack"), enlarge = $("#enlarge");
   const particles = $(".particles"), flash = $(".flash"), zoom = $("#zoom");
