@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "8f44bd82232174dc5c3d616d7050666a8abfac8d",
+  "sourceCommit": "f185038a5e0eced300aa9d15f78b8cbb1ac38423",
   "entries": [
+    {
+      "sha": "f185038a5e0eced300aa9d15f78b8cbb1ac38423",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T06:22:43+09:00",
+      "date": "2026-12-20T06:22:43+09:00",
+      "message": "v512 ブラック・ミストとライトエンド・ドラゴンを追加\n\n実装担当：Codex\r\n変更内容：２枚の画像とQ&A計18件を追加。ステータス変動の解説からダーク・クルセイダーを外し、当時の裁定記録と相互リンクを追加。",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-le12-jp001.jpeg",
+        "card-margins.js",
+        "card-orcs-jp043.jpeg",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v511.js",
+        "rulings-update-v512.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "8f44bd82232174dc5c3d616d7050666a8abfac8d",
       "author": "よんふ",
