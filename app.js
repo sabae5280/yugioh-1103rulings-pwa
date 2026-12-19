@@ -935,7 +935,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
                   ${isDifficultQa(entry) ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}
                   ${qaCardLink(item)}
                 </span>
-                <span class="qa-question">${isDifficultQa(entry) && entry.difficultEnvironments?.length ? `<strong>【${escapeHtml(environmentLabel(entry.difficultEnvironments))}のみ難解】</strong>` : ""}${entry.managementId === "R-7IW4A57R" ? linkedText(cleanQaText(entry.question), null, true) : linkedQaText(entry.question)}</span>
+                <span class="qa-question">${entry.managementId === "R-7IW4A57R" ? linkedText(cleanQaText(entry.question), null, true) : linkedQaText(entry.question)}</span>
               </summary>
               ${displayedAnswers(entry, item).map(answerEntry => {
                 const key = qaAnswerKey(answerEntry, item, answers);

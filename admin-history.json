@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "4f1b4cd0eecf54f5a3eb7f3d7113da01729aab88",
+  "sourceCommit": "edff0e74fbf2bf560a135e2965ec110424078fdd",
   "entries": [
+    {
+      "sha": "edff0e74fbf2bf560a135e2965ec110424078fdd",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-19T22:19:28+09:00",
+      "date": "2026-12-19T22:19:28+09:00",
+      "message": "カードの種類と行き先を変更する効果",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-destination-guide.png",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "damage-step.html",
+        "damage-table.js",
+        "decision-flow.js",
+        "index.html",
+        "lesser-fiend-sc-03.webp",
+        "recent-updates.js",
+        "rulings-update-v509.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4f1b4cd0eecf54f5a3eb7f3d7113da01729aab88",
       "author": "よんふ",
