@@ -3,6 +3,7 @@
 // with the adopted ruling. Entries are checked against the current difficult flag.
 (() => {
   const evidence = {
+    "R-ZGBNEA5Z": ["X", "1402環境のみ。シルクハット側が調整中のため、次元の裂け目の記録と1103・1209環境の処理を照合し、除外する裁定を採用。"],
     "R-501N0603": ["4", "ダメージ計算時にも発動するとの2014年4月2日付の回答を採用。マスタールール2期の個別回答は未確認。"],
     "R-AOR5Z2EB": ["2", "《亜空間物質転送装置》等の一時除外に関する当時の回答と照合し、除外直前のコントローラーが発動する扱いを採用。"],
     "R-S7GK9Q2C": ["5tm", "現代の類似カードの裁定とTF6・マスターデュエルの検証から、回数制限のない耐性で破壊を防げる場合、１度限りの耐性は消費されないと判断。"],
@@ -160,7 +161,7 @@
     const groups = new Map();
     for (const item of allRulings) {
       for (const entry of item.qa || []) {
-        if (!entry.difficult) continue;
+        if (!isDifficultQa(entry)) continue;
         const record = evidence[entry.managementId];
         if (!record) continue;
         const [codes, reason] = record;

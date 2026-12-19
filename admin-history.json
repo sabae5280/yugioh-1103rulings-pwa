@@ -1,6 +1,42 @@
 {
-  "sourceCommit": "ab5a36afdbda8d2587f60f1e063075607b530de7",
+  "sourceCommit": "4f1b4cd0eecf54f5a3eb7f3d7113da01729aab88",
   "entries": [
+    {
+      "sha": "4f1b4cd0eecf54f5a3eb7f3d7113da01729aab88",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-19T14:00:32+09:00",
+      "date": "2026-12-19T14:00:32+09:00",
+      "message": "v508 魔導・ライトロードなど15枚とQ&A38件を追加\n\n実装担当：Codex\r\n変更内容：カード画像15枚、概要、効果タグとQ&Aを追加。エクリプス・ワイバーンにダークフレア・ドラゴンとの処理を追記。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-be02-jp093.webp",
+        "card-be02-jp095.webp",
+        "card-drev-jp039.webp",
+        "card-dt08-jp024.webp",
+        "card-ee1-jp212.webp",
+        "card-effect-rows.js",
+        "card-exp2-jp029.webp",
+        "card-exp4-jp023.webp",
+        "card-fet-jp040.webp",
+        "card-lodt-jp020.webp",
+        "card-lodt-jp021.webp",
+        "card-lodt-jp052.webp",
+        "card-margins.js",
+        "card-phsw-jp060.webp",
+        "card-redu-jp055.webp",
+        "card-sd16-jp012.webp",
+        "card-sd22-jp002.webp",
+        "damage-step.html",
+        "damage-table.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v508.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ab5a36afdbda8d2587f60f1e063075607b530de7",
       "author": "sabae5280",

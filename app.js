@@ -393,6 +393,7 @@ allRulings.find(item => item.name === "【破壊耐性と身代わり効果】")
   "managementId": "R-S7GK9Q2C",
   "difficult": true
 });
+window.prepareDestinationGuide509(allRulings);
 const updateMerrowExamples = window.prepareMerrowExamples(allRulings);
 updateMerrowExamples(environmentMode);
 allRulings.find(item => item.name === "武神－アラスダ").qa.splice(1, 0, {
@@ -422,6 +423,7 @@ window.applyRulingUpdates497(allRulings);
 window.applyRulingUpdates499(allRulings);
 window.applyRulingUpdates503(allRulings);
 window.applyRulingUpdates508(allRulings);
+window.applyRulingUpdates509(allRulings, previousManagementIds);
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
 window.RulingFavorites?.resolveMovedQuestions();
 
@@ -434,8 +436,12 @@ for (const item of allRulings) {
     const answers = entry.answers?.length ? [...entry.answers] : [entry];
     if (entry.sharedAnswerNote) answers.push(entry);
     if (answers.some(part => part.answer?.includes(difficultRulingNotice))) continue;
-    const last = answers[answers.length - 1];
-    last.answer = [last.answer, difficultRulingNotice].filter(Boolean).join("\n\n");
+    const flagged = entry.difficultEnvironments?.length
+      ? answers.filter(part => part.environments?.some(env => entry.difficultEnvironments.includes(env)))
+      : [answers[answers.length - 1]];
+    for (const part of flagged) {
+      part.answer = [part.answer, difficultRulingNotice].filter(Boolean).join("\n\n");
+    }
   }
 }
 
@@ -532,7 +538,7 @@ function escapeHtml(value) {
 }
 
 function searchableText(item) {
-  const qaText = (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, answerSearchText(entry, item), entry.managementId, entry.difficult ? "難解" : ""]);
+  const qaText = (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, answerSearchText(entry, item), entry.managementId, isDifficultQa(entry) ? "難解" : ""]);
   return [
     item.name,
     ...cardSearchReadings(item),
@@ -767,6 +773,12 @@ function environmentMatches(environments) {
   return values.some((environment) => selectedEnvironments.has(environment));
 }
 
+function isDifficultQa(entry) {
+  if (!entry.difficult) return false;
+  const scope = entry.difficultEnvironments;
+  return !scope?.length || environmentMode === "all" || scope.includes(environmentMode.split("-")[0]);
+}
+
 function qaEnvironments(entry, item) {
   return window.supportedQaEnvironments(entry, item);
 }
@@ -820,7 +832,7 @@ function qaImagesPanel(entry, item) {
 
 function visibleQaEntries(item) {
   let entries = orderedQa(item);
-  if (activeDifficultSearch) entries = entries.filter((entry) => entry.difficult);
+  if (activeDifficultSearch) entries = entries.filter(isDifficultQa);
   if (activeQaSearchItem === item && activeQaSearchId) {
     entries = entries.filter((entry) => normalizedManagementId(entry.managementId) === activeQaSearchId);
   }
@@ -920,10 +932,10 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
               <summary>
                 <span class="qa-heading">
                   <span class="qa-marker">Q</span>
-                  ${entry.difficult ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}
+                  ${isDifficultQa(entry) ? '<span class="qa-difficult-badge" title="難解な裁定" aria-label="難解な裁定">!</span>' : ""}
                   ${qaCardLink(item)}
                 </span>
-                <span class="qa-question">${entry.managementId === "R-7IW4A57R" ? linkedText(cleanQaText(entry.question), null, true) : linkedQaText(entry.question)}</span>
+                <span class="qa-question">${isDifficultQa(entry) && entry.difficultEnvironments?.length ? `<strong>【${escapeHtml(environmentLabel(entry.difficultEnvironments))}のみ難解】</strong>` : ""}${entry.managementId === "R-7IW4A57R" ? linkedText(cleanQaText(entry.question), null, true) : linkedQaText(entry.question)}</span>
               </summary>
               ${displayedAnswers(entry, item).map(answerEntry => {
                 const key = qaAnswerKey(answerEntry, item, answers);
@@ -1402,7 +1414,7 @@ function overviewPanel(item) {
 }
 
 function qaSearchableText(item) {
-  return (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, answerSearchText(entry, item), entry.managementId, entry.difficult ? "難解" : ""]).join(" ");
+  return (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, answerSearchText(entry, item), entry.managementId, isDifficultQa(entry) ? "難解" : ""]).join(" ");
 }
 
 // Search strings are large; normalize them once instead of rebuilding them on every keystroke.
@@ -1472,7 +1484,7 @@ function renderCardBody(item, sharedEntry = null) {
 
   return `${jump}${content}
     <div class="full-width-content">
-      ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=508&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
+      ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=509&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
       ${damageStepReferencePanel(item)}
       ${supplementalImagesPanel(item)}
       ${qaPanel(item, entries)}
@@ -1524,7 +1536,7 @@ function returnToDamageTable() {
   if (document.referrer.split('?')[0] === new URL('./damage-step.html', location.href).href) {
     history.back();
   } else {
-    location.replace('./damage-step.html?v=508&resume=1');
+    location.replace('./damage-step.html?v=509&resume=1');
   }
 }
 backToDamage?.addEventListener('click', returnToDamageTable);
@@ -1715,10 +1727,10 @@ function existingNewRulingGroups(tokens, directIdMatch) {
     if (directIdMatch && directIdMatch.item !== item) return [];
     const entries = newRulingsFor(item, environment).filter(entry => {
       if (directIdMatch?.entry && directIdMatch.entry !== entry) return false;
-      if (activeDifficultSearch && !entry.difficult) return false;
+      if (activeDifficultSearch && !isDifficultQa(entry)) return false;
       if (directIdMatch?.entry || !tokens.length) return true;
       if (pairSearch) return pairMatchesEntry(item, entry);
-      const text = expandSearchText([item.name, ...cardSearchReadings(item), entry.question, answerSearchText(entry, item), entry.managementId, entry.difficult ? '難解' : ''].join(' '));
+      const text = expandSearchText([item.name, ...cardSearchReadings(item), entry.question, answerSearchText(entry, item), entry.managementId, isDifficultQa(entry) ? '難解' : ''].join(' '));
       return tokens.every(token => text.includes(token));
     });
     if (!entries.length) return [];
@@ -2597,7 +2609,7 @@ function filterTagsFor(item) {
   // 統合項目は、表示対象のQAへの明示的な難解登録だけで判定する。
   // 本文・検索タグ・ジャッジ確認フラグや個別カードの例外からは追加しない。
   for (const label of ['難解な裁定・暫定回答', '難解な裁定', 'ジャッジ確認案件', '難解な裁定・ジャッジ確認案件']) tags.delete(label);
-  if (orderedQa(item).some(entry => entry.difficult)) tags.add('難解な裁定・ジャッジ確認案件');
+  if (orderedQa(item).some(isDifficultQa)) tags.add('難解な裁定・ジャッジ確認案件');
   return [...tags];
 }
 
