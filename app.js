@@ -424,6 +424,7 @@ window.applyRulingUpdates499(allRulings);
 window.applyRulingUpdates503(allRulings);
 window.applyRulingUpdates508(allRulings);
 window.applyRulingUpdates509(allRulings, previousManagementIds);
+window.applyRulingUpdates511(allRulings);
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
 window.RulingFavorites?.resolveMovedQuestions();
 
