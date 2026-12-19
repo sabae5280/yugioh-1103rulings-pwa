@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "6f60cfe69ed56428d8efa07a985a8641515785a8",
+  "sourceCommit": "2493d6a07d50b38e9b756f9730ec14628851eb99",
   "entries": [
+    {
+      "sha": "2493d6a07d50b38e9b756f9730ec14628851eb99",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-19T09:42:44+09:00",
+      "date": "2026-12-19T09:42:44+09:00",
+      "message": "v506：監修者のデッキ背景にテーマを代表する魔法・罠を追加\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：1103の15レシピはメインデッキの魔法・罠を選び、監修カード一覧1枠と1209・1402の準備中5枠にも背景を追加。既存の専用背景6枠は維持。サイト内のカード画像から絵柄だけを表示し、オフライン用キャッシュと更新履歴を更新。",
+      "files": [
+        "admin-history.json",
+        "credit-cards.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "6f60cfe69ed56428d8efa07a985a8641515785a8",
       "author": "igaiundine",

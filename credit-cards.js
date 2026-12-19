@@ -722,10 +722,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .showcase{isolation:isolate;position:relative;background:var(--ink);overflow:hidden;container-type:inline-size;border-bottom:1px solid #ffffff24}
 #stage{position:relative;height:clamp(222px,58cqw,55svh);overflow:hidden;container-type:size;background:linear-gradient(160deg,#222c33,#171e23 85%)}
 #stage.illustrated{background:linear-gradient(#ffffff70,#ffffff70),#e4eff6 var(--art) center var(--art-y) / cover no-repeat}
-/* カード枠の内側を正方形で抜き出し、縦長の拡大表示でも舞台全体を覆う。 */
-#stage.card-art{background:#e4eff6}
-.card-art::before{content:"";position:absolute;pointer-events:none;left:50%;top:var(--art-y);transform:translate(-50%,calc(-1 * var(--art-y)));width:max(100cqw,100cqh);aspect-ratio:1;background:linear-gradient(#ffffff70,#ffffff70),var(--art) 48.5% 42% / 150% auto no-repeat}
-.illustrated #detail,.card-art #detail{background:#0c1728d9}
+.illustrated #detail{background:#0c1728d9}
 .bar{display:flex;align-items:center;gap:9px;padding:0 15px;height:47px;border-bottom:1px solid #ffffff1f;background:#151b20}
 .bar strong{font-size:15px;letter-spacing:.05em}
 .bar>svg,#count{color:var(--metal)}
@@ -756,7 +753,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .waiting .idle{display:flex;align-items:center;justify-content:center;gap:4cqw}
 .waiting .deck{width:min(29cqw,85cqh);animation:arrive .45s ease-out both}
 .waiting p{margin:0;font-size:clamp(12px,3.3cqw,15px);color:#d1ddeb}
-.waiting .card-art .idle p{padding:.4em .75em;border-radius:6px;background:#0c1728d9;color:#fff}
+.waiting .illustrated .idle p{padding:.4em .75em;border-radius:6px;background:#0c1728d9;color:#fff}
 #pack{position:absolute;inset:0;margin:auto;display:grid;grid-template-columns:repeat(var(--columns,10),minmax(0,1fr));width:min(97%,var(--grid-limit));height:max-content;align-content:center;isolation:isolate}
 .card{position:relative;width:100%;aspect-ratio:59/86;display:block;border-radius:4%;user-select:none;touch-action:pan-y}
 .face,.reverse{display:block;position:absolute;inset:3% 4%;border-radius:4%;overflow:hidden;pointer-events:none;background:#172133;box-shadow:0 2px 5px #000b,0 0 0 1px #ffffff30}
@@ -1047,32 +1044,34 @@ const backgrounds = {
   "1103-samurai": ["credit-samurai.png","75%"],
   "1103-laggia": ["credit-laggia.png","42%"],
   "1103-debris": ["credit-debris.jpg","28%"],
-  "1103-tggadget": ["credit-tggadget.jpg","45%"]
+  "1103-tggadget": ["credit-tggadget.jpg","45%"],
+  "1103-hero": ["images/credit-backgrounds/1103-hero.webp","42%"], // ミラクル・フュージョン
+  "1103-karakuri": ["images/credit-backgrounds/1103-karakuri.webp","20%"], // 借カラクリ蔵
+  "1103-blackwing": ["images/credit-backgrounds/1103-blackwing.webp","55%"], // 黒い旋風
+  "1103-dragunity": ["images/credit-backgrounds/1103-dragunity.webp","20%"], // 竜の渓谷
+  "1103-gladiator": ["images/credit-backgrounds/1103-gladiator.webp","59%"], // 剣闘獣の戦車
+  "1103-gravekeeper": ["images/credit-backgrounds/1103-gravekeeper.webp","43%"], // 王家の眠る谷-ネクロバレー
+  "1103-worm": ["images/credit-backgrounds/1103-worm.webp","44%"], // W星雲隕石
+  "1103-morphtronic": ["images/credit-backgrounds/1103-morphtronic.webp","28%"], // ジャンクBOX
+  "1103-infernity": ["images/credit-backgrounds/1103-infernity.webp","45%"], // インフェルニティ・ガン
+  "1103-gear": ["images/credit-backgrounds/1103-gear.webp","40%"], // 歯車街
+  "1103-scrap": ["images/credit-backgrounds/1103-scrap.webp","55%"], // スクラップ・スコール
+  "1103-laval": ["images/credit-backgrounds/1103-laval.webp","38%"], // 真炎の爆発
+  "1103-alien": ["images/credit-backgrounds/1103-alien.webp","42%"], // 古代遺跡コードA
+  "1103-convulsion": ["images/credit-backgrounds/1103-convulsion.webp","50%"], // 天変地異
+  "1103-steelswarm": ["images/credit-backgrounds/1103-steelswarm.webp","28%"], // 悪夢再び
+  "1103-gimmicks": ["images/credit-backgrounds/1103-gimmicks.webp","48%"], // ブラック・ガーデン
+  "1209-evilswarm": ["images/credit-backgrounds/1209-evilswarm.webp","40%"], // 侵略の汎発感染
+  "1209-sfx": ["images/credit-backgrounds/1209-sfx.webp","49%"], // 簡易融合
+  "1209-infernity": ["images/credit-backgrounds/1209-infernity.webp","35%"], // インフェルニティ・バリア
+  "1402-madolche": ["images/credit-backgrounds/1402-madolche.webp","52%"], // マドルチェ・シャトー
+  "1402-dragon-ruler": ["images/credit-backgrounds/1402-dragon-ruler.webp","52%"] // 七星の宝刀
 };
 
-// カード名と縦方向の表示位置。ギャラリー未登録の枠はデッキ名で指定する。
-const cardBackgrounds = {
-  "1103-hero": ["ミラクル・フュージョン", 42],
-  "1103-karakuri": ["借カラクリ蔵", 20],
-  "1103-blackwing": ["黒い旋風", 55],
-  "1103-dragunity": ["竜の渓谷", 20],
-  "1103-gladiator": ["剣闘獣の戦車", 59],
-  "1103-gravekeeper": ["王家の眠る谷-ネクロバレー", 43],
-  "1103-worm": ["W星雲隕石", 44],
-  "1103-morphtronic": ["ジャンクBOX", 28],
-  "1103-infernity": ["インフェルニティ・ガン", 45],
-  "1103-gear": ["歯車街", 40],
-  "1103-scrap": ["スクラップ・スコール", 55],
-  "1103-laval": ["真炎の爆発", 38],
-  "1103-alien": ["古代遺跡コードA", 42],
-  "1103-convulsion": ["天変地異", 50],
-  "1103-steelswarm": ["悪夢再び", 28],
-  "1103-gimmicks": ["ライフチェンジャー", 38],
-  "ヴェルズ": ["侵略の汎発感染", 40],
-  "S・F・X": ["簡易融合", 49],
-  "インフェルニティ": ["インフェルニティ・バリア", 35],
-  "マドルチェ": ["マドルチェ・シャトー", 52],
-  "征竜": ["七星の宝刀", 52]
+// 同じ監修者でも環境ごとに背景を分ける。未登録のレシピには環境とデッキ名で対応する。
+const pendingBackgrounds = {
+  "1209": {"ヴェルズ":"1209-evilswarm", "S・F・X":"1209-sfx", "インフェルニティ":"1209-infernity"},
+  "1402": {"マドルチェ":"1402-madolche", "征竜":"1402-dragon-ruler"}
 };
 
 window.mountCreditCards = function(host, person, onOpen) {
@@ -1131,21 +1130,13 @@ window.mountCreditCards = function(host, person, onOpen) {
   const events = new AbortController();
   const {signal} = events;
   const box = $(".showcase"), launch = $(".launch"), stage = $("#stage"), pack = $("#pack");
-  const background = backgrounds[recipeKey];
-  const art = cardBackgrounds[recipeKey || person.deck];
+  const era = directory?.querySelector(".credit-tabs [aria-selected=true]")?.textContent;
+  const background = backgrounds[recipeKey || pendingBackgrounds[era]?.[person.deck]];
   if (background) {
     const [image, y] = background;
     stage.classList.add("illustrated");
     stage.style.setProperty("--art", 'url("./' + image + '")');
     stage.style.setProperty("--art-y", y);
-  } else if (art) {
-    const [name, y] = art;
-    const {img} = cardData(name);
-    if (img) {
-      stage.classList.add("card-art");
-      stage.style.setProperty("--art", "url(" + JSON.stringify(img) + ")");
-      stage.style.setProperty("--art-y", y + "%");
-    }
   }
   const idle = $(".idle"), skip = $("#skip"), repack = $("#repack"), enlarge = $("#enlarge");
   const particles = $(".particles"), flash = $(".flash"), zoom = $("#zoom");
