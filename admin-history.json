@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "0f23e12577a8904d641802dbb6f4e92fe2fddf4b",
+  "sourceCommit": "8f44bd82232174dc5c3d616d7050666a8abfac8d",
   "entries": [
+    {
+      "sha": "8f44bd82232174dc5c3d616d7050666a8abfac8d",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T04:07:52+09:00",
+      "date": "2026-12-20T04:07:52+09:00",
+      "message": "v511 自身の効果によるステータスの変動と効果の無効化を追加\n\n実装担当：Codex\r\n変更内容：早見表とQ&A８件、ライトエンドの裁定経緯と検証、ゼンマイ２枚の比較を掲載。既存９枚に参照リンクを追加。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-profile.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v511.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "0f23e12577a8904d641802dbb6f4e92fe2fddf4b",
       "author": "igaiundine",
