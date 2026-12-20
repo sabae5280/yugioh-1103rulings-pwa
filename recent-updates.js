@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-20","batch":"2026-12-20-v518","implementer":"Codex","card":"E・HERO ガイア","change":"裁定修正","summary":"装備魔法に関するQ&Aを３件追加。半減後の数値を固定する裁定の採用理由を難解Q&A３件に追記。"},
   {"date":"2026-12-20","batch":"2026-12-20-v517","implementer":"Codex","card":"ネクロバレーのしきたり","menuPage":"valley","change":"資料更新","summary":"墓地からの除外、効果の無効、例外を色別に整理。185種のカード解説と検索、A3横の印刷・PDF保存に対応。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v517","implementer":"Codex","card":"強欲で謙虚なフローチャート","menuPage":"pot","change":"資料更新","summary":"《強欲で謙虚な壺》を発動できるか、質問に答えて判定。77種のカード解説と検索、A3横の印刷・PDF保存に対応。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v516","implementer":"Codex","card":"ダメージステップ表","menuPage":"damageStep","change":"資料更新","summary":"攻撃宣言時の優先権と《次元幽閉》の環境差、リバース効果の発動と対象選択を追記。カードの色枠を追加し、印刷時は上部の例題を省略。","referenceOnly":true},

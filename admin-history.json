@@ -1,6 +1,38 @@
 {
-  "sourceCommit": "760adb169660ad5416680c0410b0842499abffb9",
+  "sourceCommit": "ca3262436819ef30d50b26ecdde03a80e4a7da12",
   "entries": [
+    {
+      "sha": "ca3262436819ef30d50b26ecdde03a80e4a7da12",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-20T15:48:19+09:00",
+      "date": "2026-12-20T15:48:19+09:00",
+      "message": "v517 ネクロバレーのしきたりと強欲で謙虚なフローチャートをデジタル化\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：原図と制作・監修者表示を保ち、カード解説・検索・個別裁定への往復・強謙の発動判定とリンク付きA3横PDFを追加。MR2当時の記録とサイト内の裁定に合わせて例を整理し、類例による扱いと当時の直接回答が未確認の条件を注記。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "guide-cards.js",
+        "guide.css",
+        "guide.js",
+        "index.html",
+        "menu-update.js",
+        "mr2-guide.html",
+        "pot-a3.pdf",
+        "pot-board.js",
+        "pot-cards.webp",
+        "pot-decor.webp",
+        "pot-examples.js",
+        "recent-updates.js",
+        "reference-library.js",
+        "site-release.js",
+        "sw.js",
+        "valley-a3.pdf",
+        "valley-board.js",
+        "valley-cards.webp",
+        "valley-decor.webp",
+        "valley-examples.js"
+      ]
+    },
     {
       "sha": "760adb169660ad5416680c0410b0842499abffb9",
       "author": "sabae5280",
