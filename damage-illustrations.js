@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const refs={
+  "奈落の落とし穴": { "name":"奈落の落とし穴", "thumb":"./images/n-row/n-06.png" },
   "朱光の宣告者": {
     "name": "朱光の宣告者",
     "thumb": "./thumb376-567.webp"
@@ -9,6 +10,18 @@
   "天罰": {
     "name": "天罰",
     "thumb": "./preview-card-f4a3f47669.webp"
+  },
+  "ＢＦ－蒼炎のシュラ": {
+    "name": "ＢＦ－蒼炎のシュラ",
+    "thumb": "./thumb376-642.webp"
+  },
+  "カードガンナー": {
+    "name": "カードガンナー",
+    "thumb": "./preview-card-29d2b6af5e.webp"
+  },
+  "キラー・トマト": {
+    "name": "キラー・トマト",
+    "thumb": "./mystic-tomato-dl1-078.jpg"
   },
   "クリッター": {
     "name": "クリッター",
@@ -217,7 +230,35 @@
     const fig=strip(items,arrow,caption,true);
     $('#principles .'+sel+' .ruleLinks').before(fig);
   }
-  overview('first',negate,'→','《天罰》は《氷帝メビウス》の効果の発動にチェーンします。');
+  // Both examples finish at the same timing. The order of the triggers decides
+  // which activation Divine Wrath can respond to.
+  const shura='ＢＦ－蒼炎のシュラ';
+  const examples=node('figure','dsTriggerCases');
+  const heading=node('figcaption');
+  heading.append(node('b','','⑥ ダメステ終了時'),'　TPの《'+shura+'》が相手モンスターを戦闘破壊し墓地へ送った例。任意効果は全て使い、《天罰》は手札１枚を捨てて発動。');
+  examples.append(heading);
+  function triggerCase(chain,negated,resolved){
+    const row=node('div','dsTriggerCase');
+    const track=node('div','dsChain');
+    chain.forEach(([name,who],i)=>{
+      if(i)track.append(node('span','dsNext','→'));
+      const card=link(name,'dsChainCard');
+      const label=node('span','dsChainLabel');
+      label.append(node('b','','C'+(i+1)),' '+who);
+      card.append(label,node('span','dsChainName',name===shura?'シュラ':name));
+      card.setAttribute('aria-label','チェーン'+(i+1)+' '+who+' '+card.title);
+      track.append(card);
+    });
+    const outcome=node('p');
+    outcome.append(node('strong','','直前のC2の発動を無効。'),node('span','',negated),node('span','',resolved));
+    row.append(track,outcome);
+    examples.append(row);
+  }
+  triggerCase([['カードガンナー','NTP 強制'],[shura,'TP 任意'],['天罰','NTP']],
+    'シュラを破壊し、','NTPが１枚ドロー。');
+  triggerCase([[shura,'TP 任意'],['キラー・トマト','NTP 任意'],['天罰','TP']],
+    'トマトは墓地のまま。','TPがシュラの効果でＢＦを特殊召喚。');
+  $('#principles .first .ruleLinks').before(examples);
   overview('second',duel,'battle','《オネスト》を使っても勝てないのはなぜ？');
   overview('flow',direct,'→','直接攻撃を宣言した時、手札の誘発効果をチェーンできる例です。');
   const mobile=strip([[neos],[scout]],'battle','',true);
@@ -296,7 +337,9 @@
     }
   }
   for(const body of document.querySelectorAll('.rulesLayer .modalbody'))decorate(body,false);
-  for(const p of document.querySelectorAll('#sheet .words p,#sheet .side p'))decorate(p,true);
+  for(const region of document.querySelectorAll('#sheet .words,#sheet .rewind,#sheet .rewind-title,#sheet .decision'))decorate(region,false);
+  for(const p of document.querySelectorAll('#sheet .side p'))decorate(p,true);
+  decorate(heading,false);
   for(const p of document.querySelectorAll('#principles .dsStrip figcaption'))decorate(p,p.closest('.second')!==null);
   window.decorateDamageReferences=el=>decorate(el,true);
 })();

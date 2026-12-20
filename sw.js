@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v514";
+const CACHE_NAME = "rulings-1103-v515";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./rulings-update-v491.js?v=491",
@@ -16,6 +16,34 @@ const CORE = [
   "./rulings-update-v508.js?v=508",
   "./rulings-update-v509.js?v=510",
   "./rulings-update-v511.js?v=513",
+  "./rulings-update-v515.js?v=515",
+  "./damage-battle.js?v=515",
+  "./damage-battle.css?v=515",
+  "./damage-badges.css?v=515",
+  "./damage-principles.css?v=515",
+  "./icons/ds-other.svg",
+  "./ds515/4340.jpg",
+  "./ds515/4393.jpg",
+  "./ds515/4751.jpg",
+  "./ds515/5318.jpg",
+  "./ds515/5893.jpg",
+  "./ds515/7429.jpg",
+  "./ds515/8957.jpg",
+  "./ds515/8975.jpg",
+  "./ds515/9104.jpg",
+  "./ds515/9335.jpg",
+  "./ds515/9852.jpg",
+  "./images/a-o-j-row/a-card-20.png",
+  "./k-17.png",
+  "./images/additional-20261009-2/07.png",
+  "./k-23.png",
+  "./earthbound-immortal-aslla-piscu-1103.jpg",
+  "./earthbound-immortal-ccarayhua-1103.jpg",
+  "./card-06.webp",
+  "./archive-card-28ade78025.png",
+  "./t-row-images/1790517827-LeAqhCJ7PFIw1yiuUc0tVS5b.png",
+  "./card-24.png",
+  "./images/m-row/m-25.png",
   "./rulings-update-v512.js?v=513",
   "./card-orcs-jp043.jpeg",
   "./card-le12-jp001.jpeg",
@@ -160,7 +188,7 @@ const CORE = [
   "./ds-parchment.jpg",
   "./ds-mr2-title.png",
   "./rulings-mr2-life-explosion.js?v=482",
-  "./damage-illustrations.js?v=491",
+  "./damage-illustrations.js?v=515",
   "./damage-illustrations.css?v=482",
   "./thumb376-567.webp",
   "./preview-card-f4a3f47669.webp",
@@ -434,12 +462,12 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=514",
+  "./site-release.js?v=515",
   "./menu-content.js?v=514",
-  "./recent-updates.js?v=514",
+  "./recent-updates.js?v=515",
   "./management-ids.js?v=461",
   "./contributors.js?v=482",
-  "./card-margins.js?v=512",
+  "./card-margins.js?v=515",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
   "./rulings-equites-to-night-assailant-20261205.js?v=439",
@@ -451,7 +479,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=461",
   "./card-profile.css?v=432",
   "./card-records.js?v=499",
-  "./card-effect-rows.js?v=513",
+  "./card-effect-rows.js?v=515",
   "./card-english-traps.js?v=432",
   "./card-english-spells.js?v=433",
   "./card-english-monsters.js?v=433",
@@ -616,10 +644,10 @@ const CORE = [
   "./dark-ruler-ha-des-preview.webp",
   "./revived-king-ha-des-csoc-jp044.jpg",
   "./revived-king-ha-des-preview.webp",
-  "./damage-links.js?v=480",
+  "./damage-links.js?v=515",
   "./damage-effects.js?v=494",
   "./damage-manual.css?v=469",
-  "./damage-manual.js?v=494",
+  "./damage-manual.js?v=515",
   "./damage-rules.css?v=480",
   "./damage-rules.js?v=469",
   "./mr2-02-spaced.webp?v=469",
@@ -701,7 +729,7 @@ const CORE = [
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-draw.js?v=496",
   "./credit-cards.js?v=507",
-  "./app.js?v=514",
+  "./app.js?v=515",
   "./icons/ds-continuous.png",
   "./icons/ds-equip.png",
   "./icons/ds-free.png",
@@ -712,9 +740,9 @@ const CORE = [
   "./icons/ds-quick.png",
   "./icons/ds-replace.png",
   "./tdgs-jp019.jpg",
-  "./damage-step.html?v=509",
+  "./damage-step.html?v=515",
   "./damage-table.css?v=469",
-  "./damage-table.js?v=509",
+  "./damage-table.js?v=515",
   "./damage-data.js?v=499",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
@@ -795,9 +823,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   // The chart is release-versioned. Ignore optional return parameters when offline.
-  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470", "480", "482", "491", "494", "495", "497", "498", "499", "500", "501", "502", "503", "505", "508", "509"].includes(url.searchParams.get("v"))) {
+  if (url.pathname.endsWith("/damage-step.html") && ["422", "437", "444", "445", "446", "447", "448", "449", "450", "451", "452", "459", "460", "461", "463", "468", "469", "470", "480", "482", "491", "494", "495", "497", "498", "499", "500", "501", "502", "503", "505", "508", "509", "515"].includes(url.searchParams.get("v"))) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=509"))));
+      (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=515"))));
     return;
   }
   if (isMedia(url)) {

@@ -1,0 +1,95 @@
+/* Each timing has its own number of examples. Keep each label and its cards together. */
+#principles .periodNote {
+  margin:.5em 1em 0; padding-left:.65em; border-left:3px solid #477568;
+  font-size:.94em; color:#244d47; line-height:1.45;
+}
+#sheet .groups {
+  grid-template-columns:repeat(var(--group-count,3),minmax(0,1fr));
+  gap:8px; padding:6px 7px;
+}
+#sheet .group,#sheet .group.short {
+  grid-template-columns:minmax(0,1fr) repeat(3, minmax(68px,18%)) 46px;
+  border:1.5px solid #7f99a9; border-radius:7px; background:#fff;
+}
+#sheet .group.short { grid-template-columns:minmax(0,1fr) repeat(3,minmax(68px,20%)) 6px }
+#sheet .group:after,#sheet .group .category:before {display:none}
+#sheet .group .category {
+  min-width:0; min-height:0; gap:3px; padding:2px 4px; line-height:1.2;
+  color:var(--deep); border-radius:6px 0 0 6px; border-right:1.5px solid #8da4b1;
+  white-space:normal; background:var(--pale); text-wrap:balance;
+}
+#sheet .group .category:after {
+  content:'解説を見る  ›'; display:block; color:var(--deep);
+  font-size:14px; font-weight:750; text-decoration:underline; text-underline-offset:2px;
+}
+#sheet .group .category:is(:hover,:focus-visible) { background:#dfedf4; outline:2px solid var(--deep); outline-offset:-2px }
+#sheet .groups .art { width:64px; height:64px; border-radius:3px }
+#sheet .group .more {gap:2px}
+#sheet .group .more .plus {width:30px;height:30px}
+#sheet .waitChoices>* { border:1px solid #8ca5b6; border-radius:6px }
+#sheet .priority span { background:#165373; color:white; font-size:15px; font-weight:750; margin-top:6px; padding:3px 6px; border-radius:3px }
+#sheet .group[data-group="11"] {border:3px solid #af3926;--deep:#922b1b;--pale:#fff0df}
+#sheet .group[data-group="11"] .category {border-color:#c57967}
+#sheet .battle .words {padding:2px 10px;line-height:1.34}
+#sheet .battle .words p {display:block}
+#sheet .battle .words p:before {display:none}
+#sheet .battle .words p {padding-left:0}
+#sheet .battle .mark.neither {color:#526975}
+/* The counter trap example belongs to the attack declaration, before the next free window. */
+:root { --decision-height:96px; --rewind-height:314px; --battle-height:calc(var(--rh)*6 + var(--decision-height) + var(--rewind-height)) }
+#sheet .grid.battle {grid-template-rows:repeat(5,var(--rh)) var(--decision-height) var(--rh) var(--rewind-height)}
+#sheet .battle .decision {
+  grid-area:6 / 2 / span 1 / span 4; display:grid; align-items:stretch; grid-template-columns:408px 1fr 1.28fr 1.25fr;
+  border-block:2px solid #a33322; background:#fff4e6; font-size:17px; line-height:1.38; color:#532b21;
+}
+#sheet .decision>div {border-left:1px solid #d7a593;align-self:center;padding:0 16px;font-weight:550}
+#sheet .decision b {display:block;color:#932a18;font-weight:850}
+#sheet .decision button {font-weight:800;background:#932f20;color:white;font-size:1.14em}
+#sheet .decision button span {display:block;font-size:.8em;color:#fff2c7;text-decoration:underline;text-underline-offset:3px;margin-top:.2em}
+#sheet .decision button:hover {background:#702319}
+#sheet .cell.rewind-title {line-height:1.38;gap:10px;text-align:center}
+#sheet .rewind-title p {font-weight:600;font-size:17px;color:#4a3030}
+#sheet .cell.rewind {
+  display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;
+  background:#fffaf3;color:#243b4a;font-size:17px;line-height:1.35;padding:4px 12px;gap:4px;
+}
+#sheet .replayFlow {display:flex;justify-content:space-between;align-items:center;gap:5px;color:#174863}
+#sheet .replayFlow b {padding:.25em .6em;background:#e4eff3;border:1px solid #92afbd;border-radius:4px;text-align:center;flex:1 1 auto}
+#sheet .replayFlow i {font-style:normal;color:#993821;font-weight:900}
+#sheet .rewind table {border-collapse:collapse;width:100%;table-layout:fixed;font-size:inherit;background:white;text-align:left}
+#sheet .rewind :is(th,td) {border:1px solid #a1b0b8;padding:4px 10px}
+#sheet .rewind th {width:9em;color:#164566;background:#e2eff7;white-space:nowrap;text-align:center;font-weight:800}
+#sheet .rewind tr:nth-child(2) th {color:#135149;background:#def0e9}
+#sheet .rewind tr:last-child th {color:#84271c;background:#fae6dc}
+#sheet .rewind p b {color:#912719}
+#sheet .rewind-note .words {display:grid;gap:5px}
+#sheet .rewind-note .words p:first-child {font-weight:850}
+@media print {
+  :root {
+    --rh:90px; --decision-height:90px; --rewind-height:275px; --paperScale:.266;
+    --columns:114px 312px 342px 2560px 1092px; --main:4420px; --rowHeading:768px;
+    --side:208px 198px 214px 250px 360px;
+  }
+  #sheet .frame {grid-template-rows:59px var(--bh) calc(2 * var(--rh)) var(--bh) var(--battle-height) var(--bh) calc(4 * var(--rh)) var(--bh) calc(5 * var(--rh)) var(--bh) calc(5 * var(--rh)) var(--bh) var(--rh) var(--bh) calc(3 * var(--rh)) var(--bh) var(--rh)}
+  #sheet .groups {padding:3px 5px;gap:8px}
+  #sheet .group,#sheet .group.short {border-width:2px;grid-template-columns:minmax(0,1fr) repeat(3,18%) 23px}
+  #sheet .group.short {grid-template-columns:minmax(0,1fr) repeat(3,18%) 10px}
+  #sheet .category:after,#sheet .decision button span,#sheet .more {display:none!important}
+  #sheet .priority span {font-size:18px;padding:1px 8px;margin-top:0}
+  #sheet .cell.rewind {gap:3px}
+  #sheet .rewind-title p,#sheet .rewind-title b,#sheet .rewind-title button {font-size:21px}
+  #sheet .rewind :is(th,td) {padding:3px 10px}
+  #sheet .rewind-note .words {gap:3px}
+  #sheet .rewind a.dsText {color:inherit}
+  #sheet,#principles {width:5654px}
+  #principles {font-size:25px}
+  #sheet .battle .decision {grid-template-columns:654px 1fr 1.27fr 1.23fr;font-size:22px;line-height:1.22}
+  #sheet .group .category b,#sheet .group.short .category b {font-size:24px}
+  #sheet .group .category span {font-size:20px}
+  #sheet .cell.rewind,#sheet .note,#sheet .extension .note {font-size:22px;line-height:1.18}
+  #sheet .battle .words {padding:0 9px;line-height:1.18}
+  #sheet .rewind-note .words {line-height:1.23}
+  #sheet .groups .art {width:55px;height:55px}
+  #sheet .group:has(.effectCaption) .art {margin-bottom:17px}
+  #sheet .group .effectCaption {font-size:15px;line-height:15px;top:100%}
+}

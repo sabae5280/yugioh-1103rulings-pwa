@@ -22,17 +22,26 @@ const category={
  L:['罠③','罠の発動・墓地の効果',3],I:['罠③','罠の効果の発動',3],
  B:['強制①','必ず発動する効果',1],F:['任意②','任意に発動する効果',2],
  P:['永続','永続効果'],A:['適用','効果の適用'],D:['適用','発動済みの効果の適用'],
+ N:['他','分類されない効果'],
  X:['確認','条件の確認'],Y:['表に','リバースの確認・発動は⑤'],Z:['決定','身代わりの決定'],
  U:['身代り','身代わりの処理'],O:['処理','効果の処理']
 };
 const hitList=catalog.map(()=>[]);
-// Visit the new attack bonus group before the damage calculation example.
-groups.forEach((group,k)=>group[4].forEach(([id])=>{
- if(k===87)hitList[id].unshift(k);
- else hitList[id].push(k);
-}));
+// Match the chart's reading order even when a new category was appended later.
+const displayOrder=rows.flatMap(row=>rowGroups[row.dataset.row]);
+for(const k of [...displayOrder,...groups.map((_,k)=>k).filter(k=>!groupRows.has(k))]){
+ for(const [id] of groups[k][4])hitList[id].push(k);
+}
 const itemFor=(k,id)=>groups[k][4].find(t=>t[0]===id);
-const typeFor=(k,id)=>occurrenceInfo[k][id][0];
+// Caption the effect used here. The same monster may have several different effects.
+const typeFor=(k,id)=>k===5&&id===249?'N':occurrenceInfo[k][id][0];
+const effectCaptions={W:'誘：強制',V:'誘：任意',H:'誘：任意',K:'即時：強制',B:'強制',F:'任意'};
+function effectCaption(code){
+ const label=el('span',effectCaptions[code],'effectCaption');
+ label.dataset.effect=code;
+ label.setAttribute('aria-hidden','true');
+ return label;
+}
 const isResponse=t=>'RCKS'.includes(t);
 const shortRange=k=>['①～③－ⅰ','Ⓢ～②・⑦','直接チェーン','直接チェーン','新たに誘発','Ⓢ・⓪・⑦'][k-81];
 function timing(k,id){
@@ -120,14 +129,15 @@ $('ranges').onclick=()=>{
 const callAfter=()=>modal($('trigger'));
 $('after').querySelector('.moreHelp').onclick=callAfter;
 grids.forEach((grid,i)=>{
- const gridRows=all('.groups',grid);
+ // Extra explanation rows do not have a card group or a timing number.
+ const rowAtLine=new Map(all('.groups',grid).map((row,n)=>[parseInt(row.style.gridArea)||n+1,rowNum(row)]));
  all('.mark',grid).forEach((m,index)=>{
-  const pos=(parseInt(m.parentElement.style.gridArea)||index+1)-1;
-  const r=gridRows[pos]?rowNum(gridRows[pos]):-1;
-  const none=r===-1||r>=11&&r<=14;
+  const line=parseInt(m.parentElement.style.gridArea)||index+1;
+  const r=rowAtLine.get(line)??-1;
+  const none=r===1||r>=11&&r<=14;
   const yes=m.classList.contains('yes');
   const label=none?'発動機会なし':yes?'任意に次のチェーンを組める':'任意には次のチェーンを組めない';
-  const special=r===-1?'攻撃対象を選び直す際、攻撃宣言をやり直すことはありません。':none?'③－ⅱ～ⅴは、攻守やダメージ、戦闘破壊を確定する手順です。各行の処理後に、任意に新たなチェーンを組む機会はありません。':m.title;
+  const special=r===-1?'この○は、巻き戻しの原因となったチェーンの処理後、攻撃対象を選び直す前の発動機会です。特殊召喚が最後の処理なら《激流葬》なども発動できます。誘発効果などを確認し、さらに発動があれば、その処理後も確認します。双方が続けて優先権を放棄し、攻撃を続けられる場合に巻き戻します。':r===1?m.title:none?'③－ⅱ～ⅴは、攻守やダメージ、戦闘破壊を確定する手順です。各行の処理後に、任意に新たなチェーンを組む機会はありません。':m.title;
   if(none){m.className='mark neither';m.textContent='―';}
   m.title=label;m.setAttribute('aria-label','処理後　'+label);
   m.onclick=()=>{
@@ -135,7 +145,7 @@ grids.forEach((grid,i)=>{
    $('after').querySelector('.when').textContent=r<0?'巻き戻し':phaseTitles[phases[r]]+' ／ '+timingNames[r];
    const box=$('afterInfo');box.replaceChildren();
    if(special!==label)box.append(el('p',special.replace(/([^。])$/,'$1。')));
-   if(r>=1&&r<=4)box.append(el('p','「攻撃宣言時」に発動できるのは最初のチェーンまでです。その処理後は⓪－ⅱに進みます。'));
+   if(r>=1&&r<=4)box.append(el('p','「攻撃宣言時」に発動できるのは最初のチェーンまでです。その後も攻撃が続くなら、⓪－ⅱで新たなチェーンを組めます。'));
    if(r===10)box.append(el('p','《オネスト》などを③－ⅰに発動する場合も、このチェーンに加える必要があります。'));
    if(r>=15&&r<=19)box.append(el('p','④の５行は同じタイミングです。行ごとに別々のチェーンを組むことはできません。'));
    box.append(el('p','処理中に新たに発動条件を満たした誘発効果は、この記号にかかわらず、一連の処理後に発動できるかを確認します。','callout'));modal($('after'));
@@ -144,9 +154,10 @@ grids.forEach((grid,i)=>{
 });
 const equipEffects=new Set([36,70,83,104,123,148,164,184,188,200,202,203,245,331,332]);
 function artMarks(k,id){
- const [code,location]=occurrenceInfo[k][id],marks=[];
+ const code=typeFor(k,id),location=occurrenceInfo[k][id][1],marks=[];
  if('QRKJG'.includes(code))marks.push('quick');
  if(code==='P')marks.push('continuous');
+ if(code==='N')marks.push('other');
  if(code==='D')marks.push('lingering');
  if('ZU'.includes(code))marks.push('replace');
  if(equipEffects.has(id))marks.push('equip');
@@ -161,11 +172,15 @@ window.addArtLabel=button=>{
  const code=typeFor(k,id),[badge,kind,p]=category[code];
  button.dataset.badge=badge;
  if(code!=='K')button.dataset.priority=p||0;
+ if(effectCaptions[code])button.append(effectCaption(code));
  const marks=artMarks(k,id);
  if(marks.length){
    const strip=el('span',undefined,'artMarks');
    strip.setAttribute('aria-hidden','true');
-   for(const mark of marks)strip.append(legendImages.get(mark).cloneNode());
+   for(const mark of marks){
+     const icon=legendImages.get(mark);
+     if(icon)strip.append(icon.cloneNode());
+   }
    button.append(strip);
  }
  button.setAttribute('aria-label','《'+catalog[id].name+'》 '+kind+(p?' 優先度'+p:'')+marks.filter(m=>['hand','grave','equip','note'].includes(m)).map(m=>'・'+legendImages.get(m).alt).join('')+'の処理と補足');
@@ -173,7 +188,10 @@ window.addArtLabel=button=>{
 all('.art,.entry[data-card]').forEach(window.addArtLabel);
 function closeDialogs(){for(const d of all('dialog[open]').reverse())d.close();}
 window.decoratePreview=(k,id)=>{
- const [code,loc,parts]=occurrenceInfo[k][id], [,type,p]=category[code];
+ const [,loc,parts]=occurrenceInfo[k][id],code=typeFor(k,id),[,type,p]=category[code];
+ // A loaded scan can replace the portrait asynchronously, so keep the caption beside it.
+ $('detail').querySelector('.effectCaption')?.remove();
+ if(effectCaptions[code])$('portrait').after(effectCaption(code));
  const tags=new Set([timing(k,id),type]);
  if(p)tags.add('優先度 '+p);
  if(p||code==='K')tags.add(loc).add(isResponse(code)?'直接チェーン':'チェーンを作る');

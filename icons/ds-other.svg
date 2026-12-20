@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>他　分類されない効果</title>
+  <path fill="#fff" stroke="#090f1d" stroke-width="7" stroke-linejoin="round" d="M33 8h62l29 56-29 56H33L4 64Z"/>
+  <path fill="#493c79" d="M37 16h54l24 48-24 48H37L13 64Z"/>
+  <path fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="round"
+        d="M45 38Q40 52 29 64M39 51V91M59 44V84Q59 91 65 91H87Q94 91 94 82M51 62L91 46V65Q91 71 85 71M75 35V79"/>
+</svg>

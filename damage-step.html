@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="./damage-manual.css?v=469">
 <link rel="stylesheet" href="./damage-rules.css?v=480">
 <link rel="stylesheet" href="./damage-illustrations.css?v=482">
+<link rel="stylesheet" href="./damage-battle.css?v=515">
+<link rel="stylesheet" href="./damage-principles.css?v=515">
+<link rel="stylesheet" href="./damage-badges.css?v=515">
 </head>
 <body>
 <header class="tools">
@@ -38,6 +41,29 @@
 <button data-jump="s6"><b>⑥</b>ダメステ終了時</button>
 <button data-jump="end"><b>⑦</b>エンドステップ</button>
 </nav><h3>列に移動</h3><div class="columnList"><button data-col="0">進行</button><button data-col="3">該当カード</button><button data-col="4">処理と注意点</button><button data-col="5">限定・攻守</button><button data-col="7">無効系</button><button data-col="9">追加誘発</button></div><div class="navOptions"><button id="ranges" aria-haspopup="dialog">発動範囲を見る</button><button id="print">印刷（A3横）</button></div></div></dialog>
+<dialog class="rulesLayer" id="periodRule" aria-labelledby="periodTitle">
+<div class="modalhead"><div><div class="when">マスタールール２　当サイトの採用基準</div><h2 id="periodTitle">なぜ2012年５月末以降のルール？</h2></div>
+<form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
+<div class="modalbody">
+<p>マスタールール２の初期は、手札で発動する任意の誘発効果をどの順番でチェーンに組むかが定まっておらず、似た発動条件のカードでも裁定に食い違いがありました。</p>
+<h3>手札から発動する任意の誘発効果は優先度３</h3>
+<p>2012年５月末頃に扱いが整理され、公開されている任意の誘発効果を組み終えた後に、手札などの非公開領域で発動する任意の誘発効果を確認するようになりました。手札で発動する強制の誘発効果は優先度１です。</p>
+<p>現在のゲートボールでも、大手CSを含め、この時期の発動順を採用していることから、当サイトでは1103環境もこの基準で統一しています。</p>
+</div></dialog>
+<dialog class="rulesLayer" id="counterChoice" aria-labelledby="choiceTitle">
+<div class="modalhead"><div><div class="when">⓪－ⅰ　攻撃宣言時の駆け引き</div><h2 id="choiceTitle">カウンター罠を誘い、攻撃を通す</h2></div>
+<form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
+<div class="modalbody">
+<p>攻撃側が先に発動できるとき、相手がどうしても止めたいカード（マストカウンター）を攻撃宣言に合わせて使う手があります。例えば、相手の伏せカードが《神の宣告》と《聖なるバリア －ミラーフォース－》の場合です。</p>
+<h3>チェーン１　攻撃側が《血の代償》を表にする</h3>
+<p>前のターンまでにセットしていた《血の代償》を発動します。自分のバトルフェイズなので、ここでは表にするだけです。500LPを払って通常召喚できるのは自分のメインフェイズと相手のバトルフェイズです。</p>
+<h3>チェーン２　相手はどちらを選ぶ？</h3>
+<p><strong>《神の宣告》で止める場合</strong>　カウンター罠には、発動条件を満たすカウンター罠しかチェーンできません。《聖なるバリア －ミラーフォース－》や《次元幽閉》はこの攻撃宣言に対して使えなくなります。</p>
+<p><strong>《聖なるバリア －ミラーフォース－》で迎撃する場合</strong>　《血の代償》に直接チェーンする機会を逃します。後から《神の宣告》でその《血の代償》の発動を無効にはできません。</p>
+<h3>ほかの候補</h3>
+<p>《諸刃の活人剣術》《リビングデッドの呼び声》《究極・背水の陣》で追撃するモンスターの特殊召喚を狙う手もあります。これらには《神の警告》も使えます。召喚を伴わず《血の代償》を表にするだけの発動には使えません。</p>
+<p>相手がカウンター罠を使うかは任意です。攻撃宣言時の罠を封じても、⓪－ⅱの《月の書》などで攻撃が止まることはあります。</p>
+</div></dialog>
 <dialog class="rulesLayer" id="triggerOrder" aria-labelledby="triggerOrder-title">
 <div class="modalhead"><div><div class="when">効果処理の原則 １</div><h2 id="triggerOrder-title">同時に発動する誘発効果の発動順</h2></div>
 <form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
@@ -189,14 +215,16 @@
 <dialog class="rulesLayer" id="readingGuide" aria-labelledby="readingGuide-title">
 <div class="modalhead"><div><div class="when">ダメージステップ表</div><h2 id="readingGuide-title">表の見方</h2></div>
 <form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
-<div class="modalbody"><p>「移動」からステップや列を選べます。表は上下左右に動かせます。２本指で拡大・縮小し、「全体」で表全体を見渡せます。</p><p>「検索」で１枚選ぶと、表の該当箇所が強調されます。表のカードを押すと、そのタイミングでの処理や発動の優先度を確認できます。解説に添えたカード画像や下線付きのカード名を押すと、カードの詳細が別のタブで開きます。</p><p>アイコンはその欄で扱う効果を表します。通常の誘発効果には種類のアイコンが付きません。手札・墓地の印や特記事項は別に表示します。CBはチェーンブロック、Spはスペルスピードの略です。</p><p>「処理後」は同じタイミングで、任意に次のチェーンを組めるかを示します。○は可能、×は不可、―は発動の機会を設けない手順です。新たに発動条件を満たした誘発効果は右端の列を参照してください。</p><p>「Free Chain」でフリーチェーンの例を、「＋」で各項目の掲載例を開けます。</p><p>「強制即時」は、条件を満たしたときに必ず発動する誘発即時効果です。発動順は⑤・⑥を確認してください。</p><p>ダメージステップでは、各タイミングの発動制限と個別の発動条件に従います。</p></div></dialog>
+<div class="modalbody"><p>「移動」からステップや列を選べます。表は上下左右に動かせます。２本指で拡大・縮小し、「全体」で表全体を見渡せます。</p><p>「検索」で１枚選ぶと、表の該当箇所が強調されます。表のカードを押すと、そのタイミングでの処理や発動の優先度を確認できます。解説に添えたカード画像や下線付きのカード名を押すと、カードの詳細が別のタブで開きます。</p><p>アイコンはその欄で扱う効果を表します。画像の下の「誘：強制」「誘：任意」は誘発効果の発動が必須かどうかを示します。「他」は分類されない効果です。手札・墓地の印や特記事項は別に表示します。CBはチェーンブロック、Spはスペルスピードの略です。</p><p>「処理後」は同じタイミングで、任意に次のチェーンを組めるかを示します。○は可能、×は不可、―は発動の機会を設けない手順です。新たに発動条件を満たした誘発効果は右端の列を参照してください。</p><p>カテゴリ名を押すと、解説と該当カードを確認できます。「Free Chain」でフリーチェーンの例を、「＋」で各項目の掲載例を開けます。</p><p>「即時：強制」は、条件を満たしたときに必ず発動する誘発即時効果です。発動順は⑤・⑥を確認してください。</p><p>ダメージステップでは、各タイミングの発動制限と個別の発動条件に従います。</p></div></dialog>
 <main aria-label="ダメージステップ表。上下左右にスクロールできます。" id="viewport" tabindex="0">
 <section id="principles" aria-label="効果処理の原則">
 <h1><img alt="マスタールール２　ダメージステップ＋α　完全解説マニュアル" width="2048" height="682" src="./ds-mr2-title.png"></h1>
 <div class="compactRules">
 <button data-layer="triggerOrder" aria-haspopup="dialog"><span>効果処理の原則 <b>１</b></span>誘発効果の発動順<i aria-hidden="true">›</i></button>
 <button data-layer="priorityNotes" aria-haspopup="dialog"><span>効果処理の原則 <b>２</b></span>発動優先度<i aria-hidden="true">›</i></button>
+<button data-layer="periodRule" aria-haspopup="dialog">なぜ2012年５月末以降？<i aria-hidden="true">›</i></button>
 <button data-layer="rights" aria-haspopup="dialog">チェーンを組む手順<i aria-hidden="true">›</i></button>
+<button data-layer="counterChoice" aria-haspopup="dialog">攻撃宣言時の駆け引き<i aria-hidden="true">›</i></button>
 <button data-layer="battleCases" aria-haspopup="dialog">ダメージ計算時の３例<i aria-hidden="true">›</i></button>
 </div>
 <section class="overview first">
@@ -224,6 +252,7 @@
 </section>
 <section class="overview flow">
 <h2>チェーンを組む手順<span>マスタールール２（2012年５月末以降）</span></h2>
+<p class="periodNote">手札の任意誘発の発動順が整理された時期に合わせ、1103環境もこの手順で扱います。</p>
 <ol class="flowList">
 <li><b>①〜④</b><div><strong>同時に誘発した効果</strong><p>原則１の順で発動。</p></div></li>
 <li><b>⑤ → ⑥</b><div><strong>強制の誘発即時効果</strong><p>TP、NTPの順で発動。</p></div></li>
@@ -231,24 +260,26 @@
 <li><b>⑧</b><div><strong>見送ったら、相手に確認</strong><p>発動したら⑤へ戻ります。</p></div></li>
 </ol>
 <p class="conclude">２人が続けて見送ったら、チェーンを逆順で処理します。発動がなければ次の手順へ進みます。</p>
-<div class="ruleLinks"><button data-layer="rights" aria-haspopup="dialog">優先権とスペルスピード<i aria-hidden="true">›</i></button></div>
+<div class="ruleLinks"><button data-layer="periodRule" aria-haspopup="dialog">なぜ2012年５月末以降？<i aria-hidden="true">›</i></button><button data-layer="rights" aria-haspopup="dialog">優先権とスペルスピード<i aria-hidden="true">›</i></button></div>
 </section>
 <div id="effectLegend" aria-label="アイコンの見方" role="group" tabindex="0">
 <button class="fc" data-timing="バトルフェイズ中の発動例" aria-label="フリーチェーンの掲載例を見る"><img data-icon="free" src="./icons/ds-free.png" alt="フリーチェーン"><span>フリーチェーン<small>条件を満たす誘発即時効果も可（Sp2）</small></span></button>
-<div><span class="plainMark">なし</span><span>誘発効果<small>モンスター効果（Sp1）</small></span></div>
-<div><img data-icon="quick" src="./icons/ds-quick.png" alt="即"><span>誘発即時効果<small>Sp2</small></span></div>
+<div><span class="effectSample"><b>誘：強制</b><b>誘：任意</b></span><span>誘発効果<small>モンスター効果（Sp1）</small></span></div>
+<div><img data-icon="quick" src="./icons/ds-quick.png" alt="即"><span>誘発即時効果<small>強制のみ「即時：強制」と表示（Sp2）</small></span></div>
 <div><img data-icon="continuous" src="./icons/ds-continuous.png" alt="永"><span>永続効果<small>CBを作らない</small></span></div>
 <div><img data-icon="lingering" src="./icons/ds-lingering.png" alt="残"><span>残存効果<small>CBを作らない</small></span></div>
 <div><img data-icon="equip" src="./icons/ds-equip.png" alt="装備"><span>装備関連効果</span></div>
 <div><img data-icon="replace" src="./icons/ds-replace.png" alt="身代わり"><span>身代わり効果<small>CBを作らない</small></span></div>
 <div><img data-icon="hand" src="./icons/ds-hand.png" alt="手札で発動"><span>手札誘発<small>Sp1・2</small></span></div>
 <div><img data-icon="grave" src="./icons/ds-grave.png" alt="墓地で発動"><span>墓地誘発<small>Sp1・2</small></span></div>
+<div><img data-icon="other" src="./icons/ds-other.svg" alt="他"><span>分類されない効果<small>CBを作らない</small></span></div>
+<div><span class="effectSample"><b>強制</b><b>任意</b></span><span>魔法・罠の効果<small>誘発効果と同じ扱い</small></span></div>
 <div><img data-icon="note" src="./icons/ds-note.png" alt="特記事項あり"><span>特記事項あり<small>カードの補足を参照</small></span></div>
 </div>
 <div class="tableKey">
 <b>処理後</b><span><strong class="yes">○</strong> 次のチェーン可</span><span><strong class="no">×</strong> 任意では不可</span><span><strong>―</strong> 発動機会なし</span>
 <span class="swipeNote">↔ 左右にスクロール</span>
-<span class="keyNote">カードを押すと処理を表示　＋ 掲載例の一覧</span>
+<span class="keyNote">カテゴリ名で解説　カードで個別の処理　＋ 一覧</span>
 <span class="paper-only">各タイミングの発動制限と、個別の発動条件に従います。</span>
 <button data-layer="readingGuide" aria-haspopup="dialog">表の見方<i aria-hidden="true">›</i></button>
 </div>
@@ -271,38 +302,60 @@
 <div class="cell groups cut" data-row="21"></div>
 <div class="cell note cut"><div class="words"><p>◆ ⓪の待機ではTPが先に攻撃を宣言できる。<em>最初の宣言を防ぐには、ここで《威嚇する咆哮》を発動するか、除去などで攻撃を妨げる。</em></p></div><button aria-haspopup="dialog" aria-label="処理後　○　同じタイミングで任意に次のチェーンを組めます" class="mark yes" tabindex="0" title="同じタイミングで任意に次のチェーンを組めます">○</button></div></section>
 <div class="band blue" style="grid-column:1;grid-row:4"><h2>⓪　バトルステップ</h2><p>スタートステップを終えると自動的に⓪の待機へ進む。⑥の処理を終えると⓪に戻り、次の行動を選ぶ。</p></div>
-<section aria-label="バトルステップ" class="grid battle" style="grid-column:1;grid-row:5;--rows:7">
-<div class="cell flow" style="grid-area:1 / 1 / span 7 / span 1"><svg aria-label="⓪－ⅰと⓪－ⅱが巻き戻しの範囲です。攻撃続行時は⓪－ⅱに戻ります。" preserveaspectratio="none" role="img" viewbox="0 0 80 693">
-<path d="M21 5 V682" fill="none" stroke="#1b344a" stroke-width="3.5"></path>
+<section aria-label="バトルステップ" class="grid battle" style="grid-column:1;grid-row:5;--rows:8">
+<div class="cell flow" style="grid-area:1 / 1 / span 8 / span 1"><svg aria-label="⓪－ⅰと⓪－ⅱが巻き戻しの範囲です。攻撃続行時は⓪－ⅱに戻ります。" preserveaspectratio="none" role="img" viewbox="0 0 80 1080">
+<path d="M21 5 V1065" fill="none" stroke="#1b344a" stroke-width="3.5"></path>
 <circle cx="21" cy="8" fill="#1b344a" r="5.5"></circle>
-<path d="M10 77 L21 92 L32 77Z" fill="#1b344a"></path><path d="M10 476 L21 491 L32 476Z" fill="#1b344a"></path><path d="M10 572 L21 587 L32 572Z" fill="#1b344a"></path><path d="M10 671 L21 686 L32 671Z" fill="#1b344a"></path>
+<path d="M10 83 L21 98 L32 83Z" fill="#1b344a"></path><path d="M10 621 L21 636 L32 621Z" fill="#1b344a"></path><path d="M10 731 L21 746 L32 731Z" fill="#1b344a"></path><path d="M10 1056 L21 1071 L32 1056Z" fill="#1b344a"></path>
 <g fill="none" stroke="#b52c26" stroke-width="3">
-<path d="M76 104 H46 V580 H76" stroke-dasharray="7 4"></path>
-<path d="M75 292 H46 M75 524 H46"></path>
-<path d="M80 642 H61 Q48 642 48 628 V569 Q48 551 61 551 H71" stroke-width="4"></path>
+<path d="M76 117 H46 V754 H76" stroke-dasharray="7 4"></path>
+<path d="M75 300 H46 M75 686 H46"></path>
+<path d="M80 929 H68 Q58 929 58 916 V718 Q58 705 68 705 H75" stroke-width="4"></path>
 </g>
-<path d="M60 541 L78 551 L60 561Z" fill="#b52c26"></path>
-<rect fill="white" height="184" width="28" x="33" y="304"></rect>
-<text style="writing-mode:vertical-rl;font-size:17px;letter-spacing:2px;font-weight:800;fill:#a52621" text-anchor="middle" x="47" y="396">巻き戻しの範囲</text></svg></div>
+<path d="M66 697 L79 705 L66 713Z" fill="#b52c26"></path>
+<rect fill="white" height="184" width="28" x="33" y="350"></rect>
+<text style="writing-mode:vertical-rl;font-size:17px;letter-spacing:2px;font-weight:800;fill:#a52621" text-anchor="middle" x="47" y="442">巻き戻しの範囲</text></svg></div>
 <div class="cell step" id="wait" style="grid-area:1 / 2 / span 1 / span 1"><strong>⓪</strong><h3>バトルステップ<br/>待機</h3><small></small></div>
 <div class="cell timing hasfc" style="grid-area:1 / 3 / span 1 / span 1"><b>攻撃するか選ぶ</b><small>TPから行動</small><button aria-haspopup="dialog" aria-label="⓪ 待機のフリーチェーン一覧" class="fc" data-timing="⓪ 待機"><img class="fc-symbol" src="./icons/ds-free.png" alt="Free Chain"></button></div>
 <div class="cell note" style="grid-area:1 / 5 / span 1 / span 1"><div class="words"><p>攻撃宣言は必須ではない。効果の発動だけでもよい。<em>お互いが続けて優先権を放棄したら⑦へ進む。</em></p></div><button aria-haspopup="dialog" aria-label="処理後　○　同じタイミングで任意に次のチェーンを組めます" class="mark yes" tabindex="0" title="同じタイミングで任意に次のチェーンを組めます">○</button></div>
-<div class="cell step" id="attack" style="grid-area:2 / 2 / span 4 / span 1"><strong>⓪－ⅰ</strong><h3>攻撃宣言時</h3><small>攻撃モンスターと<br/>攻撃対象を選択<br/><br/><em>４行とも同じ<br/>攻撃宣言時</em><br/>最初のチェーンのみ</small></div>
-<div class="cell timing cut" style="grid-area:2 / 3 / span 2 / span 1"><b>攻撃宣言時</b><small>攻撃条件・永続効果</small><small>↓</small><b>誘発効果</b><small>優先度１・２</small></div>
-<div class="cell note cut" style="grid-area:2 / 5 / span 2 / span 1"><div class="words"><p>攻撃に必要なコストを払い、攻撃モンスターと攻撃対象を選ぶ。</p><p>永続効果を適用し、攻撃宣言や攻撃対象の選択を条件とする誘発効果などをチェーンに組む。</p><p><em>攻撃宣言だけでは優先権は移らない。</em></p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
-<div class="cell timing hasfc" style="grid-area:4 / 3 / span 1 / span 1"><b>TPの発動例</b><small>優先度３</small><button aria-haspopup="dialog" aria-label="⓪－ⅰ 攻撃宣言時・最初のチェーンのフリーチェーン一覧" class="fc" data-timing="⓪－ⅰ 攻撃宣言時・最初のチェーン"><img class="fc-symbol" src="./icons/ds-free.png" alt="Free Chain"></button></div>
-<div class="cell note" style="grid-area:4 / 5 / span 1 / span 1"><div class="words"><p>優先度１・２で発動がなければTPから。<em>最後にTPが発動していれば、次はNTPに発動の機会が移る。</em></p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
-<div class="cell timing hasfc" style="grid-area:5 / 3 / span 1 / span 1"><b>NTPの発動例</b><small>優先度３</small><button aria-haspopup="dialog" aria-label="⓪－ⅰ 攻撃宣言時・最初のチェーンのフリーチェーン一覧" class="fc" data-timing="⓪－ⅰ 攻撃宣言時・最初のチェーン"><img class="fc-symbol" src="./icons/ds-free.png" alt="Free Chain"></button></div>
-<div class="cell note" style="grid-area:5 / 5 / span 1 / span 1"><div class="words"><p>TPの発動や優先権の放棄を受け、NTPも発動できる。<em>攻撃宣言時のカードは、このチェーンの処理後には発動できない。</em></p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
-<div class="cell step" id="free" style="grid-area:6 / 2 / span 1 / span 1"><strong>⓪－ⅱ</strong><h3>攻撃宣言後</h3><small>フリータイミング</small></div>
-<div class="cell timing cut hasfc" style="grid-area:6 / 3 / span 1 / span 1"><b>宣言時の処理後</b><small>フリータイミング</small><button aria-haspopup="dialog" aria-label="⓪－ⅱ 攻撃宣言後のフリーチェーン一覧" class="fc" data-timing="⓪－ⅱ 攻撃宣言後"><img class="fc-symbol" src="./icons/ds-free.png" alt="Free Chain"></button></div>
-<div class="cell note cut" style="grid-area:6 / 5 / span 1 / span 1"><div class="words"><p>攻撃宣言時のチェーンを解決した後も、新たなチェーンを組める。攻撃が続き、お互いが優先権を放棄すると①へ進む。</p></div><button aria-haspopup="dialog" aria-label="処理後　○　同じタイミングで任意に次のチェーンを組めます" class="mark yes" tabindex="0" title="同じタイミングで任意に次のチェーンを組めます">○</button></div>
-<div class="cell rewind-title" id="rewind" style="grid-area:7 / 2 / span 1 / span 2"><strong>巻き戻しはここまで</strong><b>⓪－ⅰ と ⓪－ⅱ の両方が対象</b></div>
-<div class="cell rewind" style="grid-area:7 / 4 / span 1 / span 1"><div><b>攻撃を受ける側のモンスターが増減した場合など</b>は、一連の処理後に巻き戻しを行う。<br/>攻撃対象以外の増減も含む。攻撃を続ける場合は対象を選び直す。攻撃を取りやめることもできる。</div>
-<div class="choices"><button data-jump="free">続行　↑　⓪－ⅱ へ戻る</button><button data-jump="wait">中止　→　⓪ 待機へ</button></div></div>
-<div class="cell rewind-note note" style="grid-area:7 / 5 / span 1 / span 1"><div class="words"><p>攻撃対象を選び直しても<em>再び攻撃宣言は行わない。</em>攻撃対象に選択された時の効果は、条件を満たせば発動できる。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません。選び直しの後は⓪－ⅱへ進みます。" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません。選び直しの後は⓪－ⅱへ進みます。">×</button></div>
+<div class="cell step" id="attack" style="grid-area:2 / 2 / span 4 / span 1"><strong>⓪－ⅰ</strong><h3>攻撃宣言時</h3><small><em>同じ攻撃宣言時</em><br>宣言だけでは<br>優先権は移らない。<br><br>発動できるのは<br>最初のチェーンだけ。<br><br>優先度３は<br>最後に発動した人の<br>相手から確認。<br>発動がなければTPから。</small></div>
+<div class="cell timing cut priority" style="grid-area:2 / 3"><b>優先度０</b><small>攻撃条件・効果の適用<br>チェーンを作らない</small></div>
+<div class="cell timing priority" style="grid-area:3 / 3"><b>優先度１ → ２</b><small>強制 → 公開の任意</small><span>同一チェーンの発動順 ↓</span></div>
+<div class="cell note cut" style="grid-area:2 / 5"><div class="words"><p>攻撃できるか確認し、必要なコストを払って攻撃対象を選ぶ。宣言と同時に適用される効果もここで確認する。</p></div><button aria-haspopup="dialog" class="mark neither" title="攻撃条件の確認や永続効果の適用ではチェーンを組みません。">―</button></div>
+<div class="cell note" style="grid-area:3 / 5"><div class="words"><p>攻撃宣言・攻撃対象の選択で誘発した効果を原則１の順に組む。<em>強制の誘発即時効果</em>も確認してから優先度３へ。</p></div><button aria-haspopup="dialog" class="mark no" title="優先度３も同じチェーンに加えます。">×</button></div>
+<div class="cell timing hasfc" style="grid-area:4 / 3 / span 1 / span 1"><b>優先度３・TP</b><small>攻撃側の発動例</small><button aria-haspopup="dialog" aria-label="⓪－ⅰ 攻撃宣言時・最初のチェーンのフリーチェーン一覧" class="fc" data-timing="⓪－ⅰ 攻撃宣言時・最初のチェーン"><img class="fc-symbol" src="./icons/ds-free.png" alt="Free Chain"></button></div>
+<div class="cell note" style="grid-area:4 / 5 / span 1 / span 1"><div class="words"><p>発動がなければTP、あれば最後に発動した人の相手から。<em>カウンター罠の後はカウンター罠のみ。</em>《超融合》《心鎮壷のレプリカ》にはチェーンできない。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
+<div class="cell timing hasfc" style="grid-area:5 / 3 / span 1 / span 1"><b>優先度３・NTP</b><small>守備側の発動例</small><button aria-haspopup="dialog" aria-label="⓪－ⅰ 攻撃宣言時・最初のチェーンのフリーチェーン一覧" class="fc" data-timing="⓪－ⅰ 攻撃宣言時・最初のチェーン"><img class="fc-symbol" src="./icons/ds-free.png" alt="Free Chain"></button></div>
+<div class="cell note" style="grid-area:5 / 5 / span 1 / span 1"><div class="words"><p><em>未発動の攻撃反応罠は、この機会を逃すと発動不可。</em>双方が続けて見送ったら逆順で処理し、攻撃が続くなら⓪－ⅱへ。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
+<div class="cell step" id="free" style="grid-area:7 / 2 / span 1 / span 1"><strong>⓪－ⅱ</strong><h3>攻撃宣言後</h3><small>フリータイミング</small></div>
+<div class="cell timing cut hasfc" style="grid-area:7 / 3 / span 1 / span 1"><b>宣言時の処理後</b><small>フリータイミング</small><button aria-haspopup="dialog" aria-label="⓪－ⅱ 攻撃宣言後のフリーチェーン一覧" class="fc" data-timing="⓪－ⅱ 攻撃宣言後"><img class="fc-symbol" src="./icons/ds-free.png" alt="Free Chain"></button></div>
+<div class="cell note cut" style="grid-area:7 / 5 / span 1 / span 1"><div class="words"><p>《月の書》などを新たなチェーンで発動できる。処理のたびに発動を確認し、双方が続けて優先権を放棄したら、<em>攻撃の続行と巻き戻しの有無を確認。</em>そのまま続くなら①へ。</p></div><button aria-haspopup="dialog" aria-label="処理後　○　同じタイミングで任意に次のチェーンを組めます" class="mark yes" tabindex="0" title="同じタイミングで任意に次のチェーンを組めます">○</button></div>
+<aside class="decision" aria-label="攻撃宣言時の駆け引き">
+<button data-layer="counterChoice" aria-haspopup="dialog">攻撃反応罠の発動機会を失う例 <span>駆け引きの解説 ›</span></button>
+<div><b>Ｃ１　攻撃側が《血の代償》を発動</b>　自分のバトルフェイズは表にするだけ。500LPを払う召喚効果は使えない。</div>
+<div><b>Ｃ２　《神の宣告》で止める</b> → 《聖なるバリア －ミラーフォース－》《次元幽閉》を追加できず、処理後も発動不可。</div>
+<div><b>Ｃ２　ミラーフォースを選ぶ</b> → 《血の代償》への直接チェーンを逃し、《神の宣告》でその発動を無効にできない。</div>
+</aside>
+<div class="cell rewind-title" id="rewind" style="grid-area:8 / 2 / span 1 / span 2">
+<strong>戦闘の巻き戻し</strong><b>⓪－ⅰ と ⓪－ⅱ が対象</b>
+<p>攻撃を続けられるとき、<br>対象を選び直すか、中止する。</p>
+<div class="choices"><button data-jump="free">続行　↑　⓪－ⅱへ</button><button data-jump="wait">中止　→　⓪ 待機へ</button></div></div>
+<div class="cell rewind" style="grid-area:8 / 4">
+<div class="replayFlow"><b>１　チェーンを最後まで解決</b><i>→</i><b>２　誘発効果・処理後の発動を確認</b><i>→</i><b>３　双方が続けて優先権を放棄</b><i>→</i><b>４　攻撃続行の可否と巻き戻しを判定</b></div>
+<table aria-label="攻撃が続くか、巻き戻すか"><tbody>
+<tr><th scope="row">巻き戻す</th><td>相手モンスターが増減。直接攻撃中の出現、攻撃対象Ａが離れた場合、Ａ以外のＢだけが離れた場合も含む。</td><td>相手にモンスターがいる状態で直接攻撃中、《エレキリン》の効果が《禁じられた聖杯》で無効になった場合や、《水陸両用バグロス Mk－３》の直接攻撃に必要な《海》が破壊された場合。</td></tr>
+<tr><th scope="row">そのまま続行</th><td>自分のモンスターだけが増えた。攻撃対象が裏側守備表示になっただけ。</td><td>相手の場が空のままなら、直接攻撃できる効果を失っても通常の直接攻撃を続けられる。</td></tr>
+<tr><th scope="row">攻撃終了</th><td>攻撃モンスターが自分の場を離れた場合や、《デモンズ・チェーン》などで攻撃できなくなった場合。守備表示に変わると、すぐ攻撃表示に戻しても攻撃は終了する。</td><td>《魔法の筒》《No.39 希望皇ホープ》《ネクロ・ガードナー》などで攻撃が無効になった場合も、巻き戻しは行わない。</td></tr>
+</tbody></table>
+<p><b>選び直しは攻撃宣言ではない。</b>コストの再払いも攻撃反応罠の発動もない。表側攻撃表示の《悪シノビ》を再び選べば、もう１枚ドロー。《カラクリ商人 壱七七》は攻撃表示なら守備表示になる。すでに守備表示なら発動しない。どちらも強制誘発。</p>
+</div>
+<div class="cell rewind-note note" style="grid-area:8 / 5"><div class="words">
+<p><em>巻き戻す前に、特殊召喚成功時の発動を確認。</em></p>
+<p>Ｃ１で相手の《リビングデッドの呼び声》が発動し、最後の処理で攻撃力1500以上のモンスターが特殊召喚されたら、《奈落の落とし穴》や《激流葬》を発動できる。</p>
+<p>発動があれば処理後に再び確認する。Ｃ２の蘇生後にＣ１で別の処理を行った場合、その蘇生に対しては発動できない。</p>
+<p>例　相手のＣ１ミラーフォースに、こちらが見送り、相手がＣ２リビングデッド。蘇生後に攻撃モンスターが破壊されれば、巻き戻しはない。</p>
+</div><button aria-haspopup="dialog" class="mark yes" title="巻き戻しの前に新たな発動を確認します。">○</button></div>
 <div class="cell groups waitChoices" data-row="0" style="grid-area:1 / 4 / span 1 / span 1">
-<div><b>⓪　待機</b><span>各攻撃宣言の前に、TPが先に行動を選ぶ。</span></div>
 <div><b>効果を使う</b><span>TPはフリーチェーンのカードを発動できる。処理後に再び行動を選べる。</span></div>
 <button data-jump="attack"><b>攻撃を宣言する　→　⓪－ⅰ</b><span>攻撃モンスターと攻撃対象を選んで宣言する。</span></button>
 <button data-jump="end"><b>攻撃せずに終える　→　⑦</b><span>お互いに何も発動しなければ、エンドステップへ。</span></button>
@@ -311,7 +364,7 @@
 <div class="cell groups" data-row="2" style="grid-area:3 / 4 / span 1 / span 1"></div>
 <div class="cell groups" data-row="3" style="grid-area:4 / 4 / span 1 / span 1"></div>
 <div class="cell groups" data-row="4" style="grid-area:5 / 4 / span 1 / span 1"></div>
-<div class="cell groups cut" data-row="5" style="grid-area:6 / 4 / span 1 / span 1"></div></section>
+<div class="cell groups cut" data-row="5" style="grid-area:7 / 4 / span 1 / span 1"></div></section>
 <div class="band gold" style="grid-column:1;grid-row:6"><h2>ダメージステップへ移行</h2><p><em>ここからは戦闘の巻き戻しは起こらない。</em>　攻守を変える効果、カウンター罠、発動条件を満たした誘発効果など、発動できるカード・効果が限られる。</p></div>
 <section aria-label="ダメージステップ" class="grid damage" style="grid-column:1;grid-row:7;--rows:4">
 <div class="cell flow" style="grid-area:1 / 1 / span 4 / span 1"><svg aria-label="①から②、計算前フリータイミングへ進みます。" preserveaspectratio="none" role="img" viewbox="0 0 80 400">
@@ -439,8 +492,10 @@
 <div class="modalbody"><div id="effectTags"></div><section class="explainer"><h3>該当タイミングでの処理と補足</h3><p id="explanation"></p><div id="notices"></div></section><div class="actions"><button id="locate">表で位置を確認</button></div><div class="identity"><a id="detail"><span id="portrait"></span><b>詳細を見る ›</b></a><div><small id="env"></small><h3>カードテキスト</h3><p id="card-text"></p></div></div>
 <div id="related"></div></div></dialog>
 <dialog aria-labelledby="finderTitle" id="finder"><div class="modalhead"><div><div class="when">ダメージステップ表</div><h2 id="finderTitle">カード検索</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><input aria-label="カード名・読み・英語名" autocapitalize="off" autocomplete="off" id="query" placeholder="カード名・読み・英語名" type="search"/><p aria-live="polite" id="quantity"></p><div id="results"></div></div></dialog><dialog aria-labelledby="matchesTitle" id="matches"><div class="modalhead"><div><div class="when">掲載タイミングと効果の種類</div><h2 id="matchesTitle">掲載タイミング</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="occurrences"></div></div></dialog><dialog aria-labelledby="afterTitle" id="after"><div class="modalhead"><div><div class="when">処理後</div><h2 id="afterTitle">同じタイミングでの発動</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="afterInfo"></div><button class="moreHelp">追加の誘発効果について ›</button></div></dialog><dialog aria-labelledby="rangeHelpTitle" id="rangeHelp"><div class="modalhead"><div><div class="when">発動条件を満たした場合</div><h2 id="rangeHelpTitle">発動範囲</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="rangeInfo"></div></div></dialog><main hidden="" id="supplement"><button class="return">‹ ダメステ表に戻る</button><article></article></main>
-<script src="./card-margins.js?v=509"></script>
+<script src="./card-margins.js?v=515"></script>
 <script src="./damage-data.js?v=499"></script>
-<script src="./damage-effects.js?v=494"></script><script src="./damage-table.js?v=509"></script><script src="./damage-manual.js?v=494"></script>
-<script src="./damage-rules.js?v=469"></script><script src="./damage-illustrations.js?v=491"></script></body>
+<script src="./damage-effects.js?v=494"></script><script src="./rulings-update-v515.js?v=515"></script>
+<script src="./damage-battle.js?v=515"></script>
+<script src="./damage-table.js?v=515"></script><script src="./damage-manual.js?v=515"></script>
+<script src="./damage-rules.js?v=469"></script><script src="./damage-illustrations.js?v=515"></script></body>
 </html>

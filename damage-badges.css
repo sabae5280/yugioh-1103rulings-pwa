@@ -1,0 +1,86 @@
+/* Keep the timing label below the picture and the location marks above it. */
+.effectCaption,
+#effectLegend .effectSample b {
+  display: block;
+  width: max-content;
+  padding: 0 3px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  color: #81321d;
+  background: #fff0e5;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-align: center;
+}
+.effectCaption:is([data-effect="V"],[data-effect="H"],[data-effect="F"]),
+#effectLegend .effectSample b:last-child {
+  color: #035957;
+  background: #e1f5ee;
+}
+.effectCaption[data-effect="K"] {
+  color: #8c1731;
+  background: #fff0f1;
+  letter-spacing: -.05em;
+  padding-inline: 1px;
+}
+#sheet .group:has(.effectCaption) .art,
+#sheet .side .art:has(.effectCaption),
+#sheet .side .compact .stack .art:has(.effectCaption) {
+  margin-bottom: 19px;
+}
+.art .effectCaption {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  transform: translateX(-50%);
+}
+#sheet .side .rail .effectCaption {
+  font-size: 11px;
+  letter-spacing: -.1em;
+}
+/* Reuse the image column in both the category list and the new-trigger dialog. */
+.entry:has(.effectCaption) .tile,
+.entry .effectCaption {
+  grid-area: 1 / 1;
+  justify-self: center;
+}
+.entry:has(.effectCaption) .tile { margin-bottom: 20px }
+.entry .effectCaption { align-self: end }
+#detail .effectCaption { margin: 5px auto 0 }
+
+/* The paired samples read the same way as the cards and don't depend on color. */
+#effectLegend .effectSample { display: grid; justify-items: center; gap: 3px }
+#effectLegend .effectSample b {
+  font-size: .93em;
+  line-height: 1.32;
+  padding-inline: .2em;
+}
+@media screen {
+  #effectLegend { grid-template-columns: 1.3fr 1.12fr repeat(4,1fr) }
+  #effectLegend > * {
+    padding: .45em .6em;
+    gap: .5em;
+    border: 0;
+    box-shadow: 1px 1px #c2d1d9;
+  }
+  #effectLegend > :nth-child(n+6) { border-top: 0 }
+}
+@media screen and (max-width: 1160px) {
+  #effectLegend { grid-template-columns: repeat(4,minmax(0,1fr)) }
+}
+@media screen and (max-width: 820px) {
+  #effectLegend { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+@media screen and (max-width: 610px) {
+  #effectLegend { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: 12px }
+  #effectLegend > * { padding: .5em; gap: .35em }
+  #effectLegend .fc::after { display: none }
+}
+@media print {
+  #effectLegend { grid-template-columns: 1.5fr 1.2fr 1.1fr repeat(9,1fr) }
+  #effectLegend > * { padding: .35em; gap: .4em }
+  #sheet .side .rail .effectCaption { font-size: 13px }
+}

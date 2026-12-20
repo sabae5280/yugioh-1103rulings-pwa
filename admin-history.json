@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "064f22daf083a649fcbc2fed033e00071f2d60b7",
+  "sourceCommit": "a85e5908f12b49a1de584a402b0182e2d860f070",
   "entries": [
+    {
+      "sha": "a85e5908f12b49a1de584a402b0182e2d860f070",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-20T10:38:36+09:00",
+      "date": "2026-12-20T10:38:36+09:00",
+      "message": "v514 カードの行き先早見表とカード一覧を連動し、Q&Aの全文コピーを追加\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：関連カードの概要と資料メニューから、イラスト付き早見表と一覧を開けるように変更。Q&A下部の重複リンクと管理ID表示を外し、全文コピーを追加。Tierリストのメニューを準備。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "destination-fissure.jpg",
+        "destination-guide.css",
+        "destination-guide.js",
+        "index.html",
+        "menu-content.js",
+        "recent-updates.js",
+        "reference-library.js",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "064f22daf083a649fcbc2fed033e00071f2d60b7",
       "author": "よんふ",
