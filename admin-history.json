@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "3a4d0c46f1dfa6713fdd6e02f7716764f0247edc",
+  "sourceCommit": "20791d212b83d224330019d0385d5fe1715e6162",
   "entries": [
+    {
+      "sha": "20791d212b83d224330019d0385d5fe1715e6162",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T17:20:42+09:00",
+      "date": "2026-12-20T17:20:42+09:00",
+      "message": "v521 サイバネティック・マジシャンほか２枚を追加し、ステータス変動と効果無効の類例を掲載\n\n実装担当：Codex\r\n変更内容：魔導師の力、コマンド・ナイトを含む３枚とQ&A10件を追加。４枚の裁定の比較表を掲載し、類例に基づく13件を難解②に登録。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-be1-jp245.jpeg",
+        "card-crv-jp016.jpeg",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "card-sd5-jp008.jpeg",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v521.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3a4d0c46f1dfa6713fdd6e02f7716764f0247edc",
       "author": "よんふ",
