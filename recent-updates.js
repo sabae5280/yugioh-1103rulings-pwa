@@ -1,4 +1,6 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-20","batch":"2026-12-20-v517","implementer":"Codex","card":"ネクロバレーのしきたり","menuPage":"valley","change":"資料更新","summary":"墓地からの除外、効果の無効、例外を色別に整理。185種のカード解説と検索、A3横の印刷・PDF保存に対応。","referenceOnly":true},
+  {"date":"2026-12-20","batch":"2026-12-20-v517","implementer":"Codex","card":"強欲で謙虚なフローチャート","menuPage":"pot","change":"資料更新","summary":"《強欲で謙虚な壺》を発動できるか、質問に答えて判定。77種のカード解説と検索、A3横の印刷・PDF保存に対応。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v516","implementer":"Codex","card":"ダメージステップ表","menuPage":"damageStep","change":"資料更新","summary":"攻撃宣言時の優先権と《次元幽閉》の環境差、リバース効果の発動と対象選択を追記。カードの色枠を追加し、印刷時は上部の例題を省略。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v515","implementer":"Codex","card":"ダメージステップ表","menuPage":"damageStep","change":"資料更新","summary":"攻撃宣言時の発動順、攻撃反応罠を使えなくなる例、巻き戻し前の発動確認を図解。誘発効果の強制・任意も各カードに表示しました。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v515","implementer":"Codex","card":"魔法のランプ","change":"カード追加","summary":"直接攻撃を宣言した後に効果が無効になった場合の巻き戻しを掲載しました。"},

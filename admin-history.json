@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "cbb1854b078ce122811ffce8560fdd8f73e6815b",
+  "sourceCommit": "760adb169660ad5416680c0410b0842499abffb9",
   "entries": [
+    {
+      "sha": "760adb169660ad5416680c0410b0842499abffb9",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-20T15:07:06+09:00",
+      "date": "2026-12-20T15:07:06+09:00",
+      "message": "v516 ダメステ表の攻撃宣言からリバースまでの解説・色枠とA3印刷を改善\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：シュラ・キラー・トマト・デスカリの応用例、次元幽閉の環境差、攻撃コストとチェーンの優先権、属性を参照する戦闘とリバースの解説を追加。表の裁定注記を場面ごとに絞り、カテゴリ幅と色枠を統一。上部の例題を印刷から除外。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "damage-battle.css",
+        "damage-battle.js",
+        "damage-effects.js",
+        "damage-flags.js",
+        "damage-frames.css",
+        "damage-frames.js",
+        "damage-illustrations.js",
+        "damage-manual.js",
+        "damage-principles.css",
+        "damage-step.html",
+        "damage-table.js",
+        "damage-timing.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "cbb1854b078ce122811ffce8560fdd8f73e6815b",
       "author": "sabae5280",

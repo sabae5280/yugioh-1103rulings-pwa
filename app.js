@@ -1481,6 +1481,19 @@ function syncSearchGallery() {
     ![...advancedSelections.values()].some(values => values.size));
 }
 
+function guidePositionLinks(name) {
+  const links = [];
+  if (window.DAMAGE_MANUAL_CARDS?.has(name)) {
+    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=516&card=' + encodeURIComponent(name)]);
+  }
+  for (const [key, guide] of Object.entries(window.MR2Guides || {})) {
+    if (guide.names.includes(name)) links.push([key, guide.title, window.mr2GuideURL(key, name)]);
+  }
+  return links.map(([key, title, href]) =>
+    `<a class="manual-position-link" data-guide="${key}" href="${escapeHtml(href)}">${escapeHtml(title)}で位置を確認<span aria-hidden="true">›</span></a>`
+  ).join('');
+}
+
 function renderCardBody(item, sharedEntry = null) {
   if (activeQaSearchItem === item && activeQaSearchId) {
     return `<div class="full-width-content id-search-qa-only">${qaPanel(item)}</div>`;
@@ -1501,7 +1514,7 @@ function renderCardBody(item, sharedEntry = null) {
   return `${jump}${content}
     <div class="full-width-content">
       ${window.DestinationGuide?.link(item.name) || ""}
-      ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=516&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
+      ${guidePositionLinks(item.name)}
       ${damageStepReferencePanel(item)}
       ${supplementalImagesPanel(item)}
       ${qaPanel(item, entries)}
@@ -1547,20 +1560,26 @@ function populateCardBody(body, sharedEntry = null) {
 }
 
 // All card-to-card navigation replaces the current history entry.
-let fromDamageTable = new URLSearchParams(location.search).get('from') === 'damage-step';
+const sourceGuide = new URLSearchParams(location.search).get('from');
+const guideCard = new URLSearchParams(location.hash.slice(1)).get('card') || '';
+let fromGuide = sourceGuide === 'damage-step' || Object.hasOwn(window.MR2Guides || {}, sourceGuide);
+const guideBackLabel = sourceGuide === 'damage-step' ? 'ダメステ表に戻る' : '早見表に戻る';
 const backToDamage = document.querySelector('#backToDamage');
-function returnToDamageTable() {
-  if (document.referrer.split('?')[0] === new URL('./damage-step.html', location.href).href) {
+if (backToDamage && fromGuide) backToDamage.textContent = '‹ ' + guideBackLabel;
+function returnToGuide() {
+  const damage = sourceGuide === 'damage-step';
+  const page = damage ? './damage-step.html' : './mr2-guide.html';
+  if (history.length > 1 && document.referrer.split('?')[0] === new URL(page, location.href).href) {
     history.back();
   } else {
-    location.replace('./damage-step.html?v=516&resume=1');
+    location.replace(damage ? page + '?v=516&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
   }
 }
-backToDamage?.addEventListener('click', returnToDamageTable);
+backToDamage?.addEventListener('click', returnToGuide);
 function syncBackToCardButton() {
-  if (backToDamage) backToDamage.hidden = !fromDamageTable || !cardNavigationStack.length;
+  if (backToDamage) backToDamage.hidden = !fromGuide || !cardNavigationStack.length;
   if (!backToCardButton) return;
-  backToCardButton.hidden = cardNavigationStack.length === 0 || (fromDamageTable && cardNavigationStack.length === 1);
+  backToCardButton.hidden = cardNavigationStack.length === 0 || (fromGuide && cardNavigationStack.length === 1);
   const last = cardNavigationStack.at(-1);
   const label = last?.destinationOrigin ? '早見表に戻る' : last?.flowOrigin ? 'フローチャートに戻る' : '前のカードに戻る';
   backToCardButton.title = label;
@@ -1568,8 +1587,8 @@ function syncBackToCardButton() {
 }
 
 function clearCardNavigation() {
-  if (fromDamageTable) {
-    fromDamageTable = false;
+  if (fromGuide) {
+    fromGuide = false;
     const address = new URL(location.href);
     address.searchParams.delete('from');
     history.replaceState(null, '', address);
@@ -1581,7 +1600,7 @@ function clearCardNavigation() {
 }
 
 function goBackToCard() {
-  if (fromDamageTable && cardNavigationStack.length === 1) return returnToDamageTable();
+  if (fromGuide && cardNavigationStack.length === 1) return returnToGuide();
   const previous = cardNavigationStack.pop();
   if (!previous) return;
   if (previous.flowOrigin) setEnvironmentMode(previous.flowOrigin.mode);
@@ -1876,7 +1895,7 @@ function render() {
     const target = findCard(referencedCardName);
     count.textContent = target ? 'カード参照中' : '未掲載';
     const outside = target && !environmentMatches(target.environments);
-    list.innerHTML = `<div class="reference-notice" role="status">${outside ? `このカードは選択中の${escapeHtml(environmentMode.split('-')[0])}環境${environmentMode.endsWith('-only') ? '（新規のみ）' : ''}の表示対象外です。参考として表示しています。` : '選択中の環境を維持してカードを参照しています。'}<button type="button" data-reference-back>${fromDamageTable && cardNavigationStack.length === 1 ? 'ダメステ表に戻る' : cardNavigationStack.at(-1)?.destinationOrigin ? '早見表に戻る' : '元の裁定へ戻る'}</button></div>` + (target ? renderCard(target, 'reference') : '<p>このカードは未掲載です。</p>');
+    list.innerHTML = `<div class="reference-notice" role="status">${outside ? `このカードは選択中の${escapeHtml(environmentMode.split('-')[0])}環境${environmentMode.endsWith('-only') ? '（新規のみ）' : ''}の表示対象外です。参考として表示しています。` : '選択中の環境を維持してカードを参照しています。'}<button type="button" data-reference-back>${fromGuide && cardNavigationStack.length === 1 ? guideBackLabel : cardNavigationStack.at(-1)?.destinationOrigin ? '早見表に戻る' : '元の裁定へ戻る'}</button></div>` + (target ? renderCard(target, 'reference') : '<p>このカードは未掲載です。</p>');
     return;
   }
   const tokens = searchTokens(submittedQuery);
@@ -2061,6 +2080,7 @@ document.querySelector(".result-section").addEventListener("click", async (event
   }
   const imageButton = event.target.closest("[data-image-src]");
   if (imageButton) {
+    if (imageButton.classList.contains('supplemental-image') && window.openChartReference?.(imageButton)) return;
     openLightbox(imageButton.dataset.imageSrc, imageButton.dataset.imageName);
     return;
   }

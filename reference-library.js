@@ -1,30 +1,52 @@
 (() => {
- const entries=[{name:'ダメージステップ表',file:'damage-step-reference'},{name:'強欲で謙虚な壺 フローチャート',file:'pot-of-duality-flowchart'},{name:'ネクロバレーのしきたり',file:'necrovalley-reference-20261122',image:'necrovalley-reference-20261122.webp'}];
+ const entries=[
+  {name:'ダメージステップ表',file:'damage-step-reference',key:'damage-step'},
+  ...Object.entries(window.MR2Guides).map(([key,guide])=>({
+   name:guide.title, file:guide.source, key, image:guide.source+(key==='valley'?'.webp':'.png')
+  }))
+ ];
  const dialog=document.createElement('dialog');dialog.className='reference-dialog';dialog.setAttribute('aria-labelledby','referenceTitle');
  dialog.innerHTML='<header><button type="button" id="referenceBack" hidden>‹ 一覧へ</button><h2 id="referenceTitle">裁定資料・早見表</h2><button type="button" id="referenceClose" aria-label="資料を閉じる">× 閉じて戻る</button></header><div id="referenceContent"></div>';
  document.body.append(dialog);
  const content=dialog.querySelector('#referenceContent'),back=dialog.querySelector('#referenceBack'),title=dialog.querySelector('h2');let selected=-1,previousOverflow='';
- function chartLink(){
+ function chartLink(entry,detail=false){
   const link=document.createElement('a');
-  link.href=document.getElementById('damageStepLink').href;
-  link.textContent='ダメージステップ表（カード解説付き）';
+  link.href=entry.key==='damage-step'?document.getElementById('damageStepLink').href:window.mr2GuideURL(entry.key);
+  link.dataset.guide=entry.key;
+  link.textContent=detail?'デジタル版を開く':entry.name;
+  const arrow=document.createElement('span');
+  arrow.setAttribute('aria-hidden','true');arrow.textContent='›';link.append(arrow);
   link.className='manual-link';
   return link;
  }
- function list(){title.textContent='裁定資料・早見表';back.hidden=true;content.innerHTML=entries.map((e,i)=>`<button class="reference-choice" data-reference-index="${i}">${e.name}${i===0?'（画像・PDF）':''}<span aria-hidden="true">›</span></button>`).join('');
-  content.insertAdjacentHTML('afterbegin', window.DestinationGuide.link(window.DestinationGuide.topic));
-  const tools=document.createElement('div');tools.className='reference-tools';
-  const link=chartLink();link.style.width='100%';tools.append(link);content.prepend(tools);
+ function list(){
+  title.textContent='裁定資料・早見表';back.hidden=true;
+  content.innerHTML='<h3>デジタル版</h3><div class="reference-tools"></div>'
+   +window.DestinationGuide.link(window.DestinationGuide.topic)
+   +'<h3>原本の画像・PDF</h3>'
+   +entries.map((e,i)=>`<button class="reference-choice" data-reference-index="${i}">${e.name}<span aria-hidden="true">›</span></button>`).join('');
+  content.querySelector('.reference-tools').append(...entries.map(entry=>chartLink(entry)));
  }
  function show(i){selected=i;const e=entries[i];title.textContent=e.name;back.hidden=false;content.innerHTML=`<div class="reference-tools"><a href="./${e.file}.pdf" download="${e.name}.pdf" data-pdf-download>PDFをダウンロード</a><button id="referenceZoom" type="button" aria-pressed="false">拡大する</button></div><p class="reference-save-status" role="status" style="font-size:13px;line-height:1.6">iPhoneでPDFが開いた場合は、共有ボタンから「“ファイル”に保存」を選んでください。</p><div class="reference-image"><img src="./${e.image || e.file+'.png'}" alt="${e.name}"></div>`;
-  if(i===0)content.querySelector('.reference-tools').prepend(chartLink());
+  content.querySelector('.reference-tools').prepend(chartLink(e,true));
  }
  let returnTarget;
  function openReference(target,index){returnTarget=target;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';if(index===undefined)list();else show(index);dialog.showModal();}
  document.querySelectorAll('[data-open-library]').forEach(button => {
   button.addEventListener('click', () => openReference(button));
  });
- document.addEventListener('click',event=>{const link=event.target.closest('a.damage-step-reference__link, a[href$="necrovalley-reference-20261122.webp"]');if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();openReference(link,link.href.includes("necrovalley-reference")?2:0);});
+ window.openChartReference=target=>{
+  const src=target.dataset.imageSrc||target.href;
+  const index=target.matches('.damage-step-reference__link')?0:entries.findIndex(e=>e.image&&new URL(src,location.href).href===new URL(e.image,location.href).href);
+  if(index<0)return false;
+  openReference(target,index);
+  return true;
+ };
+ document.addEventListener('click',event=>{
+  const link=event.target.closest('a.supplemental-image,a.damage-step-reference__link');
+  if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  if(window.openChartReference(link))event.preventDefault();
+ });
  document.addEventListener('click',event=>{
   const link=event.target.closest('a.supplemental-image');if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   const url=new URL(link.href);if(url.origin!==location.origin||! /\.(png|webp|jpe?g)$/i.test(url.pathname))return;
@@ -35,7 +57,7 @@
  });
  dialog.querySelector('#referenceClose').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('close',()=>{document.body.style.overflow=previousOverflow;(returnTarget?.isConnected?returnTarget:document.querySelector('#menuButton'))?.focus();});
- back.addEventListener('click',()=>{list();content.querySelectorAll('button')[selected]?.focus();});
+ back.addEventListener('click',()=>{list();content.querySelector(`[data-reference-index="${selected}"]`)?.focus();});
  content.addEventListener('click',async event=>{
   const link=event.target.closest('[data-pdf-download]');if(!link)return;
   event.preventDefault();if(link.dataset.busy)return;
