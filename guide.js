@@ -9,16 +9,21 @@
   const chapters = new Map(), places = new Map(), historyStack = [];
   const load = path => new Promise((resolve,reject) => {
     const script = document.createElement('script');
-    script.src = './'+path+'.js?v=517'; script.onload=resolve;script.onerror=reject;document.head.append(script);
+    script.src = './'+path+'.js?v=519'; script.onload=resolve;script.onerror=reject;document.head.append(script);
   });
   document.body.className=mode;
   document.title=title+'｜遊戯王GB裁定アーカイブ';
   document.querySelector('h1').textContent=title;
-  document.body.style.setProperty('--atlas','url("./'+mode+'-cards.webp?v=517")');
+  document.body.style.setProperty('--atlas','url("./'+mode+'-cards.webp?v=519")');
   document.body.style.setProperty('--height',Math.ceil(names.length/14)*100+'%');
   const paper=board.querySelector('img');
-  paper.src='./'+mode+'-decor.webp?v=517';
-  try {await Promise.all([load(mode+'-examples'),load(mode+'-board'),paper.decode()]);}
+  paper.src='./'+mode+'-decor.webp?v=519';
+  const figures=valley ? new Image() : null;
+  if(figures){
+    figures.alt='';figures.draggable=false;figures.className='figures';
+    figures.src='./valley-characters.webp?v=519';
+  }
+  try {await Promise.all([load(mode+'-examples'),load(mode+'-board'),paper.decode(),figures?.decode()]);}
   catch {viewport.textContent='早見表を読み込めませんでした。通信を確認し、再読み込みしてください。';return;}
   const rows=window.chartRows, notes=window.chartNotes;
   // Drawing coordinates are points on the original 792 × 612 artboard. Keep four CSS pixels per unit.
@@ -72,10 +77,41 @@
   function heading(key,x,y,w,h){
     const link=box(x,y,w,h);link.dataset.section=key;return link;
   }
-  window.drawChart({box,text,cards,rows,section,heading});
-  for(const e of board.querySelectorAll('[data-action],[data-section]')){
+  const groups=[];
+  function group(label,key,rowIds,title=label.textContent.trim()){
+    const ids=rowIds.flatMap(i=>rows[i]);
+    label.dataset.group=groups.length;
+    groups.push({key,title,ids});
+  }
+  window.drawChart({box,text,cards,rows,section,heading,group});
+  if(figures)board.append(rect(figures,0,0,792,612));
+
+  // Credit locations use the same original page coordinates as the card links.
+  const authors=[
+    ['さばえ','sabae5280',valley?[475,61,32.5,41]:[685,25,28,39]],
+    ['よんふ','4betkm',valley?[508,61,32.5,41]:[714,25,28,39]],
+    ['以外','igaiundine',valley?[541,61,32.5,41]:[743,25,28,39]]
+  ];
+  const reviewers=valley?[
+    ['menaka','kanamenakana',[598,53,50,48.5]],
+    ['ななき','nanaki14',[654,53,50.5,48.5]],
+    ['ひふみ','hifumi_justine',[711,53.5,51,48.5]]
+  ]:[['群馬亭','gunma201103',[699,378,78,71]]];
+  function profile([name,handle],cls){
+    const a=link('','https://x.com/'+handle,cls,true);
+    a.setAttribute('aria-label',name+' のX（@'+handle+'）を新しいタブで開く');
+    a.dataset.name=name+'　@'+handle+'　↗';
+    a.draggable=false;
+    return a;
+  }
+  for(const person of [...authors,...reviewers]){
+    const a=profile(person,'creditSpot');
+    board.append(rect(a,...person[2]));
+  }
+  for(const e of board.querySelectorAll('[data-action],[data-section],[data-group]')){
     e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-haspopup','dialog');
-    e.setAttribute('aria-label',chapters.get(e.dataset.section)?.title||'発動できるか判定する');
+    const category=groups[e.dataset.group];
+    e.setAttribute('aria-label',category?category.title+'のカード一覧':chapters.get(e.dataset.section)?.title||'発動できるか判定する');
     e.onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();e.click();}};
   }
   const colors={no:['#ffe1dc','#86281f'],off:['#dceefd','#1f4c78'],yes:['#dcf2df','#175537'],maybe:['#ffedc3','#7e490c'],info:['#e6e7fb','#45366c']};
@@ -173,9 +209,9 @@
   }
   for(const ev of ['touchstart','touchmove','touchend','touchcancel'])viewport.addEventListener(ev,touch,{passive:false});
   viewport.onpointermove=e=>{
-    const a=e.target.closest('a.art');
+    const a=e.target.closest('a.art, a.creditSpot, [data-group], [data-section]');
     if(!a||drag||e.pointerType==='touch'){hover.hidden=true;return;}
-    hover.textContent=names[a.dataset.id];hover.hidden=false;
+    hover.textContent=a.dataset.name||names[a.dataset.id]||a.getAttribute('aria-label')+'を開く';hover.hidden=false;
     hover.style.left=Math.max(4,Math.min(innerWidth-hover.offsetWidth-6,e.clientX+12))+'px';
     hover.style.top=(e.clientY-47)+'px';
   };
@@ -213,6 +249,8 @@
       const top=node('div','portrait'),caption=node('div');
       caption.append(pill(a.title,key),node('h3','',names[id]));
       if(reading)caption.append(sub(reading));
+      const matching=groups.find(g=>g.key===key&&g.ids.includes(id));
+      if(matching)caption.append(button(matching.title+'　›',()=>showGroup(matching),'categoryLink'));
       top.append(art(id),caption);body.append(top,node('p','desc',note||a.desc));
       if(note&&note!==a.desc)body.append(p(a.desc));
       if(cid)body.append(sub('サイト未収録のため、カード情報は公式データベースで開きます。現行のテキストと当時の扱いが異なる場合があります。'));
@@ -234,12 +272,21 @@
     }
     return grid;
   }
+  function showGroup({key,title,ids}){
+    open(title,()=>{
+      const chapter=chapters.get(key);
+      body.append(pill(chapter.title,key),results(ids,key),line('この分類の解説と全カードを見る',()=>read(key)));
+    });
+  }
   function read(key){
     const a=chapters.get(key);
     open(a.title,()=>{
       body.append(node('p','desc',a.desc),line('表でこの範囲を拡大',()=>go(key)));
       if(!valley&&key==='intro')body.append(line('質問に答えて発動可否を確認',()=>judge()));
-      body.append(results(idList(key),key));
+      const inChapter=groups.filter(g=>g.key===key);
+      if(inChapter.length){
+        for(const g of inChapter)body.append(node('h3','groupTitle',g.title),results(g.ids,key));
+      }else body.append(results(idList(key),key));
     });
   }
   function contents(){
@@ -271,16 +318,19 @@
   }
   board.onclick=e=>{
     if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
-    const t=e.target.closest('[data-id],[data-action],[data-section]');
+    if(blocked && e.target.closest('a.creditSpot')){e.preventDefault();return;}
+    const t=e.target.closest('[data-id],[data-action],[data-section],[data-group]');
     if(!t)return;
     e.preventDefault();
     if(blocked)return;
     if(t.dataset.action==='judge')judge();
     else if(t.dataset.section)read(t.dataset.section);
+    else if(t.dataset.group!==undefined)showGroup(groups[t.dataset.group]);
     else preview(+t.dataset.id,t.dataset.key);
   };
   $('browse').onclick=contents;$('search').onclick=search;
-  $('fit').addEventListener('click',()=>{$('tip').textContent='カードを選ぶと解説を表示';});
+  const tipText=valley?'見出し・カードを選んで解説を表示':$('tip').textContent;
+  $('fit').addEventListener('click',()=>{$('tip').textContent=tipText;});
   // An unsuccessful attempt still counts unless the activation itself was negated.
   function judge(step=0){
     const steps=[
@@ -351,9 +401,21 @@
     }),color(key)));
   }
   $('members').onclick=()=>open('制作・監修',()=>{
-    body.append(node('h3','','制作班'),p('さばえ　／　よんふ　／　以外'),
-      node('h3','',valley?'監修協力者':'監修・協力'),
-      p(valley?'menaka　／　ななき　／　ひふみ':'群馬亭'),
+    function credits(title,people){
+      const list=node('div','credits');
+      for(const person of people){
+        const [name,handle]=person;
+        const anchor=profile(person,'person');
+        const x=node('span','xIcon');x.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 3H8L21 21H16Z M3 21L10.8 12 M13.2 12L21 3"/></svg>';x.setAttribute('aria-hidden','true');
+        const arrow=node('span','out','↗');arrow.setAttribute('aria-hidden','true');
+        anchor.append(x,node('strong','',name),node('span','account','@'+handle),arrow);
+        list.append(anchor);
+      }
+      body.append(node('h3','',title),list);
+    }
+    credits('制作班',authors);
+    credits(valley?'監修協力者':'監修・協力',reviewers);
+    body.append(sub('名前を選ぶとXのプロフィールが開きます。'),
       link('原版のPDFを見る ↗','./'+source+'.pdf','detail secondary',true));
   });
   $('policy').onclick=()=>open('裁定の補足',()=>{
@@ -375,7 +437,7 @@
       panel.close();
       requestAnimationFrame(()=>window.print());
     },'primary line');
-    const pdf=link('リンク付きPDFをダウンロード（A3横）','./'+mode+'-a3.pdf?v=517','detail secondary');
+    const pdf=link('リンク付きPDFをダウンロード（A3横）','./'+mode+'-a3.pdf?v=519','detail secondary');
     pdf.download=title+'_A3.pdf';
     body.append(p('拡大率や選択中のカードにかかわらず、表全体を１枚に収めます。'),print,pdf,
       sub('印刷設定は「A3・横向き」を選んでください。用紙サイズを選べない端末では、リンク付きPDFから印刷できます。'),
@@ -387,11 +449,25 @@
       e.preventDefault();history.back();
     }
   };
+  function half(right){
+    clear();
+    zoom(Math.min(viewport.clientWidth/(right?1510:1440),.53));
+    viewport.scrollTop=0;
+    viewport.scrollLeft=right?viewport.scrollWidth:0;
+    $('tip').textContent=tipText;
+  }
+  if(valley){
+    const side=node('div','halves');
+    side.append(button('‹ 左半分',()=>half(false)),button('右半分 ›',()=>half(true)));
+    $('tip').after(side);
+    $('tip').textContent=tipText;
+  }
   resize(true);
   const id=names.indexOf(args.get('card'));
   if(id>=0){go(listFor(id)[0],id);preview(id);}
+  else if(innerWidth<710&&valley)half(false);
   else if(innerWidth<710){
-    zoom(Math.min(.47,viewport.clientWidth/(valley?1180:1170)));
+    zoom(Math.min(.47,viewport.clientWidth/1170));
     viewport.scrollLeft=0;viewport.scrollTop=0;
   }
   document.body.dataset.ready='true';

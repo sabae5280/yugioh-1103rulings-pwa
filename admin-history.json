@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "ca3262436819ef30d50b26ecdde03a80e4a7da12",
+  "sourceCommit": "b1e1138c37d39eaf52b2a1a86b5b75b03200a924",
   "entries": [
+    {
+      "sha": "b1e1138c37d39eaf52b2a1a86b5b75b03200a924",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T15:55:41+09:00",
+      "date": "2026-12-20T15:55:41+09:00",
+      "message": "v518 E・HERO ガイアの半減処理と装備魔法のQ&Aを更新\n\n実装担当：Codex\r\n変更内容：装備魔法に関するQ&Aを３件追加。全環境で半減後の数値を固定し、難解３件をXに登録。綴じ込みに裁定の経緯、実機検証結果と解説リンクを掲載。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ca3262436819ef30d50b26ecdde03a80e4a7da12",
       "author": "sabae5280",

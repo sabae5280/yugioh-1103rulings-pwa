@@ -1,19 +1,20 @@
-const CACHE_NAME = "rulings-1103-v518";
+const CACHE_NAME = "rulings-1103-v519";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
-  "./guide-cards.js?v=517",
-  "./guide.css?v=517",
-  "./guide.js?v=517",
-  "./pot-examples.js?v=517",
-  "./pot-board.js?v=517",
-  "./pot-decor.webp?v=517",
-  "./pot-cards.webp?v=517",
-  "./valley-examples.js?v=517",
-  "./valley-board.js?v=517",
-  "./valley-decor.webp?v=517",
-  "./valley-cards.webp?v=517",
-  "./mr2-guide.html?v=517&guide=pot",
-  "./mr2-guide.html?v=517&guide=valley",
+  "./guide-cards.js?v=519",
+  "./guide.css?v=519",
+  "./guide.js?v=519",
+  "./pot-examples.js?v=519",
+  "./pot-board.js?v=519",
+  "./pot-decor.webp?v=519",
+  "./pot-cards.webp?v=519",
+  "./valley-examples.js?v=519",
+  "./valley-board.js?v=519",
+  "./valley-decor.webp?v=519",
+  "./valley-characters.webp?v=519",
+  "./valley-cards.webp?v=519",
+  "./mr2-guide.html?v=519&guide=pot",
+  "./mr2-guide.html?v=519&guide=valley",
   "./rulings-update-v491.js?v=491",
   "./rulings-update-v492.js?v=492",
   "./rulings-update-v494.js?v=494",
@@ -479,9 +480,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=518",
+  "./site-release.js?v=519",
   "./menu-content.js?v=514",
-  "./recent-updates.js?v=518",
+  "./recent-updates.js?v=519",
   "./management-ids.js?v=461",
   "./contributors.js?v=482",
   "./card-margins.js?v=515",
@@ -845,10 +846,10 @@ self.addEventListener("fetch", event => {
       (await cache.match(event.request)) || networkResponse(event, CACHE_NAME).catch(() => cache.match("./damage-step.html?v=516"))));
     return;
   }
-  if (url.pathname.endsWith("/mr2-guide.html") && url.searchParams.get("v") === "517") {
+  if (url.pathname.endsWith("/mr2-guide.html") && ["517", "519"].includes(url.searchParams.get("v"))) {
     const guide = url.searchParams.get("guide") === "valley" ? "valley" : "pot";
     event.respondWith(caches.open(CACHE_NAME).then(async cache =>
-      await cache.match("./mr2-guide.html?v=517&guide=" + guide) || networkResponse(event, CACHE_NAME)));
+      await cache.match("./mr2-guide.html?v=519&guide=" + guide) || networkResponse(event, CACHE_NAME)));
     return;
   }
   if (isMedia(url)) {

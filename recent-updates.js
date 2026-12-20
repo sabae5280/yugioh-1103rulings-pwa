@@ -1,4 +1,6 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-20","batch":"2026-12-20-v519","implementer":"Codex","card":"ネクロバレーのしきたり","menuPage":"valley","change":"資料更新","summary":"キャラクターを前面に配置し、矢印と分類の見出しを調整。見出しごとのカード一覧とスマホ向け左右切り替えを追加。制作・監修のXへのリンクを表とA3版PDFに追加。","referenceOnly":true},
+  {"date":"2026-12-20","batch":"2026-12-20-v519","implementer":"Codex","card":"強欲で謙虚なフローチャート","menuPage":"pot","change":"資料更新","summary":"制作班と群馬亭のXをプロフィール画像と「制作・監修」から開けるように変更。A3版PDFにも同じリンクを追加。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v518","implementer":"Codex","card":"E・HERO ガイア","change":"裁定修正","summary":"装備魔法に関するQ&Aを３件追加。半減後の数値を固定する裁定の採用理由を難解Q&A３件に追記。"},
   {"date":"2026-12-20","batch":"2026-12-20-v517","implementer":"Codex","card":"ネクロバレーのしきたり","menuPage":"valley","change":"資料更新","summary":"墓地からの除外、効果の無効、例外を色別に整理。185種のカード解説と検索、A3横の印刷・PDF保存に対応。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v517","implementer":"Codex","card":"強欲で謙虚なフローチャート","menuPage":"pot","change":"資料更新","summary":"《強欲で謙虚な壺》を発動できるか、質問に答えて判定。77種のカード解説と検索、A3横の印刷・PDF保存に対応。","referenceOnly":true},

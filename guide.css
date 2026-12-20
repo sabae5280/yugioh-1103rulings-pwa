@@ -128,3 +128,41 @@ button.line:hover {background:#d8e8ef}
 #body .primary.line {color:#fff;background:#114e69}
 #body .primary:disabled {background:#667982;cursor:default}
 #board .paper {max-width:none;max-height:none}
+
+/* Keep the illustration and hand signs above even a focused card. */
+#board .figures,#board .sign {z-index:6;pointer-events:none;max-width:none;max-height:none}
+#board .sign {z-index:7}
+#board .sign svg,#board .route svg {display:block;width:100%;height:100%}
+#board .creditSpot {z-index:8;display:block;cursor:pointer;border-radius:9px}
+@media screen {
+  #board .creditSpot::after {
+    content:"↗";position:absolute;top:0;right:0;display:grid;place-items:center;
+    width:31px;height:31px;color:#fff;background:#102139;
+    font:700 22px/1 sans-serif;border:2px solid #f1cd76;border-radius:50%
+  }
+  .pot #board .creditSpot::after {background:#160f35;border-color:#ff9aed}
+  #board .creditSpot:is(:hover,:focus-visible) {outline:5px solid #fff6b0;outline-offset:-2px;background:#fff1b31b}
+}
+#body .credits {display:grid;gap:6px;margin-bottom:10px}
+#body .person {display:grid;grid-template-columns:26px auto 1fr 18px;align-items:center;
+  color:#15374a;gap:9px;text-decoration:none;border:1px solid #bdcbd2;background:#fff;padding:9px 12px;border-radius:6px}
+#body .person:hover {border-color:#996a22;background:#fff7e6}
+.person .xIcon {display:grid;place-items:center;height:26px;font:700 17px/1 sans-serif;background:#10191f;color:white;border-radius:6px}
+.person .account {color:#496473;font-size:14px;overflow-wrap:anywhere}
+.person .out {font-size:17px}
+@media(max-width:405px){#body .person {font-size:14px;gap:6px;padding-inline:8px}.person .account {font-size:12px}}
+#board .topic>div {display:flex;align-items:center;gap:.56em;line-height:1.05;white-space:nowrap;padding-left:.35em}
+#board .topic b {font-size:1.2em;display:grid;place-items:center;background:#fffcf2;
+  width:1.28em;height:1.28em;border:3px solid currentColor;border-radius:50%;font-weight:900}
+#board [data-group]{cursor:pointer}
+#board [data-group]:is(:focus-visible,:hover){outline:4px solid #eeaa2e;outline-offset:1px}
+#body h3.groupTitle{border-bottom:1px solid #c5d5dc;padding:4px 0;margin-bottom:4px}
+.halves{display:none}
+@media screen and (max-width:709px){
+  .valley #tip{display:none}
+  .halves{display:flex;gap:4px;margin-right:auto}
+  .halves button{color:#154868;background:#e8f1f5;padding:7px 10px;font-size:12px}
+}
+@media screen and (max-width:350px){.halves button{padding-inline:6px}}
+
+#body .categoryLink {color:#174d65;font-size:13px;line-height:1.4;font-weight:700;padding:4px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
