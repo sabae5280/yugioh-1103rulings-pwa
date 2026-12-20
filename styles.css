@@ -1289,3 +1289,13 @@ button:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visibl
 .qa-card-top:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .qa-card-top:active { color: white; }
 .ruling-card .ruling-toggle { scroll-margin-top: 12px; }
+
+/* スマホの本文内では【解説項目】を前後の文章と一緒に折り返す。 */
+@media (max-width: 680px) {
+  a.card-reference[data-card^="【"]:not(.related-list *, .related-ruling-card__name *) {
+    display: inline;
+    word-break: normal;
+    line-break: strict;
+    overflow-wrap: break-word;
+  }
+}

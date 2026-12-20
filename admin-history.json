@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "b1e1138c37d39eaf52b2a1a86b5b75b03200a924",
+  "sourceCommit": "ae377c333c548b355c9a13ee2b8f4fcf0cdc959d",
   "entries": [
+    {
+      "sha": "ae377c333c548b355c9a13ee2b8f4fcf0cdc959d",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-20T16:12:30+09:00",
+      "date": "2026-12-20T16:12:30+09:00",
+      "message": "v519 ネクロバレーの前景と矢印を調整し、強謙と両早見表の制作・監修をXにリンク\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：ネクロバレーのキャラクターを独立した前景にし、吹き出し、見出し、表の色を整理。分類単位でカードを参照できる一覧、スマホでの左右切り替え、両資料のプロフィールとXへのリンクを追加。リンク付きA3横PDFを更新。",
+      "files": [
+        "admin-history.json",
+        "guide-cards.js",
+        "guide.css",
+        "guide.js",
+        "index.html",
+        "mr2-guide.html",
+        "pot-a3.pdf",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js",
+        "valley-a3.pdf",
+        "valley-board.js",
+        "valley-characters.webp",
+        "valley-decor.webp"
+      ]
+    },
     {
       "sha": "b1e1138c37d39eaf52b2a1a86b5b75b03200a924",
       "author": "よんふ",
