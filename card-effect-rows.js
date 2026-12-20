@@ -9,6 +9,9 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "6414:v1": [30140721,3064722344,[["起動効果",[2,3,4,5,6],{"cost":"手札を１枚捨てる。","location":"フィールド","targets":true}]]], // サイバネティック・マジシャン
+  "5213:v1": [2201279167,1617512897,[["効果の適用",[1,2,3,4],{"targets":true,"activation":true}]]], // 魔導師の力
+  "5017:v1": [950000420,1716116439,[["永続効果",[2],{"length":58}],["永続効果",[5,6]]]], // コマンド・ナイト
   "9917:v1": [1409774720,3841513005,[["誘発即時効果",[1,2,3,4,5],{"targets":false,"location":"フィールド","cost":"このカードのエクシーズ素材を１つ取り除いて"}]]], // No.96 ブラック・ミスト
   "7372:v1": [3521396173,2007667544,[["誘発効果（任意）",[3,4,5,6,7],{"targets":false,"location":"フィールド"}]]], // ライトエンド・ドラゴン
   "5303:v1": [521536482,611272628,[["永続効果",[2,3],{"chain":false}]]], // レッサー・デーモン

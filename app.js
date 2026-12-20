@@ -425,6 +425,7 @@ window.applyRulingUpdates503(allRulings);
 window.applyRulingUpdates508(allRulings);
 window.applyRulingUpdates509(allRulings, previousManagementIds);
 window.applyRulingUpdates511(allRulings);
+window.applyRulingUpdates521(allRulings);
 // v518 《E・HERO ガイア》の半減処理
 {
   const gaia = allRulings.find(item => item.name === "E・HERO ガイア");

@@ -1,6 +1,21 @@
 {
-  "sourceCommit": "ae377c333c548b355c9a13ee2b8f4fcf0cdc959d",
+  "sourceCommit": "3a4d0c46f1dfa6713fdd6e02f7716764f0247edc",
   "entries": [
+    {
+      "sha": "3a4d0c46f1dfa6713fdd6e02f7716764f0247edc",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T17:01:19+09:00",
+      "date": "2026-12-20T17:01:19+09:00",
+      "message": "v520 スマホで解説リンクの括弧が単独で改行される問題を修正\n\n実装担当：Codex\r\n変更内容：幅680px以下で本文中の【解説項目】リンクを前後の文章と一緒に折り返す。PC表示と裁定本文は維持。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ae377c333c548b355c9a13ee2b8f4fcf0cdc959d",
       "author": "sabae5280",
