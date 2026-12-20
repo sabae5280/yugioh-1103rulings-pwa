@@ -9,6 +9,16 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "5738:v1": [1325196864,20969416,[["カードの発動",[3,4,5],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}],["効果の適用",[8],{"chain":false}]]], // おジャマトリオ
+  "4354:v1": [82335455,2065460435,[["効果の適用",[10,11],{"chain":false}],["カードの発動",[7,8],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}]]], // 光の護封剣
+  "4354:v2": [2464203225,2065460435,[["効果の適用",[10,11],{"chain":false}],["カードの発動",[7,8],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}]]], // 光の護封剣
+  "4354:v3": [688597035,2065460435,[["カードの発動",[7,8],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}],["効果外テキスト",[1,2,3,4],{"chain":false}],["効果の適用",[10,11],{"chain":false}]]], // 光の護封剣
+  "4354:v4": [3501203278,2065460435,[["カードの発動",[7,8],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}],["効果外テキスト",[1,2,3,4],{"chain":false}],["効果の適用",[10,11],{"chain":false}]]], // 光の護封剣
+  "4354:v5": [1094753827,2065460435,[["カードの発動",[7,8],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}],["効果外テキスト",[1,2,3,4],{"chain":false}],["効果の適用",[10,11],{"chain":false}]]], // 光の護封剣
+  "5980:v1": [1471273540,2502930723,[["カードの発動",[2,"裏側守備表示のモンスターもリリースできる。",5],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false,"cost":"自分フィールド上のモンスター１体を生け贄に捧げる"}]]], // モンスターゲート
+  "5980:v2": [290249511,2502930723,[["カードの発動",[2,"裏側守備表示のモンスターもリリースできる。",5],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false,"cost":"自分フィールド上のモンスター１体をリリースして"}]]], // モンスターゲート
+  "7349:v1": [180074870,1242434091,[["カードの発動",["相手の魔法・罠カードの発動に直接チェーンして発動する。",2,4,5,6],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":true}]]], // 魔宮の賄賂
+  "7349:v2": [3573476641,1242434091,[["カードの発動",["相手の魔法・罠カードの発動に直接チェーンして発動する。",2,4,5,6],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":true}]]], // 魔宮の賄賂
   "6414:v1": [30140721,3064722344,[["起動効果",[2,3,4,5,6],{"cost":"手札を１枚捨てる。","location":"フィールド","targets":true}]]], // サイバネティック・マジシャン
   "5213:v1": [2201279167,1617512897,[["効果の適用",[1,2,3,4],{"targets":true,"activation":true}]]], // 魔導師の力
   "5017:v1": [950000420,1716116439,[["永続効果",[2],{"length":58}],["永続効果",[5,6]]]], // コマンド・ナイト

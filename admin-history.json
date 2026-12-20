@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "f85836520abd457668465308b2297818e5e42b3a",
+  "sourceCommit": "8a746e8429e15f709880a093fcb2d764ee302386",
   "entries": [
+    {
+      "sha": "8a746e8429e15f709880a093fcb2d764ee302386",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T21:22:37+09:00",
+      "date": "2026-12-20T21:22:37+09:00",
+      "message": "早見表微調整",
+      "files": [
+        "admin-history.json",
+        "destination-guide.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f85836520abd457668465308b2297818e5e42b3a",
       "author": "よんふ",
