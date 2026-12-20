@@ -9,6 +9,12 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "5323:v1": [2058185874,4206397364,[["起動効果",["自分・相手フィールドのどちらのモンスターも対象にできる。裏側守備表示のモンスターも対象にできる。",3],{"location":"モンスターゾーン","chain":true,"targets":true,"damageStep":false,"cost":"このカードを生け贄に捧げる"}]]], // ならず者傭兵部隊
+  "5323:v2": [3511479201,4206397364,[["起動効果",["自分・相手フィールドのどちらのモンスターも対象にできる。裏側守備表示のモンスターも対象にできる。",3],{"location":"モンスターゾーン","chain":true,"targets":true,"damageStep":false,"cost":"このカードをリリースして"}]]], // ならず者傭兵部隊
+  "5323:v3": [608194128,4206397364,[["起動効果",["自分・相手フィールドのどちらのモンスターも対象にできる。裏側守備表示のモンスターも対象にできる。",3],{"location":"モンスターゾーン","chain":true,"targets":true,"damageStep":false,"cost":"このカードをリリースして"}]]], // ならず者傭兵部隊
+  "5323:v4": [1977684804,4206397364,[["起動効果",["自分・相手フィールドのどちらのモンスターも対象にできる。裏側守備表示のモンスターも対象にできる。",3],{"location":"モンスターゾーン","chain":true,"targets":true,"damageStep":false,"cost":"このカードをリリースして"}]]], // ならず者傭兵部隊
+  "5210:v1": [1280765241,1676148044,[["カードの発動",[3],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}]]], // 強欲な瓶
+  "5210:v2": [3459842849,1676148044,[["カードの発動",[3],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}]]], // 強欲な瓶
   "10945:v1": [2483772181,3605994134,[["カードの発動",[1,2,3,4],{"location":"魔法＆罠ゾーン","targets":true,"damageStep":false,"length":122}],["効果の発動",[6,7,8],{"location":"墓地","targets":false,"chain":true,"damageStep":false}]]], // RUM－アストラル・フォース
   "10662:v1": [1247478092,1251720522,[["カードの発動",[1,2,3,4,5,6],{"location":"魔法＆罠ゾーン","targets":true,"damageStep":false}]]], // RUM－ヌメロン・フォース
   "10668:v1": [3725095543,3143797515,[["カードの発動",[1,2,3,4],{"length":84,"location":"魔法＆罠ゾーン","targets":"destroy","damageStep":false}],["効果の適用",[6,7]]]], // 炎舞－「揺光」
