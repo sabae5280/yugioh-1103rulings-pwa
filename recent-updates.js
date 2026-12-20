@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-20","batch":"2026-12-20-v523","implementer":"Codex","card":"【カードの種類と行き先を変更する効果】","change":"早見表更新","summary":"「罠モンスター」欄のアイコンを《死霊ゾーマ》に変更し、《次元の裂け目》の表にも「罠モンスター」と明記。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v522","implementer":"Codex","card":"No.20 蟻岩土ブリリアント","change":"裁定補足","summary":"フィールドを離れた場合のQ&Aを追加し、効果無効後も攻撃力が上がったままとする根拠を更新。"},
   {"date":"2026-12-20","batch":"2026-12-20-v522","implementer":"Codex","card":"カラクリ守衛 参壱参","change":"裁定補足","summary":"全体強化の類例を《No.20 蟻岩土ブリリアント》に変更。"},
   {"date":"2026-12-20","batch":"2026-12-20-v522","implementer":"Codex","card":"先史遺産ゴールデン・シャトル","change":"裁定補足","summary":"レベル変更と全体強化の類例を併記。"},

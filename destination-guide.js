@@ -52,7 +52,7 @@ window.DestinationGuide = (() => {
         <thead><tr><th scope="col" class="dest-type">効果の種類</th><th scope="col">効果を適用するカード</th>
           <th scope="col">一般的な<wbr>モンスター</th>
           <th scope="col">${card(hat,'シルクハットで出た魔法・罠')}</th>
-          <th scope="col">${card(traps, '罠モンスター', slime)}</th>
+          <th scope="col">${card(traps, '罠モンスター', zoma)}</th>
         </tr></thead>
         ${battle.map(({effect, rows}, i) => `<tbody class="dest-effect-${i}">
           <tr class="dest-narrow"><th colspan="4" scope="rowgroup">${effect}</th></tr>
@@ -78,7 +78,7 @@ window.DestinationGuide = (() => {
           <tr><th scope="rowgroup" rowspan="2">モンスター<wbr>のみ</th><td class="dest-example">一般的なモンスター</td>${result('banish')}</tr>
           <tr><td class="dest-example">${card(hat, '《マジカルシルクハット》で出た魔法・罠')}</td>${result('banish','※')}</tr>
         </tbody><tbody>
-          <tr><th scope="row">モンスター<wbr>兼罠</th><td class="dest-example">${card(zoma,'自身の効果で特殊召喚した《死霊ゾーマ》等')}</td>${result('grave')}</tr>
+          <tr><th scope="row">モンスター<wbr>兼罠</th><td class="dest-example">${card(zoma,'自身の効果で特殊召喚した《死霊ゾーマ》等の「罠モンスター」')}</td>${result('grave')}</tr>
         </tbody><tbody>
           <tr><th scope="rowgroup" rowspan="2">装備魔法</th><td class="dest-example">${card(phalanx,'装備中の《ドラグニティ－ファランクス》')}</td>${result('grave')}</tr>
           <tr><td class="dest-example">${card(relinquished,'《サクリファイス》に装備されたモンスター')}</td>${result('grave')}</tr>

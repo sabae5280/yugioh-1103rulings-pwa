@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v522";
+const CACHE_NAME = "rulings-1103-v523";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./guide-cards.js?v=519",
@@ -69,7 +69,7 @@ const CORE = [
   "./rulings-update-v512.js?v=513",
   "./card-orcs-jp043.jpeg",
   "./card-le12-jp001.jpeg",
-  "./destination-guide.js?v=514",
+  "./destination-guide.js?v=523",
   "./destination-guide.css?v=514",
   "./destination-fissure.jpg",
   "./amazoness-trainee-1103.jpg",
@@ -484,9 +484,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=522",
+  "./site-release.js?v=523",
   "./menu-content.js?v=514",
-  "./recent-updates.js?v=522",
+  "./recent-updates.js?v=523",
   "./management-ids.js?v=461",
   "./contributors.js?v=482",
   "./card-margins.js?v=521",
@@ -772,7 +772,7 @@ const CORE = [
   "./decision-flow.css?v=481",
   "./reference-library.js?v=517",
   "./menu-guide.js?v=353",
-  "./menu-update.js?v=522",
+  "./menu-update.js?v=523",
   "./admin-config.js?v=319",
   "./admin-mode.js?v=384",
   "./manifest.webmanifest",

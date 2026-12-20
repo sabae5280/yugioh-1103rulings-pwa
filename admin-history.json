@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "20791d212b83d224330019d0385d5fe1715e6162",
+  "sourceCommit": "f85836520abd457668465308b2297818e5e42b3a",
   "entries": [
+    {
+      "sha": "f85836520abd457668465308b2297818e5e42b3a",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T18:04:30+09:00",
+      "date": "2026-12-20T18:04:30+09:00",
+      "message": "v522 ブリリアントの全体強化を類例に追加し、ステータス変動の裁定根拠を更新",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v430.js",
+        "rulings-update-v521.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "20791d212b83d224330019d0385d5fe1715e6162",
       "author": "よんふ",
