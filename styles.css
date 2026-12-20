@@ -548,12 +548,6 @@ img.trim-card, .favorite-tile img.trim-card, .museum-faces img.trim-card {
 .answer--shared-note .answer-body { flex: 1; }
 .answer p { min-width: 0; margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
 .qa-environment { margin: -4px 12px 10px 45px; color: var(--muted); font-size: .74rem; font-weight: 700; }
-.qa-management-id { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin: -7px 12px 9px; color: #9298a5; font-size: .61rem; font-weight: 500; line-height: 1.2; text-align: right; }
-.qa-copy-id { display: inline-grid; place-items: center; width: 25px; height: 25px; padding: 3px; border: 1px solid #e3e5e9; border-radius: 6px; background: #f7f8fa; color: #747c8b; }
-.qa-copy-id svg { display: block; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.qa-copy-id:hover, .qa-copy-id:focus-visible { border-color: #aeb5c1; color: var(--navy); }
-.qa-copy-id.is-copied { border-color: #b8d9c0; background: #eff8f1; color: #287542; }
-.overview-management-id .qa-copy-id { min-width: 25px; }
 .qa-supplemental-images { display: grid; gap: 8px; max-width: min(100%, 520px); margin: 0 12px 10px 45px; }
 .qa-supplemental-image { width: 100%; }
 .qa-supplemental-image img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
@@ -1275,32 +1269,23 @@ button:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visibl
   display: inline;
 }
 
-/* Q&A末尾。長い名前と管理IDを同じ行に押し込まない。 */
-.qa-bottom {
-  margin: 0 12px 8px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0 10px;
-}
-.qa-bottom .qa-management-id { margin: 0 0 0 auto; flex: 0 0 auto; }
-.qa-bottom .qa-card-top {
-  color: #90dce2;
-  font-size: .82rem;
-  font-weight: 650;
-  line-height: 1.6;
+.qa-bottom { display: flex; justify-content: flex-end; margin: 0 12px 10px; }
+.qa-copy {
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
-  max-width: 100%;
-  padding: 4px 0;
-  box-sizing: border-box;
-  text-decoration: underline;
-  text-underline-offset: .22em;
-  text-decoration-thickness: 1px;
-  overflow-wrap: anywhere;
-  scroll-margin-block: 96px;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised, var(--card));
+  color: var(--accent-frame, var(--ink));
+  font-size: .875rem;
+  font-weight: 650;
 }
+.qa-copy svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.qa-copy:hover, .qa-copy:focus-visible { border-color: currentColor; }
+.qa-copy.is-copied { background: #193e33; color: #abefd6; }
 .qa-card-top:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .qa-card-top:active { color: white; }
 .ruling-card .ruling-toggle { scroll-margin-top: 12px; }

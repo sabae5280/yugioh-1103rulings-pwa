@@ -12,6 +12,7 @@
   return link;
  }
  function list(){title.textContent='裁定資料・早見表';back.hidden=true;content.innerHTML=entries.map((e,i)=>`<button class="reference-choice" data-reference-index="${i}">${e.name}${i===0?'（画像・PDF）':''}<span aria-hidden="true">›</span></button>`).join('');
+  content.insertAdjacentHTML('afterbegin', window.DestinationGuide.link(window.DestinationGuide.topic));
   const tools=document.createElement('div');tools.className='reference-tools';
   const link=chartLink();link.style.width='100%';tools.append(link);content.prepend(tools);
  }

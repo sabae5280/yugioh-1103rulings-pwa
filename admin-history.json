@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "f185038a5e0eced300aa9d15f78b8cbb1ac38423",
+  "sourceCommit": "064f22daf083a649fcbc2fed033e00071f2d60b7",
   "entries": [
+    {
+      "sha": "064f22daf083a649fcbc2fed033e00071f2d60b7",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T08:20:44+09:00",
+      "date": "2026-12-20T08:20:44+09:00",
+      "message": "v513 ステータス変動の解説とライトエンドの裁定を更新\n\n実装担当：Codex\r\n変更内容：該当例と《収縮》の案内を更新。ライトエンドの難解指定と実機検証の記述を削除し、ダークエンドとの比較を追記。ジャンク・ウォリアーからの参照リンクを追加。",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v511.js",
+        "rulings-update-v512.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f185038a5e0eced300aa9d15f78b8cbb1ac38423",
       "author": "よんふ",

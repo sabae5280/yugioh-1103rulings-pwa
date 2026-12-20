@@ -697,8 +697,33 @@ function linkedQaText(value, currentCardName = null) {
   return linkedText(cleanQaText(value), currentCardName);
 }
 
-function copyIconButton(copyText, ariaLabel) {
-  return `<button class="qa-copy-id copy-icon" type="button" data-copy-text="${escapeHtml(copyText)}" aria-label="${escapeHtml(ariaLabel)}" title="${escapeHtml(ariaLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button>`;
+function qaCopyButton() {
+  return `<div class="qa-bottom">
+    <button type="button" class="qa-copy copy-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+      <span aria-live="polite">QA全文をコピー</span>
+    </button>
+  </div>`;
+}
+
+// Copy only the rendered ruling, including the text inside closed supplements.
+function qaPlainText(qa) {
+  function plainText(element) {
+    const copy = element.cloneNode(true);
+    copy.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+    copy.querySelectorAll(".answer-line, .answer-point, .qa-environment, summary, tr").forEach(line => line.append("\n"));
+    copy.querySelectorAll("th + th, td + td").forEach(cell => cell.prepend(" | "));
+    return copy.textContent.trim().replace(/\n{3,}/g, "\n\n");
+  }
+  const title = qa.querySelector(".qa-card-top") || qa.closest(".related-ruling-card").querySelector(".related-ruling-card__name");
+  const question = plainText(qa.querySelector(".qa-question"));
+  const answers = [...qa.querySelectorAll(".answer-body")].map(body => {
+    const answer = plainText(body);
+    if (body.closest(".answer--shared-note")) return answer;
+    const environment = body.closest(".qa-answer-part")?.querySelector(".qa-environment");
+    return `A. ${answer}` + (environment ? `\n${environment.textContent}` : "");
+  });
+  return `${title.textContent}\nQ. ${question}\n\n${answers.join("\n\n")}`;
 }
 
 function cardSearchReadings(item) {
@@ -951,10 +976,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
               ${entry.sharedAnswerNote ? `<div class="answer answer--shared-note"><div class="answer-body">${renderAnswer(entry.answer)}</div></div>` : ""}
               ${kaiserBoardLink(item, entry.managementId, qaEnvironments(entry, item))}
               ${qaImagesPanel(entry, item)}
-              <div class="qa-bottom">
-                ${qaCardLink(item)}
-                ${entry.managementId ? `<p class="qa-management-id"><span>管理ID：${escapeHtml(entry.managementId)}</span>${copyIconButton(`ID: ${entry.managementId}`, "管理IDをコピー")}</p>` : ""}
-              </div>
+              ${qaCopyButton()}
             </details>${window.RulingFavorites?.rulingStar(item, entry) || ''}</div>`;
           }).join("")}
         </div>
@@ -1033,9 +1055,9 @@ function relatedPanel(item) {
           <div class="related-ruling-card__name">${cardReference(card.name)}</div>
           ${rulings.length ? `<div class="related-ruling-card__items">${rulings.map((ruling) => ruling.type === "qa" ? `
             <details class="related-ruling">
-              <summary><span class="qa-marker">Q</span><span>${linkedQaText(ruling.question, item.name)}</span></summary>
+              <summary><span class="qa-marker">Q</span><span class="qa-question">${linkedQaText(ruling.question, item.name)}</span></summary>
               <div class="answer"><span>A</span><div class="answer-body">${relatedAnswer(ruling.entry, card, item.name)}</div></div>
-              <div class="qa-bottom">${qaCardLink(card)}</div>
+              ${qaCopyButton()}
             </details>` : `
             <details class="related-ruling related-ruling--overview">
               <summary>${escapeHtml(ruling.label)}内の関連記述</summary>
@@ -1182,12 +1204,6 @@ function categoryCoverPanel(item) {
     <button class="category-cover" type="button" data-image-src="${escapeHtml(item.coverImage)}" data-image-name="${escapeHtml(alt)}" aria-label="${escapeHtml(alt)}を拡大表示">
       <img src="${escapeHtml(item.coverImage)}" alt="${escapeHtml(alt)}" loading="lazy">
     </button>`;
-}
-
-function overviewManagementIdLine(item) {
-  const id = item.overviewManagementId;
-  if (!id) return "";
-  return `<p class="qa-management-id overview-management-id"><span>管理ID：${escapeHtml(id)}</span>${copyIconButton(`ID: ${id}`, "概要の管理IDをコピー")}</p>`;
 }
 
 function convertOverviewToPlainStyle(value) {
@@ -1409,8 +1425,7 @@ function overviewPanel(item) {
       <h3>概要</h3>
       ${kaiserBoardLink(item, null)}
       <blockquote class="overview-copy">${renderOverviewText(text, item.errataNotice, item.overviewLinks, item.basicHeading, item.overviewGuide, item)}</blockquote>
-      ${overviewManagementIdLine(item)}
-      ${overviewImagesPanel(item)}
+      ${item.name === window.DestinationGuide?.topic ? "" : overviewImagesPanel(item)}
     </section>`;
 }
 
@@ -1485,6 +1500,7 @@ function renderCardBody(item, sharedEntry = null) {
 
   return `${jump}${content}
     <div class="full-width-content">
+      ${window.DestinationGuide?.link(item.name) || ""}
       ${window.DAMAGE_MANUAL_CARDS?.has(item.name) ? `<a class="manual-position-link" href="./damage-step.html?v=509&card=${encodeURIComponent(item.name)}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;background:#132938;color:#e7f7ff;border:1px solid #6a93aa;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700">ダメージステップ表で位置を確認<span aria-hidden="true">›</span></a>` : ""}
       ${damageStepReferencePanel(item)}
       ${supplementalImagesPanel(item)}
@@ -1545,7 +1561,8 @@ function syncBackToCardButton() {
   if (backToDamage) backToDamage.hidden = !fromDamageTable || !cardNavigationStack.length;
   if (!backToCardButton) return;
   backToCardButton.hidden = cardNavigationStack.length === 0 || (fromDamageTable && cardNavigationStack.length === 1);
-  const label = cardNavigationStack.at(-1)?.flowOrigin ? 'フローチャートに戻る' : '前のカードに戻る';
+  const last = cardNavigationStack.at(-1);
+  const label = last?.destinationOrigin ? '早見表に戻る' : last?.flowOrigin ? 'フローチャートに戻る' : '前のカードに戻る';
   backToCardButton.title = label;
   backToCardButton.setAttribute('aria-label', label);
 }
@@ -1591,6 +1608,7 @@ function goBackToCard() {
       body.querySelectorAll('details').forEach((detail, index) => { detail.open = saved.details.includes(index); });
     }
     window.scrollTo({ top: previous.scrollY, behavior: "auto" });
+    if (previous.destinationOrigin) window.DestinationGuide.restore(previous.destinationOrigin);
     if (previous.creditOrigin) {
       openMenu("credits");
       const view = previous.creditOrigin;
@@ -1858,7 +1876,7 @@ function render() {
     const target = findCard(referencedCardName);
     count.textContent = target ? 'カード参照中' : '未掲載';
     const outside = target && !environmentMatches(target.environments);
-    list.innerHTML = `<div class="reference-notice" role="status">${outside ? `このカードは選択中の${escapeHtml(environmentMode.split('-')[0])}環境${environmentMode.endsWith('-only') ? '（新規のみ）' : ''}の表示対象外です。参考として表示しています。` : '選択中の環境を維持してカードを参照しています。'}<button type="button" data-reference-back>${fromDamageTable && cardNavigationStack.length === 1 ? 'ダメステ表に戻る' : '元の裁定へ戻る'}</button></div>` + (target ? renderCard(target, 'reference') : '<p>このカードは未掲載です。</p>');
+    list.innerHTML = `<div class="reference-notice" role="status">${outside ? `このカードは選択中の${escapeHtml(environmentMode.split('-')[0])}環境${environmentMode.endsWith('-only') ? '（新規のみ）' : ''}の表示対象外です。参考として表示しています。` : '選択中の環境を維持してカードを参照しています。'}<button type="button" data-reference-back>${fromDamageTable && cardNavigationStack.length === 1 ? 'ダメステ表に戻る' : cardNavigationStack.at(-1)?.destinationOrigin ? '早見表に戻る' : '元の裁定へ戻る'}</button></div>` + (target ? renderCard(target, 'reference') : '<p>このカードは未掲載です。</p>');
     return;
   }
   const tokens = searchTokens(submittedQuery);
@@ -2007,11 +2025,11 @@ document.querySelector(".result-section").addEventListener("click", async (event
     if (qa) { qa.open = true; qa.scrollIntoView({behavior:'smooth', block:'start'}); qa.querySelector('summary').focus({preventScroll:true}); }
     return;
   }
-  const copyButton = event.target.closest("[data-copy-text]");
+  const copyButton = event.target.closest(".qa-copy");
   if (copyButton) {
     event.preventDefault();
     event.stopPropagation();
-    const copyText = copyButton.dataset.copyText;
+    const copyText = qaPlainText(copyButton.closest(".qa-item, .related-ruling"));
     let copied = false;
     try {
       if (navigator.clipboard?.writeText) {
@@ -2032,16 +2050,12 @@ document.querySelector(".result-section").addEventListener("click", async (event
       try { copied = document.execCommand("copy"); } catch (_error) { copied = false; }
       helper.remove();
     }
-    const originalLabel = copyButton.getAttribute("aria-label") || "コピー";
-    copyButton.setAttribute("aria-label", copied ? "コピーしました" : "コピーできませんでした");
-    copyButton.title = copied ? "コピーしました" : "コピーできませんでした";
+    const label = copyButton.querySelector("span");
+    label.textContent = copied ? "コピーしました" : "コピーできませんでした";
     copyButton.classList.toggle("is-copied", copied);
     window.setTimeout(() => {
-      if (copyButton.isConnected) {
-        copyButton.setAttribute("aria-label", originalLabel);
-        copyButton.title = originalLabel;
-        copyButton.classList.remove("is-copied");
-      }
+      label.textContent = "QA全文をコピー";
+      copyButton.classList.remove("is-copied");
     }, 1600);
     return;
   }
@@ -2157,7 +2171,7 @@ function openLinkedLocation() {
   navigateToCard(name, "", params.has("qa") ? params : null);
 }
 
-function navigateToCard(name, sourceCardName = "", shared = null) {
+function navigateToCard(name, sourceCardName = "", shared = null, destinationOrigin = null) {
   const moved = shared && window.findRelocatedQa(name, shared.get("qa"));
   if (moved) {
     name = moved.card;
@@ -2170,7 +2184,8 @@ function navigateToCard(name, sourceCardName = "", shared = null) {
   if (normalize(sourceCardName) !== normalize(name)) {
     cardNavigationStack.push({
       reference: referencedCardName,
-      linkedHash: referencedCardName === sourceCardName ? location.hash : "",
+      linkedHash: destinationOrigin || referencedCardName === sourceCardName ? location.hash : "",
+      destinationOrigin,
       shown: resultPage?.shown || 0,
       openCards: [...document.querySelectorAll('.result-section .ruling-card')].filter(article => !article.querySelector('.ruling-body').hidden).map(article => ({name: article.dataset.cardName, details: [...article.querySelectorAll('.ruling-body details')].flatMap((el,i) => el.open ? [i] : [])})),
       cardName: sourceCardName,
