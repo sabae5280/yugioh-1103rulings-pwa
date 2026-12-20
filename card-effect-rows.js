@@ -9,6 +9,10 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "10945:v1": [2483772181,3605994134,[["カードの発動",[1,2,3,4],{"location":"魔法＆罠ゾーン","targets":true,"damageStep":false,"length":122}],["効果の発動",[6,7,8],{"location":"墓地","targets":false,"chain":true,"damageStep":false}]]], // RUM－アストラル・フォース
+  "10662:v1": [1247478092,1251720522,[["カードの発動",[1,2,3,4,5,6],{"location":"魔法＆罠ゾーン","targets":true,"damageStep":false}]]], // RUM－ヌメロン・フォース
+  "10668:v1": [3725095543,3143797515,[["カードの発動",[1,2,3,4],{"length":84,"location":"魔法＆罠ゾーン","targets":"destroy","damageStep":false}],["効果の適用",[6,7]]]], // 炎舞－「揺光」
+  "10235:v1": [2387998739,3801523011,[["誘発効果（任意）",[2,3,4],{"timing":"時の任意","location":"フィールド","targets":false,"damageStep":true}]]], // 紋章獣ベルナーズ・ファルコン
   "5738:v1": [1325196864,20969416,[["カードの発動",[3,4,5],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}],["効果の適用",[8],{"chain":false}]]], // おジャマトリオ
   "4354:v1": [82335455,2065460435,[["効果の適用",[10,11],{"chain":false}],["カードの発動",[7,8],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}]]], // 光の護封剣
   "4354:v2": [2464203225,2065460435,[["効果の適用",[10,11],{"chain":false}],["カードの発動",[7,8],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"damageStep":false}]]], // 光の護封剣

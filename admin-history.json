@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "8a746e8429e15f709880a093fcb2d764ee302386",
+  "sourceCommit": "3b0ca8d78ff9ca413e78e8d1e41e9fbeb275677f",
   "entries": [
+    {
+      "sha": "3b0ca8d78ff9ca413e78e8d1e41e9fbeb275677f",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T22:53:04+09:00",
+      "date": "2026-12-20T22:53:04+09:00",
+      "message": "おじゃまとりお、護封剣、賄賂、モンスターゲート、エラッタ追加",
+      "files": [
+        "admin-history.json",
+        "card-308-039.webp",
+        "card-dl2-070.webp",
+        "card-ee1-jp209.webp",
+        "card-effect-rows.js",
+        "card-gx04-jp002.webp",
+        "card-margins.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v524.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "8a746e8429e15f709880a093fcb2d764ee302386",
       "author": "igaiundine",
