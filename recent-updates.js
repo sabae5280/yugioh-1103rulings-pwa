@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-20","batch":"2026-12-20-v516","implementer":"Codex","card":"ダメージステップ表","menuPage":"damageStep","change":"資料更新","summary":"攻撃宣言時の優先権と《次元幽閉》の環境差、リバース効果の発動と対象選択を追記。カードの色枠を追加し、印刷時は上部の例題を省略。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v515","implementer":"Codex","card":"ダメージステップ表","menuPage":"damageStep","change":"資料更新","summary":"攻撃宣言時の発動順、攻撃反応罠を使えなくなる例、巻き戻し前の発動確認を図解。誘発効果の強制・任意も各カードに表示しました。","referenceOnly":true},
   {"date":"2026-12-20","batch":"2026-12-20-v515","implementer":"Codex","card":"魔法のランプ","change":"カード追加","summary":"直接攻撃を宣言した後に効果が無効になった場合の巻き戻しを掲載しました。"},
   {"date":"2026-12-20","batch":"2026-12-20-v515","implementer":"Codex","card":"漆黒の豹戦士パンサーウォリアー","change":"カード追加","summary":"攻撃宣言時のリリースと巻き戻しでの選び直しを掲載しました。"},

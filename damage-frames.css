@@ -1,0 +1,22 @@
+/* 画像と同じ大きさの枠。カード種別は効果のバッジとは独立して表示する。 */
+[data-frame="monster"], #portrait:has(> img[data-frame="monster"]) { --card-frame: #df7624 }
+[data-frame="spell"],   #portrait:has(> img[data-frame="spell"])   { --card-frame: #008461 }
+[data-frame="trap"],    #portrait:has(> img[data-frame="trap"])    { --card-frame: #9850ac }
+
+/* フルカードの切り抜きは画像の外側に枠を置き、クリップの影響を受けないようにする。 */
+.tile[data-frame], .dsScan[data-frame], #portrait:has(> img[data-frame]) {
+  outline: 3px solid var(--card-frame);
+  outline-offset: -1px;
+  border-radius: 3px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+a.dsText [data-frame] {
+  outline: none;
+  border: 2px solid var(--card-frame);
+}
+.dsChainCard .dsScan[data-frame] { outline-width: 2px }
+
+@media print {
+  #sheet .art > .tile[data-frame] { outline-width: 4px; outline-offset: -2px }
+}

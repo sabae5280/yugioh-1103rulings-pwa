@@ -190,6 +190,7 @@
     if(show&&!card.thumb)a.append(tile(lookup.get(fold(name))));
     else if(show){
       const img=node('img','dsScan');img.alt=card.name;img.width=120;img.height=174;
+      img.dataset.frame=damageCardFrame(card.name);
       img.src=card.thumb;a.append(img);
     }
     return a;
@@ -258,6 +259,12 @@
     'シュラを破壊し、','NTPが１枚ドロー。');
   triggerCase([[shura,'TP 任意'],['キラー・トマト','NTP 任意'],['天罰','TP']],
     'トマトは墓地のまま。','TPがシュラの効果でＢＦを特殊召喚。');
+  const applied=node('button','doomLink','応用例　デスカリがいる場合　›');
+  applied.type='button';
+  applied.setAttribute('aria-controls','doomBattle');
+  applied.setAttribute('aria-haspopup','dialog');
+  applied.onclick=()=>modal($('#doomBattle'));
+  examples.append(applied);
   $('#principles .first .ruleLinks').before(examples);
   overview('second',duel,'battle','《オネスト》を使っても勝てないのはなぜ？');
   overview('flow',direct,'→','直接攻撃を宣言した時、手札の誘発効果をチェーンできる例です。');
@@ -337,7 +344,7 @@
     }
   }
   for(const body of document.querySelectorAll('.rulesLayer .modalbody'))decorate(body,false);
-  for(const region of document.querySelectorAll('#sheet .words,#sheet .rewind,#sheet .rewind-title,#sheet .decision'))decorate(region,false);
+  for(const region of document.querySelectorAll('#sheet .words,#sheet .rewind,#sheet .rewind-title'))decorate(region,false);
   for(const p of document.querySelectorAll('#sheet .side p'))decorate(p,true);
   decorate(heading,false);
   for(const p of document.querySelectorAll('#principles .dsStrip figcaption'))decorate(p,p.closest('.second')!==null);

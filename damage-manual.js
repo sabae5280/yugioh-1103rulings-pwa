@@ -163,7 +163,7 @@ function artMarks(k,id){
  if(equipEffects.has(id))marks.push('equip');
  if(location==='手札')marks.push('hand');
  if(location.includes('墓地'))marks.push('grave');
- if(rulingFlags[id]||catalog[id].proof)marks.push('note');
+ if(window.damageFlagsFor(k,id).length||k===91||catalog[id].proof)marks.push('note');
  return marks;
 }
 const legendImages=new Map(all('#effectLegend img').map(img=>[img.dataset.icon,img]));
@@ -214,10 +214,11 @@ window.decoratePreview=(k,id)=>{
  }else if(isResponse(code)){
    notes.append(el('p','該当する発動に直接チェーンします。優先度の数字だけで発動順は決まりません。','responseNote'));
  }
- if(code==='Y')notes.append(el('p','ここでは表側表示にします。リバースした場合の効果を発動するのは⑤です。','responseNote'));
- for(const [name,detail] of rulingFlags[id]||[]){
+ if(code==='Y')notes.append(el('p','ここでは表側にするだけです。リバース効果はまだ発動せず、対象も選びません。原則⑤で発動の可否を確認し、必要なら対象を選びます。','responseNote flipAlert'));
+ for(const [name,detail] of window.damageFlagsFor(k,id)){
    const d=el('details');d.append(el('summary',name),el('p',detail));notes.append(d);
  }
+ appendBattleDetails(notes,k,id);
  $('locate').onclick=()=>{setSelection(id);goTo(k,id)};
 };
 function highlightedPhases(k,id){
@@ -235,6 +236,7 @@ function locateNode(k,id){
  return sheet.querySelector('.art[data-group="'+k+'"][data-card="'+id+'"]')||
  sheet.querySelector('.group[data-group="'+k+'"] .more, .stack[data-group="'+k+'"] .more');
 }
+for(const b of all('[data-timing-jump]'))b.onclick=()=>jumpNode($(b.dataset.timingJump));
 function jumpNode(node,phase){
  if(!node)return;
  restoreReadingSize();
@@ -357,14 +359,13 @@ function showMatches(){
  const body=$('occurrences');body.replaceChildren();
  for(const k of hitList[id]){
    const line=el('div',undefined,'occur');
-   const label=timing(k,id)+'　'+groups[k][1];
+   const label=timing(k,id)+'　'+groups[k][1]+(window.damageFlagsFor(k,id).length||k===91?'　※':'');
    const detail=action(label+' ›',()=>openCard(k,itemFor(k,id)));
    detail.setAttribute('aria-haspopup','dialog');
    const jump=action('表へ',()=>goTo(k,id));
    jump.setAttribute('aria-label',label+'の位置へ');
    line.append(detail,jump);body.append(line);
  }
- if(rulingFlags[id])body.append(el('p',rulingFlags[id].map(t=>t[0]).join('・'),'noteFlag'));
  modal($('matches'));
 }
 $('showMatches').onclick=showMatches;

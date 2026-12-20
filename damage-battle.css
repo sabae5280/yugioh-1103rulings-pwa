@@ -1,10 +1,10 @@
-/* Each timing has its own number of examples. Keep each label and its cards together. */
+/* 通常枠は１行４枠分の幅で固定。１枚専用の２枠だけ半幅にする。 */
 #principles .periodNote {
   margin:.5em 1em 0; padding-left:.65em; border-left:3px solid #477568;
   font-size:.94em; color:#244d47; line-height:1.45;
 }
 #sheet .groups {
-  grid-template-columns:repeat(var(--group-count,3),minmax(0,1fr));
+  grid-template-columns:repeat(8,minmax(0,1fr));
   gap:8px; padding:6px 7px;
 }
 #sheet .group,#sheet .group.short {
@@ -26,27 +26,67 @@
 #sheet .groups .art { width:64px; height:64px; border-radius:3px }
 #sheet .group .more {gap:2px}
 #sheet .group .more .plus {width:30px;height:30px}
+#sheet .waitChoices {grid-template-columns:repeat(3,minmax(0,1fr))}
 #sheet .waitChoices>* { border:1px solid #8ca5b6; border-radius:6px }
 #sheet .priority span { background:#165373; color:white; font-size:15px; font-weight:750; margin-top:6px; padding:3px 6px; border-radius:3px }
-#sheet .group[data-group="11"] {border:3px solid #af3926;--deep:#922b1b;--pale:#fff0df}
-#sheet .group[data-group="11"] .category {border-color:#c57967}
-#sheet .battle .words {padding:2px 10px;line-height:1.34}
-#sheet .battle .words p {display:block}
-#sheet .battle .words p:before {display:none}
-#sheet .battle .words p {padding-left:0}
-#sheet .battle .mark.neither {color:#526975}
-/* The counter trap example belongs to the attack declaration, before the next free window. */
-:root { --decision-height:96px; --rewind-height:314px; --battle-height:calc(var(--rh)*6 + var(--decision-height) + var(--rewind-height)) }
-#sheet .grid.battle {grid-template-rows:repeat(5,var(--rh)) var(--decision-height) var(--rh) var(--rewind-height)}
-#sheet .battle .decision {
-  grid-area:6 / 2 / span 1 / span 4; display:grid; align-items:stretch; grid-template-columns:408px 1fr 1.28fr 1.25fr;
-  border-block:2px solid #a33322; background:#fff4e6; font-size:17px; line-height:1.38; color:#532b21;
+
+#sheet .group {grid-column:span 2; --deep:#205273; --pale:#e4f1fa}
+#sheet .group:nth-child(4n+2) {--deep:#76501b; --pale:#fdf0d4}
+#sheet .group:nth-child(4n+3) {--deep:#564378; --pale:#efe8f8}
+#sheet .group:nth-child(4n) {--deep:#135a51; --pale:#dff2e9}
+#sheet .groups .group {border-color:var(--deep)}
+#sheet .group .category {border-color:var(--deep)}
+#sheet .group.short:is([data-group="90"],[data-group="91"]) {
+  grid-column:span 1; grid-template-columns:minmax(0,1fr) 76px;
 }
-#sheet .decision>div {border-left:1px solid #d7a593;align-self:center;padding:0 16px;font-weight:550}
-#sheet .decision b {display:block;color:#932a18;font-weight:850}
-#sheet .decision button {font-weight:800;background:#932f20;color:white;font-size:1.14em}
-#sheet .decision button span {display:block;font-size:.8em;color:#fff2c7;text-decoration:underline;text-underline-offset:3px;margin-top:.2em}
-#sheet .decision button:hover {background:#702319}
+#sheet .group:is([data-group="11"],[data-group="91"]) {
+  border:3px solid #ac3527; --deep:#922b1b; --pale:#ffeee3
+}
+#sheet .group[data-group="90"] {--deep:#1f5764; --pale:#ddf1f4}
+#sheet .group:is([data-group="11"],[data-group="91"]) .category {border-color:#c57967}
+#sheet .group[data-group="91"] .category b:before {content:'⚠ ';color:#ad231b}
+#sheet .cell.note {background:#fffdf8}
+#sheet .battle .words {padding:2px 10px;line-height:1.32}
+#sheet .cell.note .words>p {display:block; padding-left:0; margin:0; position:relative}
+#sheet .cell.note .words>p:before {display:none}
+#sheet .cell.note .words>p:not(:only-child) {padding-left:1.05em}
+#sheet .cell.note .words>p:not(:only-child):before {
+  display:block; content:'◆'; color:#416076; font-size:.71em; position:absolute;
+  left:0; top:.25em; width:auto; height:auto; background:none;
+}
+#sheet .words .jumpRule {
+  display:inline; margin:0 .12em; padding:0 .28em; color:#124b67; white-space:nowrap;
+  font:inherit; font-weight:800; line-height:1.14; border:1.5px solid #5e8698;
+  border-radius:5px; background:#e5f2f6; text-decoration:underline; text-underline-offset:2px;
+}
+#sheet .words .jumpRule:is(:hover,:focus-visible) {background:#164f69;color:white}
+#sheet .battle .mark.neither {color:#526975}
+:root {--rewind-height:314px; --battle-height:calc(var(--rh)*6 + var(--rewind-height))}
+#sheet .grid.battle {grid-template-rows:repeat(6,var(--rh)) var(--rewind-height)}
+#sheet .battle .chainStep {padding-left:36px}
+#sheet .battle .chainRail {
+  grid-area:3/3/6/4; width:36px; display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:2; pointer-events:none; margin:4px 0 4px 1px;
+  background:#125674; color:white; font-size:17px; font-weight:800;
+  clip-path:polygon(12% 0,88% 0,88% calc(100% - 24px),100% calc(100% - 24px),50% 100%,0 calc(100% - 24px),12% calc(100% - 24px));
+}
+.chainRail span {writing-mode:vertical-rl;letter-spacing:.2em;margin-bottom:19px}
+.frameKey span {border:2px solid #df7624; padding:.08em .32em; border-radius:4px;background:#fff}
+.frameKey span:nth-of-type(2) {border-color:#008461}
+.frameKey span:last-child {border-color:#9850ac}
+#notices p,#explanation,#list .categoryIntro,#groupDetails p {white-space:pre-line}
+#list .flipAlert,#notices .flipAlert {color:#a22f1e;background:#fff0e9;padding:.65em .9em;border-left:4px solid #a22f1e;font-weight:700}
+#groupDetails .timingExample,#groupDetails .attackWarning,#notices .attackWarning {
+  padding:.7em 1em; margin:.75em 0; background:#eef5f7; border-left:4px solid #43768b; line-height:1.65;
+}
+#groupDetails .timingExample h3 {font-weight:800;font-size:1em;color:#164764}
+#groupDetails p,#notices .attackWarning p {margin:.45em 0 0}
+#groupDetails .attackWarning,#notices .attackWarning {background:#fff0e9;border-color:#af3926}
+:is(#groupDetails,#notices) .attackWarning summary {color:#942519;cursor:pointer;font-weight:800}
+@media screen and (max-width:999px){
+  #sheet .battle .chainStep.hasfc b {font-size:16.5px}
+  #sheet .battle .chainStep.hasfc small {font-size:14px}
+}
 #sheet .cell.rewind-title {line-height:1.38;gap:10px;text-align:center}
 #sheet .rewind-title p {font-weight:600;font-size:17px;color:#4a3030}
 #sheet .cell.rewind {
@@ -66,7 +106,7 @@
 #sheet .rewind-note .words p:first-child {font-weight:850}
 @media print {
   :root {
-    --rh:90px; --decision-height:90px; --rewind-height:275px; --paperScale:.266;
+    --rh:96px; --rewind-height:275px; --paperScale:.266;
     --columns:114px 312px 342px 2560px 1092px; --main:4420px; --rowHeading:768px;
     --side:208px 198px 214px 250px 360px;
   }
@@ -74,7 +114,7 @@
   #sheet .groups {padding:3px 5px;gap:8px}
   #sheet .group,#sheet .group.short {border-width:2px;grid-template-columns:minmax(0,1fr) repeat(3,18%) 23px}
   #sheet .group.short {grid-template-columns:minmax(0,1fr) repeat(3,18%) 10px}
-  #sheet .category:after,#sheet .decision button span,#sheet .more {display:none!important}
+  #sheet .category:after,#sheet .more {display:none!important}
   #sheet .priority span {font-size:18px;padding:1px 8px;margin-top:0}
   #sheet .cell.rewind {gap:3px}
   #sheet .rewind-title p,#sheet .rewind-title b,#sheet .rewind-title button {font-size:21px}
@@ -83,7 +123,9 @@
   #sheet .rewind a.dsText {color:inherit}
   #sheet,#principles {width:5654px}
   #principles {font-size:25px}
-  #sheet .battle .decision {grid-template-columns:654px 1fr 1.27fr 1.23fr;font-size:22px;line-height:1.22}
+  #sheet .battle .chainRail {width:44px; font-size:19px}
+  #sheet .battle .chainStep {padding-left:46px}
+  #sheet .words .jumpRule {text-decoration:none}
   #sheet .group .category b,#sheet .group.short .category b {font-size:24px}
   #sheet .group .category span {font-size:20px}
   #sheet .cell.rewind,#sheet .note,#sheet .extension .note {font-size:22px;line-height:1.18}
@@ -92,4 +134,10 @@
   #sheet .groups .art {width:55px;height:55px}
   #sheet .group:has(.effectCaption) .art {margin-bottom:17px}
   #sheet .group .effectCaption {font-size:15px;line-height:15px;top:100%}
+}
+@media print {
+  #sheet .chainRail span {white-space:nowrap; letter-spacing:.12em; line-height:1.1}
+  #sheet .groups .group {min-height:0}
+  #sheet .group .category {height:100%}
+  #sheet .group[data-group="11"] .category {gap:1px; line-height:1.05; letter-spacing:-.02em}
 }

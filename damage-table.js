@@ -10,6 +10,7 @@ const stageName = i => groups[i][0];
 const tile = id => {
   const el=document.createElement('span');
   el.className='tile';
+  el.dataset.frame=damageCardFrame(catalog[id].name);
   el.setAttribute('role','img');
   el.setAttribute('aria-label',catalog[id].name);
   if(catalog[id].directArt){
@@ -37,21 +38,60 @@ function cardButton(group,item,expanded=false){
   el.onclick=()=>openCard(group,item);
   return el;
 }
+// Card previews and category lists share the same examples and environment notes.
+function appendBattleDetails(container,group,id){
+  const make=(tag,text,cls)=>{
+    const n=document.createElement(tag);
+    n.className=cls||'';
+    n.textContent=text;
+    return n;
+  };
+  if(group===10&&(id===undefined||id===428)){
+    const b=make('button','《血の代償》を使った駆け引き　›','battleLink');
+    b.type='button';
+    b.setAttribute('aria-haspopup','dialog');
+    b.setAttribute('aria-controls','counterChoice');
+    b.onclick=()=>modal(byId('counterChoice'));
+    container.append(b);
+  }
+  if(group===91||(group===12&&id===undefined)){
+    const box=document.createElement('details');
+    box.className='attackWarning';
+    box.open=group===91;
+    box.append(make('summary','注意　《次元幽閉》の除外を避けられる？'));
+    for(const line of window.prisonRuling){
+      box.append(make('p',line));
+    }
+    box.append(make('p','《聖なるバリア －ミラーフォース－》は相手の攻撃表示モンスターをすべて破壊します。攻撃を中断しても、攻撃表示のままなら破壊されます。'));
+    container.append(box);
+  }
+  if(id!==undefined)return;
+  for(const [title,text] of window.damageGroupCases[group]||[]){
+    const box=make('section','','timingExample');
+    box.append(make('h3',title),make('p',text));
+    container.append(box);
+  }
+  for(const n of container.querySelectorAll('h3,p'))window.decorateDamageReferences?.(n);
+}
 function openList(group){
   const [stage,title,,note,items]=groups[group];
   list.querySelector('.when').textContent=stage;
   byId('list-title').textContent=title;
   list.querySelector('p').textContent=note;
   window.decorateDamageReferences?.(list.querySelector('p'));
+  const more=byId('groupDetails');
+  more.replaceChildren();
+  list.querySelector('p').classList.toggle('flipAlert',group===22);
+  appendBattleDetails(more,group);
   list.querySelector('.entries').replaceChildren(...items.map(item=>cardButton(group,item,true)));
   list.showModal();
   list.scrollTop=0;
 }
-// Each line lists the category IDs for one timing, in display order (up to four).
+// Each line lists the category IDs for one timing, in display order (two single-card groups can share a column).
 // The IDs stay stable for the card index and the effect notes.
 const rowGroups=[
-  [], [3,88,89,5], [4,6,7,8], [9,10,11], [12,13,14,90], [15,16,17],
-  [18,19,20,87], [21,22,23], [24,25,26], [27,28,29],
+  [], [3,88,89,5], [4,6,7,8], [9,10,11], [12,91,13,14,90], [15,16,17],
+  [18,19,20], [21,22,23], [24,25,26,87], [27,28,29],
   [30,31,32], [33,34,35], [36,37,38], [39,40,41], [42,43,44],
   [45,46,47], [48,49,50], [51,52,53], [54,55,56], [57,58,59],
   [60,61,62], [63,65], [66,67,68], [69,70,71], [72,73,74], [75,76,77], [78,79,80]
@@ -59,7 +99,6 @@ const rowGroups=[
 const groupRows=new Map(rowGroups.flatMap((ids,row)=>ids.map(id=>[id,row])));
 for(const row of sheet.querySelectorAll('.groups[data-row]')){
   const ids=rowGroups[row.dataset.row];
-  if(ids.length)row.style.setProperty('--group-count',ids.length);
   for(const g of ids){
     const [stage,title,sub,,items,tag]=groups[g];
     const box=document.createElement('section');
@@ -143,7 +182,7 @@ function leaveForCard(event){
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=515&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=516&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -168,6 +207,7 @@ function openCard(group,[id,note]){
   if(card.image){
     const image=new Image();
     image.alt=card.name;
+    image.dataset.frame=damageCardFrame(card.name);
     if(card.directArt){
       image.className='direct-scan';
       picture.replaceChildren(image);
@@ -210,7 +250,7 @@ function showSupplement(card){
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=515&resume=1');
+    else location.replace('./damage-step.html?v=516&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));
