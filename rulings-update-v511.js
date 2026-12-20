@@ -5,6 +5,7 @@
   const topic = {
     name, reading:"じしんのこうかによるすてーたすのへんどうとこうかのむこうか",
     type:"category", environments:all, basicHeading:"基本情報", overviewManagementId:"85117",
+    coverImage:"./status-negation-cover.webp", coverImageAlt:"自身の効果によるステータスの変動と効果の無効化",
     overviewLinks:[{label:"詳しくはQ&A参照",card:name,qaId:"R-511ST008"}],
     overview:`■この項目で扱うカード
 ▷《カードガンナー》《ダークエンド・ドラゴン》《ゼンマイシャーク》等のように、自身の効果で自身の攻撃力・守備力・レベルなどを変動させるモンスターについて扱う。

@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "efaf33595fde9bac0a94ef88df12337aff433c95",
+  "sourceCommit": "b0de4a1c5b7821380e3090b220dbb56041e1a38e",
   "entries": [
+    {
+      "sha": "b0de4a1c5b7821380e3090b220dbb56041e1a38e",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-21T07:43:11+09:00",
+      "date": "2026-12-21T07:43:11+09:00",
+      "message": "ならず者、瓶",
+      "files": [
+        "admin-history.json",
+        "card-be1-jp242.webp",
+        "card-be2-jp143.webp",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v527.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "efaf33595fde9bac0a94ef88df12337aff433c95",
       "author": "よんふ",
