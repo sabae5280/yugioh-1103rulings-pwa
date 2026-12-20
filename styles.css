@@ -447,6 +447,19 @@ img.trim-card, .favorite-tile img.trim-card, .museum-faces img.trim-card {
 .overview-table { width: 100%; margin: .6em 0; border-collapse: collapse; font-size: .94em; line-height: 1.5; }
 .overview-table th, .overview-table td { padding: .35em .55em; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 .overview-table th:first-child { width: 5.5em; font-variant-numeric: tabular-nums; }
+.status-examples { container-type: inline-size; min-width: 0; margin: .6em 0; }
+.status-examples-hint { display: none; font-size: .85em; margin-bottom: .4em; }
+@container (max-width: 45em) {
+  .status-examples-hint { display: block; }
+}
+.status-examples-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.status-examples-scroll .overview-table { width: max-content; min-width: 100%; margin: 0; }
+.status-examples-scroll .overview-table th:first-child { width: auto; }
+.status-examples-scroll .overview-table :is(th, td, .card-reference) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .answer-table { table-layout: fixed; }
 .answer-table th:first-child { width: 39%; }
 .answer-table th:last-child { width: 19%; }

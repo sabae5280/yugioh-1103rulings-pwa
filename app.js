@@ -1355,7 +1355,15 @@ function renderOverviewBody(value, links = []) {
         }).join("");
         return `<tr><th scope="row">${escapeHtml(label)}</th>${cells}</tr>`;
       }).join("");
-      output.push(`<table class="overview-table"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table>`);
+      const markup = `<table class="overview-table"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table>`;
+      if (head.join("|") === "変動する数値|適用範囲|基準カード|裁定日") {
+        output.push(`<div class="status-examples">
+          <div class="status-examples-hint" aria-hidden="true">↔ 左右にスライドできます</div>
+          <div class="status-examples-scroll" role="region" aria-label="類例の判断に用いる裁定（横スクロール）" tabindex="0">${markup}</div>
+        </div>`);
+      } else {
+        output.push(markup);
+      }
       continue;
     }
     const inline = trimmed.match(/^\u0000OVERVIEW_DISCLOSURE_(\d+)\u0000$/);

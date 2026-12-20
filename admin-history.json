@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "3b0ca8d78ff9ca413e78e8d1e41e9fbeb275677f",
+  "sourceCommit": "2e7480ab128b4c340b182a4769065cec7433bcad",
   "entries": [
+    {
+      "sha": "2e7480ab128b4c340b182a4769065cec7433bcad",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-20T23:23:52+09:00",
+      "date": "2026-12-20T23:23:52+09:00",
+      "message": "v525 アストラル・フォース、ヌメロン・フォース、揺光、ベルナーズ・ファルコンの４枚とQ&A17件を追加",
+      "files": [
+        "admin-history.json",
+        "card-abyr-jp013.jpeg",
+        "card-effect-rows.js",
+        "card-jotl-jp059.jpeg",
+        "card-jotl-jp065.jpeg",
+        "card-lval-jp059.jpeg",
+        "card-margins.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v525.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3b0ca8d78ff9ca413e78e8d1e41e9fbeb275677f",
       "author": "igaiundine",
