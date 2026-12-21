@@ -1,4 +1,9 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-21","batch":"2026-12-21-v534","implementer":"Codex","card":"昇天の角笛","change":"カード追加","summary":"無効にできる特殊召喚とできない特殊召喚の例、《血の代償》などのチェーン順による違いを掲載。"},
+  {"date":"2026-12-21","batch":"2026-12-21-v534","implementer":"Codex","card":"群雄割拠","added":1,"qaIds":["R-9KS2W7FP"],"summary":"《スキルドレイン》適用中に異なる種族のモンスターが戦闘でリバースした場合の発動場所と処理を⑨に追加。"},
+  {"date":"2026-12-21","batch":"2026-12-21-v534","implementer":"Codex","card":"【カードの種類と行き先を変更する効果】","change":"画像追加","summary":"《次元の裂け目》による除外と《イビリチュア・メロウガイスト》によるデッキ戻しを描いたサムネイルを追加。"},
+  {"date":"2026-12-21","batch":"2026-12-21-v534","implementer":"Codex","card":"六武衆の結束","change":"画像更新","summary":"PTDN-JP059版にカード画像を差し替え。"},
+  {"date":"2026-12-21","batch":"2026-12-21-v534","implementer":"Codex","card":"手札抹殺","change":"画像更新","summary":"SD15-JP028版にカード画像を差し替え。"},
   {"date":"2026-12-21","batch":"2026-12-21-v533","implementer":"Codex","card":"ダメージステップ表","change":"資料更新","summary":"スマホで原則１〜３を常時表示。処理後の解説、巻き戻しの例、②の区分、戦闘突入ラインと③－ⅲの特殊裁定を追加。","menuPage":"damageStep"},
   {"date":"2026-12-21","batch":"2026-12-21-v533","implementer":"Codex","card":"監修協力者一覧","change":"画像更新","summary":"【代行天使】【暗黒界】【六武衆】【BF】のバナーを変更。1103環境で【HERO】より下の【BF】以外は準備中の表示に変更。","menuPage":"credits"},
   {"date":"2026-12-21","batch":"2026-12-21-v533","implementer":"Codex","card":"クリボー","change":"裁定補足","summary":"③－ⅰでの発動と③－ⅳでのダメージ軽減を区別。《ガード・ヘッジ》と同じチェーンでの発動を説明。"},

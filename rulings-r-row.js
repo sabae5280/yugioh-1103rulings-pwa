@@ -2126,7 +2126,7 @@ function setRRowEnvironment(name, environment, everyQa) {
 }
 
 const sixSamuraiUnited = findRRowCard(["六武衆の結束"]);
-if (sixSamuraiUnited) sixSamuraiUnited.image = "./images/r-row/r-35.png";
+if (sixSamuraiUnited) sixSamuraiUnited.image = "./card-ptdn-jp059.webp";
 const blackGarden = findRRowCard(["ブラック・ガーデン", "ブラックガーデン"]);
 if (blackGarden) blackGarden.image = "./images/r-row/r-36.png";
 const asmodius = findRRowCard(["堕天使アスモディウス"]);
