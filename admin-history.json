@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "2ea0de3ba70ba66c7aebe7458970fa6e1a457daa",
+  "sourceCommit": "e86ec48abd3f29cec129d370885bd679238609a1",
   "entries": [
+    {
+      "sha": "e86ec48abd3f29cec129d370885bd679238609a1",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-21T22:39:18+09:00",
+      "date": "2026-12-21T22:39:18+09:00",
+      "message": "v534 《昇天の角笛》追加・《群雄割拠》Q&A追加と画像3件の更新\n\n実装担当：Codex\n保存者：igaiundine\n変更内容：《昇天の角笛》を3環境に追加。《群雄割拠》⑨に《スキルドレイン》適用中のリバース効果のQ&Aを追加。【カードの種類と行き先を変更する効果】のサムネイルを登録し、《六武衆の結束》《手札抹殺》の画像を差し替え。",
+      "files": [
+        "admin-history.json",
+        "card-destination-cover.webp",
+        "card-dl4-059.webp",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "card-ptdn-jp059.webp",
+        "card-records.js",
+        "card-sd15-jp028.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-gallis-tanngnjostr-20261118.js",
+        "rulings-r-row.js",
+        "rulings-t-row.js",
+        "rulings-update-v509.js",
+        "rulings-update-v534.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "2ea0de3ba70ba66c7aebe7458970fa6e1a457daa",
       "author": "sabae5280",
