@@ -189,6 +189,7 @@ window.GBProfile = (() => {
     '対象を取る': '発動する時に、効果を及ぼすカードなどを指定します。',
     '対象を取らない': '発動する時に対象を指定しません。効果の処理時にカードを選ぶ場合もあります。',
     'コスト': '発動する時に先に支払うものです。発動や効果を無効にされても戻りません。',
+    '攻撃コスト': '攻撃対象を選ぶ前に支払います。チェーンブロックは作りません。戦闘の巻き戻しで攻撃対象を選び直す場合、もう一度支払う必要はありません。',
     '維持コスト': 'カードをフィールドに残すため、決められたタイミングで支払うものです。',
     'チェーンブロックを作る': '１回の発動としてチェーンに加わります。条件を満たすカードや効果を続けて発動できます。',
     'チェーンブロックを作らない': '発動を伴わない処理です。この処理そのものにチェーンすることはできません。',
@@ -300,7 +301,7 @@ window.GBProfile = (() => {
       const start = text.indexOf(cost);
       // Keep the last word and its marker together even across mobile line breaks.
       const tail = cost.slice(-2);
-      const costLabel = row.type === '維持コスト' ? '維持コスト' : 'コスト';
+      const costLabel = row.attackCost ? '攻撃コスト' : row.type === '維持コスト' ? '維持コスト' : 'コスト';
       body = esc(text.slice(0, start)) + `<span class="gbp-cost">${esc(cost.slice(0, -tail.length))}<span class="gbp-cost-end">${esc(tail)}<button ${termAttrs(costLabel)} class="gbp-cost-label">${icon('cost')}${costLabel}</button></span></span>` + esc(text.slice(start + cost.length));
     }
     const caution = row.cardActivationQa
@@ -452,10 +453,13 @@ window.GBProfile = (() => {
                   !(row.type.startsWith(unclassifiedPrefix) && Object.hasOwn(unclassifiedNotes, row.type.slice(unclassifiedPrefix.length)))) {
                 flag('第' + (i + 1) + '項の「分類されない効果」に、用語解説のある細分類を指定してください。');
               }
+              const printed = passages[i].querySelector('.gbp-line p').textContent;
+              if (row.type === '永続効果' && !row.cost && /(?:払わ|戻さ|リリースし)なければ攻撃/.test(printed)) {
+                flag('第' + (i + 1) + '項の攻撃コストを確認してください。');
+              }
               if (!/^(起動効果|誘発効果|誘発即時効果|カードの発動|効果の発動|選択する効果)/.test(row.type)) return;
               const prefix = '第' + (i + 1) + '項（' + row.type + '）';
-              const printed = passages[i].querySelector('.gbp-line p').textContent;
-              const costWording = /(?:捨てる|リリースする|取り除く|墓地へ送る|払う|除外する|手札に戻す)(?:事|こと)で|(?:捨てて|墓地へ送って|をリリースして|を取り除いて|を払って|除外して|手札に戻して)発動/;
+              const costWording = /エクシーズ素材を[１-９]つ取り除き、[^。]*選択して発動|(?:捨てる|リリースする|取り除く|墓地へ送る|払う|除外する|手札に戻す)(?:事|こと)で|(?:捨てて|墓地へ送って|をリリースして|を取り除いて|を払って|除外して|手札に戻して)発動/;
               if (!row.cost && costWording.test(printed)) flag(prefix + 'のコストに当たる箇所を確認してください。');
               if (![true, false, 'optional', 'destroy', 'returnToHand', 'varies'].includes(row.targets)) flag(prefix + 'の対象の有無を確認してください。');
               if (!row.location && row.type !== '選択する効果') {
@@ -527,31 +531,45 @@ window.GBProfile = (() => {
   }
   function localizedText(d, view) {
     const plain = bodyText(view);
-    const edition = window.GBEnglishCards?.[d.cid];
-    if (d.parent || !edition?.text || !edition.literal) return plain;
+    // A token has no separate effect text. Only show its summoning clause from Gorz.
+    const cid = d.cid ?? d.parent;
+    const edition = window.GBEnglishCards?.[cid];
+    if (!edition?.text || !edition.literal) return plain;
+    if (d.parent && (cid !== 6558 || !gorzTokenText(edition))) return plain;
     return `<div class="gbp-languages" role="group" aria-label="カードテキストの言語">
       <button type="button" data-gbp-lang="ja" aria-pressed="true">日本語</button>
       <button type="button" data-gbp-lang="en" aria-pressed="false" lang="en">English</button>
     </div>
     <div data-gbp-ja>${plain}</div>
-    <div data-gbp-us="${esc(d.cid)}" hidden></div>`;
+    <div data-gbp-us="${esc(cid)}"${d.parent ? ' data-gbp-token' : ''} hidden></div>`;
   }
 
-  function englishText(cid, edition) {
-    const {name, text, literal, code, pack, first, reprint, errata} = edition;
+  function gorzTokenText(edition) {
+    const text = edition.text.match(/^● *Battle Damage: .+$/m)?.[0];
+    const literal = edition.literal.match(/^● *戦闘ダメージ.+$/m)?.[0];
+    return text && literal ? {text, literal} : null;
+  }
+
+  function englishText(cid, edition, token) {
+    const {name, code, pack, first, original, reprint, errata} = edition;
+    const {text, literal} = token ? gorzTokenText(edition) : edition;
     const dbUrl = 'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid='+encodeURIComponent(cid)+'&request_locale=en';
-    const note = first ? '2014年3月20日時点で米国未発売のため、米国初版を掲載しています。'
+    const note = original ? '2010年以降に米国で初めて発売されたカードのため、米国初版を掲載しています。'
+                       : first ? '2014年3月20日時点で米国未発売のため、米国初版を掲載しています。'
                        : '2014年3月20日までに米国で発売された中で、最も新しい版を掲載しています。';
     return `<div class="gbp-us-heading">
-        <strong lang="en-US">${esc(name)}</strong>
-        <span>${first ? '米国初版' : reprint || edition.reissue ? '米国再販版' : '米国版'}　${date(edition.date)}　${esc(code)}</span>
+        <strong lang="en-US">${token ? 'Emissary of Darkness Token' : esc(name)}</strong>
+        <span>${first || original ? '米国初版' : reprint || edition.reissue ? '米国再販版' : '米国版'}　${date(edition.date)}　${esc(code)}</span>
       </div>
+      ${token ? '<p>《冥府の使者ゴーズ》の英文から、トークンを特殊召喚する部分を抜粋。</p>' : ''}
       <p class="gbp-us-text" lang="en-US">${esc(text)}</p>
       <div class="gbp-literal">英文の直訳<span>非公式</span></div>
       <p>${esc(literal)}</p>
       <details class="gbp-edition">
         <summary>収録情報・出典</summary>
+        ${token ? `<div lang="en-US">${esc(name)}</div>` : ''}
         <div lang="en-US">${esc(pack)}</div>
+        ${edition.printNote ? `<div>${esc(edition.printNote)}</div>` : ''}
         <div>${note} 公式DBの本文は現行版です。日本語版の裁定は基本情報・Q&amp;Aをご確認ください。</div>
         ${link(dbUrl,'米国の収録履歴（公式DB） ↗')}
         ${reprint || edition.reissue ? link(edition.reissue || 'https://yugipedia.com/wiki/Machine_Madness_Value_Box','同一型番での再販記録 ↗') : ''}
@@ -568,7 +586,7 @@ window.GBProfile = (() => {
     const en = button.dataset.gbpLang === 'en';
     if (en && !panel.hasChildNodes()) {
       const cid = panel.dataset.gbpUs;
-      panel.innerHTML = englishText(cid, window.GBEnglishCards[cid]);
+      panel.innerHTML = englishText(cid, window.GBEnglishCards[cid], panel.hasAttribute('data-gbp-token'));
     }
     copy.classList.toggle('gbp-show-us', en);
     copy.querySelector('[data-gbp-ja]').hidden = en;

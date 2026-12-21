@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "b0de4a1c5b7821380e3090b220dbb56041e1a38e",
+  "sourceCommit": "5ae4b3bcc440c51ec9876f8d0f699f6a1b710776",
   "entries": [
+    {
+      "sha": "5ae4b3bcc440c51ec9876f8d0f699f6a1b710776",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-21T07:57:49+09:00",
+      "date": "2026-12-21T07:57:49+09:00",
+      "message": "v528 自身の効果によるステータスの変動と効果の無効化にサムネイルを追加",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v511.js",
+        "site-release.js",
+        "status-negation-cover.webp",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "b0de4a1c5b7821380e3090b220dbb56041e1a38e",
       "author": "igaiundine",
