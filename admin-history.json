@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "e86ec48abd3f29cec129d370885bd679238609a1",
+  "sourceCommit": "4dc139fdc904a1f8f528c534e3fd9147c2875d2f",
   "entries": [
+    {
+      "sha": "4dc139fdc904a1f8f528c534e3fd9147c2875d2f",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-21T23:39:35+09:00",
+      "date": "2026-12-21T23:39:35+09:00",
+      "message": "鬼ガエル修正、ユニコーンナイト",
+      "files": [
+        "admin-history.json",
+        "card-drev-jp011.webp",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "card-profile.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-k-row.js",
+        "rulings-m-row-fixes.js",
+        "rulings-update-v535.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e86ec48abd3f29cec129d370885bd679238609a1",
       "author": "igaiundine",

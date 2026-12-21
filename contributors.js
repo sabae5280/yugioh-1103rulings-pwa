@@ -2,6 +2,10 @@
   const environments = ["1103", "1209", "1402"];
   const igaiLinks = { X: "https://x.com/igaiundine", note: "https://note.com/igaiundine", blog: "https://igaiundine.hatenablog.com/" };
   const organizer = id => "https://tonamel.com/organization/" + id + "?game=yugioh_ocg";
+  const bannerFiles = file => ({
+    preview: "./images/credits/" + file + "-sm.webp",
+    detail: "./images/credits/" + file + ".webp"
+  });
   const hebiichigoLinks = {
     X: "https://x.com/hebiichigossb?s=11",
     YouTube: "https://youtube.com/channel/UCHm5T4ujlxGwrgYktUCl2Mw?si=lo6BUTE-EvL0Zy4S"
@@ -19,9 +23,9 @@
       X: "https://x.com/T_Morikawa_F", note: "https://note.com/t_fort_morikawa", 主催: organizer("9W04L") } },
     { deck: "六武衆", name: "大嵐", gallery: "1103-samurai", preview: "./images/credits/ooarashi-533-sm.webp", detail: "./images/credits/ooarashi-533.webp", links: {
       X: "https://x.com/adsoji3", blog: "https://oo-arashi.hatenablog.com/" } },
-    { deck: "HERO", name: "くりすま", gallery: "1103-hero", image: "xmas8787.webp", preview: "./preview-credit-03caa843b4.webp", links: {
+    { deck: "HERO", name: "くりすま", gallery: "1103-hero", banners: ["xmas-1", "xmas-2", "xmas-3", "xmas-4", "xmas-5"], links: {
       X: "https://x.com/xmas8787", note: "https://note.com/uenog" } },
-    { deck: "TGガジェット", name: "みらーふぉーす", gallery: "1103-tggadget", accent: "#83deec", links: {
+    { deck: "TGガジェット", name: "みらーふぉーす", gallery: "1103-tggadget", banners: ["mirrorforce-1", "mirrorforce-2"], links: {
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
     { deck: "デブリ・ジャンド", name: "冥府", accent: "#6edbc8",
@@ -45,6 +49,9 @@
     { deck: "D", name: "以外", accent: "#b29ae6", links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", accent: "#e5b66b", newRow: true, links: {
       X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },
+    { deck: "ファルコンビート", name: "わいるどまん", anchor: "1103-falconbeat", ...bannerFiles("wildman"), links: {
+      X: "https://x.com/wildman248?s=11", blog: "https://wildheart.hatenadiary.org/",
+      遊戯王歴史保管庫: "https://yugiohleavehistory.com/", 主催: organizer("VCMoc") } },
     { deck: "スクラップ", name: "へびいちご", accent: "#94cced", newRow: true, links: hebiichigoLinks },
     { deck: "ラヴァル", name: "へびいちご", accent: "#ff9263", links: hebiichigoLinks },
     { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
@@ -106,6 +113,7 @@
   }
 
   const icons = {
+    遊戯王歴史保管庫: '<path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
     Discord: '<path fill="currentColor" fill-rule="evenodd" d="M5 5a17 17 0 0 1 4.2-1.4l.7 1.5a16 16 0 0 1 4.2 0l.7-1.5A17 17 0 0 1 19 5c2.5 3.7 3.6 7.5 3.3 11.9a17 17 0 0 1-5.4 2.7l-1.2-1.9 2.2-1.2-.5-.4a13.7 13.7 0 0 1-10.8 0l-.5.4 2.2 1.2-1.2 1.9a17 17 0 0 1-5.4-2.7C1.4 12.5 2.5 8.7 5 5Zm3.5 5a1.9 2.2 0 1 0 0 4.4 1.9 2.2 0 1 0 0-4.4Zm7 0a1.9 2.2 0 1 0 0 4.4 1.9 2.2 0 1 0 0-4.4Z"/>',
     X: '<path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.5 5.4 22H2.2l8.3-9.5L1 2h6.5l5.8 8.7L18.9 2Zm-1 18h1.8L6.6 4H4.7L17.9 20Z"/>',
     note: '<path fill="currentColor" d="M4 4.3h4.4v1.3c1.3-1 2.8-1.6 4.5-1.6 4.9 0 7.1 2.8 7.1 7.4v8.3h-4.6v-7.8c0-2.8-.9-4-3.3-4-2.2 0-3.4 1.5-3.4 4v7.8H4Z"/>',
@@ -223,7 +231,7 @@
       const banner = art;
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
-      banner.src = person.detail || "./images/links/" + person.image;
+      banner.src = person.detail;
       banner.alt = person.deck + "　" + speaker + "の監修バナー" + (person.accent ? "（画像準備中です）" : "");
       dialog.querySelector("#creditName").textContent = person.name;
       dialog.querySelector("#creditHonorific").hidden = Boolean(person.members);
@@ -248,7 +256,17 @@
 
     function selectEnvironment(era) {
       environment = era;
-      current = byEnvironment[era];
+      // 一覧を表示した時にだけ抽選し、詳細と前後移動でも同じ絵柄を使う。
+      current = byEnvironment[era].map(person => {
+        const { banners } = person;
+        if (banners) {
+          const file = banners[Math.floor(Math.random() * banners.length)];
+          return { ...person, ...bannerFiles(file) };
+        }
+        if (person.preview) return person;
+        const preview = pendingBanner(person);
+        return { ...person, preview, detail: preview };
+      });
       for (const tab of tabs.children) {
         const selected = tab.textContent === era;
         tab.setAttribute("aria-selected", String(selected));
@@ -257,10 +275,6 @@
       }
       panel.querySelector(".credit-empty").hidden = Boolean(current.length);
       const tiles = current.map((person, position) => {
-        if (!person.preview) {
-          person.preview = pendingBanner(person);
-          person.detail = person.preview;
-        }
         const tile = document.createElement("button");
         tile.type = "button";
         if (person.gallery) tile.dataset.gallery = person.gallery;
@@ -275,7 +289,7 @@
         const image = tile.querySelector("img");
         image.loading = position < 3 ? "eager" : "lazy";
         image.decoding = "async";
-        image.onerror = () => { image.onerror = null; image.src = person.detail || "./images/links/" + person.image; };
+        image.onerror = () => { image.onerror = null; image.src = person.detail; };
         image.src = person.preview;
         tile.addEventListener("click", () => {
           if (dialog.open) return;

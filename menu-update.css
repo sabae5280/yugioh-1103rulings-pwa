@@ -224,16 +224,18 @@ body.menu-open .notice-track{animation-play-state:paused}
 }
 .credit-caption span { max-width: 100%; font-size: 12px; color: #475363; }
 .credit-tile img {
+  /* 枠線を除いた内側に画像本来の比率を適用する。 */
+  --frame: 2px;
   display: block;
-  width: 100%;
+  width: calc(100% - 2 * var(--frame));
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto 16 / 9;
   object-fit: contain;
   margin-top: auto;
   border-radius: 6px;
   background: #11171b;
-  box-sizing: border-box;
-  border: 2px solid #87949e;
+  box-sizing: content-box;
+  border: var(--frame) solid #87949e;
   box-shadow: 0 3px 0 #414e58;
   transition: transform 100ms ease-out, box-shadow 100ms ease-out, border-color 100ms;
 }
@@ -344,7 +346,7 @@ body.menu-open .notice-track{animation-play-state:paused}
 .credit-member > div { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .credit-dialog { transform-origin: top left; }
-.credit-art img { aspect-ratio: 16 / 9; object-fit: contain; background-position: center; background-size: contain; background-repeat: no-repeat; }
+.credit-art img { aspect-ratio: auto 16 / 9; object-fit: contain; background-position: center; background-size: contain; background-repeat: no-repeat; }
 @media (prefers-reduced-motion: no-preference) {
   .credit-dialog[open] :is(.credit-signature, .credit-links) { animation: credit-reveal .18s .17s ease-out backwards; }
   @keyframes credit-reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

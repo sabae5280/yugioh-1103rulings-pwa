@@ -1,4 +1,6 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-22","batch":"2026-12-22-v536","implementer":"Codex","card":"【ファルコンビート】","menuPage":"credits","credit":"1103-falconbeat","change":"監修者追加","summary":"1103環境のおーさん氏の隣に、わいるどまん氏のバナーと関連リンク4件を追加。"},
+  {"date":"2026-12-22","batch":"2026-12-22-v536","implementer":"Codex","card":"監修協力者一覧","menuPage":"credits","change":"画像更新","summary":"画像の縦横比に合わせて枠を調整。みらーふぉーす氏は2種類、くりすま氏は5種類のバナーから、一覧を開くたびにランダムで表示。"},
   {"date":"2026-12-21","batch":"2026-12-21-v535","implementer":"Codex","card":"鬼ガエル","change":"概要・Q&A整理","summary":"追加召喚を行う前に効果を繰り返し発動できるのは1103環境のみと概要・補足に明記し、Q&A6件を整理。"},
   {"date":"2026-12-21","batch":"2026-12-21-v535","implementer":"Codex","card":"異次元の一角戦士","change":"カード追加","summary":"特殊召喚の手順と通常召喚の制限を掲載。墓地からの特殊召喚と《神の宣告》で特殊召喚を無効にされた場合のQ&A3件を追加。"},
   {"date":"2026-12-21","batch":"2026-12-21-v534","implementer":"Codex","card":"昇天の角笛","change":"カード追加","summary":"無効にできる特殊召喚とできない特殊召喚の例、《血の代償》などのチェーン順による違いを掲載。"},
