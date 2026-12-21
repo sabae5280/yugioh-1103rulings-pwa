@@ -10,39 +10,39 @@
       X: "https://x.com/utopia0225_sin?s=11", note: "https://note.com/utopia0225",
       Discord: "https://discord.com/invite/AuehuyDdSR" } };
   const profiles = [
-    { deck: "代行天使", name: "きょろろ", gallery: "1103-agents", image: "kyororo.webp?v=310", preview: "./preview-credit-9da532e527.webp", links: {
+    { deck: "代行天使", name: "きょろろ", gallery: "1103-agents", preview: "./images/credits/kyororo-533-sm.webp", detail: "./images/credits/kyororo-533.webp", links: {
       X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
       主催: organizer("MW8fT") } },
     { deck: "ラギア", name: "すたーみー", gallery: "1103-laggia", preview: "./preview-credit-30d996af91.webp", detail: "./preview-credit-full-23c837d71d.webp", links: {
       X: "https://x.com/starlink5?s=11", YouTube: "https://youtu.be/CmZhC-brsGg?si=gsjnnVk3AZaxAO-z" } },
-    { newRow: true, deck: "暗黒界", name: "ふぉる", gallery: "1103-darkworld", image: "T_Morikawa_F.webp", preview: "./preview-credit-bca38730f2.webp", links: {
+    { newRow: true, deck: "暗黒界", name: "ふぉる", gallery: "1103-darkworld", preview: "./images/credits/fall-533-sm.webp", detail: "./images/credits/fall-533.webp", links: {
       X: "https://x.com/T_Morikawa_F", note: "https://note.com/t_fort_morikawa", 主催: organizer("9W04L") } },
-    { deck: "六武衆", name: "大嵐", gallery: "1103-samurai", image: "adsoji3.webp", preview: "./preview-credit-3f703a9e7a.webp", links: {
+    { deck: "六武衆", name: "大嵐", gallery: "1103-samurai", preview: "./images/credits/ooarashi-533-sm.webp", detail: "./images/credits/ooarashi-533.webp", links: {
       X: "https://x.com/adsoji3", blog: "https://oo-arashi.hatenablog.com/" } },
     { deck: "HERO", name: "くりすま", gallery: "1103-hero", image: "xmas8787.webp", preview: "./preview-credit-03caa843b4.webp", links: {
       X: "https://x.com/xmas8787", note: "https://note.com/uenog" } },
-    { deck: "TGガジェット", name: "みらーふぉーす", gallery: "1103-tggadget", image: "ayumirrorforce.webp", preview: "./preview-credit-5c4b12382c.webp", links: {
+    { deck: "TGガジェット", name: "みらーふぉーす", gallery: "1103-tggadget", accent: "#83deec", links: {
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
     { deck: "デブリ・ジャンド", name: "冥府", accent: "#6edbc8",
       links: { X: "https://x.com/meihu_arrows_xx?s=11" } },
-    { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", image: "PZFace.webp", preview: "./preview-credit-7a16f6b8cd.webp", links: {
+    { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", accent: "#ffbd7d", links: {
       X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") } },
-    { deck: "BF", name: "みんまや", gallery: "1103-blackwing", image: "minmaya_.webp", preview: "./preview-credit-b06471ef36.webp", links: {
+    { deck: "BF", name: "みんまや", gallery: "1103-blackwing", preview: "./images/credits/minmaya-533-sm.webp", detail: "./images/credits/minmaya-533.webp", links: {
       X: "https://x.com/minmaya_", note: "https://note.com/proper_stilt9947" } },
-    { deck: "ドラグニティ", name: "ジグザグ", image: "zigzag8225.webp", preview: "./preview-credit-395951f73f.webp", links: {
+    { deck: "ドラグニティ", name: "ジグザグ", accent: "#94cdef", links: {
       X: "https://x.com/zigzag8225", note: "https://note.com/zigzag8225" } },
-    { deck: "剣闘獣", name: "あんだるぽ", image: "andal_po.png", preview: "./preview-credit-82c08d09f1.webp", detail: "./preview-credit-full-9c90590f14.webp", links: {
+    { deck: "剣闘獣", name: "あんだるぽ", accent: "#f3b278", links: {
       X: "https://x.com/andal_po?s=20", blog: "https://andal-po.blog.jp/" } },
-    { deck: "墓守", name: "墓守村3名", image: "hakamorimura.webp", preview: "./preview-credit-a58b5979cf.webp", members: [
+    { deck: "墓守", name: "墓守村3名", accent: "#e0ca89", members: [
       { name: "menaka", links: { X: "https://x.com/kanamenakana", note: "https://note.com/menakanamenaka",
         主催: organizer("jw3Rz"), YouTube: "https://www.youtube.com/channel/UCGFSbkoC7SRvgpbiEaL73Qg" } },
       { name: "ななき", links: { X: "https://x.com/nanaki14", note: "https://note.com/nanaki14_1103" } },
       { name: "ひふみ", links: { X: "https://x.com/hifumi_justine", blog: "https://hifumijus.hatenablog.com/" } }
     ] },
     powagucho,
-    { deck: "ワーム", name: "以外", image: "igai-worm.webp", preview: "./preview-credit-53b1d3efc0.webp", newRow: true, links: igaiLinks },
-    { deck: "D", name: "以外", image: "igai-d.webp", preview: "./preview-credit-6b89728b4a.webp", links: igaiLinks },
+    { deck: "ワーム", name: "以外", accent: "#b29ae6", newRow: true, links: igaiLinks },
+    { deck: "D", name: "以外", accent: "#b29ae6", links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", accent: "#e5b66b", newRow: true, links: {
       X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },
     { deck: "スクラップ", name: "へびいちご", accent: "#94cced", newRow: true, links: hebiichigoLinks },

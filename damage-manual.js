@@ -12,7 +12,7 @@ const phaseTitles=['Ⓢ スタートステップ','⓪ バトルステップ・�
 const phases=[1,2,2,2,2,3,4,5,5,5,6,6,6,6,6,7,7,7,7,7,0,0,8,9,9,9,10];
 const jumpers=all('nav [data-jump]'), heads=sheet.querySelector('.columns');
 const grids=all('.grid',sheet), rows=all('.groups[data-row]',sheet);
-const timingNames=['攻撃宣言前の選択','攻撃条件・永続効果','誘発効果','TPの発動例','NTPの発動例','フリータイミング','表にする前','リバース','攻守の変動','計算前の最終確認','ⅰ 効果処理','ⅱ 攻守確定','ⅲ ダメージ確定','ⅳ ダメージ発生','ⅴ 戦闘破壊確定','身代わりなど','ダメージを与えた時','ダメージを受けた時など','戦闘を行った後','自壊・連続攻撃など','開始直後','最初の攻撃宣言前','リバース・戦闘後','戦闘破壊','関連する効果','終了時の確認','交代・破壊など'];
+const timingNames=['攻撃宣言前の選択','攻撃条件・永続効果','誘発効果','TPの発動例','NTPの発動例','フリータイミング','表にする前','ⅰ 表側表示にする','ⅰ 攻撃力の変動','ⅱ 計算前フリータイミング','ⅰ 効果処理','ⅱ 攻守確定','ⅲ ダメージ確定','ⅳ ダメージ発生','ⅴ 戦闘破壊確定','身代わりなど','ダメージを与えた時','ダメージを受けた時など','戦闘を行った後','自壊・連続攻撃など','開始直後','最初の攻撃宣言前','リバース・戦闘後','戦闘破壊','関連する効果','終了時の確認','交代・破壊など'];
 const names=['Ⓢ','⓪','⓪－ⅰ','⓪－ⅱ','①','②','③','④','⑤','⑥','⑦'];
 const category={
  W:['強制①','強制の誘発効果',1],V:['任意②','任意の誘発効果',2],H:['手札③','任意の誘発効果',3],
@@ -45,9 +45,12 @@ function effectCaption(code){
 const isResponse=t=>'RCKS'.includes(t);
 const shortRange=k=>['①～③－ⅰ','Ⓢ～②・⑦','直接チェーン','直接チェーン','新たに誘発','Ⓢ・⓪・⑦'][k-81];
 function timing(k,id){
+ if(k===93)return '①～③－ⅰ';
  if(k===25||k===26)return [106,110].includes(id)?'①～③－ⅰ':id===108?'②':'①～②';
  if(!groupRows.has(k))return shortRange(k);
  const r=groupRows.get(k);
+ if(r===7||r===8)return '②－ⅰ';
+ if(r===9)return '②－ⅱ';
  return phases[r]===6?'③－'+['ⅰ','ⅱ','ⅲ','ⅳ','ⅴ'][r-10]:names[phases[r]];
 }
 let active=0,activeRow=20,pin,scheduled=false;
@@ -102,16 +105,16 @@ $('fit').addEventListener('click',()=>{pin=null;schedule()});
 const rails=all('.rail',sheet);
 for(const side of rails){
  const k=+side.querySelector('.stack').dataset.group;
- const link=action(['① ～ ③－ⅰ','Ⓢ ～ ②','① ～ ⑥','① ～ ⑥'][k-81]+'　一覧 ›',()=>openList(k),'railHead');
+ const link=action(['① ～ ③－ⅰ','Ⓢ ～ ②－ⅱ','① ～ ⑥','① ～ ⑥'][k-81]+'　一覧 ›',()=>openList(k),'railHead');
  link.setAttribute('aria-label',groups[k][1]+'の発動範囲と一覧');
  side.prepend(link);
 }
 const rangeSets=[
  ['① ～ ③－ⅰ　ダメステ限定',81,'③－ⅰでは最初のチェーンまで。'],
- ['Ⓢ ～ ②・⑦　攻守変動の魔法・罠',82,'ダメージステップ中は原則として②まで。計算時の指定があるカードは③－ⅰの欄を参照してください。'],
+ ['Ⓢ ～ ②・⑦　攻守変動の魔法・罠',82,'ダメージステップ中は原則として②－ⅱまで。計算時の指定があるカードは③－ⅰの欄を参照してください。'],
  ['カウンター罠',83,'発動条件を満たした場合、該当する発動に直接チェーンします。'],
  ['無効系の誘発即時効果',84,'カウンター罠にはチェーンできません。'],
- ['追加の誘発効果',85,'一連の処理後に発動条件を確認します。']
+ ['追加の誘発効果',85,'一連の処理後に、発動条件を満たした効果で新たなチェーンを組みます。']
 ];
 $('ranges').onclick=()=>{
  const body=$('rangeInfo');body.replaceChildren();
@@ -137,7 +140,7 @@ grids.forEach((grid,i)=>{
   const none=r===1||r>=11&&r<=14;
   const yes=m.classList.contains('yes');
   const label=none?'発動機会なし':yes?'任意に次のチェーンを組める':'任意には次のチェーンを組めない';
-  const special=r===-1?'この○は、巻き戻しの原因となったチェーンの処理後、攻撃対象を選び直す前の発動機会です。特殊召喚が最後の処理なら《激流葬》なども発動できます。誘発効果などを確認し、さらに発動があれば、その処理後も確認します。双方が続けて優先権を放棄し、攻撃を続けられる場合に巻き戻します。':r===1?m.title:none?'③－ⅱ～ⅴは、攻守やダメージ、戦闘破壊を確定する手順です。各行の処理後に、任意に新たなチェーンを組む機会はありません。':m.title;
+  const special=r===-1?'この○は、巻き戻しの原因となったチェーンの処理後、攻撃対象を選び直す前の発動機会です。特殊召喚が最後の処理なら《激流葬》なども発動できます。誘発効果などを発動した場合は、そのチェーンの処理後にも発動の機会があります。双方が続けて優先権を放棄し、攻撃を続けられる場合に巻き戻します。':r===1?m.title:none?'③－ⅱ～ⅴは、攻守やダメージ、戦闘破壊を確定する手順です。各行の処理後に、任意に新たなチェーンを組む機会はありません。':m.title;
   if(none){m.className='mark neither';m.textContent='―';}
   m.title=label;m.setAttribute('aria-label','処理後　'+label);
   m.onclick=()=>{
@@ -148,7 +151,7 @@ grids.forEach((grid,i)=>{
    if(r>=1&&r<=4)box.append(el('p','「攻撃宣言時」に発動できるのは最初のチェーンまでです。その後も攻撃が続くなら、⓪－ⅱで新たなチェーンを組めます。'));
    if(r===10)box.append(el('p','《オネスト》などを③－ⅰに発動する場合も、このチェーンに加える必要があります。'));
    if(r>=15&&r<=19)box.append(el('p','④の５行は同じタイミングです。行ごとに別々のチェーンを組むことはできません。'));
-   box.append(el('p','処理中に新たに発動条件を満たした誘発効果は、この記号にかかわらず、一連の処理後に発動できるかを確認します。','callout'));modal($('after'));
+   box.append(el('p','処理中に新たに発動条件を満たした誘発効果は、この記号にかかわらず、一連の処理後に新たなチェーンブロックを組んで発動します。任意効果は発動できる場合に限ります。','callout'));modal($('after'));
   };
  });
 });
@@ -224,6 +227,7 @@ window.decoratePreview=(k,id)=>{
 function highlightedPhases(k,id){
  if(k===81)return [4,5,6];
  if(k===82)return [0,1,2,3,4,5,10];
+ if(k===93)return '①～③－ⅰ';
  if(k===25||k===26)return [106,110].includes(id)?[4,5,6]:id===108?[5]:[4,5];
  return [];
 }
@@ -370,4 +374,43 @@ function showMatches(){
 }
 $('showMatches').onclick=showMatches;
 refresh();
+})();
+
+// 「処理後」は表の見出しと凡例のどちらからも読める。
+(() => {
+ const help = document.getElementById('afterMeaning');
+ const buttons = document.querySelectorAll('.afterHelp');
+ document.body.append(help);
+ let active;
+ function hide() {
+   active?.setAttribute('aria-expanded','false');
+   active = null;
+   help.hidden = true;
+ }
+ function show(button) {
+   hide();
+   active = button;
+   help.hidden = false;
+   active.setAttribute('aria-expanded','true');
+   const rect = active.getBoundingClientRect();
+   const {width,height} = help.getBoundingClientRect();
+   const x = rect.left + (rect.width-width)/2;
+   const y = rect.bottom+height+16 <= innerHeight ? rect.bottom+8 : rect.top-height-8;
+   help.style.left = Math.max(10,Math.min(x,innerWidth-width-10))+'px';
+   help.style.top = Math.max(8,y)+'px';
+ }
+ for (const button of buttons) {
+   button.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')show(button)});
+   button.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')hide()});
+   button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))show(button)});
+   button.addEventListener('blur',hide);
+   button.addEventListener('click',event=>{
+     if (button===active && event.pointerType==='touch') hide();
+     else show(button);
+   });
+ }
+ document.addEventListener('pointerdown',event=>{if(active&&!active.contains(event.target))hide()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')hide()});
+ document.addEventListener('scroll',hide,true);
+ window.addEventListener('resize',hide);
 })();

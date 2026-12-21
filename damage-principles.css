@@ -46,10 +46,65 @@
 .dsTriggerCase p span {display:inline-block}
 .dsTriggerCase strong {color:#8f3219}
 
+.dsTriggerFold summary {
+  cursor:pointer; color:#164a64; font-weight:700; font-size:.94em;
+  padding:.8em .9em; background:#fbf2da; border-top:1px solid #be9a626e;
+}
+.dsTriggerFold summary:focus-visible {outline:2px solid #1378ce; outline-offset:-3px}
+#principles .dsTriggerFold .dsTriggerCases {margin:0;border:none}
+#principles .overview.flow h2 {
+  display:block; background:none; color:#123850;
+  padding-block:.58em .47em;
+}
+#principles .overview.flow h2 span {color:#31635d; font-size:.74em; font-weight:700; margin-bottom:.25em}
+#principles .overview.flow h2 span b {background:#31635d}
+#principles .flow .ruleLinks button:first-child {flex:1.6}
+#principles .second .dsTrack {gap:.52em; align-items:flex-start}
+#principles .second .dsTrack .dsGlyph {margin-top:calc(var(--picWidth) * .725 - 1.6em)}
+#principles .second .dsTrack .dsPair {min-width:0}
+#principles .second .dsLegend {white-space:normal; text-wrap:balance}
+#principles :is(.rankList,.conclude,.flowList) span {display:inline-block}
+.dsHonest {border-left:1px solid #be9a62; padding-left:.66em; flex:none}
+.dsTriggerFold summary {display:none}
+.dsPinchHint {display:none}
 @media screen and (max-width:820px),screen and (max-width:999px) and (max-height:570px) {
-  #principles>.overview.first {display:block}
-  #principles>.first>:not(.dsTriggerCases) {display:none}
-  .dsTriggerCases {margin:0;font-size:clamp(12px,3.4vw,15px);padding:.62em .8em}
+  .dsTriggerFold summary {display:list-item}
+  #principles>.overview {display:flex; font-size:clamp(13px,3.65vw,16px)}
+  #principles>.overview .dsSmall {display:none}
+  #principles .orderLine small {display:block}
+  #principles .orderLine>span {display:flex; flex-direction:column; justify-content:center}
+  #principles .flowList {display:flex}
+  #principles .flowList li {display:grid; gap:.55em}
+  #principles .flowList li>b {margin:0}
+  #principles .flowList li div p {display:block}
+  #principles .ruleLinks button {min-height:44px; text-wrap:balance}
+  #principles .flow .ruleLinks {display:grid}
+  #principles .flow .ruleLinks button+button {border-left:none; border-top:1px solid #c7d6e0}
+  #principles .dsMobile {min-width:0; gap:clamp(6px,2vw,16px)}
+  #principles .dsMobile .dsJump {min-height:44px; text-wrap:balance}
+  .dsTriggerCases {font-size:clamp(12px,3.4vw,15px);padding:.62em .8em}
+  .dsPinchHint {
+    position:fixed; inset:0; z-index:10; display:grid; place-items:center;
+    pointer-events:none; background:#ffffff52; color:#143e55;
+    text-align:center; font-size:16px; line-height:1.55; font-weight:700;
+    animation:dsPinchFade 2.25s ease-out both;
+  }
+  .dsPinchHint>div {
+    padding:1.15em 1.75em; background:#fffffff5; border:1px solid #bf9d65;
+    border-radius:12px; box-shadow:0 4px 20px #39271438;
+  }
+  .dsPinchHint svg {display:block; width:76px; height:58px; margin:0 auto .6em}
+  .dsPinchHint .pinchLeft {--dx:6px;--dy:-4px}
+  .dsPinchHint .pinchRight {--dx:-6px;--dy:4px}
+  @media (prefers-reduced-motion:no-preference) {
+    .dsPinchHint svg g {animation:dsPinchMove .85s ease-in-out 2 alternate both}
+  }
+}
+@keyframes dsPinchMove {from {transform:translate(var(--dx),var(--dy))} to {transform:none}}
+@keyframes dsPinchFade {
+  0% {opacity:0}
+  10%,75% {opacity:1}
+  100% {opacity:0; visibility:hidden}
 }
 @media screen and (max-width:370px),screen and (min-width:1000px) and (max-width:1070px) {
   .dsTriggerCases {padding-inline:.32em}
@@ -74,12 +129,11 @@
 .caseGrid th {color:#173c4d; background:#e3eef1}
 .caseGrid td {background:#fff}
 .caseGrid th:first-child {min-width:6em}
-@media screen and (max-width:820px),screen and (max-width:999px) and (max-height:570px) {
-  .dsTriggerCases .doomLink {display:none}
-}
 @media print {
+  #principles .overview.flow h2 {display:flex; padding:.34em .65em}
+  #principles .overview.flow h2 span {font-size:.82em; margin:0}
   #principles .first .orderLine b {display:inline;margin-right:.6em}
   #principles .first .overviewText {padding-bottom:0}
-  #principles :is(.dsTriggerCases,.dsStrip,.ruleLinks,.periodNote) {display:none!important}
+  #principles :is(.dsTriggerFold,.dsStrip,.ruleLinks,.periodNote) {display:none!important}
   html body:has(dialog[open]) dialog, dialog::backdrop {display:none!important}
 }

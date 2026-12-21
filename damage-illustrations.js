@@ -226,10 +226,12 @@
   }
   const negate=[['クリッター','チェーン１'],['氷帝メビウス','チェーン２'],['天罰','チェーン３']];
   const direct=[['サイクロン','チェーン１'],['バトルフェーダー','チェーン２']];
-  const duel=[[neos,'アナザー・ネオス'],[scout,'サイファー・スカウター']];
-  function overview(sel,items,arrow,caption){
-    const fig=strip(items,arrow,caption,true);
-    $('#principles .'+sel+' .ruleLinks').before(fig);
+  function duel(compact){
+    const fig=strip([[neos,compact?'':'アナザー・ネオス'],[scout,compact?'':'サイファー・スカウター']],'battle','',true);
+    const support=node('div','dsPair dsHonest');support.append(portrait('オネスト'));
+    if(!compact)support.append(node('span','dsLegend','オネスト'));
+    fig.firstElementChild.append(support);
+    return fig;
   }
   // Both examples finish at the same timing. The order of the triggers decides
   // which activation Divine Wrath can respond to.
@@ -265,16 +267,23 @@
   applied.setAttribute('aria-haspopup','dialog');
   applied.onclick=()=>modal($('#doomBattle'));
   examples.append(applied);
-  $('#principles .first .ruleLinks').before(examples);
-  overview('second',duel,'battle','《オネスト》を使っても勝てないのはなぜ？');
-  overview('flow',direct,'→','直接攻撃を宣言した時、手札の誘発効果をチェーンできる例です。');
-  const mobile=strip([[neos],[scout]],'battle','',true);
+  const foldExamples=node('details','dsTriggerFold');
+  foldExamples.append(node('summary','','⑥ シュラと天罰の処理例・デスカリの応用例'),examples);
+  const narrow=matchMedia('(max-width:820px), (max-width:999px) and (max-height:570px)');
+  foldExamples.open=!narrow.matches;
+  narrow.addEventListener('change',event=>foldExamples.open=!event.matches);
+  $('#principles .first .ruleLinks').before(foldExamples);
+  const desktop=duel(false);
+  desktop.append(node('figcaption','','オネストを使っても勝てないのはなぜ？'));
+  $('#principles .second .ruleLinks').before(desktop);
+  $('#principles .flow .ruleLinks').before(strip(direct,'→','直接攻撃を宣言した時、手札の誘発効果をチェーンできる例です。',true));
+  const mobile=duel(true);
   mobile.classList.add('dsMobile');
   const jump=node('button','dsJump','オネストを使っても勝てない？');
   jump.type='button';jump.setAttribute('aria-haspopup','dialog');jump.setAttribute('aria-controls','battleCases');
   jump.append(node('span','','戦闘例を見る　›'));
   jump.onclick=()=>modal($('#battleCases'));
-  mobile.append(jump);$('.compactRules').after(mobile);
+  mobile.append(jump);$('#principles .flow').after(mobile);
   // Illustrate each individual explanation once, even if a name occurs more than once.
   const extract=text=>Array.from(new Set([...text.matchAll(/《([^》]+)》/g)].map(m=>m[1]).filter(n=>Object.hasOwn(refs,n))));
   for(const p of document.querySelectorAll('#negation p,#priorityNotes p,#rights p')){

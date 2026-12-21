@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "9e22d47712b9569acb6817f2855876a59397c7ca",
+  "sourceCommit": "9d3ba4778f6e661f94522a50e17fe326d7b7ffa9",
   "entries": [
+    {
+      "sha": "9d3ba4778f6e661f94522a50e17fe326d7b7ffa9",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-21T20:21:22+09:00",
+      "date": "2026-12-21T20:21:22+09:00",
+      "message": "ギャラクシーアイズ難解",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v494.js",
+        "rulings-zero-watt-worm-ice-20261117.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9e22d47712b9569acb6817f2855876a59397c7ca",
       "author": "よんふ",
