@@ -1,6 +1,39 @@
 {
-  "sourceCommit": "4dc139fdc904a1f8f528c534e3fd9147c2875d2f",
+  "sourceCommit": "f6ea6613385c19969fe315dbacb0a57c8ee2fe89",
   "entries": [
+    {
+      "sha": "f6ea6613385c19969fe315dbacb0a57c8ee2fe89",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-22T00:07:29+09:00",
+      "date": "2026-12-22T00:07:29+09:00",
+      "message": "v536 監修者バナーの枠を調整し、わいるどまん氏の追加と2名のランダム表示に対応\n\n実装担当：Codex\n変更内容：1103環境のおーさん氏の右隣に【ファルコンビート】と関連リンク4件を追加。みらーふぉーす氏2種、くりすま氏5種の絵柄を一覧表示時に抽選し、詳細でも同じ絵柄を表示。画像の表示比率から枠線を除外。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "images/credits/mirrorforce-1-sm.webp",
+        "images/credits/mirrorforce-1.webp",
+        "images/credits/mirrorforce-2-sm.webp",
+        "images/credits/mirrorforce-2.webp",
+        "images/credits/wildman-sm.webp",
+        "images/credits/wildman.webp",
+        "images/credits/xmas-1-sm.webp",
+        "images/credits/xmas-1.webp",
+        "images/credits/xmas-2-sm.webp",
+        "images/credits/xmas-2.webp",
+        "images/credits/xmas-3-sm.webp",
+        "images/credits/xmas-3.webp",
+        "images/credits/xmas-4-sm.webp",
+        "images/credits/xmas-4.webp",
+        "images/credits/xmas-5-sm.webp",
+        "images/credits/xmas-5.webp",
+        "index.html",
+        "menu-update.css",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4dc139fdc904a1f8f528c534e3fd9147c2875d2f",
       "author": "igaiundine",
