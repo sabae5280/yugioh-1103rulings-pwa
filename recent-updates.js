@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-21","batch":"2026-12-21-v530","implementer":"Codex","card":"【攻守を一定の数値にする効果に伴うステータス固定】","change":"画像追加","summary":"解説ページにサムネイル画像を追加。"},
   {"date":"2026-12-21","batch":"2026-12-21-v529","implementer":"Codex","card":"アーティファクト－アイギス","change":"テキスト補足","summary":"米国版の英文と直訳を追加。"},
   {"date":"2026-12-21","batch":"2026-12-21-v529","implementer":"Codex","card":"アーティファクト－フェイルノート","change":"テキスト補足","summary":"米国版の英文と直訳を追加。"},
   {"date":"2026-12-21","batch":"2026-12-21-v529","implementer":"Codex","card":"アーティファクト－ラブリュス","change":"テキスト補足","summary":"米国版の英文と直訳を追加。"},

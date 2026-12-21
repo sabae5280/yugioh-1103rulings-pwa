@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "5ae4b3bcc440c51ec9876f8d0f699f6a1b710776",
+  "sourceCommit": "1aa9ecbc4a1a984208f35953ae8ea9da7be2ed7a",
   "entries": [
+    {
+      "sha": "1aa9ecbc4a1a984208f35953ae8ea9da7be2ed7a",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-21T11:54:16+09:00",
+      "date": "2026-12-21T11:54:16+09:00",
+      "message": "v529 米国版の英文・直訳と日本語テキストの補足を拡充\n\n実装担当：Codex（さばえ氏の依頼）\n変更内容：219枚に米国版の英文・収録情報・直訳を追加。カイエントークンには生成元の該当部分を表示。基本情報と既存の補足を優先して260項を補い、攻撃コストと発動コストを区別。ダメージステップの発動時期タグ2件を基本情報に合わせ、更新履歴・キャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-english-traps.js",
+        "card-profile.js",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5ae4b3bcc440c51ec9876f8d0f699f6a1b710776",
       "author": "よんふ",

@@ -337,6 +337,8 @@
     "name": "【攻守を一定の数値にする効果に伴うステータス固定について】",
     "reading": "こうしゅをいっていのすうちにするこうかにともなうステータスこていについて",
     "type": "category",
+    "coverImage": "./status-fixed-cover.webp",
+    "coverImageAlt": "黒板の「1/2!!」を指し示す鳥の先生",
     "environments": [
       "1103",
       "1209",

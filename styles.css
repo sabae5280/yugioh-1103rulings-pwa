@@ -663,7 +663,8 @@ img.trim-card, .favorite-tile img.trim-card, .museum-faces img.trim-card {
 .overview-images .supplemental-image img { max-height: none; }
 .category-cover { margin-bottom: 18px; padding: 0; overflow: hidden; }
 .category-overview .category-cover { margin-bottom: 0; }
-.category-overview .category-cover[data-image-src="./status-negation-cover.webp"] { max-width: 330px; margin-inline: auto; }
+.category-overview .category-cover[data-image-src="./status-negation-cover.webp"],
+.category-overview .category-cover[data-image-src="./status-fixed-cover.webp"] { max-width: 330px; margin-inline: auto; }
 .category-cover img { width: 100%; height: auto; max-height: none; object-fit: contain; border-radius: 9px; }
 .supplemental-image:hover,
 .supplemental-image:focus-visible,
