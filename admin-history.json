@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "1aa9ecbc4a1a984208f35953ae8ea9da7be2ed7a",
+  "sourceCommit": "a40408432c508e66e84dc77fc57cdc6302560714",
   "entries": [
+    {
+      "sha": "a40408432c508e66e84dc77fc57cdc6302560714",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-21T12:43:48+09:00",
+      "date": "2026-12-21T12:43:48+09:00",
+      "message": "v530 攻守を一定の数値にする効果に伴うステータス固定にサムネイルを追加",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-gale-shrink-stat-fixing-20261121.js",
+        "site-release.js",
+        "status-fixed-cover.webp",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "1aa9ecbc4a1a984208f35953ae8ea9da7be2ed7a",
       "author": "sabae5280",
