@@ -1,6 +1,32 @@
 {
-  "sourceCommit": "a40408432c508e66e84dc77fc57cdc6302560714",
+  "sourceCommit": "9e22d47712b9569acb6817f2855876a59397c7ca",
   "entries": [
+    {
+      "sha": "9e22d47712b9569acb6817f2855876a59397c7ca",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-21T17:49:40+09:00",
+      "date": "2026-12-21T17:49:40+09:00",
+      "message": "Merge pull request #2 from sabae5280/codex/status-links-v531\n\n実装担当：Codex\n変更内容：67枚の概要にステータス変動と効果の無効化へのリンクを追加し、制作ルールと公開情報を更新。",
+      "files": []
+    },
+    {
+      "sha": "709f7092b86afa6829d3d9e289ba6cbd66e940c5",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-21T17:46:26+09:00",
+      "date": "2026-12-21T17:46:26+09:00",
+      "message": "v531 ステータス変動と効果の無効化への概要リンクを追加\n\n実装担当：Codex\r\n変更内容：発動する効果で強化・レベル変更を行う67枚の概要に共通記事へのリンクを追加。制作ルール、更新履歴、公開版、キャッシュを更新。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v511.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "a40408432c508e66e84dc77fc57cdc6302560714",
       "author": "よんふ",
