@@ -28,11 +28,11 @@
     { deck: "TGガジェット", name: "みらーふぉーす", gallery: "1103-tggadget", banners: ["mirrorforce-1", "mirrorforce-2"], links: {
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
-    { deck: "デブリ・ジャンド", name: "冥府", accent: "#6edbc8",
+    { deck: "デブリ・ジャンド", name: "冥府", gallery: "1103-debris", banners: ["meifu-1", "meifu-2", "meifu-3"],
       links: { X: "https://x.com/meihu_arrows_xx?s=11" } },
     { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", banners: ["carrier-1", "carrier-2", "carrier-3", "carrier-4", "carrier-5"], links: {
       X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") } },
-    { deck: "水シンクロ", name: "以外", anchor: "1103-water-synchro", banners: ["water-synchro-1", "water-synchro-2"], links: igaiLinks },
+    { deck: "水シンクロ", name: "以外", gallery: "1103-water-synchro", banners: ["water-synchro-1", "water-synchro-2"], links: igaiLinks },
     { deck: "BF", name: "みんまや", gallery: "1103-blackwing", preview: "./images/credits/minmaya-533-sm.webp", detail: "./images/credits/minmaya-533.webp", links: {
       X: "https://x.com/minmaya_", note: "https://note.com/proper_stilt9947" } },
     { deck: "ドラグニティ", name: "ジグザグ", accent: "#94cdef", links: {
@@ -56,7 +56,7 @@
     { deck: "スクラップ", name: "へびいちご", accent: "#94cced", newRow: true, links: hebiichigoLinks },
     { deck: "ラヴァル", name: "へびいちご", accent: "#ff9263", links: hebiichigoLinks },
     { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
-    { deck: "天変地異", name: "へびいちご", accent: "#ffcf69", links: hebiichigoLinks },
+    { deck: "天変地異コントロール", name: "へびいちご", accent: "#ffcf69", links: hebiichigoLinks },
     { deck: "インヴェルズ", name: "へびいちご", accent: "#c39bff", links: hebiichigoLinks },
     { deck: "特殊ギミック・難解系", name: "どろーん", gallery: "1103-gimmicks", accent: "#8dd6e3", links: {
       X: "https://x.com/doromoco?s=11" } }

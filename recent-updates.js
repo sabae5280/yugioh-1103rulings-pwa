@@ -1,4 +1,7 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-22","batch":"2026-12-22-v540","implementer":"Codex","card":"【水シンクロ】","menuPage":"credits","credit":"1103-water-synchro","change":"レシピ・背景追加","summary":"以外氏のサンプルレシピ（メイン41枚、エクストラ15枚、サイド15枚）を掲載。背景に《ジェネクス・ウンディーネ》を使用。"},
+  {"date":"2026-12-22","batch":"2026-12-22-v540","implementer":"Codex","card":"【デブリ・ジャンド】","menuPage":"credits","credit":"1103-debris","change":"監修者バナー更新","summary":"冥府氏のバナーを3種類追加。監修者一覧を開くたびにランダムで1枚を表示。"},
+  {"date":"2026-12-22","batch":"2026-12-22-v540","implementer":"Codex","card":"【天変地異コントロール】","menuPage":"credits","credit":"1103-convulsion","change":"デッキ名変更","summary":"へびいちご氏の【天変地異】を【天変地異コントロール】に改名。"},
   {"date":"2026-12-22","batch":"2026-12-22-v539","implementer":"Codex","card":"暗黒界に続く結界通路","change":"カード追加","summary":"発動するターンの召喚制限と、墓地の「暗黒界」モンスターを特殊召喚する処理を掲載。《スケープ・ゴート》へのリンクを追加。"},
   {"date":"2026-12-22","batch":"2026-12-22-v539","implementer":"Codex","card":"E・HERO ボルテック","change":"カード追加","summary":"戦闘ダメージを与えた後に、除外されている「E・HERO」モンスターを特殊召喚する効果を掲載。"},
   {"date":"2026-12-22","batch":"2026-12-22-v539","implementer":"Codex","card":"コクーン・パーティ","change":"カード追加","summary":"「N」モンスターの種類の数え方、必要な数を特殊召喚できない場合の処理とデッキ確認の注意点を掲載。"},
