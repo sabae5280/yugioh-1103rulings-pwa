@@ -78,8 +78,8 @@ window.M_ROW_RULINGS = [
   },
   {
     "name": "墓地に送られた場合に発動する強制効果",
-    "coverImage": "./graveyard-mandatory-trigger-grid.webp",
-    "coverImageAlt": "上段は左からクリッター、ゴブリンゾンビ、ダンディライオン。下段は左から深淵の暗殺者、伝説の白石、魔轟神獣キャシー。",
+    "coverImage": "./graveyard-mandatory-trigger-1103-1209-1402.webp",
+    "coverImageAlt": "発動前に墓地から手札やメインデッキに戻ったクリッター、魔轟神獣キャシー、ダンディライオン。左の1103では効果が発動し、右の1209・1402では発動しない。",
     "reading": "ぼちにおくられたばあいにはつどうするきょうせいこうか",
     "type": "category",
     "environments": [
