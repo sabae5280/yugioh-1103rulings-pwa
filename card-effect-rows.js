@@ -9,6 +9,16 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "8156:v1": [1976689323,1699422244,[["永続効果",[1],{"chain":false}],["誘発効果（強制）",[3,4],{"location":"モンスターゾーン","chain":true,"targets":false,"damageStep":false}],["永続効果",[6],{"chain":false}]]], // ストロング・ウィンド・ドラゴン
+  "8192:v1": [3509529824,4257505038,[["誘発効果（任意）",[1,2,3],{"location":"モンスターゾーン","chain":true,"targets":false,"damageStep":"1"}]]], // エクスプロード・ウィング・ドラゴン
+  "7752:v1": [1496110358,3204802035,[["カードの発動",[1,2,3],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true,"length":34}],["効果の適用",[5,6,7,8,9],{"chain":false}]]], // 皆既日蝕の書
+  "7752:v2": [3306018726,3204802035,[["カードの発動",[1,2,3],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true,"length":34}],["効果の適用",[5,6,7,8,9],{"chain":false}]]], // 皆既日蝕の書
+  "6099:v1": [1314374562,670532828,[["永続効果",[1],{"chain":false,"length":38}],["起動効果",[3,4],{"location":"モンスターゾーン","targets":false,"damageStep":false,"chain":true,"cost":"このカードを墓地に送る"}]]], // ホルスの黒炎竜 ＬＶ６
+  "6100:v1": [327860392,186143149,[["召喚条件",[1],{"chain":false,"length":46}],["誘発即時効果（任意）",[3,4,5],{"location":"モンスターゾーン","targets":false,"damageStep":true,"chain":true}]]], // ホルスの黒炎竜 ＬＶ８
+  "6100:v2": [1746448739,186143149,[["召喚条件",[1],{"chain":false,"length":46}],["誘発即時効果（任意）",[3,4,5],{"location":"モンスターゾーン","targets":false,"damageStep":true,"chain":true}]]], // ホルスの黒炎竜 ＬＶ８
+  "10298:v1": [2361004953,3806851179,[["カードの発動",[1,2],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true}]]], // マジック・ディフレクター
+  "8947:v1": [3050179485,1153445671,[["起動効果",[1,2],{"location":"モンスターゾーン","targets":true,"damageStep":false,"chain":true}]]], // デルタフライ
+  "9202:v1": [3461337335,3308906598,[["効果なし",[1,2]]]], // スクラップ・デスデーモン
   "8942:v1": [809990256,2333797539,[["召喚条件",["手札から通常召喚することも、通常召喚として裏側守備表示でセットすることもできない。"],{"length":14,"chain":false}],["通常召喚の制限",[7,8,9],{"chain":false}],["特殊召喚の手順",[4],{"chain":false}],["誘発効果（任意）",[14],{"chain":true,"location":"モンスターゾーン","targets":true,"damageStep":false}]]], // 異次元の一角戦士
   "4864:v1": [4181736859,839542476,[["カードの発動",["召喚・反転召喚・特殊召喚が成功する前に発動する。","裏側守備表示のモンスターもリリースできる。","発動した効果の処理中に行う特殊召喚には発動できない。"],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"cost":"自分のフィールド上モンスターを１体生け贄に捧げる"}]]], // 昇天の角笛
   "4864:v2": [13452890,839542476,[["カードの発動",["召喚・反転召喚・特殊召喚が成功する前に発動する。","裏側守備表示のモンスターもリリースできる。","発動した効果の処理中に行う特殊召喚には発動できない。"],{"location":"魔法＆罠ゾーン","chain":true,"targets":false,"cost":"自分のフィールド上モンスターを１体生け贄に捧げる"}]]], // 昇天の角笛

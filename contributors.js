@@ -30,8 +30,9 @@
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
     { deck: "デブリ・ジャンド", name: "冥府", accent: "#6edbc8",
       links: { X: "https://x.com/meihu_arrows_xx?s=11" } },
-    { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", accent: "#ffbd7d", links: {
+    { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", banners: ["carrier-1", "carrier-2", "carrier-3", "carrier-4", "carrier-5"], links: {
       X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") } },
+    { deck: "水シンクロ", name: "以外", anchor: "1103-water-synchro", banners: ["water-synchro-1", "water-synchro-2"], links: igaiLinks },
     { deck: "BF", name: "みんまや", gallery: "1103-blackwing", preview: "./images/credits/minmaya-533-sm.webp", detail: "./images/credits/minmaya-533.webp", links: {
       X: "https://x.com/minmaya_", note: "https://note.com/proper_stilt9947" } },
     { deck: "ドラグニティ", name: "ジグザグ", accent: "#94cdef", links: {
@@ -49,7 +50,7 @@
     { deck: "D", name: "以外", accent: "#b29ae6", links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", accent: "#e5b66b", newRow: true, links: {
       X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },
-    { deck: "ファルコンビート", name: "わいるどまん", anchor: "1103-falconbeat", ...bannerFiles("wildman"), links: {
+    { deck: "ファルコンビート", name: "わいるどまん", gallery: "1103-falconbeat", ...bannerFiles("wildman"), links: {
       X: "https://x.com/wildman248?s=11", blog: "https://wildheart.hatenadiary.org/",
       遊戯王歴史保管庫: "https://yugiohleavehistory.com/", 主催: organizer("VCMoc") } },
     { deck: "スクラップ", name: "へびいちご", accent: "#94cced", newRow: true, links: hebiichigoLinks },

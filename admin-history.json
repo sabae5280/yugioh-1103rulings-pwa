@@ -1,6 +1,32 @@
 {
-  "sourceCommit": "f6ea6613385c19969fe315dbacb0a57c8ee2fe89",
+  "sourceCommit": "7a4d16aaefc7e58efa200f6401f1d88c6a104063",
   "entries": [
+    {
+      "sha": "7a4d16aaefc7e58efa200f6401f1d88c6a104063",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-22T04:10:55+09:00",
+      "date": "2026-12-22T04:10:55+09:00",
+      "message": "Merge pull request #3 from sabae5280/codex/status-links-v537\n\n実装担当：Codex\n変更内容：《フレムベル・ベビー》など6枚の概要からステータス変動と効果の無効化へのリンクを削除し、制作ルールに対象外の理由を明記。",
+      "files": []
+    },
+    {
+      "sha": "6fe529edb5e48a27dbec15c76f34455a8637b24b",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-22T04:09:00+09:00",
+      "date": "2026-12-22T04:09:00+09:00",
+      "message": "v537 6枚の概要からステータス変動と効果の無効化へのリンクを削除\n\n実装担当：Codex\r\n変更内容：《フレムベル・ベビー》など6枚の概要からステータス変動と効果の無効化へのリンクを削除し、制作ルールに対象外の理由を明記。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v511.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f6ea6613385c19969fe315dbacb0a57c8ee2fe89",
       "author": "sabae5280",
