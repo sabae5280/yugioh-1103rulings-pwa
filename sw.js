@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v562";
+const CACHE_NAME = "rulings-1103-v563";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./card-305-038.webp",
@@ -91,12 +91,6 @@ const CORE = [
   "./images/credits/water-synchro-2-v544.webp",
   "./images/credits/water-synchro-3-sm.webp",
   "./images/credits/water-synchro-3.webp",
-  "./images/credits/midori-quick-sm.webp",
-  "./images/credits/midori-quick.webp",
-  "./images/credits/midori-caam-1-sm.webp",
-  "./images/credits/midori-caam-1.webp",
-  "./images/credits/midori-caam-2-sm.webp",
-  "./images/credits/midori-caam-2.webp",
   "./images/credits/zigzag-1-sm.webp",
   "./images/credits/zigzag-1.webp",
   "./images/credits/zigzag-2-sm.webp",
@@ -424,13 +418,6 @@ const CORE = [
   "./images/cards-20261223/10264.jpeg",
   "./images/cards-20261223/7597.jpeg",
   "./images/cards-20261223/7644.jpeg",
-  "./recipe-7679.png",
-  "./recipe-9596.png",
-  "./recipe-9168.png",
-  "./recipe-7715.png",
-  "./recipe-8050.png",
-  "./recipe-7737.png",
-  "./recipe-7900.png",
   "./recipe-8200.png",
   "./recipe-8378.png",
   "./recipe-4895.png",
@@ -746,11 +733,11 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=562",
+  "./site-release.js?v=563",
   "./menu-content.js?v=514",
-  "./recent-updates.js?v=562",
+  "./recent-updates.js?v=563",
   "./management-ids.js?v=461",
-  "./contributors.js?v=562",
+  "./contributors.js?v=563",
   "./card-margins.js?v=559",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
@@ -1012,7 +999,7 @@ const CORE = [
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-draw.js?v=496",
-  "./credit-cards.js?v=562",
+  "./credit-cards.js?v=563",
   "./humor-qa.js?v=556",
   "./app.js?v=557",
   "./icons/ds-continuous.png",
@@ -1042,7 +1029,8 @@ const CORE = [
   "./icons/icon-192.png",
   "./styles.css?v=530",
   "./menu-update.css?v=536",
-  "./charcoal.css?v=562",
+  "./charcoal.css?v=563",
+  "./preview-credit-9da532e527.webp",
   "./admin-mode.css?v=319",
   "./icons/icon-512.png",
   "./fonts/gb-title.woff2",
@@ -1072,6 +1060,15 @@ self.addEventListener("activate", event => {
           if (!isMedia(new URL(key.url))) await cache.delete(key);
         }
         if (keys.some(key => isMedia(new URL(key.url)))) continue;
+      }
+      // v562 の画像は表示時に別のメディアキャッシュにも保存される。
+      if (version[1] === "562" && await caches.has(MEDIA_CACHE)) {
+        const previous = await caches.open(name);
+        const media = await caches.open(MEDIA_CACHE);
+        const published = new Set(CORE.map(path => new URL(path, self.registration.scope).href));
+        const retired = (await previous.keys()).filter(key =>
+          isMedia(new URL(key.url)) && !published.has(key.url));
+        await Promise.all(retired.map(key => media.delete(key, { ignoreSearch: true })));
       }
       await caches.delete(name);
     }
