@@ -23,7 +23,7 @@ window.GBProfile = (() => {
   // Bespoke notes, links and historical wording take precedence over the shared index.
   const effectTags = {
     9755: { // レスキュー・ラビット
-      verified: {basic: 2989239051, text: {v1: 1237533129}},
+      verified: {basic: 1778743078, text: {v1: 1237533129}},
       published: true, versions: ['v1'],
       breakBefore: 'この効果で特殊召喚したモンスターは',
       rows: [
@@ -80,7 +80,7 @@ window.GBProfile = (() => {
       ]
     },
     5399: { // 王宮の弾圧
-      verified: {basic: 2998698395, text: {v1: 2327906487, v2: 1924179418, v3: 3317614431}},
+      verified: {basic: 3752670538, text: {v1: 2327906487, v2: 1924179418, v3: 3317614431}},
       published: true, versions: ['v1','v2','v3'],
       breakBefore: 'この効果は相手プレイヤーも使用する事ができる。',
       rows: [
