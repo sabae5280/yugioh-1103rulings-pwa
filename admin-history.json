@@ -1,6 +1,34 @@
 {
-  "sourceCommit": "852ba2dc75bd9c9aaf39d3daf55cd337edfe1cfe",
+  "sourceCommit": "0c961cd2091a1153f8f2fcfd2ef64249690d748b",
   "entries": [
+    {
+      "sha": "0c961cd2091a1153f8f2fcfd2ef64249690d748b",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-23T21:51:57+09:00",
+      "date": "2026-12-23T21:51:57+09:00",
+      "message": "v556 爆導索を追加し、ネタQ&Aと裁定フローチャートの画像表示を更新\n\n実装担当：Codex\n変更内容：《爆導索》の初版画像、エラッタ前のテキストと注意書き、通常Q&A３件、ネタQ&A１件を追加。《E・HERO アブソルートZero》にネタQ&Aを追加し、《ジェネティック・ワーウルフ》《剣闘獣の底力》《カオス・ソーサラー》の指定Q&Aをネタに分類。ネタの本文を裁定タグの判定から除外。裁定決定のフローチャートでテーマ共通の画像を全体表示に変更。\n保存者：igaiundine（GitHubアカウント）",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-cdip-jp049.webp",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "decision-flow.css",
+        "decision-flow.js",
+        "humor-qa.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-1103-v453.js",
+        "rulings-gladiator-beasts-20261120.js",
+        "rulings-k-row.js",
+        "rulings-update-v550.js",
+        "rulings-update-v556.js",
+        "scripts/check-effect-tags.py",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "852ba2dc75bd9c9aaf39d3daf55cd337edfe1cfe",
       "author": "igaiundine",

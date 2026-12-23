@@ -9,6 +9,10 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "8565:v1": [3836671620,2831650599,[["起動効果",[3],{"chain":true,"location":"モンスターゾーン","targets":true,"cost":"このカードをリリースし"}]]],
+  "8097:v1": [1694375469,3225578716,[["誘発効果（任意）",[2],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]],
+  "8564:v1": [1776493172,2378858953,[["誘発効果（強制）",[2,3,4],{"chain":true,"location":"墓地","targets":false,"damageStep":"6"}]]],
+  "8563:v1": [2722348790,3932705695,[["誘発効果（任意）",[3],{"chain":true,"location":"モンスターゾーン","targets":false,"damageStep":false,"cost":"自分フィールド上に存在する「ジュラック」と名のついたモンスター１体をリリースする事で"}]]],
   "6910:v1": [1674749602,3638875822,[["カードの発動",[4,5],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":false}]]],
   "6910:v2": [3488509762,3638875822,[["カードの発動",[4,5],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":false}]]],
   "9045:v1": [666310836,4134761122,[["誘発即時効果（任意）",[4],{"location":"モンスターゾーン","targets":true,"chain":true,"damageStep":false}],["誘発効果（任意）",[7,9],{"location":"墓地","targets":true,"chain":true,"damageStep":true}]]], // ジャンク・ガードナー

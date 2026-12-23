@@ -141,8 +141,13 @@ function enrichItem(item) {
     monsterTags: item.monsterTags || metadata.monsterTags || []
   };
   if (enriched.type === "monster" && enriched.monsterTags.includes("儀式")) enriched.cardClass = "ritual";
-  if (enriched.type === "monster" && enriched.name.normalize("NFKC").includes("ジャンク")) {
-    enriched.specialTags = [...new Set([...(enriched.specialTags || []), "【ジャンク】"])];
+  if (enriched.type === "monster") {
+    const name = enriched.name.normalize("NFKC");
+    for (const theme of ["ジャンク", "ジュラック"]) {
+      if (name.includes(theme)) {
+        enriched.specialTags = [...new Set([...(enriched.specialTags || []), `【${theme}】`])];
+      }
+    }
   }
   enriched.overview = cleanOverviewText(enriched.overview);
   enriched.summary = cleanOverviewText(enriched.summary);

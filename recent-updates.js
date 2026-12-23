@@ -1,4 +1,11 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-23","batch":"2026-12-23-v557","implementer":"Codex","card":"ジュラック・アウロ","change":"カード追加","summary":"自身をリリースして墓地の「ジュラック」モンスターを特殊召喚する効果のコストと対象を掲載。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v557","implementer":"Codex","card":"ジュラック・ヴェロー","change":"カード追加","summary":"戦闘時の表示形式と、ダメージステップ終了時に墓地で発動できる効果の概要を掲載。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v557","implementer":"Codex","card":"ジュラック・ガリム","change":"カード追加","summary":"手札を捨てて効果を無効にする処理、相打ちの場合や《スターダスト・ドラゴン》との関係など、概要とQ&A６件を掲載。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v557","implementer":"Codex","card":"ジュラック・デイノ","change":"カード追加","summary":"エンドフェイズに２枚ドローする条件とリリースの扱いについて、概要とQ&A３件を掲載。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v557","implementer":"Codex","card":"ジュラック・グアイバ","change":"タグ追加","summary":"【ジュラック】タグを追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v557","implementer":"Codex","card":"ジュラック・ヴェルヒプト","change":"タグ追加","summary":"【ジュラック】タグを追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v557","implementer":"Codex","card":"裁定決定のフローチャート","change":"画像表示の調整","summary":"難解Q&Aのテーマ共通画像をカード画像と同じ枠サイズにそろえ、画像全体を表示。","menuPage":"decision"},
   {"date":"2026-12-23","batch":"2026-12-23-v556","implementer":"Codex","card":"爆導索","change":"カード追加","summary":"初版の画像とエラッタ前のテキスト、同じ縦列のカードを破壊する効果の概要、通常Q&A３件とネタQ&A１件を掲載。"},
   {"date":"2026-12-23","batch":"2026-12-23-v556","implementer":"Codex","card":"E・HERO アブソルートZero","change":"ネタQ&A追加","summary":"カードの効果を確認するために持ち上げた場合のQ&Aを末尾に追加。"},
   {"date":"2026-12-23","batch":"2026-12-23-v556","implementer":"Codex","card":"カオス・ソーサラー","change":"Q&Aの分類変更","summary":"英語版と旧アジア版の購入に関するQ&Aをネタに分類。"},

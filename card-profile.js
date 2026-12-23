@@ -463,7 +463,9 @@ window.GBProfile = (() => {
               if (!/^(起動効果|誘発効果|誘発即時効果|カードの発動|効果の発動|選択する効果)/.test(row.type)) return;
               const prefix = '第' + (i + 1) + '項（' + row.type + '）';
               const costWording = /エクシーズ素材を[１-９]つ取り除き、[^。]*選択して発動|(?:捨てる|リリースする|取り除く|墓地へ送る|払う|除外する|手札に戻す)(?:事|こと)で|(?:捨てて|墓地へ送って|をリリースして|を取り除いて|を払って|除外して|手札に戻して)発動/;
-              if (!row.cost && costWording.test(printed)) flag(prefix + 'のコストに当たる箇所を確認してください。');
+              // 《ジュラック・ガリム》で相手が手札を捨てるのは効果処理時。発動コストには含めない。
+              const costText = printed.replace('相手は手札を１枚捨てる事でこのカードの効果を無効にする事ができる。', '');
+              if (!row.cost && costWording.test(costText)) flag(prefix + 'のコストに当たる箇所を確認してください。');
               if (![true, false, 'optional', 'destroy', 'returnToHand', 'varies'].includes(row.targets)) flag(prefix + 'の対象の有無を確認してください。');
               if (!row.location && row.type !== '選択する効果') {
                 if (row.pendingLocation) flag(prefix + 'の発動場所：' + row.pendingLocation, '保留');
