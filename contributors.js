@@ -51,8 +51,8 @@
       { name: "ななき", links: { X: "https://x.com/nanaki14", note: "https://note.com/nanaki14_1103" } },
       { name: "ひふみ", links: { X: "https://x.com/hifumi_justine", blog: "https://hifumijus.hatenablog.com/" } }
     ] },
-    { deck: "スクラップ", name: "へびいちご", ...bannerFiles("hebiichigo-scrap"), newRow: true, links: hebiichigoLinks },
-    { deck: "ラヴァル", name: "へびいちご", banners: ["hebiichigo-laval-1", "hebiichigo-laval-2", "hebiichigo-laval-3", "hebiichigo-laval-4"], links: hebiichigoLinks },
+    { deck: "ラヴァル", name: "へびいちご", banners: ["hebiichigo-laval-1", "hebiichigo-laval-2", "hebiichigo-laval-3", "hebiichigo-laval-4"], newRow: true, links: hebiichigoLinks },
+    { deck: "スクラップ", name: "へびいちご", ...bannerFiles("hebiichigo-scrap"), links: hebiichigoLinks },
     { deck: "ワーム", name: "以外", accent: "#b29ae6", newRow: true, links: igaiLinks },
     { deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", accent: "#e5b66b", newRow: true, links: {

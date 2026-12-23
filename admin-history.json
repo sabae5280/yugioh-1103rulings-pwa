@@ -1,6 +1,21 @@
 {
-  "sourceCommit": "77bea2ebd5b54db999619012d4aa170ba3c46ff6",
+  "sourceCommit": "aa039acab92a6e09d13e10c7bca0d31098af4fbb",
   "entries": [
+    {
+      "sha": "aa039acab92a6e09d13e10c7bca0d31098af4fbb",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-23T19:03:20+09:00",
+      "date": "2026-12-23T19:03:20+09:00",
+      "message": "v552 監修デッキ4件の履歴と画像のキャッシュをリチュア・ガスタ追加分に統合\n\n実装担当：Codex\n変更内容：直前のカード追加17件と関連データを維持し、魔轟神・天変地異コントロール・スクラップ・ラヴァルの履歴、監修者一覧・レシピの読み込み指定、バナーと背景のオフライン対応を復元。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "77bea2ebd5b54db999619012d4aa170ba3c46ff6",
       "author": "igaiundine",

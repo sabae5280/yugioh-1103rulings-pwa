@@ -1,8 +1,10 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-23","batch":"2026-12-23-v553","implementer":"Codex","card":"【ラヴァル】","menuPage":"credits","credit":"1103-laval","change":"掲載位置変更","summary":"1103環境の監修者一覧で魔轟神の下（左列）に配置。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v553","implementer":"Codex","card":"【スクラップ】","menuPage":"credits","credit":"1103-scrap","change":"掲載位置変更","summary":"1103環境の監修者一覧で墓守の下（右列）に配置。"},
   {"date":"2026-12-23","batch":"2026-12-23-v552","implementer":"Codex","card":"【魔轟神】","menuPage":"credits","credit":"1103-fabled","change":"デッキ追加","summary":"1103環境の墓守の左隣に高柳氏の監修バナー5種、Xの2アカウント・YouTube・主催ページへのリンク、サンプルレシピ（メイン40枚・EX15枚）を追加。"},
   {"date":"2026-12-23","batch":"2026-12-23-v552","implementer":"Codex","card":"【天変地異コントロール】","menuPage":"credits","credit":"1103-convulsion","change":"監修画像追加","summary":"へびいちご氏の監修バナー2種を、デッキが逆さまになる効果にちなんで上下逆さまにランダム表示。"},
-  {"date":"2026-12-23","batch":"2026-12-23-v552","implementer":"Codex","card":"【スクラップ】","menuPage":"credits","credit":"1103-scrap","change":"監修画像追加・掲載位置変更","summary":"へびいちご氏の監修バナーを追加し、1103環境の魔轟神の直下に移動。"},
-  {"date":"2026-12-23","batch":"2026-12-23-v552","implementer":"Codex","card":"【ラヴァル】","menuPage":"credits","credit":"1103-laval","change":"掲載位置変更","summary":"1103環境の監修者一覧で墓守の直下に移動。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v552","implementer":"Codex","card":"【スクラップ】","menuPage":"credits","credit":"1103-scrap","change":"監修画像追加・掲載位置変更","summary":"へびいちご氏の監修バナーを追加し、1103環境の魔轟神・墓守の次の段に移動。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v552","implementer":"Codex","card":"【ラヴァル】","menuPage":"credits","credit":"1103-laval","change":"掲載位置変更","summary":"1103環境の監修者一覧で魔轟神・墓守の次の段に移動。"},
   {"date":"2026-12-23","batch":"2026-12-23-v551","implementer":"Codex","card":"ガルドスの羽根ペン","change":"カード追加","summary":"対象の３枚を戻す処理と、効果処理時に対象が存在しない場合などのQ&A３件を掲載。"},
   {"date":"2026-12-23","batch":"2026-12-23-v551","implementer":"Codex","card":"ガスタ・イグル","change":"カード追加","summary":"戦闘で破壊された時に特殊召喚できるモンスターの条件と発動タイミングを掲載。"},
   {"date":"2026-12-23","batch":"2026-12-23-v551","implementer":"Codex","card":"ガスタ・ガルド","change":"カード追加","summary":"フィールドから墓地へ送られた時の効果と、タイミングを逃す場合を掲載。"},
