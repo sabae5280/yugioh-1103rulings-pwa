@@ -9,6 +9,18 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "10598:v1": [3038119151,329731911,[["誘発即時効果（任意）",[1],{"chain":true,"location":"手札","targets":false,"damageStep":false}],["分類されない効果：攻守の変更",[3],{"chain":false}]]], // 機動要犀 トリケライナー
+  "9952:v1": [710740092,2577333546,[["カードの発動",[1,2,3],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":true}]]], // 大革命返し
+  "10642:v1": [1738430163,3276613809,[["誘発効果（任意）",[1,2],{"chain":true,"location":"手札","targets":false,"damageStep":false,"timing":"時の任意"}],["永続効果",[4]]]], // 飛翔するＧ
+  "5008:v1": [4251897214,85807110,[["効果の適用",[1,2,3],{"chain":false}]]], // 魔封じの芳香
+  "5853:v1": [3004093913,1547063659,[["カードの発動",[1],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":true,"cost":"手札から魔法カードを１枚捨てる"}],["効果の適用",[2],{"chain":false}]]], // 封魔の呪印
+  "8582:v1": [2506664456,2241463079,[["効果の発動",[1,3,4],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"cost":"このカード以外のカード１枚を墓地へ送る"}]]], // 強制終了
+  "9869:v1": [3704569182,29835481,[["誘発即時効果（任意）",[1,2],{"chain":true,"location":"モンスターゾーン","targets":false,"damageStep":true,"cost":"このカードのエクシーズ素材を１つ取り除いて"}]]], // エヴォルカイザー・ドルカ
+  "8546:v1": [1464476702,3112763262,[["起動効果",[1,2],{"chain":true,"location":"モンスターゾーン","targets":true,"damageStep":false}],["発動条件",[3]]]], // Ａ・ジェネクス・ドゥルダーク
+  "10215:v1": [656090739,608818583,[["起動効果",[1],{"chain":true,"location":"手札","targets":false,"damageStep":false,"cost":"このカードを手札から捨てて"}],["発動条件",[2]]]], // サンダー・シーホース
+  "7751:v1": [486146048,966311532,[["カードの発動",[1],{"chain":true,"location":"魔法＆罠ゾーン","targets":true,"damageStep":false}]]], // バッテリーリサイクル
+  "5908:v1": [2339801111,476261726,[["カードの発動",[1],{"chain":true,"location":"魔法＆罠ゾーン","targets":true,"damageStep":false}]]], // サルベージ
+  "10385:v1": [1533638160,945457692,[["誘発効果（任意）",[1],{"chain":true,"location":"モンスターゾーン","targets":false,"damageStep":false,"timing":"場合の任意"}],["起動効果",[3],{"chain":true,"location":"モンスターゾーン","targets":false,"damageStep":false,"cost":"「炎舞」と名のついた魔法・罠カード２枚を墓地へ送って"}]]], // 雄炎星－スネイリン
   "6515:v1": [1049712141,3251097553,[["発動条件",[1,2]],["カードの発動",["自分の墓地の「暗黒界」モンスター１体を対象として特殊召喚する。"],{"location":"魔法＆罠ゾーン","chain":true,"damageStep":false,"targets":true}]]], // 暗黒界に続く結界通路
   "6515:v2": [2195060676,3251097553,[["カードの発動",["自分の墓地の「暗黒界」モンスター１体を対象として特殊召喚する。"],{"location":"魔法＆罠ゾーン","chain":true,"damageStep":false,"targets":true}],["発動条件",[1,2]]]], // 暗黒界に続く結界通路
   "7058:v1": [4268118771,3158105189,[["誘発効果（任意）",["このカード自身がモンスターとの戦闘または直接攻撃で相手に戦闘ダメージを与えたダメージ計算後に発動できる。","対象は除外されている自分の「E・HERO」モンスター１体。"],{"location":"モンスターゾーン","targets":true,"chain":true,"damageStep":"4","timing":"時の任意"}]]], // E・HERO ボルテック

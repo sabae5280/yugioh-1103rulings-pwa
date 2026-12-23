@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "5abb2281eed29dd3471612692a6ee6efd90a0a70",
+  "sourceCommit": "a0e52ef077223c8a3a141f3ddb093cf4949ce51d",
   "entries": [
+    {
+      "sha": "a0e52ef077223c8a3a141f3ddb093cf4949ce51d",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-22T23:21:55+09:00",
+      "date": "2026-12-22T23:21:55+09:00",
+      "message": "v540 水シンクロのレシピと背景、冥府氏のバナー3種を追加し、天変地異コントロールに改名\n\n実装担当：Codex\n変更内容：1103環境の以外氏の【水シンクロ】にメイン41枚・エクストラ15枚・サイド15枚のレシピと《ジェネクス・ウンディーネ》の背景を追加。冥府氏の【デブリ・ジャンド】で監修バナー3枚をランダム表示。へびいちご氏のデッキ名を【天変地異コントロール】に変更し、カード名と既存リンクは維持。更新履歴、公開情報、キャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "images/credit-backgrounds/1103-water-synchro.webp",
+        "images/credits/meifu-1-sm.webp",
+        "images/credits/meifu-1.webp",
+        "images/credits/meifu-2-sm.webp",
+        "images/credits/meifu-2.webp",
+        "images/credits/meifu-3-sm.webp",
+        "images/credits/meifu-3.webp",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5abb2281eed29dd3471612692a6ee6efd90a0a70",
       "author": "igaiundine",
