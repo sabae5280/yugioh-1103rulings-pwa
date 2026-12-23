@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v541";
+const CACHE_NAME = "rulings-1103-v542";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./damage-calculation.js?v=533",
@@ -100,6 +100,7 @@ const CORE = [
   "./card-307-041.jpeg",
   "./card-cblz-jp026.jpeg",
   "./rulings-update-v541.js?v=541",
+  "./rulings-update-v542.js?v=542",
   "./card-een-jp048.webp",
   "./card-pp11-jp001.webp",
   "./card-taev-jp048.webp",
@@ -584,9 +585,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=541",
+  "./site-release.js?v=542",
   "./menu-content.js?v=514",
-  "./recent-updates.js?v=541",
+  "./recent-updates.js?v=542",
   "./management-ids.js?v=461",
   "./contributors.js?v=540",
   "./card-margins.js?v=541",
@@ -601,7 +602,7 @@ const CORE = [
   "./rulings-end-phase-residual-effects.js?v=461",
   "./card-profile.css?v=432",
   "./card-records.js?v=534",
-  "./card-effect-rows.js?v=541",
+  "./card-effect-rows.js?v=542",
   "./card-english-traps.js?v=529",
   "./card-english-spells.js?v=529",
   "./card-english-monsters.js?v=529",
@@ -851,7 +852,7 @@ const CORE = [
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-draw.js?v=496",
   "./credit-cards.js?v=540",
-  "./app.js?v=533",
+  "./app.js?v=542",
   "./icons/ds-continuous.png",
   "./icons/ds-equip.png",
   "./icons/ds-free.png",
