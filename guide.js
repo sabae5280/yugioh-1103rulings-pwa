@@ -253,7 +253,7 @@
       if(matching)caption.append(button(matching.title+'　›',()=>showGroup(matching),'categoryLink'));
       top.append(art(id),caption);body.append(top,node('p','desc',note||a.desc));
       if(note&&note!==a.desc)body.append(p(a.desc));
-      if(cid)body.append(sub('サイト未収録のため、カード情報は公式データベースで開きます。現行のテキストと当時の扱いが異なる場合があります。'));
+      if(cid)body.append(sub('サイト未収録のため、カード情報は公式DBで開きます。現行のテキストと当時の扱いが異なる場合があります。'));
       body.append(link(cid?'公式カード情報を開く ↗':'サイトの個別裁定を見る　›',cardLink(id),'detail',!!cid));
       body.append(line('表の掲載位置を見る',()=>go(key,id)));
       const other=listFor(id).filter(k=>k!==key);

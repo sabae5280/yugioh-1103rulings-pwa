@@ -9,6 +9,7 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "9484:v1": [3455720442,2871803400,[["永続効果",[3,4],{"chain":false}],["誘発効果（任意）",[8,9,10,11],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]], // 機皇兵スキエル・アイン
   "9182:v1": [60200110,4174941921,[["カードの発動",[2,3],{"location":"魔法＆罠ゾーン","targets":false,"chain":true,"damageStep":false,"length":84}],["効果の発動",["自分のメインフェイズに発動できる。",7],{"cost":"墓地のこのカードをデッキに戻す事で","location":"墓地","targets":true,"chain":true,"damageStep":false}]]], // リチュアの儀水鏡
   "9389:v1": [2021441517,1580753291,[["召喚条件",["儀式召喚に使用する儀式魔法を示す記述。モンスター効果の発動としては扱わない。"],{"length":25}],["起動効果",[2,3,4],{"location":"モンスターゾーン","targets":false,"chain":true,"damageStep":false}]]], // イビリチュア・テトラオーグル
   "9179:v1": [2374042478,3584070533,[["召喚条件",["儀式召喚に使用する儀式魔法を示す記述。モンスター効果の発動としては扱わない。"],{"length":25}],["起動効果",[3,4],{"cost":"手札から「リチュア」と名のついたモンスター１体を捨てて","location":"モンスターゾーン","targets":true,"chain":true,"damageStep":false}]]], // イビリチュア・ソウルオーガ

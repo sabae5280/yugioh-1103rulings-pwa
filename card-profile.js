@@ -577,9 +577,9 @@ window.GBProfile = (() => {
         ${link(dbUrl,'米国の収録履歴（公式DB） ↗')}
         ${reprint || edition.reissue ? link(edition.reissue || 'https://yugipedia.com/wiki/Machine_Madness_Value_Box','同一型番での再販記録 ↗') : ''}
         ${edition.promo ? link(edition.promo,'米国での配布月（定期購読特典） ↗') : ''}
-        ${edition.scan ? link(edition.scan,'収録版の画像（Yugipedia） ↗') : ''}
-        ${errata ? link(errata,'改訂履歴（'+(errata.startsWith('https://yugipedia.com/') ? 'Yugipedia' : 'Yu-Gi-Oh! Wiki')+'） ↗')
-                 : link(edition.reference,'英文・収録情報（Yugipedia） ↗') + (edition.scan ? '' : '<div>公式DBの英文をYugipedia、YGOPRODeckの掲載文と照合しています。</div>')}
+        ${edition.scan ? link(edition.scan,'収録版の画像（海外の遊戯王カードWiki） ↗') : ''}
+        ${errata ? link(errata,'改訂履歴（海外の遊戯王カードWiki） ↗')
+                 : link(edition.reference,'英文・収録情報（海外の遊戯王カードWiki） ↗') + (edition.scan ? '' : '<div>公式DBの英文を海外の遊戯王カードWiki、YGOPRODeckの掲載文と照合しています。</div>')}
       </details>`;
   }
 

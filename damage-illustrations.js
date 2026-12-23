@@ -185,7 +185,7 @@
     const card=refFor(name), a=node('a',cls);
     a.href=card.url||(!card.thumb?detailURL(lookup.get(fold(name))):inArchive+encodeURIComponent(card.page||card.name));
     a.target='_blank';a.rel='noopener';
-    a.title='《'+card.name+'》'+(card.url||card.external?' 公式カードデータベース':' の裁定')+'（新しいタブ）';
+    a.title='《'+card.name+'》'+(card.url||card.external?' 公式DB':' の裁定')+'（新しいタブ）';
     a.setAttribute('aria-label',a.title);
     if(show&&!card.thumb)a.append(tile(lookup.get(fold(name))));
     else if(show){
