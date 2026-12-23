@@ -1,6 +1,56 @@
 {
-  "sourceCommit": "0c961cd2091a1153f8f2fcfd2ef64249690d748b",
+  "sourceCommit": "ab54b1422e4ff541588f23328f5d0acbb32852d5",
   "entries": [
+    {
+      "sha": "ab54b1422e4ff541588f23328f5d0acbb32852d5",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-23T23:28:39+09:00",
+      "date": "2026-12-23T23:28:39+09:00",
+      "message": "v558 攻撃力・守備力の増減とマイナスの概念を追加\n\n実装担当：Codex\n変更内容：共通ルール1項目を追加し、更新履歴・版番号・キャッシュを更新。参考文献欄は掲載しない。PR #4（自動点検2件合格）。",
+      "files": []
+    },
+    {
+      "sha": "b417d75377447ea6dee74d714d6c542652f55445",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-23T23:26:49+09:00",
+      "date": "2026-12-23T23:26:49+09:00",
+      "message": "v558 攻撃力・守備力の増減とマイナスの概念を追加\n\n実装担当：Codex\r\n変更内容：全3環境の独立した共通ルールを追加。増減効果、攻守が０を下回る場合、ステータス固定との関係を掲載。参考文献欄は掲載しない。更新履歴・版番号・キャッシュを更新。",
+      "files": [
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v558.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "6b92c72ce83a8738b9ded4ca192f32730db4fa97",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-23T22:26:32+09:00",
+      "date": "2026-12-23T22:26:32+09:00",
+      "message": "v557 ジュラック４枚とQ&A９件を追加し、裁定フローチャートの画像サイズを統一\n\n実装担当：Codex\n変更内容：《ジュラック・アウロ》《ジュラック・ヴェロー》《ジュラック・ガリム》《ジュラック・デイノ》の画像と概要、ガリムのQ&A６件、デイノのQ&A３件を掲載。ジュラックモンスター６枚に【ジュラック】タグを付与。ガリムで相手が手札を捨てる処理と発動コストを点検時に区別。裁定決定のフローチャートではテーマ共通画像の全体をカード画像と同じ36×36ピクセルの枠内に表示。\n保存者：igaiundine（GitHubアカウント）",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "card-dt04-jp016.webp",
+        "card-dt07-jp025.webp",
+        "card-dt07-jp026.webp",
+        "card-dt07-jp027.webp",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "card-profile.js",
+        "decision-flow.css",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v557.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "0c961cd2091a1153f8f2fcfd2ef64249690d748b",
       "author": "igaiundine",

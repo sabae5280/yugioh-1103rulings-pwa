@@ -9,6 +9,20 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "5788:v1": [1865521927,935188416,[["カードの発動",[3,4],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"cost":"２０００ライフポイントを払う"}]]],
+  "4027:v1": [1308086226,3302884571,[["勝利条件",[1,2,3],{"chain":false}]]],
+  "4027:v2": [1526242685,3302884571,[["勝利条件",[1,2,3],{"chain":false}]]],
+  "4027:v3": [1368471243,3302884571,[["勝利条件",[1,2,3],{"chain":false}]]],
+  "4027:v4": [2420445699,3302884571,[["勝利条件",[1,2,3],{"chain":false}]]],
+  "4027:v5": [3492330556,3302884571,[["勝利条件",[1,2,3],{"chain":false}]]],
+  "8352:v1": [858847318,3392048950,[["カードの発動",[2],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":false}]]],
+  "8352:v2": [4217159678,3392048950,[["カードの発動",[2],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":false}]]],
+  "5134:v1": [1925196263,2483318211,[["効果の適用",[1,3,4,5,6],{"chain":false}]]],
+  "5134:v2": [3651905180,2483318211,[["効果の適用",[1,3,4,5,6],{"chain":false}]]],
+  "5134:v3": [2155789771,2483318211,[["効果の適用",[1,3,4,5,6],{"chain":false}]]],
+  "5134:v4": [3401137118,2483318211,[["効果の適用",[1,3,4,5,6],{"chain":false}]]],
+  "5300:v1": [2149984130,2004298566,[["誘発効果（強制）",[3,4],{"chain":true,"location":"モンスターゾーン","targets":false,"damageStep":true}]]],
+  "5300:v2": [3254439545,2004298566,[["誘発効果（強制）",[3,4],{"chain":true,"location":"モンスターゾーン","targets":false,"damageStep":true}]]],
   "8565:v1": [3836671620,2831650599,[["起動効果",[3],{"chain":true,"location":"モンスターゾーン","targets":true,"cost":"このカードをリリースし"}]]],
   "8097:v1": [1694375469,3225578716,[["誘発効果（任意）",[2],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]],
   "8564:v1": [1776493172,2378858953,[["誘発効果（強制）",[2,3,4],{"chain":true,"location":"墓地","targets":false,"damageStep":"6"}]]],
