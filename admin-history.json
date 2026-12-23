@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "aa039acab92a6e09d13e10c7bca0d31098af4fbb",
+  "sourceCommit": "6865bba27d8bbefaedf4b90ce117430a32fff970",
   "entries": [
+    {
+      "sha": "6865bba27d8bbefaedf4b90ce117430a32fff970",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-23T19:07:06+09:00",
+      "date": "2026-12-23T19:07:06+09:00",
+      "message": "v553 監修者一覧で魔轟神の下をラヴァル、墓守の下をスクラップに変更\n\n実装担当：Codex\n変更内容：1103環境の監修者一覧で下段を左ラヴァル・右スクラップに並び替え、更新履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "aa039acab92a6e09d13e10c7bca0d31098af4fbb",
       "author": "sabae5280",

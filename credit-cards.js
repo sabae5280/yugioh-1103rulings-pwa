@@ -976,7 +976,7 @@ function cardData(name) {
     : type === "spell" ? "魔法カード" : type === "trap" ? "罠カード" : "";
   const img = shared ? card?.cardImages?.[index] : card?.imageVariants?.[0]?.src || card?.image || card?.cardImages?.[0];
   return { name:shared ? name : card?.name || name, target:card?.name || name,
-    en:record?.en || "", kind:s.kind || "", stats, qa:card?.qa?.length || 0, img };
+    en:record?.en || "", kind:s.kind || "", stats, qa:rulingEntries(card).length, img };
 }
 
 // Show the card name for missing scans. Reserve full-resolution requests for the zoomed card.

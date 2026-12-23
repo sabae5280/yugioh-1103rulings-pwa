@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-23","batch":"2026-12-23-v554","implementer":"Codex","card":"ライトロード・パラディン ジェイン","change":"ユーモアQ&A追加","summary":"性別についての質問を末尾に追加。海外のカード名、米KONAMIの開発スタッフの回答、タッグフォースの挙動を３つの綴じ込みに掲載。"},
   {"date":"2026-12-23","batch":"2026-12-23-v553","implementer":"Codex","card":"【ラヴァル】","menuPage":"credits","credit":"1103-laval","change":"掲載位置変更","summary":"1103環境の監修者一覧で魔轟神の下（左列）に配置。"},
   {"date":"2026-12-23","batch":"2026-12-23-v553","implementer":"Codex","card":"【スクラップ】","menuPage":"credits","credit":"1103-scrap","change":"掲載位置変更","summary":"1103環境の監修者一覧で墓守の下（右列）に配置。"},
   {"date":"2026-12-23","batch":"2026-12-23-v552","implementer":"Codex","card":"【魔轟神】","menuPage":"credits","credit":"1103-fabled","change":"デッキ追加","summary":"1103環境の墓守の左隣に高柳氏の監修バナー5種、Xの2アカウント・YouTube・主催ページへのリンク、サンプルレシピ（メイン40枚・EX15枚）を追加。"},

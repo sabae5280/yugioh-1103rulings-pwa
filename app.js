@@ -477,7 +477,10 @@ for (const item of allRulings) {
 
 // Count the published questions after revisions. Multiple answers to a question count once.
 const registeredCards = allRulings.filter(item => item.type !== 'category');
-const rulingTotal = allRulings.reduce((sum, item) => sum + (item.qa?.length || 0), 0);
+function rulingEntries(item) {
+  return (item?.qa || []).filter(entry => !entry.humor);
+}
+const rulingTotal = allRulings.reduce((sum, item) => sum + rulingEntries(item).length, 0);
 const archiveTotals = `全${registeredCards.length.toLocaleString('ja-JP')}枚　裁定 ${rulingTotal.toLocaleString('ja-JP')}件`;
 
 const commonEffectTitles = new Set(allRulings
@@ -572,6 +575,15 @@ for (const item of allRulings) {
   ].filter(Boolean).join(" ");
   for (const match of text.matchAll(referencePattern)) addRelatedPair(item, referencedName(match[1], match[2], match[3]));
   for (const relatedName of item.related || []) addRelatedPair(item, relatedName);
+}
+
+// 通常裁定の修正・関連カードの集計が完了してから、管理者指定の原稿を別枠で加える。
+const humorNotice = "※ネタです";
+for (const { card, ...qa } of window.HUMOR_QA || []) {
+  const item = findCard(card);
+  if (!item) continue;
+  const entry = Object.freeze({ ...qa, humor: true, supportedEnvironments: item.environments });
+  item.qa = [...(item.qa || []), entry];
 }
 
 function escapeHtml(value) {
@@ -677,6 +689,7 @@ function isCardWikiLink(href) {
 
 function renderAnswer(value, currentCardName = null, qaReference = null, answerLinks = []) {
   function renderInline(line) {
+    if (line === humorNotice) return `<small>${humorNotice}</small>`;
     const source = answerLinks.find(link => cleanQaText(link.label) === line.trim());
     if (source && isCardWikiLink(source.href)) return "";
     if (source && /^https:\/\//i.test(source.href)) {
@@ -892,8 +905,9 @@ function orderedQa(item) {
   const pinnedLastSet = new Set(pinnedLast);
   return [
     ...pinnedFirst,
-    ...entries.filter((entry) => !pinnedFirstSet.has(entry) && !pinnedLastSet.has(entry)),
-    ...pinnedLast
+    ...entries.filter((entry) => !entry.humor && !pinnedFirstSet.has(entry) && !pinnedLastSet.has(entry)),
+    ...pinnedLast,
+    ...entries.filter(entry => entry.humor)
   ];
 }
 
@@ -1009,7 +1023,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
             const answers = entry.answers?.length ? entry.answers : [entry];
             return `
             ${entry.group && entry.group !== entries[index - 1]?.group ? `<h4 class="kaiser-sign">${escapeHtml(entry.group)}</h4>` : ""}
-            <div class="favorite-ruling"><details class="qa-item" data-qa-id="${escapeHtml(entry.managementId || '')}"${activeQaSearchItem === item && activeQaSearchId ? " open" : ""}>
+            <div class="favorite-ruling"><details class="qa-item"${entry.humor ? " data-humor" : ""} data-qa-id="${escapeHtml(entry.managementId || '')}"${activeQaSearchItem === item && activeQaSearchId ? " open" : ""}>
               <summary>
                 <span class="qa-heading">
                   <span class="qa-marker">Q</span>
@@ -1023,8 +1037,8 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
                 const url = qaShareUrl(item.name, entry.managementId, key);
                 return `<div class="qa-answer-part" data-answer-key="${escapeHtml(key)}" tabindex="-1">
                   <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer, null, answerEntry.qaReference, answerEntry.answerLinks)}${answerEntry.displayRulingDate ? `<small>(${escapeHtml(answerEntry.displayRulingDate)})</small>` : ""}</div></div>
-                  <div class="qa-answer-footer"><p class="qa-environment">対応：${escapeHtml(environmentLabel(qaEnvironments(answerEntry, item)))}</p>
-                    <a class="qa-share" href="${escapeHtml(url)}">この裁定を共有</a>
+                  <div class="qa-answer-footer">${entry.humor ? "" : `<p class="qa-environment">対応：${escapeHtml(environmentLabel(qaEnvironments(answerEntry, item)))}</p>`}
+                    <a class="qa-share" href="${escapeHtml(url)}">${entry.humor ? "このQ&Aを共有" : "この裁定を共有"}</a>
                     <span class="qa-share-status" role="status"></span></div>
                 </div>`;
               }).join("")}
@@ -1072,7 +1086,7 @@ function relatedRulings(source, target) {
 
   addOverview(source.overview || source.summary);
   for (const detail of source.details || []) addOverview(detail, "裁定メモ");
-  for (const qa of source.qa || []) {
+  for (const qa of rulingEntries(source)) {
     if (!environmentMatches(qaEnvironments(qa, source))) continue;
     if (!containsCardReference(`${qa.question || ""}\n${qa.answer || ""}`, target)) continue;
     const key = `qa:${normalize(qa.question)}`;
@@ -1600,7 +1614,12 @@ function qaSearchPreviews(item) {
   if (referencedCardName || !tokens.length || (!pairSearch && nameMatchesTokens(item, tokens))) return '';
   const matches = matchingQa(item, tokens);
   if (!matches.length) return '';
-  return `<div class="qa-search-previews" aria-label="検索に該当するQ&A">${matches.map(entry => `<button class="qa-search-preview" type="button" data-qa-jump="${escapeHtml(entry.managementId)}"><span><b class="qa-marker">Q</b>${searchSnippet(cleanQaText(entry.question), tokens)}</span><small>回答：${searchSnippet(cleanQaText(answerSearchText(entry, item)), tokens)}</small><strong>このQ&Aを開く →</strong></button>`).join('')}</div>`;
+  function answerPreview(entry) {
+    const snippet = searchSnippet(cleanQaText(answerSearchText(entry, item)), tokens);
+    return entry.humor && !snippet.replace(/<\/?mark>/g, "").includes(humorNotice)
+      ? snippet + "　" + humorNotice : snippet;
+  }
+  return `<div class="qa-search-previews" aria-label="検索に該当するQ&A">${matches.map(entry => `<button class="qa-search-preview" type="button" data-qa-jump="${escapeHtml(entry.managementId)}"><span><b class="qa-marker">Q</b>${searchSnippet(cleanQaText(entry.question), tokens)}</span><small>回答：${answerPreview(entry)}</small><strong>このQ&Aを開く →</strong></button>`).join('')}</div>`;
 }
 
 function renderCard(item, index) {
@@ -2099,7 +2118,8 @@ document.querySelector(".result-section").addEventListener("click", async (event
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     const card = share.closest('.ruling-card').dataset.cardName;
-    await shareLink({title: `${referenceLabel(card)}の裁定`, url: share.href}, share.nextElementSibling);
+    const label = share.closest("[data-humor]") ? "のQ&A（ネタ）" : "の裁定";
+    await shareLink({title: `${referenceLabel(card)}${label}`, url: share.href}, share.nextElementSibling);
     return;
   }
   const qaJump = event.target.closest('[data-qa-jump]');
