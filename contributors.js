@@ -6,6 +6,7 @@
     preview: "./images/credits/" + file + "-sm.webp",
     detail: "./images/credits/" + file + ".webp"
   });
+  const midoriLinks = { X: "https://x.com/mobukyara2008?s=11", note: "https://note.com/mobukyara" };
   const hebiichigoLinks = {
     X: "https://x.com/hebiichigossb?s=11",
     YouTube: "https://youtube.com/channel/UCHm5T4ujlxGwrgYktUCl2Mw?si=lo6BUTE-EvL0Zy4S"
@@ -33,6 +34,7 @@
     { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", banners: ["carrier-1", "carrier-2", "carrier-3", "carrier-4", "carrier-5"], links: {
       X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") } },
     { deck: "水シンクロ", name: "以外", gallery: "1103-water-synchro", banners: ["water-synchro-1", "water-synchro-2-v544", "water-synchro-3"], links: igaiLinks },
+    { deck: "クイック", name: "みどり", gallery: "1103-quick", ...bannerFiles("midori-quick"), links: midoriLinks },
     { deck: "BF", name: "みんまや", gallery: "1103-blackwing", preview: "./images/credits/minmaya-533-sm.webp", detail: "./images/credits/minmaya-533.webp", links: {
       X: "https://x.com/minmaya_", note: "https://note.com/proper_stilt9947" } },
     { deck: "ドラグニティ", name: "ジグザグ", banners: ["zigzag-1", "zigzag-2"], links: {
@@ -45,15 +47,16 @@
     { deck: "魔轟神", name: "高柳", gallery: "1103-fabled", banners: ["takayanagi-1", "takayanagi-2", "takayanagi-3", "takayanagi-4", "takayanagi-5"], links: {
       X: ["https://x.com/takayanagi_hame?s=11", "https://x.com/gunma201103?s=11"],
       YouTube: "https://www.youtube.com/@gunmatei1103", 主催: organizer("wrXCz") } },
-    { deck: "墓守", column: 2, name: "墓守村3名", accent: "#e0ca89", members: [
+    { deck: "墓守", name: "墓守村3名", accent: "#e0ca89", members: [
       { name: "menaka", links: { X: "https://x.com/kanamenakana", note: "https://note.com/menakanamenaka",
         主催: organizer("jw3Rz"), YouTube: "https://www.youtube.com/channel/UCGFSbkoC7SRvgpbiEaL73Qg" } },
       { name: "ななき", links: { X: "https://x.com/nanaki14", note: "https://note.com/nanaki14_1103" } },
       { name: "ひふみ", links: { X: "https://x.com/hifumi_justine", blog: "https://hifumijus.hatenablog.com/" } }
     ] },
-    { deck: "ラヴァル", name: "へびいちご", banners: ["hebiichigo-laval-1", "hebiichigo-laval-2", "hebiichigo-laval-3", "hebiichigo-laval-4"], newRow: true, links: hebiichigoLinks },
+    { deck: "ラヴァル", name: "へびいちご", banners: ["hebiichigo-laval-1", "hebiichigo-laval-2", "hebiichigo-laval-3", "hebiichigo-laval-4"], links: hebiichigoLinks },
     { deck: "スクラップ", name: "へびいちご", ...bannerFiles("hebiichigo-scrap"), links: hebiichigoLinks },
-    { deck: "ワーム", name: "以外", accent: "#b29ae6", newRow: true, links: igaiLinks },
+    { deck: "ワーム", name: "以外", accent: "#b29ae6", links: igaiLinks },
+    { deck: "カーム1kill", name: "みどり", gallery: "1103-caam", banners: ["midori-caam-1", "midori-caam-2"], links: midoriLinks },
     { deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", accent: "#e5b66b", newRow: true, links: {
       X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },

@@ -1,6 +1,77 @@
 {
-  "sourceCommit": "ab54b1422e4ff541588f23328f5d0acbb32852d5",
+  "sourceCommit": "90df49cb92bdea2796adb8a7f28fd1b0cf8f0844",
   "entries": [
+    {
+      "sha": "90df49cb92bdea2796adb8a7f28fd1b0cf8f0844",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-24T06:46:27+09:00",
+      "date": "2026-12-24T06:46:27+09:00",
+      "message": "Merge pull request #6 from sabae5280/v561-simultaneous-trigger-effects\n\nv561 複数の誘発効果が発動する場合を追加",
+      "files": []
+    },
+    {
+      "sha": "f7093081814cb4b477f11a1aef2f0a92eae0e147",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-24T06:44:37+09:00",
+      "date": "2026-12-24T06:44:37+09:00",
+      "message": "v561 複数の誘発効果が発動する場合を追加\n\n実装担当：Codex\r\n変更内容：全3環境の共通ルールとして誘発効果の順序・発動可否・スペルスピード・誘発即時効果との区別・デスカリバー・ナイトの処理・同一フェイズ内の発動を掲載。版番号、キャッシュ、更新履歴を更新。\r\n保存者：YNF45450721（GitHubアカウント）",
+      "files": [
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v561.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "891400d60eee0542e3ad35d0ff06efcbed5fea35",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-24T06:11:34+09:00",
+      "date": "2026-12-24T06:11:34+09:00",
+      "message": "Merge pull request #5 from sabae5280/v560-negative-stat-explanation\n\nv560 攻守のマイナスの概念に補足を追記",
+      "files": []
+    },
+    {
+      "sha": "edb20fcd72799b33982d6b5c94dcc2ccbdf466db",
+      "author": "よんふ",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-24T06:10:32+09:00",
+      "date": "2026-12-24T06:10:32+09:00",
+      "message": "v560 攻守のマイナスの概念に補足を追記\n\n実装担当：Codex\r\n変更内容：【攻撃力・守備力の増減とマイナスの概念】に計算上のマイナスと実際の０の扱いを区別する説明を追記。更新履歴・公開情報・キャッシュを更新。\r\n保存者：YNF45450721（GitHubアカウント）",
+      "files": [
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v558.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "501f6cc91e5a6c5807035c9617637a90ca0b8d95",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-23T23:35:18+09:00",
+      "date": "2026-12-23T23:35:18+09:00",
+      "message": "v559 終焉のカウントダウン、封印されしエクゾディアなど５枚とQ&A12件を追加\n\n実装担当：Codex\n変更内容：《終焉のカウントダウン》のQ&A４件と《封印されしエクゾディア》のQ&A８件を掲載。《化石調査》《グラヴィティ・バインド－超重力の網－》《バイサー・ショック》の概要を追加。５枚の画像・効果タグ・更新履歴を登録。v558の共通ルールと履歴を維持。\n保存者：igaiundine（GitHubアカウント）",
+      "files": [
+        "admin-history.json",
+        "card-301-052.webp",
+        "card-305-038.webp",
+        "card-anpr-jp062.webp",
+        "card-be1-jp187.webp",
+        "card-bp1-005.webp",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v559.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ab54b1422e4ff541588f23328f5d0acbb32852d5",
       "author": "よんふ",
