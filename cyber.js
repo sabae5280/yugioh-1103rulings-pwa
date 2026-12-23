@@ -24,7 +24,9 @@
     const style = getComputedStyle(floor);
     const cellX = parseFloat(style.getPropertyValue('--grid-x'));
     const cellY = parseFloat(style.getPropertyValue('--grid-y'));
-    const columns = Math.floor(floor.clientWidth / cellX);
+    // Match the CSS tile that straddles the middle of both floors.
+    const columns = 2 * Math.floor(floor.clientWidth / (2 * cellX));
+    const left = (floor.clientWidth - columns * cellX) / 2;
     const rows = Math.floor(floor.clientHeight / cellY);
     if (!(columns >= 4 && rows >= 3)) { scheduleTrace(); return; }
     const lane = Math.max(1, Math.floor(columns * (.22 + .56 * Math.random())));
@@ -37,7 +39,7 @@
     const duration = 4900 + Math.random() * 1500;
     trace.style.setProperty('--trace-duration', duration + 'ms');
     const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', `M ${lane * cellX} ${rows * cellY} V ${bend * cellY} h ${turn * cellX} V ${end * cellY}`);
+    path.setAttribute('d', `M ${left + lane * cellX} ${rows * cellY + .5} V ${bend * cellY + .5} h ${turn * cellX} V ${end * cellY + .5}`);
     path.setAttribute('pathLength', '100');
     trace.append(path);
     floor.append(trace);

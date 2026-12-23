@@ -21,7 +21,9 @@
  document.querySelector('#noticeClose').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('close',()=>opener.focus());
  const updates=document.querySelector('#recentUpdates');
- for(const entry of history.slice(0,Math.max(15, latestBatch.length))){
+ // 同じ公開分に監修者デッキの変更がある場合も、履歴を途中で切らない。
+ const releaseCount=history[0]?.batch?history.filter(entry=>entry.batch===history[0].batch).length:0;
+ for(const entry of history.slice(0,Math.max(15, latestBatch.length, releaseCount))){
   const li=document.createElement('li'),button=document.createElement('button'),time=document.createElement('time'),heading=document.createElement(entry.removed?'span':'a'),detail=document.createElement('span');
   time.dateTime=entry.date;time.textContent=entry.date.replaceAll('-','/');
   heading.className='update-heading';heading.textContent=`${displayBfText(entry.card)}　${entry.change||`Q&A ${entry.added}件追加`}`;heading.title=heading.textContent;

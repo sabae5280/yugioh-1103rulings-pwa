@@ -669,8 +669,6 @@ const recipes = {
 
 // 未掲載のカードは公式DBの見本画像と詳細ページを使う。サイトに登録されたらそちらを優先。
 const recipeOnly = {
-  "ライトロード・エンジェル ケルビム": {"cid":7597,"en":"Celestia, Lightsworn Angel","kind":"効果","stats":"光　天使族　レベル5"},
-  "閃光のイリュージョン": {"cid":7644,"en":"Glorious Illusion","kind":"永続罠","stats":"罠カード"},
   "マジック・プランター": {"cid":8200,"en":"Magic Planter","kind":"通常魔法","stats":"魔法カード"},
   "スワローズ・ネスト": {"cid":8378,"en":"Swallow's Nest","kind":"速攻魔法","stats":"魔法カード"},
   "スクラップ・エリア": {"cid":8978,"en":"Scrapyard","kind":"通常魔法","stats":"魔法カード"},
@@ -800,9 +798,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .showcase{isolation:isolate;position:relative;background:var(--ink);overflow:hidden;container-type:inline-size;border-bottom:1px solid #ffffff24}
 #stage{position:relative;height:clamp(222px,58cqw,55svh);overflow:hidden;container-type:size;background:linear-gradient(160deg,#222c33,#171e23 85%)}
 #stage.illustrated{background:linear-gradient(#ffffff70,#ffffff70),#e4eff6 var(--art) center var(--art-y) / cover no-repeat}
-#stage.banner-art{isolation:isolate;background:#fff}
-/* バナーの左側だけを使い、縦長の全画面でも背景を切らさない。 */
-#stage.banner-art::before{content:"";position:absolute;inset:0 0 0 auto;z-index:-1;width:max(100cqw,100cqh);background:var(--art) left var(--art-y) / 185% auto no-repeat;opacity:.56}
 .illustrated #detail{background:#0c1728d9}
 .bar{display:flex;align-items:center;gap:9px;padding:0 15px;height:47px;border-bottom:1px solid #ffffff1f;background:#151b20}
 .bar strong{font-size:15px;letter-spacing:.05em}
@@ -1131,13 +1126,13 @@ const backgrounds = {
   "1103-water-synchro": ["images/credit-backgrounds/1103-water-synchro.webp","16%"], // ジェネクス・ウンディーネ
   "1103-blackwing": ["images/credit-backgrounds/1103-blackwing.webp","55%"], // 黒い旋風
   "1103-dragunity": ["images/credit-backgrounds/1103-dragunity.webp","20%"], // 竜の渓谷
-  "1103-gladiator": ["images/credit-backgrounds/1103-gladiator.webp","59%"], // 剣闘獣の戦車
-  "1103-lightsworn": ["images/credits/kyomu-2.webp","18%","banner-art"], // 白龍
+  "1103-gladiator": ["images/credit-backgrounds/1103-gladiator-548.webp","64%"],
+  "1103-lightsworn": ["images/credit-backgrounds/1103-lightsworn-548.webp","60%"],
   "1103-gravekeeper": ["images/credit-backgrounds/1103-gravekeeper.webp","43%"], // 王家の眠る谷-ネクロバレー
   "1103-worm": ["images/credit-backgrounds/1103-worm.webp","44%"], // W星雲隕石
   "1103-morphtronic": ["images/credit-backgrounds/1103-morphtronic.webp","28%"], // ジャンクBOX
   "1103-infernity": ["images/credit-backgrounds/1103-infernity.webp","45%"], // インフェルニティ・ガン
-  "1103-falconbeat": ["images/credit-backgrounds/1103-falconbeat.webp","48%"], // 安全地帯
+  "1103-falconbeat": ["images/credit-backgrounds/1103-falconbeat-548.webp","50%"],
   "1103-gear": ["images/credit-backgrounds/1103-gear.webp","40%"], // 歯車街
   "1103-scrap": ["images/credit-backgrounds/1103-scrap.webp","55%"], // スクラップ・スコール
   "1103-laval": ["images/credit-backgrounds/1103-laval.webp","38%"], // 真炎の爆発
@@ -1217,11 +1212,10 @@ window.mountCreditCards = function(host, person, onOpen) {
   const era = directory?.querySelector(".credit-tabs [aria-selected=true]")?.textContent;
   const background = backgrounds[recipeKey || pendingBackgrounds[era]?.[person.deck]];
   if (background) {
-    const [image, y, layout] = background;
+    const [image, y] = background;
     stage.classList.add("illustrated");
     stage.style.setProperty("--art", 'url("./' + image + '")');
     stage.style.setProperty("--art-y", y);
-    if (layout) stage.classList.add(layout);
   }
   const idle = $(".idle"), skip = $("#skip"), repack = $("#repack"), enlarge = $("#enlarge");
   const particles = $(".particles"), flash = $(".flash"), zoom = $("#zoom");

@@ -20,9 +20,8 @@ body > .archive-field {
   --grid-x: 64px; --grid-y: 45px;
   position: absolute; overflow: hidden; pointer-events: none;
   background:
-    linear-gradient(90deg, transparent 49.8%, #649ea428 50%, transparent 50.2%),
     repeating-linear-gradient(to bottom, #6dc4c125 0 1px, transparent 1px var(--grid-y)),
-    repeating-linear-gradient(90deg, #50869235 0 1px, transparent 1px var(--grid-x));
+    linear-gradient(90deg, transparent calc(50% - .5px), #50869235 calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) center top / var(--grid-x) 100% repeat-x;
   transform: perspective(520px) rotateX(51deg);
   transform-origin: 50% 80%;
   mask-image: linear-gradient(transparent, #000 44%, #000 90%, transparent);

@@ -31,5 +31,10 @@ Convulsion of Nature - Artwork (Yu-Gi-Oh!) [4K]
 https://creativecommons.org/licenses/by-nc/3.0/
 公開画像をWebPに変換。画面の縦横比に合わせて表示範囲を調整し、白の半透明レイヤーを重ねています。
 
+サイト運営者からの提供画像（2026年12月23日、WebP変換）
+1103-gladiator-548.webp / 【剣闘獣】
+1103-lightsworn-548.webp / 【ライトロード】
+1103-falconbeat-548.webp / 【ファルコンビート】
+
 ©スタジオ・ダイス／集英社・テレビ東京・KONAMI
 ©Konami Digital Entertainment

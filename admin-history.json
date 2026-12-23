@@ -1,6 +1,37 @@
 {
-  "sourceCommit": "dbe3461adc414044106faa8ec0bea586591ac4a7",
+  "sourceCommit": "c8de5dace12d84fce82f9d5db7fa5831910de56d",
   "entries": [
+    {
+      "sha": "c8de5dace12d84fce82f9d5db7fa5831910de56d",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-23T14:28:30+09:00",
+      "date": "2026-12-23T14:28:30+09:00",
+      "message": "v547 1103環境にきょむ氏の【ライトロード】を追加し【墓守】を移動\n\n実装担当：Codex\n変更内容：監修バナー6種、Xとブログへのリンク、メイン42枚・EX15枚・サイド15枚のレシピを追加。ケルビムと閃光のイリュージョンは公式DBの見本と詳細ページを使用。【墓守】は【インフェルニティ】の直下に移動。更新履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "images/credits/kyomu-1-sm.webp",
+        "images/credits/kyomu-1.webp",
+        "images/credits/kyomu-2-sm.webp",
+        "images/credits/kyomu-2.webp",
+        "images/credits/kyomu-3-sm.webp",
+        "images/credits/kyomu-3.webp",
+        "images/credits/kyomu-4-sm.webp",
+        "images/credits/kyomu-4.webp",
+        "images/credits/kyomu-5-sm.webp",
+        "images/credits/kyomu-5.webp",
+        "images/credits/kyomu-6-sm.webp",
+        "images/credits/kyomu-6.webp",
+        "index.html",
+        "recent-updates.js",
+        "recipe-7597.png",
+        "recipe-7644.png",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "dbe3461adc414044106faa8ec0bea586591ac4a7",
       "author": "igaiundine",
