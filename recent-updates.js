@@ -1,4 +1,12 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"ジャンク・ガードナー","change":"カード追加","summary":"フィールドと墓地で発動する２つの効果の対象、ダメージステップでの発動可否とQ&A３件を掲載。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"ジャンク・アーチャー","change":"タグ追加","summary":"【ジャンク】タグを追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"ジャンク・ウォリアー","change":"タグ追加","summary":"【ジャンク】タグを追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"ジャンク・シンクロン","change":"タグ追加","summary":"【ジャンク】タグを追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"ジャンク・デストロイヤー","change":"タグ追加","summary":"【ジャンク】タグを追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"ジャンク・バーサーカー","change":"タグ追加","summary":"【ジャンク】タグを追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"【召喚権の追加】","change":"画像追加","summary":"概要の上に、鬼ガエルやガジェットたちを描いたカバー画像を追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"【墓地に送られた時に発動する強制効果】","change":"画像差し替え","summary":"1103環境と1209・1402環境の違いを示すカバー画像を手描きのセル画風イラストに差し替え。"},
   {"date":"2026-12-23","batch":"2026-12-23-v554","implementer":"Codex","card":"ライトロード・パラディン ジェイン","change":"ユーモアQ&A追加","summary":"性別についての質問を末尾に追加。海外のカード名、米KONAMIの開発スタッフの回答、タッグフォースの挙動を３つの綴じ込みに掲載。"},
   {"date":"2026-12-23","batch":"2026-12-23-v553","implementer":"Codex","card":"【ラヴァル】","menuPage":"credits","credit":"1103-laval","change":"掲載位置変更","summary":"1103環境の監修者一覧で魔轟神の下（左列）に配置。"},
   {"date":"2026-12-23","batch":"2026-12-23-v553","implementer":"Codex","card":"【スクラップ】","menuPage":"credits","credit":"1103-scrap","change":"掲載位置変更","summary":"1103環境の監修者一覧で墓守の下（右列）に配置。"},

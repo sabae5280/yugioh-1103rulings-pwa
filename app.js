@@ -141,6 +141,9 @@ function enrichItem(item) {
     monsterTags: item.monsterTags || metadata.monsterTags || []
   };
   if (enriched.type === "monster" && enriched.monsterTags.includes("儀式")) enriched.cardClass = "ritual";
+  if (enriched.type === "monster" && enriched.name.normalize("NFKC").includes("ジャンク")) {
+    enriched.specialTags = [...new Set([...(enriched.specialTags || []), "【ジャンク】"])];
+  }
   enriched.overview = cleanOverviewText(enriched.overview);
   enriched.summary = cleanOverviewText(enriched.summary);
   enriched.details = (enriched.details || []).map(cleanOverviewText);

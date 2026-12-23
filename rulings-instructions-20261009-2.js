@@ -129,6 +129,8 @@
   },
   {
     "name": "召喚権について",
+    "coverImage": "./additional-normal-summon-cover.webp",
+    "coverImageAlt": "杖を掲げる魔法使いと、ガジェットたちや鬼ガエルなどのモンスターが飛び出す様子。",
     "reading": "しょうかんけんについて",
     "environments": [
       "1209"

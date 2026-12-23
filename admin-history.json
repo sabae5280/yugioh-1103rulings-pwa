@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "6865bba27d8bbefaedf4b90ce117430a32fff970",
+  "sourceCommit": "5a70dd4bf90d8c9d448ad3154bc03ebfd981c1df",
   "entries": [
+    {
+      "sha": "5a70dd4bf90d8c9d448ad3154bc03ebfd981c1df",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-23T20:20:30+09:00",
+      "date": "2026-12-23T20:20:30+09:00",
+      "message": "v554 ジェインの末尾にユーモアQ&Aを追加し、原稿を保護\n\n実装担当：Codex\n変更内容：《ライトロード・パラディン ジェイン》の指定原稿を３つの綴じ込みと注記付きで掲載。通常の裁定件数と関連裁定を維持し、更新時にユーモアQ&Aの変更や削除を検知する点検と編集ルールを追加。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "credit-cards.js",
+        "humor-qa.js",
+        "index.html",
+        "recent-updates.js",
+        "scripts/check-effect-tags.py",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "6865bba27d8bbefaedf4b90ce117430a32fff970",
       "author": "sabae5280",
