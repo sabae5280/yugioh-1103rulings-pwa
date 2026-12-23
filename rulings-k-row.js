@@ -1160,14 +1160,6 @@ const K_ROW_RULINGS = [
           "1103"
         ],
         "managementId": "R-2U98O"
-      },
-      {
-        "question": "英語版ガチりたいです。「カオスソーサラー」の旧アジア版を買ってもいいですか？",
-        "answer": "ダメです。どうせTUが欲しくなります。最初からTUを買いましょう。（経験者談）　調整中。",
-        "environments": [
-          "1103"
-        ],
-        "managementId": "R-GS9PJ"
       }
     ],
     "related": [

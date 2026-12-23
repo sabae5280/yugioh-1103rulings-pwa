@@ -1,6 +1,7 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./card-cdip-jp049.webp": [6,13,18,8],
     "./card-ymp1-jp006.webp": [2,5,0,0],
     "./card-genf-jp058.webp": [0,6,0,0],
     "./card-dtc4-jp008.webp": [1,6,4,0],

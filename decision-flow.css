@@ -37,7 +37,10 @@
 #decisionFlow .df-card {background:#101920;border-top:1px solid #31424c;}
 #decisionFlow .df-card>summary {font-size:13px;padding:7px 9px;gap:7px;}
 #decisionFlow .df-art {display:grid;place-items:center;flex:none;overflow:hidden;position:relative;width:36px;height:36px;border-radius:4px;background:#20313f;color:#9cdde0;}
-#decisionFlow .df-art img {position:absolute;left:50%;top:50%;width:145%;max-width:none;height:auto;transform:translate(-50%,-46.5%);pointer-events:none;}
+#decisionFlow .df-art img {position:absolute;pointer-events:none;}
+#decisionFlow .df-art-card img {left:50%;top:50%;width:145%;max-width:none;height:auto;transform:translate(-50%,-46.5%);}
+#decisionFlow .df-art-cover {width:54px;height:54px;}
+#decisionFlow .df-art-cover img {inset:0;width:100%;height:100%;object-fit:contain;}
 #decisionFlow .df-art::after {content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #c0e0ee40;}
 #decisionFlow .df-card>summary>span:nth-child(2) {flex:1;min-width:0;}
 #decisionFlow .df-card>summary small {color:#a7bac7;white-space:nowrap;}

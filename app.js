@@ -105,7 +105,7 @@ const mysterySpaceArticle = {
 };
 
 function articleTextFor(item) {
-  return [item.name, item.overview, item.summary, ...(item.details || []), ...(item.qa || []).flatMap((entry) => [entry.question, entry.answer])]
+  return [item.name, item.overview, item.summary, ...(item.details || []), ...rulingEntries(item).flatMap((entry) => [entry.question, entry.answer])]
     .filter(Boolean).join(" ");
 }
 
@@ -585,7 +585,7 @@ const humorNotice = "※ネタです";
 for (const { card, ...qa } of window.HUMOR_QA || []) {
   const item = findCard(card);
   if (!item) continue;
-  const entry = Object.freeze({ ...qa, humor: true, supportedEnvironments: item.environments });
+  const entry = Object.freeze({ supportedEnvironments: item.environments, ...qa, humor: true });
   item.qa = [...(item.qa || []), entry];
 }
 

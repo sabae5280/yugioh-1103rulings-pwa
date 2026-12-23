@@ -1,6 +1,31 @@
 {
-  "sourceCommit": "5a70dd4bf90d8c9d448ad3154bc03ebfd981c1df",
+  "sourceCommit": "852ba2dc75bd9c9aaf39d3daf55cd337edfe1cfe",
   "entries": [
+    {
+      "sha": "852ba2dc75bd9c9aaf39d3daf55cd337edfe1cfe",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-23T20:50:05+09:00",
+      "date": "2026-12-23T20:50:05+09:00",
+      "message": "v555 ジャンク・ガードナーとテーマタグ、共通ルールの画像２件を更新\n\n実装担当：Codex\n変更内容：《ジャンク・ガードナー》とQ&A３件を追加。カード名に「ジャンク」を含むモンスターに限り【ジャンク】タグを付与。【召喚権の追加】と【墓地に送られた時に発動する強制効果】のカバー画像を更新。\n保存者：igaiundine（GitHubアカウント）",
+      "files": [
+        "AGENTS.md",
+        "additional-normal-summon-cover.webp",
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-margins.js",
+        "card-ymp1-jp006.webp",
+        "graveyard-mandatory-trigger-1103-1209-1402.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-instructions-20261009-2.js",
+        "rulings-m-row.js",
+        "rulings-update-v555.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5a70dd4bf90d8c9d448ad3154bc03ebfd981c1df",
       "author": "sabae5280",

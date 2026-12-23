@@ -9,6 +9,8 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "6910:v1": [1674749602,3638875822,[["カードの発動",[4,5],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":false}]]],
+  "6910:v2": [3488509762,3638875822,[["カードの発動",[4,5],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":false}]]],
   "9045:v1": [666310836,4134761122,[["誘発即時効果（任意）",[4],{"location":"モンスターゾーン","targets":true,"chain":true,"damageStep":false}],["誘発効果（任意）",[7,9],{"location":"墓地","targets":true,"chain":true,"damageStep":true}]]], // ジャンク・ガードナー
   "9675:v1": [575593395,1722108962,[["カードの発動",[1,2,3,4,5,6],{"location":"魔法＆罠ゾーン","targets":true,"chain":true,"damageStep":false}]]], // ガルドスの羽根ペン
   "9165:v1": [1812729882,1798946608,[["誘発効果（任意）",[2,3,4,5,6],{"location":"墓地","targets":false,"chain":true,"damageStep":"6","timing":"時の任意"}]]], // ガスタ・イグル

@@ -196,12 +196,13 @@
 
   function cardArt(name) {
     const item = name && findCard(name);
-    const original = item?.image || item?.imageVariants?.[0]?.src || item?.cardImages?.[0] || item?.coverImage;
-    if (!original) {
+    const card = item?.image || item?.imageVariants?.[0]?.src || item?.cardImages?.[0];
+    const cover = item?.type === 'category' || !card ? item?.coverImage : null;
+    const src = cover || window.CARD_IMAGE_PREVIEWS?.[card] || card;
+    if (!src) {
       return `<span class="df-art df-topic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg></span>`;
     }
-    const src = window.CARD_IMAGE_PREVIEWS?.[original] || original;
-    return `<span class="df-art" aria-hidden="true"><img loading="lazy" decoding="async" fetchpriority="low" alt="" src="${escapeHtml(src)}"></span>`;
+    return `<span class="df-art ${cover ? 'df-art-cover' : 'df-art-card'}" aria-hidden="true"><img loading="lazy" decoding="async" fetchpriority="low" alt="" src="${escapeHtml(src)}"></span>`;
   }
 
   function render(root) {

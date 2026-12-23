@@ -1,4 +1,9 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-23","batch":"2026-12-23-v556","implementer":"Codex","card":"爆導索","change":"カード追加","summary":"初版の画像とエラッタ前のテキスト、同じ縦列のカードを破壊する効果の概要、通常Q&A３件とネタQ&A１件を掲載。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v556","implementer":"Codex","card":"E・HERO アブソルートZero","change":"ネタQ&A追加","summary":"カードの効果を確認するために持ち上げた場合のQ&Aを末尾に追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v556","implementer":"Codex","card":"カオス・ソーサラー","change":"Q&Aの分類変更","summary":"英語版と旧アジア版の購入に関するQ&Aをネタに分類。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v556","implementer":"Codex","card":"ジェネティック・ワーウルフ","change":"Q&Aの分類変更","summary":"「こいつは人の話を聞きますか？」をネタに分類。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v556","implementer":"Codex","card":"剣闘獣の底力","change":"Q&Aの分類変更","summary":"英語版初版と日本語版の違いに関するQ&Aをネタに分類し、末尾に移動。"},
   {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"ジャンク・ガードナー","change":"カード追加","summary":"フィールドと墓地で発動する２つの効果の対象、ダメージステップでの発動可否とQ&A３件を掲載。"},
   {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"ジャンク・アーチャー","change":"タグ追加","summary":"【ジャンク】タグを追加。"},
   {"date":"2026-12-23","batch":"2026-12-23-v555","implementer":"Codex","card":"ジャンク・ウォリアー","change":"タグ追加","summary":"【ジャンク】タグを追加。"},

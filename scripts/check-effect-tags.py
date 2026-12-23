@@ -14,6 +14,11 @@ from playwright.sync_api import sync_playwright
 # 管理者承認済みのカード名・質問・回答を改行で結合した原稿。変更時は AGENTS.md を参照。
 PROTECTED_HUMOR = {
     "R-JAIN0001": "8034dfe55667cb25382d116a61edae0edeb7c8d8619947a0b1a47bca2c50817d",
+    "R-461GW001": "955311d8557dd9cf83646e96e21efb3875e0a70f16c71c1bbbb940bc98cbbfe0",
+    "R-4M10LXC7": "273960af25d9714fc1412cabb97aa6dcad115669382d0a81bd1d6925edfb1101",
+    "R-3BV4KS4I": "0c721d3948f2d4e094992992fc87649b3f94acf5429378675c9a956f29dfe1c4",
+    "R-ABZ00001": "03a58deda43a92fa1e3bbfcdc605d3aea119cdd5532e8853accb39dd77d29a0e",
+    "R-BF691004": "30e4de99a2bdbda541e973a2c36bf6fcd5a28b9fc7360f96719381ab9f255dcf",
 }
 
 
