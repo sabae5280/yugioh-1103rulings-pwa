@@ -10,7 +10,7 @@
     X: "https://x.com/hebiichigossb?s=11",
     YouTube: "https://youtube.com/channel/UCHm5T4ujlxGwrgYktUCl2Mw?si=lo6BUTE-EvL0Zy4S"
   };
-  const powagucho = { deck: "インフェルニティ", name: "ぽわぐちょ", accent: "#69e1eb", links: {
+  const powagucho = { deck: "インフェルニティ", name: "ぽわぐちょ", banners: ["powagucho-1", "powagucho-2", "powagucho-3", "powagucho-4"], links: {
       X: "https://x.com/utopia0225_sin?s=11", note: "https://note.com/utopia0225",
       Discord: "https://discord.com/invite/AuehuyDdSR" } };
   const profiles = [
@@ -32,12 +32,12 @@
       links: { X: "https://x.com/meihu_arrows_xx?s=11" } },
     { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", banners: ["carrier-1", "carrier-2", "carrier-3", "carrier-4", "carrier-5"], links: {
       X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") } },
-    { deck: "水シンクロ", name: "以外", gallery: "1103-water-synchro", banners: ["water-synchro-1", "water-synchro-2"], links: igaiLinks },
+    { deck: "水シンクロ", name: "以外", gallery: "1103-water-synchro", banners: ["water-synchro-1", "water-synchro-2-v544", "water-synchro-3"], links: igaiLinks },
     { deck: "BF", name: "みんまや", gallery: "1103-blackwing", preview: "./images/credits/minmaya-533-sm.webp", detail: "./images/credits/minmaya-533.webp", links: {
       X: "https://x.com/minmaya_", note: "https://note.com/proper_stilt9947" } },
-    { deck: "ドラグニティ", name: "ジグザグ", accent: "#94cdef", links: {
+    { deck: "ドラグニティ", name: "ジグザグ", banners: ["zigzag-1", "zigzag-2"], links: {
       X: "https://x.com/zigzag8225", note: "https://note.com/zigzag8225" } },
-    { deck: "剣闘獣", name: "あんだるぽ", accent: "#f3b278", links: {
+    { deck: "剣闘獣", name: "あんだるぽ", banners: ["andalpo-1", "andalpo-2", "andalpo-3"], links: {
       X: "https://x.com/andal_po?s=20", blog: "https://andal-po.blog.jp/" } },
     { deck: "墓守", name: "墓守村3名", accent: "#e0ca89", members: [
       { name: "menaka", links: { X: "https://x.com/kanamenakana", note: "https://note.com/menakanamenaka",
@@ -47,14 +47,14 @@
     ] },
     powagucho,
     { deck: "ワーム", name: "以外", accent: "#b29ae6", newRow: true, links: igaiLinks },
-    { deck: "D", name: "以外", accent: "#b29ae6", links: igaiLinks },
+    { deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", accent: "#e5b66b", newRow: true, links: {
       X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },
     { deck: "ファルコンビート", name: "わいるどまん", gallery: "1103-falconbeat", ...bannerFiles("wildman"), links: {
       X: "https://x.com/wildman248?s=11", blog: "https://wildheart.hatenadiary.org/",
       遊戯王歴史保管庫: "https://yugiohleavehistory.com/", 主催: organizer("VCMoc") } },
     { deck: "スクラップ", name: "へびいちご", accent: "#94cced", newRow: true, links: hebiichigoLinks },
-    { deck: "ラヴァル", name: "へびいちご", accent: "#ff9263", links: hebiichigoLinks },
+    { deck: "ラヴァル", name: "へびいちご", banners: ["hebiichigo-laval-1", "hebiichigo-laval-2", "hebiichigo-laval-3", "hebiichigo-laval-4"], links: hebiichigoLinks },
     { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
     { deck: "天変地異コントロール", name: "へびいちご", accent: "#ffcf69", links: hebiichigoLinks },
     { deck: "インヴェルズ", name: "へびいちご", accent: "#c39bff", links: hebiichigoLinks },

@@ -1,4 +1,10 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-23","batch":"2026-12-23-v544","implementer":"Codex","card":"【インフェルニティ】","menuPage":"credits","credit":"1103-infernity","change":"監修者バナー更新","summary":"1103・1209環境で、ぽわぐちょ氏のバナーを4種類からランダムに表示。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v544","implementer":"Codex","card":"【水シンクロ】","menuPage":"credits","credit":"1103-water-synchro","change":"監修者バナー更新","summary":"以外氏の青背景のバナーを修正版に差し替え、黄色を追加。緑・青・黄の3種類からランダムに表示。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v544","implementer":"Codex","card":"【ドラグニティ】","menuPage":"credits","credit":"1103-dragunity","change":"監修者バナー更新","summary":"ジグザグ氏のバナーを2種類からランダムに表示。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v544","implementer":"Codex","card":"【ディフォーマー】","menuPage":"credits","credit":"1103-morphtronic","change":"監修者バナー更新","summary":"以外氏のバナーを2種類からランダムに表示。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v544","implementer":"Codex","card":"【ラヴァル】","menuPage":"credits","credit":"1103-laval","change":"監修者バナー更新","summary":"へびいちご氏のバナーを4種類からランダムに表示。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v544","implementer":"Codex","card":"【剣闘獣】","menuPage":"credits","credit":"1103-gladiator","change":"監修者バナー更新","summary":"あんだるぽ氏のバナーを3種類からランダムに表示。"},
   {"date":"2026-12-23","batch":"2026-12-23-v543","implementer":"Codex","card":"アームズ・シーハンター","change":"概要整理","summary":"概要の効果見出しと「▷」の説明を整理。"},
   {"date":"2026-12-23","batch":"2026-12-23-v543","implementer":"Codex","card":"A・O・J サイクルリーダー","change":"概要整理","summary":"概要の効果見出しと「▷」の説明を整理。"},
   {"date":"2026-12-23","batch":"2026-12-23-v543","implementer":"Codex","card":"Ａ・ジェネクス・アクセル","change":"概要整理","summary":"概要の効果見出しと「▷」の説明を整理。"},
