@@ -148,6 +148,7 @@ window.GBProfile = (() => {
   };
   const unclassifiedPrefix = '分類されない効果：';
   const unclassifiedNotes = {
+    '儀式召喚のリリース': '指定された儀式モンスターを儀式召喚する際、このカード１枚を必要な分のリリースとして使用できます。',
     '表示形式による効果の獲得': '攻撃表示か守備表示かに応じて、記載された効果を得ます。「ディフォーマー」の分類は2014年1月10日付の共通裁定に基づきます。',
     'バトルフェイズのスキップ': '指定されたターンのバトルフェイズを飛ばします。この処理はチェーンを作りません。',
     '召喚ルール': '自身の効果により、決められた手順で通常召喚または特殊召喚できます。この手順はチェーンを作りません。',
@@ -625,7 +626,7 @@ window.GBProfile = (() => {
       ).join('')}</div>` : multi ? `<div class="gbp-images">${art}</div><div class="gbp-switch-title">${variants?'環境別テキスト':'カードを選択<span>矢印は手札に加えるカード</span>'}</div>
       <div class="gbp-tabs${variants?' gbp-pair':''}" role="group" aria-label="カード情報の切り替え">${entries.map((d,i)=>{
         const [name,tone,to]=gadgets[d.cid]||[i?'1402':'1103・1209','#90d9ff'];
-        return `<button type="button" data-gbp-tab="${i}" aria-pressed="${i===active}" style="--tone:${tone}"><strong>${name}</strong>${variants?`<small>${i?'エラッタ後':'エラッタ前'}</small>`:`<span>攻 ${d.stats.atk} <i>／</i> 守 ${d.stats.defense}</span><small>→ ${to}</small>`}</button>`;
+        return `<button type="button" data-gbp-tab="${i}"${variants ? '' : ` data-profile-name="${esc(d.name)}"`} aria-pressed="${i===active}" style="--tone:${tone}"><strong>${name}</strong>${variants?`<small>${i?'エラッタ後':'エラッタ前'}</small>`:`<span>攻 ${d.stats.atk} <i>／</i> 守 ${d.stats.defense}</span><small>→ ${to}</small>`}</button>`;
       }).join('')}</div>` : '';
     const sheets=entries.map((d,i)=>{
       return sheet(d,item,multi?'':art,i,variants && !i ? d.before : d.selected, i!==active);

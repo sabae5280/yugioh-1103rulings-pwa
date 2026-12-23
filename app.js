@@ -530,9 +530,12 @@ for (const item of allRulings) {
   if (!cardsByNormalizedName.has(key)) cardsByNormalizedName.set(key, item);
 }
 // Individual card names on a shared profile are valid destinations, including in Q&A.
+function hasProfileMembers(item) {
+  return item.memberProfiles || (commonEffectTitles.has(item.name) && window.GBCardRecords?.[item.name]?.length > 1);
+}
 const profileMembers = new Map();
 for (const item of allRulings) {
-  if (!item.memberProfiles) continue;
+  if (!hasProfileMembers(item)) continue;
   (window.GBCardRecords[item.name] || []).forEach((record, index) => {
     const key = normalize(record.name);
     if (cardsByNormalizedName.has(key)) return;
@@ -771,7 +774,7 @@ function qaPlainText(qa) {
 }
 
 function cardSearchReadings(item) {
-  if (item.memberProfiles) {
+  if (hasProfileMembers(item)) {
     const records = window.GBCardRecords[item.name] || [];
     return [item.reading, ...records.flatMap(d => [d.name, d.reading])].filter(Boolean);
   }
@@ -1042,7 +1045,7 @@ function containsCardReference(text, card) {
   const target = normalize(card.name);
   return [...String(text || "").matchAll(referencePattern)].some((match) => {
     const ref = referencedName(match[1], match[2], match[3]);
-    return normalize(ref) === target || (card.memberProfiles && findCard(ref) === card);
+    return normalize(ref) === target || (hasProfileMembers(card) && findCard(ref) === card);
   });
 }
 
@@ -1148,7 +1151,7 @@ function tagsPanel(item) {
   return `
     <section class="card-section tag-section">
       <h3>関連タグ</h3>
-      <div class="tag-list">${tags.map((tag) => `<span class="tag-chip">#${escapeHtml(tag)}</span>`).join("")}</div>
+      <div class="tag-list">${tags.map((tag) => `<span class="tag-chip">${profileMembers.has(normalize(tag)) ? cardReference(tag, "#" + tag) : "#" + escapeHtml(tag)}</span>`).join("")}</div>
     </section>`;
 }
 
@@ -2631,11 +2634,11 @@ function expandSearchText(value) {
     for (const card of allRulings) {
       const name = normalize(card.name), readings = cardSearchReadings(card).map(normalize);
       const aliases = [name, ...readings].filter(Boolean);
-      if (card.memberProfiles) {
-        const owner = [name, normalize(card.reading)];
+      if (hasProfileMembers(card)) {
+        const owner = [name, normalize(card.reading)].filter(Boolean);
         for (const key of owner) names.set(key, owner.join(' '));
         for (const record of window.GBCardRecords[card.name]) {
-          const member = [record.name, record.reading].map(normalize);
+          const member = [record.name, record.reading].map(normalize).filter(Boolean);
           for (const key of member) names.set(key, member.join(' '));
         }
         continue;
