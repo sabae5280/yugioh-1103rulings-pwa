@@ -9,6 +9,11 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "9454:v1": [781098544,208487312,[["誘発効果（任意）",["捨てるのはこのカード以外の手札１枚。",3],{"length":47,"chain":true,"location":"手札","targets":false,"damageStep":false,"timing":"時の任意","cost":"手札を１枚捨てる事で"}],["永続効果",[7,8],{"chain":false}]]],
+  "8733:v1": [1972255111,1439100060,[["特殊召喚の制限",["この制限は効果として扱わない。"],{"length":15,"chain":false}],["召喚の手順",[3,"この手順は効果として扱わない。"],{"length":35,"chain":false}],["永続効果",["１体のみをリリースした場合は、その１体の元々の攻撃力・守備力の分だけ上がる。"],{"length":64,"chain":false}],["誘発効果（強制）",[10,11,12,13],{"location":"モンスターゾーン","chain":true,"targets":true,"damageStep":false}]]],
+  "8536:v1": [2731844298,2493035045,[["分類されない効果：召喚ルール",[],{"length":42,"chain":false}],["起動効果",["自分フィールドでこのカードに装備されている装備魔法カードを墓地へ送る。","除外と攻撃力の上昇は同時に行われる扱いとなる。","処理時にこのカードがフィールドを離れていても、対象のモンスターは除外する。"],{"chain":true,"location":"モンスターゾーン","targets":true,"damageStep":false,"cost":"このカードに装備された装備魔法カード１枚を墓地へ送る事で"}]]],
+  "8265:v1": [4214283233,540812361,[["誘発効果（任意）",[2],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]],
+  "8264:v1": [1972522193,3724048968,[["誘発効果（任意）",[2,"特殊召喚するのは１～４体。１体も特殊召喚しないことは選べない。"],{"chain":true,"location":"モンスターゾーン","targets":false,"damageStep":false,"timing":"時の任意"}]]],
   "10304:v1": [3106597589,1178139024,[["起動効果",[2,3,4,5],{"chain":true,"location":"モンスターゾーン","targets":false,"damageStep":false}]]],
   "10305:v1": [851762122,1086944700,[["起動効果",[2,3,4,5],{"chain":true,"location":"モンスターゾーン","targets":false,"damageStep":false}]]],
   "10306:v1": [1861497481,1833479374,[["誘発効果（任意）",[2,3,4,5],{"chain":true,"location":"モンスターゾーン","targets":true,"damageStep":false,"timing":"時の任意"}]]],
@@ -26,7 +31,7 @@ window.GBEffectRows = {
   "6886:v2": [1677389002,3758384035,[["永続効果",[2,3],{"chain":false}]]],
   "6887:v1": [2640780873,3758384035,[["永続効果",[2,3],{"chain":false}]]],
   "6887:v2": [2792823049,3758384035,[["永続効果",[2,3],{"chain":false}]]],
-  "6470:v1": [3532574636,4094375771,[["効果の発動",[1,3,5],{"location":"墓地","chain":true,"targets":false,"damageStep":true}]]],
+  "6470:v1": [3532574636,77199578,[["効果の発動",[1,3,5],{"location":"墓地","chain":true,"targets":false,"damageStep":true}]]],
   "8266:v1": [278256382,208603394,[["効果の発動",[1,2,3,5],{"location":"フィールドゾーン","chain":true,"targets":true,"damageStep":false,"cost":"手札から「おジャマ」と名のついたカード１枚を墓地へ送る","length":75}],["効果の適用",[7,9],{"chain":false}]]],
   "10598:v1": [3038119151,329731911,[["誘発即時効果（任意）",[1],{"chain":true,"location":"手札","targets":false,"damageStep":false}],["分類されない効果：攻守の変更",[3],{"chain":false}]]], // 機動要犀 トリケライナー
   "9952:v1": [710740092,2577333546,[["カードの発動",[1,2,3],{"chain":true,"location":"魔法＆罠ゾーン","targets":false,"damageStep":true}]]], // 大革命返し
