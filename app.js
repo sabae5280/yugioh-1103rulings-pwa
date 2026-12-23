@@ -140,6 +140,7 @@ function enrichItem(item) {
     environments: item.environments || metadata.environments || ["1103"],
     monsterTags: item.monsterTags || metadata.monsterTags || []
   };
+  if (enriched.type === "monster" && enriched.monsterTags.includes("儀式")) enriched.cardClass = "ritual";
   enriched.overview = cleanOverviewText(enriched.overview);
   enriched.summary = cleanOverviewText(enriched.summary);
   enriched.details = (enriched.details || []).map(cleanOverviewText);
@@ -453,6 +454,7 @@ window.applyRulingUpdates546(allRulings);
 }
 
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
+window.applyRulingUpdates551(allRulings);
 window.RulingFavorites?.resolveMovedQuestions();
 
 // 《禁止令》では概要に案内があるため、個別QAへの追記は不要。

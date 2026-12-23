@@ -9,6 +9,17 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "9675:v1": [575593395,1722108962,[["カードの発動",[1,2,3,4,5,6],{"location":"魔法＆罠ゾーン","targets":true,"chain":true,"damageStep":false}]]], // ガルドスの羽根ペン
+  "9165:v1": [1812729882,1798946608,[["誘発効果（任意）",[2,3,4,5,6],{"location":"墓地","targets":false,"chain":true,"damageStep":"6","timing":"時の任意"}]]], // ガスタ・イグル
+  "9164:v1": [2434263918,1879922745,[["誘発効果（任意）",[2,3,4,5],{"location":"墓地","targets":false,"chain":true,"damageStep":true,"timing":"時の任意"}]]], // ガスタ・ガルド
+  "9167:v1": [178110818,193200332,[["誘発効果（任意）",[2,3,4,5],{"location":"墓地","targets":false,"chain":true,"damageStep":"6","timing":"時の任意"}]]], // ガスタの巫女 ウィンダ
+  "9180:v1": [149203839,657997899,[["起動効果",[3,4,5],{"location":"モンスターゾーン","targets":true,"chain":true,"damageStep":false,"cost":"自分の墓地の「ガスタ」と名のついたモンスター２体をデッキに戻して"}]]], // ダイガスタ・ガルドス
+  "9115:v1": [1648475330,691968488,[["召喚条件",[2],{"chain":false}],["誘発効果（強制）",[5],{"location":"モンスターゾーン","targets":false,"chain":true,"damageStep":false}],["永続効果",[8],{"chain":false}],["起動効果",[11,12,13,14],{"location":"モンスターゾーン","targets":"destroy","chain":true,"damageStep":false,"cost":"自分フィールド上に存在する魔力カウンターを１つ取り除く事で"}]]], // 覇魔導士アーカナイト・マジシャン
+  "8988:v1": [964323968,2131434645,[["カードの発動",[2,3,4,5],{"location":"魔法＆罠ゾーン","targets":false,"chain":true,"damageStep":false}],["効果の発動（強制）",[8],{"location":"墓地","targets":false,"chain":true,"damageStep":true}]]], // ミラクルシンクロフュージョン
+  "9398:v1": [3896764846,3445382038,[["カードの発動",[2,3,4,5,7,8],{"location":"魔法＆罠ゾーン","targets":false,"chain":true,"damageStep":false}],["発動条件",[10],{"chain":false}]]], // リチュアに伝わりし禁断の秘術
+  "9828:v1": [3817316104,14782004,[["カードの発動",[2,3,4],{"location":"魔法＆罠ゾーン","targets":false,"chain":true,"damageStep":false}]]], // リチュアの写魂鏡
+  "9999:v1": [1341087089,416736884,[["召喚条件",["儀式召喚に使用する儀式魔法を示す記述。モンスター効果の発動としては扱わない。"]],["起動効果",[3,4,5],{"location":"モンスターゾーン","targets":false,"chain":true,"damageStep":false,"cost":"１０００ライフポイントを払って"}]]], // イビリチュア・ジールギガス
+  "9592:v1": [793503348,2825581371,[["特殊召喚の制限",[1],{"chain":false}],["誘発効果（強制）",[11,12,13],{"location":"モンスターゾーン","targets":false,"chain":true,"damageStep":false}],["誘発効果（強制）",[4,5,6,7,8],{"location":"モンスターゾーン","targets":false,"chain":true,"damageStep":"5"}]]], // リチュア・エミリア
   "9484:v1": [3455720442,2871803400,[["永続効果",[3,4],{"chain":false}],["誘発効果（任意）",[8,9,10,11],{"chain":true,"location":"墓地","targets":false,"damageStep":"6","timing":"時の任意"}]]], // 機皇兵スキエル・アイン
   "9182:v1": [60200110,4174941921,[["カードの発動",[2,3],{"location":"魔法＆罠ゾーン","targets":false,"chain":true,"damageStep":false,"length":84}],["効果の発動",["自分のメインフェイズに発動できる。",7],{"cost":"墓地のこのカードをデッキに戻す事で","location":"墓地","targets":true,"chain":true,"damageStep":false}]]], // リチュアの儀水鏡
   "9389:v1": [2021441517,1580753291,[["召喚条件",["儀式召喚に使用する儀式魔法を示す記述。モンスター効果の発動としては扱わない。"],{"length":25}],["起動効果",[2,3,4],{"location":"モンスターゾーン","targets":false,"chain":true,"damageStep":false}]]], // イビリチュア・テトラオーグル
@@ -139,7 +150,7 @@ window.GBEffectRows = {
   "7625:v1": [3746210633,1072444724,[["カードの発動",[1,3],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true,"cost":"手札から「ライトロード」と名のついたモンスターカード１枚を捨てて"}]]], // ソーラー・エクスチェンジ
   "10185:v1": [2032549790,3171215033,[["効果の適用",[2],{"chain":false}]]], // 先史遺産－ピラミッド・アイ・タブレット
   "5217:v1": [3806615449,2703307965,[["カードの発動",[2],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false,"chain":true,"cost":"手札を１枚捨てて"}]]], // ライトニング・ボルテックス
-  "8970:v1": [3814388845,3305195770,[["召喚条件",[2]],["永続効果",["効果で破壊される場合に限って適用する。相手モンスターとの相打ちでは戦闘で破壊され、ＬＰを回復する効果も発動しない。"],{"chain":false}],["永続効果",["守備表示の相手モンスターが戦闘で破壊されなくても、攻撃力が守備力を上回れば差分の戦闘ダメージを与える。"],{"chain":false}],["誘発効果（強制）",[9,10],{"location":"フィールド","targets":false,"damageStep":"6","chain":true}]]], // アルティメットサイキッカー
+  "8970:v1": [3814388845,1334955897,[["召喚条件",[2,3]],["永続効果",["効果で破壊される場合に限って適用する。相手モンスターとの相打ちでは戦闘で破壊され、ＬＰを回復する効果も発動しない。"],{"chain":false}],["永続効果",["守備表示の相手モンスターが戦闘で破壊されなくても、攻撃力が守備力を上回れば差分の戦闘ダメージを与える。"],{"chain":false}],["誘発効果（強制）",[12,13,14],{"location":"モンスターゾーン","targets":false,"damageStep":"6","chain":true}]]], // アルティメットサイキッカー
   "4310:v1": [377561886,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"モンスター１体を生け贄に捧げ"}]]], // デーモンの斧
   "4310:v2": [2069090211,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"モンスター１体を生け贄に捧げ"}]]], // デーモンの斧
   "4310:v3": [2614292246,1475886993,[["効果の適用",[1],{"activation":true,"targets":true,"chain":false}],["効果の発動",[7,8,9],{"location":"墓地","chain":true,"targets":false,"damageStep":true,"timing":"時の任意","cost":"自分フィールド上に存在するモンスター１体をリリースする"}]]], // デーモンの斧
