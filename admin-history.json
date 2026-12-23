@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "300d79ba950ae21ee3aa219de87b73a99a512682",
+  "sourceCommit": "dbe3461adc414044106faa8ec0bea586591ac4a7",
   "entries": [
+    {
+      "sha": "dbe3461adc414044106faa8ec0bea586591ac4a7",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-23T13:59:20+09:00",
+      "date": "2026-12-23T13:59:20+09:00",
+      "message": "ネプチューン、カオスハンター、おじゃま、エアトス",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-exp4-jp036.webp",
+        "card-jf10-jp003.jpeg",
+        "card-jf10-jp004.jpeg",
+        "card-le15-jp002.webp",
+        "card-le17-jp001.jpeg",
+        "card-margins.js",
+        "category-titles.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-m-row.js",
+        "rulings-t-row.js",
+        "rulings-update-v546.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "300d79ba950ae21ee3aa219de87b73a99a512682",
       "author": "igaiundine",

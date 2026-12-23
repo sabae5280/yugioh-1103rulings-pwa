@@ -39,13 +39,15 @@
       X: "https://x.com/zigzag8225", note: "https://note.com/zigzag8225" } },
     { deck: "剣闘獣", name: "あんだるぽ", banners: ["andalpo-1", "andalpo-2", "andalpo-3"], links: {
       X: "https://x.com/andal_po?s=20", blog: "https://andal-po.blog.jp/" } },
-    { deck: "墓守", name: "墓守村3名", accent: "#e0ca89", members: [
+    { deck: "ライトロード", name: "きょむ", gallery: "1103-lightsworn", banners: ["kyomu-1", "kyomu-2", "kyomu-3", "kyomu-4", "kyomu-5", "kyomu-6"], links: {
+      X: "https://x.com/yugiohkyomu?s=11", blog: "https://yugiohkyomu.hatenablog.com/" } },
+    powagucho,
+    { deck: "墓守", column: 2, name: "墓守村3名", accent: "#e0ca89", members: [
       { name: "menaka", links: { X: "https://x.com/kanamenakana", note: "https://note.com/menakanamenaka",
         主催: organizer("jw3Rz"), YouTube: "https://www.youtube.com/channel/UCGFSbkoC7SRvgpbiEaL73Qg" } },
       { name: "ななき", links: { X: "https://x.com/nanaki14", note: "https://note.com/nanaki14_1103" } },
       { name: "ひふみ", links: { X: "https://x.com/hifumi_justine", blog: "https://hifumijus.hatenablog.com/" } }
     ] },
-    powagucho,
     { deck: "ワーム", name: "以外", accent: "#b29ae6", newRow: true, links: igaiLinks },
     { deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", accent: "#e5b66b", newRow: true, links: {
@@ -283,6 +285,7 @@
         tile.className = "credit-tile";
         if (person.deck.length >= 10) tile.classList.add("credit-long");
         if (person.newRow) tile.classList.add("credit-row-start");
+        if (person.column) tile.style.gridColumnStart = person.column;
         tile.setAttribute("aria-haspopup", "dialog");
         tile.innerHTML = '<span class="credit-caption"><strong></strong></span><img alt="" loading="lazy" width="960" height="540">';
         tile.querySelector("strong").textContent = "【" + person.deck + "】";

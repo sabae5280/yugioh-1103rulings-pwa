@@ -1,4 +1,6 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-23","batch":"2026-12-23-v547","implementer":"Codex","card":"【ライトロード】","menuPage":"credits","credit":"1103-lightsworn","change":"デッキ追加","summary":"1103環境にきょむ氏の監修バナー6種、X・ブログへのリンク、サンプルレシピ（メイン42枚・EX15枚・サイド15枚）を追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v547","implementer":"Codex","card":"【墓守】","menuPage":"credits","credit":"1103-gravekeeper","change":"掲載位置変更","summary":"1103環境の監修者一覧で【インフェルニティ】の直下に移動。"},
   {"date":"2026-12-23","batch":"2026-12-23-v546","implementer":"Codex","card":"おジャマ・レッド","change":"カード追加","summary":"召喚成功時に手札から「おジャマ」モンスターを１～４体特殊召喚する効果を掲載。"},
   {"date":"2026-12-23","batch":"2026-12-23-v546","implementer":"Codex","card":"おジャマ・ブルー","change":"カード追加","summary":"戦闘で破壊された時に「おジャマ」カード２枚を手札に加える効果と、ダメージステップ早見表を掲載。"},
   {"date":"2026-12-23","batch":"2026-12-23-v546","implementer":"Codex","card":"ガーディアン・エアトス","change":"カード追加","summary":"手札から特殊召喚する方法と、相手の墓地のモンスターを除外して攻撃力を上げる効果を掲載。Q&A４件を追加。"},

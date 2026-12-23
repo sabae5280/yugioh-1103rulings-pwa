@@ -387,6 +387,32 @@ const recipes = {
       ["虚空海竜リヴァイエール",2], ["Ｎｏ．１７ リバイス・ドラゴン",1], ["No.39 希望皇ホープ",1],
     ],
   },
+  "1103-lightsworn": {
+    Main: [
+      ["裁きの龍",2], ["ライトロード・エンジェル ケルビム",2], ["ライトロード・ビースト ウォルフ",3],
+      ["ライトロード・マジシャン ライラ",3], ["ライトロード・モンク　エイリン",1], ["オネスト",1],
+      ["素早いビッグハムスター",2], ["ライトロード・サモナー ルミナス",1], ["カードガンナー",2],
+      ["ライトロード・ハンター ライコウ",3], ["グローアップ・バルブ",1], ["ソーラー・エクスチェンジ",3],
+      ["ブラック・ホール",1], ["おろかな埋葬",1], ["死者蘇生",1],
+      ["光の援軍",1], ["強欲で謙虚な壺",3], ["禁じられた聖槍",1],
+      ["月の書",1], ["奈落の落とし穴",2], ["激流葬",1],
+      ["閃光のイリュージョン",2], ["リビングデッドの呼び声",1], ["神の宣告",1],
+      ["神の警告",2],
+    ],
+    Side: [
+      ["冥府の使者ゴーズ",1], ["サイバー・ドラゴン",2], ["ライオウ",2],
+      ["D.D.クロウ",2], ["エフェクト・ヴェーラー",1], ["サイクロン",2],
+      ["ツイスター",1], ["聖なるバリア －ミラーフォース－",1], ["ダスト・シュート",1],
+      ["御前試合",1], ["王宮の弾圧",1],
+    ],
+    Extra: [
+      ["キメラテック・フォートレス・ドラゴン",1], ["氷結界の龍 トリシューラ",1], ["スクラップ・ドラゴン",1],
+      ["ブラック・ローズ・ドラゴン",1], ["氷結界の龍 ブリューナク",1], ["ＴＧハイパー・ライブラリアン",1],
+      ["A・O・J カタストル",1], ["アームズ・エイド",1], ["ジェムナイト・パール",1],
+      ["No.39 希望皇ホープ",1], ["No.16 色の支配者ショック・ルーラー",1], ["イビリチュア・メロウガイスト",1],
+      ["インヴェルズ・ローチ",1], ["Ｎｏ．１７ リバイス・ドラゴン",1], ["ダイガスタ・フェニクス",1],
+    ],
+  },
   "1103-gravekeeper": {
     Main: [
       ["墓守の番兵",1], ["墓守の偵察者",3], ["墓守の末裔",2],
@@ -643,6 +669,8 @@ const recipes = {
 
 // 未掲載のカードは公式DBの見本画像と詳細ページを使う。サイトに登録されたらそちらを優先。
 const recipeOnly = {
+  "ライトロード・エンジェル ケルビム": {"cid":7597,"en":"Celestia, Lightsworn Angel","kind":"効果","stats":"光　天使族　レベル5"},
+  "閃光のイリュージョン": {"cid":7644,"en":"Glorious Illusion","kind":"永続罠","stats":"罠カード"},
   "マジック・プランター": {"cid":8200,"en":"Magic Planter","kind":"通常魔法","stats":"魔法カード"},
   "スワローズ・ネスト": {"cid":8378,"en":"Swallow's Nest","kind":"速攻魔法","stats":"魔法カード"},
   "スクラップ・エリア": {"cid":8978,"en":"Scrapyard","kind":"通常魔法","stats":"魔法カード"},
@@ -693,6 +721,7 @@ const colors = {
   "BF": ["#353c52","#07091b","#d7cdf9","#9faeff"],
   "ドラグニティ": ["#92d9ca","#235754","#e6fffd","#8dffce"],
   "剣闘獣": ["#b2391e","#501a16","#fbc775","#f99045"],
+  "ライトロード": ["#fff9ed","#adb0ce","#ffdb80","#fff5bd"],
   "墓守": ["#452a70","#1b132f","#ffd373","#b586fd"],
   "インフェルニティ": ["#4e5261","#181526","#ff806c","#fd5146"],
   "ワーム": ["#d6e78a","#54714c","#fff4a8","#c9fb8a"],
@@ -771,6 +800,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .showcase{isolation:isolate;position:relative;background:var(--ink);overflow:hidden;container-type:inline-size;border-bottom:1px solid #ffffff24}
 #stage{position:relative;height:clamp(222px,58cqw,55svh);overflow:hidden;container-type:size;background:linear-gradient(160deg,#222c33,#171e23 85%)}
 #stage.illustrated{background:linear-gradient(#ffffff70,#ffffff70),#e4eff6 var(--art) center var(--art-y) / cover no-repeat}
+#stage.banner-art{isolation:isolate;background:#fff}
+/* バナーの左側だけを使い、縦長の全画面でも背景を切らさない。 */
+#stage.banner-art::before{content:"";position:absolute;inset:0 0 0 auto;z-index:-1;width:max(100cqw,100cqh);background:var(--art) left var(--art-y) / 185% auto no-repeat;opacity:.56}
 .illustrated #detail{background:#0c1728d9}
 .bar{display:flex;align-items:center;gap:9px;padding:0 15px;height:47px;border-bottom:1px solid #ffffff1f;background:#151b20}
 .bar strong{font-size:15px;letter-spacing:.05em}
@@ -1100,6 +1132,7 @@ const backgrounds = {
   "1103-blackwing": ["images/credit-backgrounds/1103-blackwing.webp","55%"], // 黒い旋風
   "1103-dragunity": ["images/credit-backgrounds/1103-dragunity.webp","20%"], // 竜の渓谷
   "1103-gladiator": ["images/credit-backgrounds/1103-gladiator.webp","59%"], // 剣闘獣の戦車
+  "1103-lightsworn": ["images/credits/kyomu-2.webp","18%","banner-art"], // 白龍
   "1103-gravekeeper": ["images/credit-backgrounds/1103-gravekeeper.webp","43%"], // 王家の眠る谷-ネクロバレー
   "1103-worm": ["images/credit-backgrounds/1103-worm.webp","44%"], // W星雲隕石
   "1103-morphtronic": ["images/credit-backgrounds/1103-morphtronic.webp","28%"], // ジャンクBOX
@@ -1184,10 +1217,11 @@ window.mountCreditCards = function(host, person, onOpen) {
   const era = directory?.querySelector(".credit-tabs [aria-selected=true]")?.textContent;
   const background = backgrounds[recipeKey || pendingBackgrounds[era]?.[person.deck]];
   if (background) {
-    const [image, y] = background;
+    const [image, y, layout] = background;
     stage.classList.add("illustrated");
     stage.style.setProperty("--art", 'url("./' + image + '")');
     stage.style.setProperty("--art-y", y);
+    if (layout) stage.classList.add(layout);
   }
   const idle = $(".idle"), skip = $("#skip"), repack = $("#repack"), enlarge = $("#enlarge");
   const particles = $(".particles"), flash = $(".flash"), zoom = $("#zoom");
