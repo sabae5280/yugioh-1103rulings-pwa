@@ -42,12 +42,17 @@
     { deck: "ライトロード", name: "きょむ", gallery: "1103-lightsworn", banners: ["kyomu-1", "kyomu-2", "kyomu-3", "kyomu-4", "kyomu-5", "kyomu-6"], links: {
       X: "https://x.com/yugiohkyomu?s=11", blog: "https://yugiohkyomu.hatenablog.com/" } },
     powagucho,
+    { deck: "魔轟神", name: "高柳", gallery: "1103-fabled", banners: ["takayanagi-1", "takayanagi-2", "takayanagi-3", "takayanagi-4", "takayanagi-5"], links: {
+      X: ["https://x.com/takayanagi_hame?s=11", "https://x.com/gunma201103?s=11"],
+      YouTube: "https://www.youtube.com/@gunmatei1103", 主催: organizer("wrXCz") } },
     { deck: "墓守", column: 2, name: "墓守村3名", accent: "#e0ca89", members: [
       { name: "menaka", links: { X: "https://x.com/kanamenakana", note: "https://note.com/menakanamenaka",
         主催: organizer("jw3Rz"), YouTube: "https://www.youtube.com/channel/UCGFSbkoC7SRvgpbiEaL73Qg" } },
       { name: "ななき", links: { X: "https://x.com/nanaki14", note: "https://note.com/nanaki14_1103" } },
       { name: "ひふみ", links: { X: "https://x.com/hifumi_justine", blog: "https://hifumijus.hatenablog.com/" } }
     ] },
+    { deck: "スクラップ", name: "へびいちご", ...bannerFiles("hebiichigo-scrap"), newRow: true, links: hebiichigoLinks },
+    { deck: "ラヴァル", name: "へびいちご", banners: ["hebiichigo-laval-1", "hebiichigo-laval-2", "hebiichigo-laval-3", "hebiichigo-laval-4"], links: hebiichigoLinks },
     { deck: "ワーム", name: "以外", accent: "#b29ae6", newRow: true, links: igaiLinks },
     { deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", accent: "#e5b66b", newRow: true, links: {
@@ -55,10 +60,8 @@
     { deck: "ファルコンビート", name: "わいるどまん", gallery: "1103-falconbeat", ...bannerFiles("wildman"), links: {
       X: "https://x.com/wildman248?s=11", blog: "https://wildheart.hatenadiary.org/",
       遊戯王歴史保管庫: "https://yugiohleavehistory.com/", 主催: organizer("VCMoc") } },
-    { deck: "スクラップ", name: "へびいちご", accent: "#94cced", newRow: true, links: hebiichigoLinks },
-    { deck: "ラヴァル", name: "へびいちご", banners: ["hebiichigo-laval-1", "hebiichigo-laval-2", "hebiichigo-laval-3", "hebiichigo-laval-4"], links: hebiichigoLinks },
     { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
-    { deck: "天変地異コントロール", name: "へびいちご", accent: "#ffcf69", links: hebiichigoLinks },
+    { deck: "天変地異コントロール", name: "へびいちご", banners: ["hebiichigo-convulsion-1", "hebiichigo-convulsion-2"], links: hebiichigoLinks },
     { deck: "インヴェルズ", name: "へびいちご", accent: "#c39bff", links: hebiichigoLinks },
     { deck: "特殊ギミック・難解系", name: "どろーん", gallery: "1103-gimmicks", accent: "#8dd6e3", links: {
       X: "https://x.com/doromoco?s=11" } }

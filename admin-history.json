@@ -1,6 +1,40 @@
 {
-  "sourceCommit": "08b27c8cb9a8124e7e73845fdf03e6381b877dc4",
+  "sourceCommit": "d88695ec6d13d17c404a2c17e9c3dd1cf4605e67",
   "entries": [
+    {
+      "sha": "d88695ec6d13d17c404a2c17e9c3dd1cf4605e67",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-23T17:37:26+09:00",
+      "date": "2026-12-23T17:37:26+09:00",
+      "message": "文体統一、スキエルアイン",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-exvc-jp013.webp",
+        "card-margins.js",
+        "card-profile.js",
+        "card-records.js",
+        "damage-data.js",
+        "damage-illustrations.js",
+        "damage-step.html",
+        "damage-table.js",
+        "decision-flow.js",
+        "guide-cards.js",
+        "guide.js",
+        "index.html",
+        "kaiser-table-1.html",
+        "kaiser-table-2.html",
+        "mr2-guide.html",
+        "recent-updates.js",
+        "rulings-k-row.js",
+        "rulings-update-v550.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "08b27c8cb9a8124e7e73845fdf03e6381b877dc4",
       "author": "igaiundine",

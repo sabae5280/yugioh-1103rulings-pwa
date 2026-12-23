@@ -1,4 +1,8 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-23","batch":"2026-12-23-v551","implementer":"Codex","card":"【魔轟神】","menuPage":"credits","credit":"1103-fabled","change":"デッキ追加","summary":"1103環境の墓守の左隣に高柳氏の監修バナー5種、Xの2アカウント・YouTube・主催ページへのリンク、サンプルレシピ（メイン40枚・EX15枚）を追加。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v551","implementer":"Codex","card":"【天変地異コントロール】","menuPage":"credits","credit":"1103-convulsion","change":"監修画像追加","summary":"へびいちご氏の監修バナー2種を、デッキが逆さまになる効果にちなんで上下逆さまにランダム表示。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v551","implementer":"Codex","card":"【スクラップ】","menuPage":"credits","credit":"1103-scrap","change":"監修画像追加・掲載位置変更","summary":"へびいちご氏の監修バナーを追加し、1103環境の魔轟神の直下に移動。"},
+  {"date":"2026-12-23","batch":"2026-12-23-v551","implementer":"Codex","card":"【ラヴァル】","menuPage":"credits","credit":"1103-laval","change":"掲載位置変更","summary":"1103環境の監修者一覧で墓守の直下に移動。"},
   {"date":"2026-12-23","batch":"2026-12-23-v550","implementer":"Codex","card":"機皇兵スキエル・アイン","change":"カード追加","summary":"「機皇」の数による攻撃力の上昇と、戦闘破壊時に「機皇兵」を特殊召喚する効果を掲載。"},
   {"date":"2026-12-23","batch":"2026-12-23-v550","implementer":"Codex","card":"異次元からの埋葬","change":"表記整理","summary":"Q&A1件の文体をですます調に統一。"},
   {"date":"2026-12-23","batch":"2026-12-23-v550","implementer":"Codex","card":"ヴァイロン・ディシグマ","change":"表記整理","summary":"Q&A1件（綴じ込みを含む）で参照資料の表記を統一。"},
