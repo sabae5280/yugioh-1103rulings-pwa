@@ -603,7 +603,7 @@ window.GBProfile = (() => {
     const token=!!d.parent;
     const view = printView(d, index, item);
     const tone=gadgets[d.cid]?.[1] || colors[d.stats.attribute || d.stats.type] || '#86dce0';
-    const name=gadgets[d.cid] ? `<div class="gbp-identity"><h4>${esc(d.name)}</h4></div>` : '';
+    const name=(gadgets[d.cid] || item.memberProfiles) ? `<div class="gbp-identity"><h4>${esc(d.name)}</h4></div>` : '';
     return `<div class="gbp-sheet" data-gbp-sheet="${i}"${hidden?" hidden":""} style="--tone:${tone}">
       ${art?`<div class="gbp-art">${art}</div>`:''}${name}${stats(d)}
       <div class="gbp-copy"><div class="gbp-caption"><span>${token?'生成条件・ステータス':'カードテキスト'}</span>${view.tagged ? effectSwitch() : ''}</div>
@@ -618,7 +618,11 @@ window.GBProfile = (() => {
     const multi=many||variants;
     const entries=variants?[records[0],records[0]]:records;
     const active=variants && (mode==='all'||mode==='1402-only') ? 1 : 0;
-    const controls=multi ? `<div class="gbp-images">${art}</div><div class="gbp-switch-title">${variants?'環境別テキスト':'カードを選択<span>矢印は手札に加えるカード</span>'}</div>
+    const controls=item.memberProfiles ? `<div class="gbp-images gbp-members">${art}</div>
+      <div class="gbp-switch-title">カードを選択<span>画像はタップで拡大</span></div>
+      <div class="gbp-tabs gbp-members" role="group" aria-label="カード情報の切り替え">${entries.map((d,i)=>
+        `<button type="button" data-gbp-tab="${i}" data-profile-name="${esc(d.name)}" aria-pressed="${i===active}" style="--tone:${colors[d.stats.attribute]}"><strong>${esc(d.name)}</strong><span>${esc(d.stats.attribute)}・${esc(d.stats.race)}</span></button>`
+      ).join('')}</div>` : multi ? `<div class="gbp-images">${art}</div><div class="gbp-switch-title">${variants?'環境別テキスト':'カードを選択<span>矢印は手札に加えるカード</span>'}</div>
       <div class="gbp-tabs${variants?' gbp-pair':''}" role="group" aria-label="カード情報の切り替え">${entries.map((d,i)=>{
         const [name,tone,to]=gadgets[d.cid]||[i?'1402':'1103・1209','#90d9ff'];
         return `<button type="button" data-gbp-tab="${i}" aria-pressed="${i===active}" style="--tone:${tone}"><strong>${name}</strong>${variants?`<small>${i?'エラッタ後':'エラッタ前'}</small>`:`<span>攻 ${d.stats.atk} <i>／</i> 守 ${d.stats.defense}</span><small>→ ${to}</small>`}</button>`;

@@ -428,6 +428,7 @@ window.applyRulingUpdates511(allRulings);
 window.applyRulingUpdates521(allRulings);
 window.applyRulingUpdates542(allRulings);
 window.applyRulingUpdates543(allRulings);
+window.applyRulingUpdates545(allRulings);
 // v518 《E・HERO ガイア》の半減処理
 {
   const gaia = allRulings.find(item => item.name === "E・HERO ガイア");
@@ -527,6 +528,17 @@ for (const item of allRulings) {
   const key = normalize(item.name);
   if (!cardsByNormalizedName.has(key)) cardsByNormalizedName.set(key, item);
 }
+// Individual card names on a shared profile are valid destinations, including in Q&A.
+const profileMembers = new Map();
+for (const item of allRulings) {
+  if (!item.memberProfiles) continue;
+  (window.GBCardRecords[item.name] || []).forEach((record, index) => {
+    const key = normalize(record.name);
+    if (cardsByNormalizedName.has(key)) return;
+    profileMembers.set(key, { name: record.name, index });
+    cardsByNormalizedName.set(key, item);
+  });
+}
 for (const [oldName, title] of categoryRenames) {
   const key = normalize(title);
   const item = cardsByNormalizedName.get(key);
@@ -610,6 +622,7 @@ function displayBfText(text) {
 }
 
 function referenceLabel(name) {
+  if (profileMembers.has(normalize(name))) return `《${name}》`;
   const target = findCard(name);
   return target?.type === "category" ? target.name : `《${name}》`;
 }
@@ -622,6 +635,11 @@ function cardReference(name, displayName, highlightCurrent = false) {
   }
   const label = escapeHtml(displayBfText(visible));
   if (!target) return `<span class="card-reference is-pending" title="カードページ準備中">${label}</span>`;
+  const member = profileMembers.get(normalize(name));
+  if (member) {
+    const dest = `#card=${encodeURIComponent(target.name)}&member=${encodeURIComponent(member.name)}`;
+    return `<a class="card-reference" href="${dest}" data-card="${escapeHtml(target.name)}" data-member="${escapeHtml(member.name)}">${label}</a>`;
+  }
   const modifier = highlightCurrent ? " card-reference--current" : "";
   return `<a class="card-reference${modifier}" href="#card=${encodeURIComponent(target.name)}" data-card="${escapeHtml(target.name)}">${label}</a>`;
 }
@@ -752,6 +770,10 @@ function qaPlainText(qa) {
 }
 
 function cardSearchReadings(item) {
+  if (item.memberProfiles) {
+    const records = window.GBCardRecords[item.name] || [];
+    return [item.reading, ...records.flatMap(d => [d.name, d.reading])].filter(Boolean);
+  }
   return [...new Set([item.reading, item.previousTitle, window.CARD_TITLE_READINGS?.[item.previousTitle || item.name]].filter(Boolean))];
 }
 
@@ -1017,7 +1039,10 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
 
 function containsCardReference(text, card) {
   const target = normalize(card.name);
-  return [...String(text || "").matchAll(referencePattern)].some((match) => normalize(referencedName(match[1], match[2], match[3])) === target);
+  return [...String(text || "").matchAll(referencePattern)].some((match) => {
+    const ref = referencedName(match[1], match[2], match[3]);
+    return normalize(ref) === target || (card.memberProfiles && findCard(ref) === card);
+  });
 }
 
 function relatedRulings(source, target) {
@@ -1222,6 +1247,10 @@ function externalArticlesPanel(item) {
 }
 
 function categoryCoverPanel(item) {
+  if (item.memberProfiles && item.cardImages?.length) {
+    const records = window.GBCardRecords[item.name];
+    return `<div class="category-card-images">${item.cardImages.map((image,i) => imagePanel({...item, name:records[i].name, image})).join('')}</div>`;
+  }
   if (item.cardImages?.length) return `<div class="category-card-images">${item.cardImages.map(image => imagePanel({...item, image})).join('')}</div>`;
   if (!item.coverImage) return "";
   const alt = item.coverImageAlt || `${item.name}のカバー画像`;
@@ -2121,7 +2150,11 @@ document.querySelector(".result-section").addEventListener("click", async (event
   if (cardLink) {
     event.preventDefault();
     const sourceCardName = cardLink.closest(".ruling-card")?.dataset.cardName || "";
-    navigateToCard(cardLink.dataset.card, sourceCardName);
+    if (cardLink.dataset.member && sourceCardName === cardLink.dataset.card) {
+      const article = cardLink.closest(".ruling-card");
+      if (focusProfileMember(article, cardLink.dataset.member, true)) return;
+    }
+    navigateToCard(cardLink.dataset.card, sourceCardName, null, null, cardLink.dataset.member);
     return;
   }
   const button = event.target.closest(".ruling-toggle");
@@ -2221,10 +2254,24 @@ function openLinkedLocation() {
   const name = params.get("card");
   if (!name) return;
   if (params.has("qa")) setEnvironmentMode(params.get("env"));
-  navigateToCard(name, "", params.has("qa") ? params : null);
+  navigateToCard(name, "", params.has("qa") ? params : null, null, params.get("member"));
 }
 
-function navigateToCard(name, sourceCardName = "", shared = null, destinationOrigin = null) {
+function focusProfileMember(root, member, scroll = false) {
+  const match = member && profileMembers.get(normalize(member));
+  if (!match) return false;
+  const button = root?.querySelector(`[data-gbp-tab="${match.index}"][data-profile-name="${match.name}"]`);
+  if (!button) return false;
+  button.click();
+  if (scroll) {
+    button.focus({preventScroll:true});
+    button.closest('.gbp-tabs').scrollIntoView({block:'center'});
+  }
+  return true;
+}
+function navigateToCard(name, sourceCardName = "", shared = null, destinationOrigin = null, member = null) {
+  if (profileMembers.has(normalize(name))) member = name;
+  if (!profileMembers.has(normalize(member)) || findCard(name) !== findCard(member)) member = null;
   const moved = shared && window.findRelocatedQa(name, shared.get("qa"));
   if (moved) {
     name = moved.card;
@@ -2252,7 +2299,8 @@ function navigateToCard(name, sourceCardName = "", shared = null, destinationOri
   const target = findCard(name);
   referencedCardName = target?.name || name;
   render();
-  if (!shared) history.replaceState(null, "", `#card=${encodeURIComponent(referencedCardName)}`);
+  const memberHash = member ? `&member=${encodeURIComponent(member)}` : "";
+  if (!shared) history.replaceState(null, "", `#card=${encodeURIComponent(referencedCardName)}${memberHash}`);
   requestAnimationFrame(() => {
     if (referencedCardName !== (target?.name || name)) return;
     const article = [...document.querySelectorAll('.result-section .ruling-card')].find(el => el.dataset.cardName === target?.name);
@@ -2261,6 +2309,7 @@ function navigateToCard(name, sourceCardName = "", shared = null, destinationOri
     const body = document.getElementById(button.getAttribute("aria-controls"));
     const entry = shared && target.qa?.find(qa => qaMatchesId(qa, normalizedManagementId(shared.get("qa"))));
     populateCardBody(body, entry);
+    if (member) focusProfileMember(body, member);
     button.setAttribute("aria-expanded", "true");
     body.hidden = false;
     if (entry) {
@@ -2581,6 +2630,15 @@ function expandSearchText(value) {
     for (const card of allRulings) {
       const name = normalize(card.name), readings = cardSearchReadings(card).map(normalize);
       const aliases = [name, ...readings].filter(Boolean);
+      if (card.memberProfiles) {
+        const owner = [name, normalize(card.reading)];
+        for (const key of owner) names.set(key, owner.join(' '));
+        for (const record of window.GBCardRecords[card.name]) {
+          const member = [record.name, record.reading].map(normalize);
+          for (const key of member) names.set(key, member.join(' '));
+        }
+        continue;
+      }
       const expanded = aliases.join(' ');
       for (const alias of aliases) names.set(alias, expanded);
     }
