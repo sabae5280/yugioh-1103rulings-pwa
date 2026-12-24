@@ -1,6 +1,31 @@
 {
-  "sourceCommit": "dacf09cde4b99e2a54fea83074e5acdebd7030f2",
+  "sourceCommit": "572dc74308ef9f9266819056e967ae0db549e3e8",
   "entries": [
+    {
+      "sha": "572dc74308ef9f9266819056e967ae0db549e3e8",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T21:26:01+09:00",
+      "date": "2026-12-24T21:26:01+09:00",
+      "message": "v578 シンクロモンスター３枚を追加し、発動時点が限定された効果のタグを整理\n\n実装担当：Codex\n変更内容：ヴァイロン・デルタ、サイコ・ヘルストランサー、Ａ・ジェネクス・トライフォースとQ&A５件を追加。既存16枚のダメステ発動不可タグを整理し、STYLEGUIDE.mdに判断基準を追記。",
+      "files": [
+        "STYLEGUIDE.md",
+        "admin-history.json",
+        "card-csoc-jp041.webp",
+        "card-dt08-jp039.webp",
+        "card-dt10-jpb01.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-margins.js",
+        "card-profile.js",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "rulings-update-v578.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "dacf09cde4b99e2a54fea83074e5acdebd7030f2",
       "author": "sabae5280",

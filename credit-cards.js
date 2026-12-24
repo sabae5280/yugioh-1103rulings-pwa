@@ -99,7 +99,7 @@ const gearRecipe = {
   ]
 };
 
-// 元画像の順に登録し、採用枚数とレベル・ランクが同じ場合の表示順に使う。
+// 種類・採用枚数・レベル／ランクが同じ場合は元画像の登録順を保つ。
 const recipes = {
   "1103-gear": gearRecipe,
   "1103-falconbeat": {
@@ -1071,7 +1071,8 @@ function cardData(name) {
   const card = findCard(shared ? "《ガジェット》共通効果" : name);
   const sample = recipeOnly[name];
   if (!card && sample) {
-    return {name, ...sample, img:"./recipe-" + sample.cid + ".png",
+    const type = sample.stats === "魔法カード" ? "spell" : sample.stats === "罠カード" ? "trap" : "monster";
+    return {name, ...sample, type, img:"./recipe-" + sample.cid + ".png",
       levelOrRank: Number(sample.stats.match(/(?:レベル|ランク)(\d+)/)?.[1] ?? 0),
       url:"https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=" + sample.cid + "&ope=2&request_locale=ja"};
   }
@@ -1085,18 +1086,23 @@ function cardData(name) {
     : type === "spell" ? "魔法カード" : type === "trap" ? "罠カード" : "";
   const img = shared ? card?.cardImages?.[index] : card?.imageVariants?.[0]?.src || card?.image || card?.cardImages?.[0];
   return { name:shared ? name : card?.name || name, target:card?.name || name,
-    levelOrRank: Number(s.rank || s.level || 0),
+    type, levelOrRank: Number(s.rank || s.level || 0),
     en:record?.en || "", kind:s.kind || "", stats, qa:rulingEntries(card).length, img };
 }
 
-// 区分ごとに同名カードの枚数を合計。魔法・罠は同じ枚数のモンスターの後に置く。
+// メイン・サイド・EXごとに、種類 → 採用枚数の多い順 → レベル・ランクの高い順で表示。
+const recipeTypeOrder = { monster: 0, spell: 1, trap: 2 };
 function recipeCards(entries) {
   const counts = new Map();
   for (const [name, copies] of entries) {
     counts.set(name, (counts.get(name) || 0) + copies);
   }
   return Array.from(counts, ([name, copies]) => ({ card: cardData(name), copies }))
-    .sort((a, b) => b.copies - a.copies || b.card.levelOrRank - a.card.levelOrRank)
+    .sort((a, b) =>
+      recipeTypeOrder[a.card.type] - recipeTypeOrder[b.card.type] ||
+      b.copies - a.copies ||
+      b.card.levelOrRank - a.card.levelOrRank
+    )
     .flatMap(({ card, copies }) => Array(copies).fill(card));
 }
 
