@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "441026c7959e9e2fec6ed14cff7a82e5be3bdff6",
+  "sourceCommit": "773a0ae56ce615903c88ccc83a34c3fcf253cac0",
   "entries": [
+    {
+      "sha": "773a0ae56ce615903c88ccc83a34c3fcf253cac0",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T09:14:37+09:00",
+      "date": "2026-12-24T09:14:37+09:00",
+      "message": "v564 米国版テキスト78枚、特殊勝利タグとQ&A２件を追加\n\n実装担当：Codex\n変更内容：米国版78枚の英文・直訳・収録情報を登録し、新規カードの英語版の選定・登録と自動点検を追加。《終焉のカウントダウン》《封印されしエクゾディア》に【特殊勝利】を設定。《ジェルエンデュオ》《ヘルウェイ・パトロール》にQ&Aを各１件追加。\n保存者：igaiundine（GitHubアカウント）",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-english-traps.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v564.js",
+        "scripts/check-effect-tags.py",
+        "scripts/english_cards.py",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "441026c7959e9e2fec6ed14cff7a82e5be3bdff6",
       "author": "sabae5280",

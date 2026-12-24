@@ -169,6 +169,7 @@ window.GBProfile = (() => {
   // Short explanations of the badges, not extra rulings for an individual card.
   const termNotes = {
     '起動効果': '原則として自分のメインフェイズに、自分から発動を宣言して使うモンスター効果です。',
+    'リバース効果': 'リバース効果モンスターの「リバース：」で示され、リバースした場合に必ず発動する誘発効果です。処理を行うかどうかを選べる場合もあります。',
     '誘発効果': '召喚に成功した時など、決められた条件を満たすと発動するモンスター効果です。',
     '誘発効果（強制）': '条件を満たし、発動できる状態なら必ず発動します。',
     '誘発効果（任意）': '条件を満たした時に、発動するかどうかを選べます。',
@@ -181,6 +182,7 @@ window.GBProfile = (() => {
     '残存効果（付与）': '効果の処理が終わった後も影響が残り、後で別の処理を行うことがある効果の通称です。',
     'カードの発動': '魔法・罠カードを手札から表側で出すか、セットした状態から表側にして使うことです。',
     '効果の発動': '効果を使うためにチェーンブロックを作ることです。すでに表側の魔法・罠が効果だけを発動する場合もあります。',
+    'カードの発動・効果の適用': '魔法・罠カードを発動し、処理後は条件を満たす間、その効果が適用されます。',
     '効果の適用': '効果の影響が実際に及ぶことです。発動を伴わずに適用される効果もあります。',
     '効果処理': '発動した効果の内容を実際に行うことです。チェーンは最後に発動したものから順に処理します。',
     '追加処理を行う場合のみ対象を取る': '相手の効果で捨てられ、追加処理を行う場合にだけ、発動時に対象を選びます。',
@@ -272,7 +274,66 @@ window.GBProfile = (() => {
     returnToHand: '手札に戻す場合のみ対象を取る',
     varies: '処理によって対象の有無が異なる'
   };
-  function effectPassage(text, row, version, name) {
+  // Common conventions cover historical batches and custom rows without
+  // modifying printed text, fingerprints, note references or pending decisions.
+  const conditionLabels = {
+    '自身が場に表側表示': '自身が表側表示',
+    'このカードが表側表示': '自身が表側表示',
+    '自身が自分の場に表側': '自身が自分フィールドに表側表示',
+    '対象が表側': '対象が表側表示',
+    '対象が相手の場に表側': '対象が相手フィールドに表側表示',
+    '対象が相手の場に攻撃表示': '対象が相手フィールドに攻撃表示',
+    '対象が自分の場': '対象が自分フィールド',
+    '対象が相手の場': '対象が相手フィールド',
+    '自分の対象が場に表側': '自分の対象がフィールドに表側表示',
+    '対象が表側・守備力０': '対象が表側表示・守備力０'
+  };
+  const activationType = /^(?:起動効果|誘発効果(?:（(?:強制|任意)）)?|誘発即時効果(?:（(?:強制|任意)）)?|リバース効果|カードの発動(?:・効果の適用)?|効果の発動(?:（(?:強制|任意)）)?)$/;
+  const monsterActivation = /^(?:起動効果|誘発効果|誘発即時効果|リバース効果)/;
+  const nonChainType = /^(?:永続効果|効果の適用)$/;
+  const summoningLabels = new Set(['召喚条件', '発動条件', '効果外テキスト', '通常召喚の制限', '特殊召喚の制限']);
+  const metadataLabels = new Set(['召喚条件', '召喚の手順', '通常召喚の制限', '特殊召喚の制限', '素材の指定', '素材の制限', '通常モンスター', '通常モンスター・チューナー', '効果なし']);
+  function normalizeEffectRow(text, original, d) {
+    const row = {...original};
+    const kind = d?.stats?.kind || '';
+    const cardType = d?.stats?.type;
+    // A printed flip effect is different from other face-up triggers.
+    if (/^リバース[：:]/.test(text) && /^誘発効果/.test(row.type)) {
+      row.type = 'リバース効果';
+      Object.assign(row, appearance(row.type));
+    }
+    if (row.type === 'リバース効果' && row.damageStep == null) row.damageStep = 5;
+    if (summoningLabels.has(row.type)) {
+      let type = row.type;
+      if (/^このカードは(?:デッキ(?:または墓地)?|墓地)から(?:の|は)?特殊召喚(?:する事|すること|は)?(?:が|は)?できない。$/.test(text) ||
+          /^このカードは特殊召喚(?:する事|すること)?(?:が|は)?できない。$/.test(text)) type = '特殊召喚の制限';
+      else if (/^このカードは通常召喚(?:する事|すること)?(?:が|は)?できない。$/.test(text) ||
+          /^このカードを特殊召喚する(?:ターン|場合)、?(?:自分は|このターン)通常召喚(?:する事|すること)?(?:が|は)?できない。$/.test(text) ||
+          /^自分フィールド上に「ゴーストリック」と名のついたモンスターが存在する場合のみ、このカードは表側表示で召喚できる。$/.test(text)) type = '通常召喚の制限';
+      if (type !== row.type) {
+        row.type = type;
+        Object.assign(row, appearance(type));
+      }
+    }
+    if ((activationType.test(row.type) && row.chain === true) ||
+        (nonChainType.test(row.type) && row.chain === false) ||
+        (metadataLabels.has(row.type) && row.chain === false)) delete row.chain;
+    if ((row.type.startsWith(unclassifiedPrefix) || row.type === '特殊召喚の手順') && row.chain == null) row.chain = false;
+    // Preserve multiple/variable locations and unrecognized card states.
+    if (row.location === 'フィールド') {
+      if (cardType === 'monster' && (monsterActivation.test(row.type) || row.type === '選択する効果')) row.location = 'モンスターゾーン';
+      else if (cardType === 'spell' || cardType === 'trap') row.location = kind === 'フィールド魔法' ? 'フィールドゾーン' : '魔法＆罠ゾーン';
+    }
+    if (row.damageStep === false && (row.type === '起動効果' || nonChainType.test(row.type) ||
+        (cardType === 'spell' && kind !== '速攻魔法' &&
+        /^(?:カードの発動(?:・効果の適用)?|装備条件)$/.test(row.type)))) delete row.damageStep;
+    if (row.conditions) row.conditions = row.conditions.map(([stage, condition, detail]) =>
+      [stage, conditionLabels[condition] || condition, detail]);
+    return row;
+  }
+
+  function effectPassage(text, row, version, name, d) {
+    row = normalizeEffectRow(text, row, d);
     const tags = [badge(row.type, row.tone || 'active', row.icon)];
     if (row.lingering) tags.push(badge('残存効果', 'residual', 'layers'));
     if (row.location) tags.push(badge(row.location + 'で発動', 'place', row.location === 'フィールド' ? 'board' : 'zone'));
@@ -331,7 +392,7 @@ window.GBProfile = (() => {
   }
 
   function appearance(type) {
-    if (type.startsWith('誘発')) return {icon:'bell'};
+    if (type.startsWith('誘発') || type === 'リバース効果') return {icon:'bell'};
     if (/^(起動効果|カードの発動|効果の発動|選択する効果)$/.test(type)) return {icon:'bolt'};
     if (/^(永続効果|効果の適用|装備中の効果|効果の付与|破壊の身代わり)$/.test(type)) return {icon:'layers',tone:'residual'};
     if (/ターン1|回数制限/.test(type)) return {icon:'clock',tone:'alert'};
@@ -362,7 +423,7 @@ window.GBProfile = (() => {
       const part = source.slice(offset, options.length ? offset + options.length : undefined);
       if (!part || (options.length && part.length !== options.length)) return '';
       const row = {type, ...appearance(type), ...options, notes:details};
-      const passage = effectPassage(part, row, version, d.name);
+      const passage = effectPassage(part, row, version, d.name, d);
       if (!passage) return '';
       html.push(passage);
       offset += part.length;
@@ -386,7 +447,7 @@ window.GBProfile = (() => {
         (!item || fingerprint(basicLines(item.overview || item.summary || '').join('\n')) === config.verified.basic)) {
       const parts = config.breakBefore ? text.replace(config.breakBefore, '\n' + config.breakBefore).split('\n') : lines;
       if (parts.length === (config.rowCounts?.[version] ?? config.rows.length) && parts.every(Boolean)) {
-        const rows = parts.map((part,i)=>effectPassage(part, config.rows[i], version, d.name));
+        const rows = parts.map((part,i)=>effectPassage(part, config.rows[i], version, d.name, d));
         if (rows.every(Boolean)) tagged = rows.join('');
       }
     } else if (item && !config) {
@@ -450,17 +511,18 @@ window.GBProfile = (() => {
             const panel = document.createElement('template');
             panel.innerHTML = view.tagged;
             const passages = panel.content.querySelectorAll('.gbp-passage');
-            rows.forEach((row, i) => {
+            rows.forEach((rawRow, i) => {
+              const printed = passages[i].querySelector('.gbp-line p').textContent;
+              const row = normalizeEffectRow(printed, rawRow, d);
               if (row.pendingClassification) flag('第' + (i + 1) + '項の効果分類：' + row.pendingClassification, '保留');
               if (row.type.startsWith('分類されない効果') &&
                   !(row.type.startsWith(unclassifiedPrefix) && Object.hasOwn(unclassifiedNotes, row.type.slice(unclassifiedPrefix.length)))) {
                 flag('第' + (i + 1) + '項の「分類されない効果」に、用語解説のある細分類を指定してください。');
               }
-              const printed = passages[i].querySelector('.gbp-line p').textContent;
               if (row.type === '永続効果' && !row.cost && /(?:払わ|戻さ|リリースし)なければ攻撃/.test(printed)) {
                 flag('第' + (i + 1) + '項の攻撃コストを確認してください。');
               }
-              if (!/^(起動効果|誘発効果|誘発即時効果|カードの発動|効果の発動|選択する効果)/.test(row.type)) return;
+              if (!/^(起動効果|誘発効果|誘発即時効果|リバース効果|カードの発動|効果の発動|選択する効果)/.test(row.type)) return;
               const prefix = '第' + (i + 1) + '項（' + row.type + '）';
               const costWording = /エクシーズ素材を[１-９]つ取り除き、[^。]*選択して発動|(?:捨てる|リリースする|取り除く|墓地へ送る|払う|除外する|手札に戻す)(?:事|こと)で|(?:捨てて|墓地へ送って|をリリースして|を取り除いて|を払って|除外して|手札に戻して)発動/;
               // 《ジュラック・ガリム》で相手が手札を捨てるのは効果処理時。発動コストには含めない。
@@ -727,3 +789,4 @@ window.GBProfile = (() => {
   });
   return {render, auditEffectTags};
 })();
+

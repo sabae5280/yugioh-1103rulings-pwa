@@ -7209,7 +7209,8 @@
             "chain": true,
             "location": "魔法＆罠ゾーン",
             "targets": true,
-            "cost": "手札を１枚捨て"
+            "cost": "手札を１枚捨て",
+            "damageStep": false
           }
         ]
       ]
