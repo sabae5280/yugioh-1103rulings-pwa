@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "572dc74308ef9f9266819056e967ae0db549e3e8",
+  "sourceCommit": "069d01035bc901beb0f74721bb3d9069dc4d3801",
   "entries": [
+    {
+      "sha": "069d01035bc901beb0f74721bb3d9069dc4d3801",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-24T21:45:06+09:00",
+      "date": "2026-12-24T21:45:06+09:00",
+      "message": "v579 デッキレシピをモンスター・魔法・罠の順に修正\n\n実装担当：Codex\n変更内容：全レシピのメイン・EX・サイドごとにカードの種類を優先し、各種類の中では採用枚数の多い順、同じ枚数のモンスターはレベル・ランクの高い順に表示。レシピ専用のカードにも適用し、更新履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "credit-cards.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "572dc74308ef9f9266819056e967ae0db549e3e8",
       "author": "igaiundine",

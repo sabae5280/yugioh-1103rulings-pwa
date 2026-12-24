@@ -9,6 +9,10 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "8001:v1": [3733629134,159042455,[["誘発効果（任意）",[2,3,4,5,6],{"location":"モンスターゾーン","targets":true,"timing":"時の任意"}]]], // ブラック・ボンバー
+  "5663:v1": [43898492,2399040155,[["リバース効果（強制）",[2,3,5,6],{"location":"モンスターゾーン","targets":false,"damageStep":5}]]], // 魔導雑貨商人
+  "8055:v1": [3916812265,481676383,[["効果の発動（任意）",[3,4,5,6,7,9],{"location":"魔法＆罠ゾーン","targets":false,"separateActivation":true,"timing":"時の任意","damageStep":true}]]], // 大樹海
+  "8682:v1": [2459740038,647912223,[["カードの発動",[3],{"location":"魔法＆罠ゾーン","targets":true,"cost":"自分の墓地に存在する昆虫族モンスター１体をゲームから除外し","damageStep":false}]]], // ライヤー・ワイヤー
   "9188:v1": [76693724,2402315768,[["誘発効果（任意）",[2,3],{"location":"モンスターゾーン","targets":false,"extraTags":["発動条件","回数制限","自分エンドフェイズ"],"conditions":[["発動時・処理時","自身が表側守備表示","効果処理時にも、このカードが自分のモンスターゾーンに表側守備表示で存在する必要がある。"]]}]]], // ヴァイロン・デルタ
   "7900:v1": [2546991015,980985512,[["起動効果",[4],{"location":"モンスターゾーン","targets":false,"cost":"自分の墓地に存在するサイキック族モンスター１体をゲームから除外して","extraTags":["回数制限"]}]]], // サイコ・ヘルストランサー
   "8729:v1": [637026296,403949289,[["効果外テキスト",[2,3]],["永続効果",[6],{"extraTags":["発動の制限"]}],["誘発効果（強制）",[9,10],{"location":"モンスターゾーン","targets":false,"damageStep":6}],["起動効果",[14],{"location":"モンスターゾーン","targets":true,"extraTags":["回数制限"]}]]], // Ａ・ジェネクス・トライフォース
