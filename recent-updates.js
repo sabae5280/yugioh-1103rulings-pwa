@@ -1,4 +1,11 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"マジック・プランター","change":"カード追加","summary":"基本情報とQ&A3件を追加。","added":3,"qaIds":["R-8200Q001","R-8200Q002","R-8200Q003"]},
+  {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"スクラップ・エリア","change":"カード追加","summary":"基本情報を追加。","added":0,"qaIds":[]},
+  {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"ロード・ウォリアー","change":"カード追加","summary":"基本情報を追加。","added":0,"qaIds":[]},
+  {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"マジカル・アンドロイド","change":"カード追加","summary":"基本情報を追加。","added":0,"qaIds":[]},
+  {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"ダイガスタ・イグルス","change":"カード追加","summary":"基本情報とQ&A1件を追加。","added":1,"qaIds":["R-9181Q001"]},
+  {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"インヴェルズの魔細胞","change":"カード追加","summary":"基本情報とQ&A1件を追加。","added":1,"qaIds":["R-9170Q001"]},
+  {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"幻獣の角","change":"Q&A修正","summary":"装備モンスターのコントロールが相手に移った場合の質問・回答とTF6の検証結果を、具体例を使わずに記載。","qaIds":["R-9006H001"]},
   {"date":"2026-12-24","batch":"2026-12-24-v584","implementer":"Codex","card":"サイバー・エルタニン","change":"カード追加","summary":"基本情報とＱ＆Ａ６件を追加。","added":6,"qaIds":["R-8430Q001","R-8430Q002","R-8430Q003","R-8430Q004","R-8430Q005","R-8430Q006"]},
   {"date":"2026-12-24","batch":"2026-12-24-v584","implementer":"Codex","card":"ジェネクス・パワー・プランナー","change":"カード追加","summary":"基本情報を追加。","added":0,"qaIds":[]},
   {"date":"2026-12-24","batch":"2026-12-24-v584","implementer":"Codex","card":"Ａ・Ｏ・Ｊ Ｄ．Ｄ．チェッカー","change":"ルビ修正","summary":"カード名のルビを読みの補足が必要な部分だけに修正。"},

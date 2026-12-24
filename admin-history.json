@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "85ea104b9c965e14e9e320d3a6e7e933d7612702",
+  "sourceCommit": "d011fa7d96c2568f3858fda859d1e76779137046",
   "entries": [
+    {
+      "sha": "d011fa7d96c2568f3858fda859d1e76779137046",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-25T00:02:57+09:00",
+      "date": "2026-12-25T00:02:57+09:00",
+      "message": "v584 サイバー・エルタニンとジェネクス・パワー・プランナーを追加し、33枚のルビを修正\n\n実装担当：Codex\n変更内容：新規カード2枚とQ&A6件を追加。裁定決定フローチャートにWCS2011・TF6の正式名称を併記し、カード名のルビを修正して編集ルールを追記。",
+      "files": [
+        "STYLEGUIDE.md",
+        "admin-history.json",
+        "card-dt02-jp011.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-margins.js",
+        "card-vjmp-jp045.jpg",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v584.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "85ea104b9c965e14e9e320d3a6e7e933d7612702",
       "author": "YNF45450721",
