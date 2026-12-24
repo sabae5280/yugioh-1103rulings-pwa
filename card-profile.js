@@ -37,13 +37,13 @@ window.GBProfile = (() => {
             '発動時に、特殊召喚できる同名の通常モンスターがデッキに２体必要。',
             '２体は同時に特殊召喚する。効果処理時に１体しか特殊召喚できない場合は、１体も特殊召喚しない。'
           ]},
-        {type: '残存効果（付与）', tone: 'residual', icon: 'layers', unofficial: true,
+        {type: '残存効果による処理', tone: 'residual', icon: 'layers', unofficial: true,
           notes: [
             'エンドフェイズの破壊処理にはチェーンできない。',
             '裏側表示になったモンスターには、以後この破壊処理を行わない。',
             '当サイトでは、破壊を免れて表側表示で残ったモンスターには、次のターン以降も自分・相手のエンドフェイズごとに破壊処理を行う。'
           ]},
-        {type: '効果外テキスト', tone: 'rule', icon: 'document', namedLimit: true,
+        {type: '名称ターン1（使用）', tone: 'alert', icon: 'clock',
           notes: [
             '発動が無効になった場合も、効果が無効になった場合も、そのターンは別の《レスキュー・ラビット》の効果を使用できない。'
           ]}
@@ -84,7 +84,7 @@ window.GBProfile = (() => {
       published: true, versions: ['v1','v2','v3'],
       breakBefore: 'この効果は相手プレイヤーも使用する事ができる。',
       rows: [
-        {type: '効果の発動', icon: 'bolt', location: '魔法＆罠ゾーン', targets: false, chain: true, damageStep: false,
+        {type: '効果の発動（任意）', icon: 'bolt', location: '魔法＆罠ゾーン', targets: false, chain: true, damageStep: false,
           cost: {kind: 'ＬＰを払う', text: {v1: '８００ライフを払う', v2: '８００ライフポイントを払う', v3: '８００ライフポイントを払う'}},
           cardActivationQa: 'R-EMV9FYAB',
           warning: '召喚無効タイミングで裏から表にする場合、必ずカードの発動と同時にその特殊召喚も無効にしなければならない。',
@@ -169,22 +169,31 @@ window.GBProfile = (() => {
   // Short explanations of the badges, not extra rulings for an individual card.
   const termNotes = {
     '起動効果': '原則として自分のメインフェイズに、自分から発動を宣言して使うモンスター効果です。',
-    'リバース効果': 'リバース効果モンスターの「リバース：」で示され、リバースした場合に必ず発動する誘発効果です。処理を行うかどうかを選べる場合もあります。',
+    'リバース効果': '旧テキストの「リバース：」で示される効果です。',
+    'リバース効果（強制）': 'リバース効果モンスターのリバース効果です。マスタールール２で発動が強制となるリバース効果のうち、処理全体を任意に選ぶもの以外です。処理の一部を選ぶ効果や、発動時に処理を行わない効果もあります。',
+    'リバース効果（任意）': 'リバース効果モンスターの、処理を行うかどうかを選べるリバース効果です。マスタールール２では処理しないことを選んでも効果自体は強制発動し、チェーンブロックを作ります。',
+    'リバース時の誘発効果（強制）': 'リバース効果モンスターではないモンスターが、リバースした時などに必ず発動する誘発効果です。召喚時にも発動するものがあります。',
+    'リバース時の誘発効果（任意）': 'リバース効果モンスターではないモンスターが、リバースした時などに発動するかどうかを選べる誘発効果です。召喚時にも発動するものがあります。',
     '誘発効果': '召喚に成功した時など、決められた条件を満たすと発動するモンスター効果です。',
     '誘発効果（強制）': '条件を満たし、発動できる状態なら必ず発動します。',
     '誘発効果（任意）': '条件を満たした時に、発動するかどうかを選べます。',
+    '誘発即時効果（強制）': '他のカードや効果の発動などに対して、条件を満たし発動できる状態なら必ず発動するスペルスピード２のモンスター効果です。',
     '誘発即時効果（任意）': '相手ターンにも発動できるスペルスピード２のモンスター効果です。条件を満たした時に、発動するかどうかを選べます。',
     '誘発即時効果': '相手ターンにも発動できるスペルスピード２のモンスター効果です。他の効果にチェーンすることもできます。',
     '永続効果': 'モンスターが表側表示で存在し、条件を満たす間、発動せずに適用され続けます。',
     '分類されない効果': '起動・誘発・誘発即時・永続のどれにも当てはまらないモンスター効果です。',
     '効果外テキスト': 'カードの効果として扱わない記述です。カードの効果が無効になっても、この条件や制限は残ります。',
     '残存効果': '発動した効果の処理が終わった後も、その影響が残ることを指す通称です。',
-    '残存効果（付与）': '効果の処理が終わった後も影響が残り、後で別の処理を行うことがある効果の通称です。',
+    '残存効果による処理': '発動した効果が解決した後、エンドフェイズなど指定された時点に、改めて発動せずに行う処理です。元のカードがフィールドから離れても、適用済みの効果や処理の条件に従います。',
     'カードの発動': '魔法・罠カードを手札から表側で出すか、セットした状態から表側にして使うことです。',
     '効果の発動': '効果を使うためにチェーンブロックを作ることです。すでに表側の魔法・罠が効果だけを発動する場合もあります。',
+    '効果の発動（強制）': '魔法・罠カードとして扱うカードの効果が、条件を満たし発動できる状態であれば必ず発動します。',
+    '効果の発動（任意）': '魔法・罠カードとして扱うカードの効果を、条件を満たした時に発動するか選べます。',
     'カードの発動・効果の適用': '魔法・罠カードを発動し、処理後は条件を満たす間、その効果が適用されます。',
-    '効果の適用': '効果の影響が実際に及ぶことです。発動を伴わずに適用される効果もあります。',
-    '効果処理': '発動した効果の内容を実際に行うことです。チェーンは最後に発動したものから順に処理します。',
+    '効果の適用': 'カードが表側表示で存在する間など、条件を満たす間に発動を伴わず適用される効果です。発動した効果の解決後も独立して残る効果は残存効果と区別します。',
+    '効果処理': '発動した効果の内容を実際に行うことです。チェーンは最後に発動したものから順に処理します。効果処理時に選択する場合もあります。',
+    'コストに応じた効果処理': '発動時に支払ったコストの種類・数に対応する効果を処理します。各選択肢が独立して発動するわけではありません。',
+    '条件に応じた効果処理': '表示形式、ターン、結果などの条件によって実際に行う処理が決まります。発動時に任意の効果を選ぶ分類とは区別します。',
     '追加処理を行う場合のみ対象を取る': '相手の効果で捨てられ、追加処理を行う場合にだけ、発動時に対象を選びます。',
     '手札に戻す場合のみ対象を取る': 'リバースした場合は必ず発動します。手札に戻す場合は発動時に対象を選び、戻さない場合は対象を選びません。',
     '破壊する場合のみ対象を取る': 'リバースした場合は必ず発動し、破壊するかどうかをその時に決めます。破壊する場合は対象を１枚選びます。',
@@ -198,9 +207,18 @@ window.GBProfile = (() => {
     'チェーンブロックを作る': '１回の発動としてチェーンに加わります。条件を満たすカードや効果を続けて発動できます。',
     'チェーンブロックを作らない': '発動を伴わない処理です。この処理そのものにチェーンすることはできません。',
     '時の任意（タイミングを逃す場合あり）': '「～した時」に発動を選べる効果です。直後に別の処理が続くと、発動する機会を逃します。',
-    '名称ターン1': '同じカード名の別のカードも含めて、１ターンに１度の制限を共有します。「発動」と「使用」で無効時の扱いが異なります。',
+    '名称ターン1（発動）': '同名カードを含めて１ターンに１度（カードの発動なら１枚）の発動制限です。発動そのものが無効になった場合は発動回数に数えず、効果のみの無効は数えます。複数の効果の共有・個別の制限は本文を確認してください。',
+    '名称ターン1（使用）': '同名カードを含めて１ターンに１度の使用制限です。発動や効果を無効にされた場合も使用回数に数えます。',
+    '名称ターン1（特殊召喚）': '同名カードを含めて１ターンに１度の特殊召喚制限です。制限される方法と召喚無効時の扱いは個別の補足を確認してください。',
+    '名称ターン3（使用）': '同名カードを含めて１ターンに３度まで使用できます。発動や効果が無効になった場合も使用回数に数えます。',
+    'デュエル中1度（使用）': '同一デュエル中、同名カードの効果を１度しか使用できません。発動や効果が無効になった場合も使用回数に数えます。',
+    'デュエル中1度（適用）': '同一デュエル中に１度だけ効果を適用できます。発動・効果が無効になった場合の取り扱いは個別の補足を確認してください。',
+    'デュエル中1度（特殊召喚）': '同一デュエル中に１度だけ、指定の特殊召喚を行えます。召喚無効時の扱いは個別の補足を確認してください。',
     '回数制限': '効果を使える回数や、同じ方法で特殊召喚できる回数などに上限があります。',
     '発動条件': '発動を宣言するために満たしておく必要がある条件です。',
+    '発動ターンの制限': 'カードや効果の発動に伴う、そのターン全体の行動制限です。発動前に制限対象の行動を済ませている場合や、発動・効果が無効になった場合の扱いは個別の補足を確認してください。',
+    '発動後の制限': 'カードや効果を発動した後の行動に課される制限です。効果処理の成否で適用が変わる制限とは区別します。',
+    '処理後の制限': '発動した効果が処理され、効果が適用された後に生じる行動制限です。発動・効果を無効にされた際の扱いは個別の補足を確認してください。',
     '適用条件': '実際に効果を受けたり、処理を行ったりするために必要な条件です。',
     '発動の制限': '発動できるタイミングや、発動できるカード・効果の範囲を制限します。',
     '効果を使えるプレイヤー': 'どちらのプレイヤーが効果を発動できるかを示します。',
@@ -244,7 +262,7 @@ window.GBProfile = (() => {
     if (term === '戦闘結果に応じた場所で発動') return '戦闘後も残ればフィールドで、戦闘破壊されれば墓地や除外状態など移動先で発動します。';
     if (term === '除外状態で発動') return 'このカードが除外されている状態で発動する効果です。';
     if (term.endsWith('で発動')) return 'この効果の発動場所は' + term.slice(0, -3) + 'です。コストでカードが移動しても発動場所は変わりません。';
-    return termNotes[term === '注意：名称ターン1' ? '名称ターン1' : term];
+    return termNotes[term];
   }
 
   function termAttrs(term, step) {
@@ -288,8 +306,19 @@ window.GBProfile = (() => {
     '自分の対象が場に表側': '自分の対象がフィールドに表側表示',
     '対象が表側・守備力０': '対象が表側表示・守備力０'
   };
-  const activationType = /^(?:起動効果|誘発効果(?:（(?:強制|任意)）)?|誘発即時効果(?:（(?:強制|任意)）)?|リバース効果|カードの発動(?:・効果の適用)?|効果の発動(?:（(?:強制|任意)）)?)$/;
-  const monsterActivation = /^(?:起動効果|誘発効果|誘発即時効果|リバース効果)/;
+  const activationType = /^(?:起動効果|誘発効果(?:（(?:強制|任意)）)?|誘発即時効果(?:（(?:強制|任意)）)?|リバース効果(?:（(?:強制|任意)）)?|リバース時の誘発効果（(?:強制|任意)）|カードの発動(?:・効果の適用)?|効果の発動(?:（(?:強制|任意)）)?)$/;
+  const limitType = /^(?:名称ターン[13]（(?:発動|使用|特殊召喚)）|デュエル中1度（(?:使用|適用|特殊召喚)）)$/;
+  const simpleActivationKinds = new Set(['通常魔法','速攻魔法','儀式魔法','通常罠','カウンター罠']);
+  const singleActivationCompanions = new Set(['選択する効果','効果処理','コストに応じた効果処理','条件に応じた効果処理','発動条件','発動ターンの制限','発動後の制限','処理後の制限','発動の制限','攻撃制限','攻撃の制限','通常召喚の制限','特殊召喚の制限','回数制限','効果外テキスト']);
+  function hideSimpleActivation(d, rows) {
+    // A single one-shot card activation needs no type badge. Keep the underlying
+    // classification and targeting/cost/timing/notes. Independent applications or
+    // effect activations (including delayed separate passages) require the badge.
+    return simpleActivationKinds.has(d?.stats?.kind)
+      && rows.filter(r => r.type === 'カードの発動').length === 1
+      && rows.every(r => r.type === 'カードの発動' || limitType.test(r.type) || singleActivationCompanions.has(r.type));
+  }
+  const monsterActivation = /^(?:起動効果|誘発効果|誘発即時効果|リバース効果|リバース時の誘発効果)/;
   const nonChainType = /^(?:永続効果|効果の適用)$/;
   const summoningLabels = new Set(['召喚条件', '発動条件', '効果外テキスト', '通常召喚の制限', '特殊召喚の制限']);
   const metadataLabels = new Set(['召喚条件', '召喚の手順', '通常召喚の制限', '特殊召喚の制限', '素材の指定', '素材の制限', '通常モンスター', '通常モンスター・チューナー', '効果なし']);
@@ -297,12 +326,9 @@ window.GBProfile = (() => {
     const row = {...original};
     const kind = d?.stats?.kind || '';
     const cardType = d?.stats?.type;
-    // A printed flip effect is different from other face-up triggers.
-    if (/^リバース[：:]/.test(text) && /^誘発効果/.test(row.type)) {
-      row.type = 'リバース効果';
-      Object.assign(row, appearance(row.type));
-    }
-    if (row.type === 'リバース効果' && row.damageStep == null) row.damageStep = 5;
+    // Separate End Phase flip effects are not battle-flip timing. Only the
+    // printed flip trigger itself receives default step 5.
+    if (/^リバース効果/.test(row.type) && /^リバース[：:]/.test(text) && row.damageStep == null) row.damageStep = 5;
     if (summoningLabels.has(row.type)) {
       let type = row.type;
       if (/^このカードは(?:デッキ(?:または墓地)?|墓地)から(?:の|は)?特殊召喚(?:する事|すること|は)?(?:が|は)?できない。$/.test(text) ||
@@ -317,7 +343,7 @@ window.GBProfile = (() => {
     }
     if ((activationType.test(row.type) && row.chain === true) ||
         (nonChainType.test(row.type) && row.chain === false) ||
-        (metadataLabels.has(row.type) && row.chain === false)) delete row.chain;
+        ((metadataLabels.has(row.type) || limitType.test(row.type)) && row.chain === false)) delete row.chain;
     if ((row.type.startsWith(unclassifiedPrefix) || row.type === '特殊召喚の手順') && row.chain == null) row.chain = false;
     // Preserve multiple/variable locations and unrecognized card states.
     if (row.location === 'フィールド') {
@@ -334,8 +360,9 @@ window.GBProfile = (() => {
 
   function effectPassage(text, row, version, name, d) {
     row = normalizeEffectRow(text, row, d);
-    const tags = [badge(row.type, row.tone || 'active', row.icon)];
-    if (row.lingering) tags.push(badge('残存効果', 'residual', 'layers'));
+    const tags = row.hideActivationLabel && row.type === 'カードの発動' ? [] : [badge(row.type, row.tone || 'active', row.icon)];
+    if (row.lingering && row.type !== '残存効果') tags.push(badge('残存効果', 'residual', 'layers'));
+    if (row.delayed && row.type !== '残存効果による処理') tags.push(badge('残存効果による処理', 'residual', 'layers'));
     if (row.location) tags.push(badge(row.location + 'で発動', 'place', row.location === 'フィールド' ? 'board' : 'zone'));
     if (row.targets != null) {
       const label = row.activation ? 'カードの発動時に対象を取る' :
@@ -351,7 +378,12 @@ window.GBProfile = (() => {
       tags.push(badge('ダメステ発動不可', 'rule', 'noDamage'));
     }
     if (row.timing === '時の任意') tags.push(badge('時の任意（タイミングを逃す場合あり）', 'alert', 'clock'));
-    if (row.namedLimit) tags.push(badge('注意：名称ターン1', 'alert', 'alert'));
+    if (row.limit && row.limit !== row.type) tags.push(badge(row.limit, 'alert', 'clock'));
+    for (const term of new Set(row.extraTags || [])) {
+      if (term === row.type || term === row.limit) continue;
+      const style = appearance(term);
+      tags.push(badge(term, style.tone || 'active', style.icon));
+    }
     for (const [stage, condition, detail] of row.conditions || []) {
       const label = stage + '：' + condition;
       tags.push(`<button ${termAttrs(label)} data-gbp-condition-note="${esc(detail)}" class="gbp-tag gbp-tag-rule">${icon('clock')}${esc(label)}</button>`);
@@ -392,10 +424,11 @@ window.GBProfile = (() => {
   }
 
   function appearance(type) {
-    if (type.startsWith('誘発') || type === 'リバース効果') return {icon:'bell'};
-    if (/^(起動効果|カードの発動|効果の発動|選択する効果)$/.test(type)) return {icon:'bolt'};
-    if (/^(永続効果|効果の適用|装備中の効果|効果の付与|破壊の身代わり)$/.test(type)) return {icon:'layers',tone:'residual'};
-    if (/ターン1|回数制限/.test(type)) return {icon:'clock',tone:'alert'};
+    if (type.startsWith('誘発') || type.startsWith('リバース')) return {icon:'bell'};
+    if (/^(起動効果|カードの発動|効果の発動(?:（(?:強制|任意)）)?|選択する効果)$/.test(type)) return {icon:'bolt'};
+    if (/^(永続効果|効果の適用|装備中の効果|効果の付与|破壊の身代わり|残存効果|残存効果による処理)$/.test(type)) return {icon:'layers',tone:'residual'};
+    if (limitType.test(type) || type === '回数制限') return {icon:'clock',tone:'alert'};
+    if (/^(発動ターンの制限|発動後の制限|処理後の制限)$/.test(type)) return {icon:'clock',tone:'rule'};
     if (type === '維持コスト') return {icon:'cost',tone:'rule'};
     return {icon:/召喚|素材|生成/.test(type) ? 'summon' : 'document',tone:'rule'};
   }
@@ -407,6 +440,7 @@ window.GBProfile = (() => {
     const notes = basicLines(overview);
     if (fingerprint(notes.join('\n')) !== entry[1]) return '';
     const html = [];
+    const hideActivationLabel = hideSimpleActivation(d, entry[2].map(([type, , options]) => ({type, ...options})));
     let line = 0, offset = 0;
     if (material) {
       html.push(`<p class="gbp-material">${esc(lines[line++])}</p>`);
@@ -422,7 +456,7 @@ window.GBProfile = (() => {
       if (!source || details.some(note => Array.isArray(note) ? !note[0] || !note[1] : !note)) return '';
       const part = source.slice(offset, options.length ? offset + options.length : undefined);
       if (!part || (options.length && part.length !== options.length)) return '';
-      const row = {type, ...appearance(type), ...options, notes:details};
+      const row = {type, ...appearance(type), ...options, hideActivationLabel, notes:details};
       const passage = effectPassage(part, row, version, d.name, d);
       if (!passage) return '';
       html.push(passage);
@@ -447,7 +481,8 @@ window.GBProfile = (() => {
         (!item || fingerprint(basicLines(item.overview || item.summary || '').join('\n')) === config.verified.basic)) {
       const parts = config.breakBefore ? text.replace(config.breakBefore, '\n' + config.breakBefore).split('\n') : lines;
       if (parts.length === (config.rowCounts?.[version] ?? config.rows.length) && parts.every(Boolean)) {
-        const rows = parts.map((part,i)=>effectPassage(part, config.rows[i], version, d.name, d));
+        const hideActivationLabel = hideSimpleActivation(d, config.rows.slice(0, parts.length));
+        const rows = parts.map((part,i)=>effectPassage(part, {...config.rows[i], hideActivationLabel}, version, d.name, d));
         if (rows.every(Boolean)) tagged = rows.join('');
       }
     } else if (item && !config) {
@@ -514,6 +549,12 @@ window.GBProfile = (() => {
             rows.forEach((rawRow, i) => {
               const printed = passages[i].querySelector('.gbp-line p').textContent;
               const row = normalizeEffectRow(printed, rawRow, d);
+              if (['リバース効果','誘発即時効果','効果の発動','名称ターン1','効果の選択','攻撃の制限','効果の適用条件'].includes(rawRow.type) || row.namedLimit)
+                flag('第' + (i + 1) + '項の効果タグを新しい分類に更新してください。');
+              if (row.limit && !limitType.test(row.limit))
+                flag('第' + (i + 1) + '項の回数制限タグを確認してください。');
+              if (row.extraTags?.some(term => !Object.hasOwn(termNotes, term)))
+                flag('第' + (i + 1) + '項の追加タグの用語解説を登録してください。');
               if (row.pendingClassification) flag('第' + (i + 1) + '項の効果分類：' + row.pendingClassification, '保留');
               if (row.type.startsWith('分類されない効果') &&
                   !(row.type.startsWith(unclassifiedPrefix) && Object.hasOwn(unclassifiedNotes, row.type.slice(unclassifiedPrefix.length)))) {

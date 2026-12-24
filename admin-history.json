@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "3ce41b1d31ea8133206e120975da6363c2d00cf8",
+  "sourceCommit": "ca5210a7df05bb99b1473183cebe313d0dbdec77",
   "entries": [
+    {
+      "sha": "ca5210a7df05bb99b1473183cebe313d0dbdec77",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T11:18:21+09:00",
+      "date": "2026-12-24T11:18:21+09:00",
+      "message": "v566 死霊ゾーマと武神帝－カグツチの効果タグ保留を解除\n\n実装担当：Codex\n変更内容：死霊ゾーマの戦闘破壊時の罠効果を「墓地または除外状態で発動」、武神帝－カグツチの同名枚数制限を「分類されない効果：存在できる枚数」として類似カードと統一。管理者の採用判断をAGENTS.mdに記録し、更新履歴と公開情報・キャッシュを更新。カード本文・概要・Q&Aは維持。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-effect-rows.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3ce41b1d31ea8133206e120975da6363c2d00cf8",
       "author": "igaiundine",
