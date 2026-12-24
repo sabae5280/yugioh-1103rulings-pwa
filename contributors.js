@@ -57,7 +57,7 @@
     ] },
     { deck: "ラヴァル", name: "へびいちご", banners: ["hebiichigo-laval-1", "hebiichigo-laval-2", "hebiichigo-laval-3", "hebiichigo-laval-4"], links: hebiichigoLinks },
     { deck: "スクラップ", name: "へびいちご", ...bannerFiles("hebiichigo-scrap"), links: hebiichigoLinks },
-    { deck: "ワーム", name: "以外", accent: "#b29ae6", links: igaiLinks },
+    { deck: "ワーム", name: "以外", banners: ["igai-worm-1", "igai-worm-2", "igai-worm-3", "igai-worm-4"], links: igaiLinks },
     { deck: "サイキック", name: "みどり", gallery: "1103-caam", banners: ["midori-caam-1", "midori-caam-2"], links: midoriLinks },
     { deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", banners: ["osan-gear-1", "osan-gear-2"], newRow: true, links: {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v580";
+const CACHE_NAME = "rulings-1103-v581";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./card-crms-jp015.webp",
@@ -157,6 +157,14 @@ const CORE = [
   "./images/credits/igai-morphtronic-1.webp",
   "./images/credits/igai-morphtronic-2-sm.webp",
   "./images/credits/igai-morphtronic-2.webp",
+  "./images/credits/igai-worm-1-sm.webp",
+  "./images/credits/igai-worm-1.webp",
+  "./images/credits/igai-worm-2-sm.webp",
+  "./images/credits/igai-worm-2.webp",
+  "./images/credits/igai-worm-3-sm.webp",
+  "./images/credits/igai-worm-3.webp",
+  "./images/credits/igai-worm-4-sm.webp",
+  "./images/credits/igai-worm-4.webp",
   "./images/credits/hebiichigo-laval-1-sm.webp",
   "./images/credits/hebiichigo-laval-1.webp",
   "./images/credits/hebiichigo-laval-2-sm.webp",
@@ -800,11 +808,11 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=580",
+  "./site-release.js?v=581",
   "./menu-content.js?v=574",
-  "./recent-updates.js?v=580",
+  "./recent-updates.js?v=581",
   "./management-ids.js?v=461",
-  "./contributors.js?v=576",
+  "./contributors.js?v=581",
   "./card-margins.js?v=580",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",

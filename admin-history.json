@@ -1,6 +1,31 @@
 {
-  "sourceCommit": "069d01035bc901beb0f74721bb3d9069dc4d3801",
+  "sourceCommit": "d9aaee22e8c99a0e30ad76e07d92ffb48cff24f1",
   "entries": [
+    {
+      "sha": "d9aaee22e8c99a0e30ad76e07d92ffb48cff24f1",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T22:10:58+09:00",
+      "date": "2026-12-24T22:10:58+09:00",
+      "message": "v580 新規４枚と《幻獣の角》のコントロール交換時のQ&Aを追加\n\n実装担当：Codex\n変更内容：ブラック・ボンバー、魔導雑貨商人、大樹海、ライヤー・ワイヤーの画像・英語版・効果タグを登録。大樹海の環境別回答と幻獣の角の裁定根拠を含むQ&A計11件を追加。",
+      "files": [
+        "admin-history.json",
+        "card-303-025.webp",
+        "card-abpf-jp071.webp",
+        "card-crms-jp015.webp",
+        "card-crms-jp060.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-english-traps.js",
+        "card-margins.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v580.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "069d01035bc901beb0f74721bb3d9069dc4d3801",
       "author": "sabae5280",
