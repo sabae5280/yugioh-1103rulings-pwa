@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "773a0ae56ce615903c88ccc83a34c3fcf253cac0",
+  "sourceCommit": "3ce41b1d31ea8133206e120975da6363c2d00cf8",
   "entries": [
+    {
+      "sha": "3ce41b1d31ea8133206e120975da6363c2d00cf8",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T11:02:54+09:00",
+      "date": "2026-12-24T11:02:54+09:00",
+      "message": "v565 効果タグの表記を統一し、90枚の登録漏れを修正\n\n実装担当：Codex\n変更内容：リバース効果19件、ダメージステップ30件、名称ターン1 18件、残存効果19件、時の任意9件（合計95件）を反映。チェーン・発動場所・召喚制限・条件タグ・ダメステ表示を共通処理で整理し、AGENTS.mdに登録基準を追加。カード本文・補足・概要・Q&Aは維持。公開情報・更新履歴・PWAキャッシュを更新。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-profile.js",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "773a0ae56ce615903c88ccc83a34c3fcf253cac0",
       "author": "igaiundine",

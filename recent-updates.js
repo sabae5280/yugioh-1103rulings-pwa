@@ -1,4 +1,6 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-24","batch":"2026-12-24-v566","implementer":"Codex","card":"死霊ゾーマ","change":"効果タグ整理","summary":"戦闘破壊時のダメージ効果に「墓地または除外状態で発動」を登録し、発動場所の保留を解除。"},
+  {"date":"2026-12-24","batch":"2026-12-24-v566","implementer":"Codex","card":"武神帝－カグツチ","change":"効果タグ整理","summary":"同名カードの枚数制限を類似カードと揃えて「分類されない効果：存在できる枚数」とし、分類の保留を解除。"},
   {"date":"2026-12-24","batch":"2026-12-24-v565","implementer":"Codex","card":"ヴェルズ・アザトホース","change":"効果タグ整理","summary":"「リバース効果」の登録漏れを修正。"},
   {"date":"2026-12-24","batch":"2026-12-24-v565","implementer":"Codex","card":"ヴェルズ・フレイス","change":"効果タグ整理","summary":"「リバース効果」の登録漏れを修正。"},
   {"date":"2026-12-24","batch":"2026-12-24-v565","implementer":"Codex","card":"エーリアン・グレイ","change":"効果タグ整理","summary":"「リバース効果」の登録漏れを修正。"},
