@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "4c041121ceedb0304b93f3e5cb6fa81b58c0eb66",
+  "sourceCommit": "e4d59953e393fa9a98d58cae847cce979a6e955b",
   "entries": [
+    {
+      "sha": "e4d59953e393fa9a98d58cae847cce979a6e955b",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-24T20:58:03+09:00",
+      "date": "2026-12-24T20:58:03+09:00",
+      "message": "v576 1103環境のサイキックとクイックのレシピ、ヴォルカニックダークのバナーを更新\n\n実装担当：Codex\n変更内容：【カーム1kill】を【サイキック】に改称し、共有リンクと監修情報を維持。みどり氏の２デッキをメイン40枚・EX15枚・サイド15枚のレシピに差し替え。たかはし氏の一覧・詳細バナー、更新履歴とオフラインキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "images/credits/takahashi-volcanic-dark-576-sm.webp",
+        "images/credits/takahashi-volcanic-dark-576.webp",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4c041121ceedb0304b93f3e5cb6fa81b58c0eb66",
       "author": "sabae5280",

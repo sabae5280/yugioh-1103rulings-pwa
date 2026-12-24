@@ -1,4 +1,4 @@
-// 1103環境　監修カードとサンプルレシピ（表示順）。
+// 1103環境　監修カードとサンプルレシピ。
 (() => {
 "use strict";
 const galleries = {
@@ -99,7 +99,7 @@ const gearRecipe = {
   ]
 };
 
-// 画像の左上から順に並べ、同じカードが続く場合だけ枚数をまとめる。
+// 元画像の順に登録し、採用枚数とレベル・ランクが同じ場合の表示順に使う。
 const recipes = {
   "1103-gear": gearRecipe,
   "1103-falconbeat": {
@@ -1032,6 +1032,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
  #details h2{font-size:clamp(16px,4.9cqw,22px);margin:4px 0}
  .round{top:33%}
 }
+/* 狭い画面では背景の中心がケースに隠れるため、指定の絵柄だけ上に寄せる。 */
+@container (max-width:480px){
+ :host(:not(.expanded)) .recipe:not(.focused) #stage.raised-art{background-size:auto,122% auto;background-position:center,center 83%}
+}
 @media(max-width:560px){
  .focused #stage{height:clamp(380px,59svh,510px)}
  .bar{padding:0 10px;gap:6px;height:44px}
@@ -1068,6 +1072,7 @@ function cardData(name) {
   const sample = recipeOnly[name];
   if (!card && sample) {
     return {name, ...sample, img:"./recipe-" + sample.cid + ".png",
+      levelOrRank: Number(sample.stats.match(/(?:レベル|ランク)(\d+)/)?.[1] ?? 0),
       url:"https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=" + sample.cid + "&ope=2&request_locale=ja"};
   }
   const records = window.GBCardRecords?.[card?.name] || [];
@@ -1080,7 +1085,19 @@ function cardData(name) {
     : type === "spell" ? "魔法カード" : type === "trap" ? "罠カード" : "";
   const img = shared ? card?.cardImages?.[index] : card?.imageVariants?.[0]?.src || card?.image || card?.cardImages?.[0];
   return { name:shared ? name : card?.name || name, target:card?.name || name,
+    levelOrRank: Number(s.rank || s.level || 0),
     en:record?.en || "", kind:s.kind || "", stats, qa:rulingEntries(card).length, img };
+}
+
+// 区分ごとに同名カードの枚数を合計。魔法・罠は同じ枚数のモンスターの後に置く。
+function recipeCards(entries) {
+  const counts = new Map();
+  for (const [name, copies] of entries) {
+    counts.set(name, (counts.get(name) || 0) + copies);
+  }
+  return Array.from(counts, ([name, copies]) => ({ card: cardData(name), copies }))
+    .sort((a, b) => b.copies - a.copies || b.card.levelOrRank - a.card.levelOrRank)
+    .flatMap(({ card, copies }) => Array(copies).fill(card));
 }
 
 // Show the card name for missing scans. Reserve full-resolution requests for the zoomed card.
@@ -1247,6 +1264,8 @@ const backgrounds = {
   "1103-hero": ["images/credit-backgrounds/1103-hero.webp","42%"], // ミラクル・フュージョン
   "1103-karakuri": ["images/credit-backgrounds/1103-karakuri.webp","20%"], // 借カラクリ蔵
   "1103-water-synchro": ["images/credit-backgrounds/1103-water-synchro.webp","16%"], // ジェネクス・ウンディーネ
+  "1103-quick": ["images/credit-backgrounds/1103-quick.webp","60%","raised-art"],
+  "1103-caam": ["images/credit-backgrounds/1103-caam.png","75%","raised-art"],
   "1103-blackwing": ["images/credit-backgrounds/1103-blackwing.webp","55%"], // 黒い旋風
   "1103-dragunity": ["images/credit-backgrounds/1103-dragunity.webp","20%"], // 竜の渓谷
   "1103-gladiator": ["images/credit-backgrounds/1103-gladiator-575.jpeg","64%"],
@@ -1293,7 +1312,7 @@ window.mountCreditCards = function(host, person, onOpen) {
   let section = groups[0];
   function sectionData(key) {
     if (!recipe) return (galleries[person.gallery] || []).map(cardData);
-    return recipe[key].flatMap(([name, copies]) => Array(copies).fill(cardData(name)));
+    return recipeCards(recipe[key]);
   }
   let data = sectionData(section);
   const switcher = recipe ? `<div id="sections" role="group" aria-label="デッキ切り替え" hidden>
@@ -1338,8 +1357,9 @@ window.mountCreditCards = function(host, person, onOpen) {
   const era = directory?.querySelector(".credit-tabs [aria-selected=true]")?.textContent;
   const background = backgrounds[recipeKey || pendingBackgrounds[era]?.[person.deck]];
   if (background) {
-    const [image, y] = background;
+    const [image, y, framing] = background;
     stage.classList.add("illustrated");
+    if (framing) stage.classList.add(framing);
     stage.style.setProperty("--art", 'url("./' + image + '")');
     stage.style.setProperty("--art-y", y);
   }
