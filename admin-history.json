@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "3a8f8ecdc22de0240134087a4e83a436584c30bf",
+  "sourceCommit": "bbf4daa9c739e7950e54048aede72bb8c3b15cfc",
   "entries": [
+    {
+      "sha": "bbf4daa9c739e7950e54048aede72bb8c3b15cfc",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T17:04:11+09:00",
+      "date": "2026-12-24T17:04:11+09:00",
+      "message": "v574 本サイトの表記を統一し、編集ルール７項目をSTYLEGUIDE.mdに追加\n\n実装担当：Codex\n変更内容：サイトの呼称、用語、数字、漢字とひらがな、処理・裁定の説明を整理。カード原文、引用、ユーモアQ&A、管理IDと旧リンクを保持し、効果タグとの対応を更新。今後の原稿作成時にはSTYLEGUIDE.mdを参照。",
+      "files": [
+        "STYLEGUIDE.md",
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-profile.js",
+        "decision-flow.js",
+        "editorial-style.js",
+        "index.html",
+        "menu-content.js",
+        "menu-guide.js",
+        "recent-updates.js",
+        "rulings-update-v551.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3a8f8ecdc22de0240134087a4e83a436584c30bf",
       "author": "igaiundine",

@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v574";
+const CACHE_NAME = "rulings-1103-v575";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./card-anpr-jp030.webp",
@@ -110,6 +110,32 @@ const CORE = [
   "./images/credits/water-synchro-2-v544.webp",
   "./images/credits/water-synchro-3-sm.webp",
   "./images/credits/water-synchro-3.webp",
+  "./images/credits/gravekeeper-1-sm.webp",
+  "./images/credits/gravekeeper-1.webp",
+  "./images/credits/gravekeeper-2-sm.webp",
+  "./images/credits/gravekeeper-2.webp",
+  "./images/credits/gravekeeper-3-sm.webp",
+  "./images/credits/gravekeeper-3.webp",
+  "./images/credits/midori-caam-1-sm.webp",
+  "./images/credits/midori-caam-1.webp",
+  "./images/credits/midori-caam-2-sm.webp",
+  "./images/credits/midori-caam-2.webp",
+  "./images/credits/midori-quick-sm.webp",
+  "./images/credits/midori-quick.webp",
+  "./images/credits/osan-gear-1-sm.webp",
+  "./images/credits/osan-gear-1.webp",
+  "./images/credits/osan-gear-2-sm.webp",
+  "./images/credits/osan-gear-2.webp",
+  "./images/credits/takahashi-volcanic-dark-sm.webp",
+  "./images/credits/takahashi-volcanic-dark.webp",
+  "./images/credits/takayanagi-gusto-1-sm.webp",
+  "./images/credits/takayanagi-gusto-1.webp",
+  "./images/credits/takayanagi-gusto-2-sm.webp",
+  "./images/credits/takayanagi-gusto-2.webp",
+  "./images/credits/takayanagi-gusto-3-sm.webp",
+  "./images/credits/takayanagi-gusto-3.webp",
+  "./images/credits/takayanagi-gusto-4-sm.webp",
+  "./images/credits/takayanagi-gusto-4.webp",
   "./images/credits/zigzag-1-sm.webp",
   "./images/credits/zigzag-1.webp",
   "./images/credits/zigzag-2-sm.webp",
@@ -442,6 +468,10 @@ const CORE = [
   "./images/cards-20261223/10264.jpeg",
   "./images/cards-20261223/7597.jpeg",
   "./images/cards-20261223/7644.jpeg",
+  "./recipe-7679.png",
+  "./recipe-7737.png",
+  "./recipe-7900.png",
+  "./recipe-9181.png",
   "./recipe-8200.png",
   "./recipe-8378.png",
   "./recipe-4895.png",
@@ -546,7 +576,9 @@ const CORE = [
   "./images/credit-backgrounds/1103-water-synchro.webp",
   "./images/credit-backgrounds/1103-blackwing.webp",
   "./images/credit-backgrounds/1103-dragunity.webp",
-  "./images/credit-backgrounds/1103-gladiator-548.webp",
+  "./images/credit-backgrounds/1103-gladiator-575.jpeg",
+  "./images/credit-backgrounds/1103-gusto.webp",
+  "./images/credit-backgrounds/1103-volcanic-dark.jpeg",
   "./images/credit-backgrounds/1103-lightsworn-548.webp",
   "./images/credit-backgrounds/1103-gravekeeper.webp",
   "./images/credit-backgrounds/1103-worm.webp",
@@ -757,11 +789,11 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=574",
+  "./site-release.js?v=575",
   "./menu-content.js?v=574",
-  "./recent-updates.js?v=574",
+  "./recent-updates.js?v=575",
   "./management-ids.js?v=461",
-  "./contributors.js?v=563",
+  "./contributors.js?v=575",
   "./card-margins.js?v=573",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
@@ -1023,7 +1055,7 @@ const CORE = [
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-draw.js?v=496",
-  "./credit-cards.js?v=563",
+  "./credit-cards.js?v=575",
   "./humor-qa.js?v=556",
   "./editorial-style.js?v=574",
   "./app.js?v=574",
@@ -1054,8 +1086,7 @@ const CORE = [
   "./icons/icon-192.png",
   "./styles.css?v=530",
   "./menu-update.css?v=536",
-  "./charcoal.css?v=563",
-  "./preview-credit-9da532e527.webp",
+  "./charcoal.css?v=575",
   "./admin-mode.css?v=319",
   "./icons/icon-512.png",
   "./fonts/gb-title.woff2",
@@ -1085,15 +1116,6 @@ self.addEventListener("activate", event => {
           if (!isMedia(new URL(key.url))) await cache.delete(key);
         }
         if (keys.some(key => isMedia(new URL(key.url)))) continue;
-      }
-      // v562 の画像は表示時に別のメディアキャッシュにも保存される。
-      if (version[1] === "562" && await caches.has(MEDIA_CACHE)) {
-        const previous = await caches.open(name);
-        const media = await caches.open(MEDIA_CACHE);
-        const published = new Set(CORE.map(path => new URL(path, self.registration.scope).href));
-        const retired = (await previous.keys()).filter(key =>
-          isMedia(new URL(key.url)) && !published.has(key.url));
-        await Promise.all(retired.map(key => media.delete(key, { ignoreSearch: true })));
       }
       await caches.delete(name);
     }

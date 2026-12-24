@@ -1,4 +1,11 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【ガスタ】","menuPage":"credits","credit":"1103-gusto","change":"デッキ追加","summary":"1103環境に高柳氏の監修バナー４種とサンプルレシピ（メイン４７枚・エクストラ１５枚）を追加。【魔轟神】と同じリンクを掲載。"},
+  {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【ヴォルカニックダーク】","menuPage":"credits","credit":"1103-volcanic-dark","change":"デッキ追加","summary":"1103環境にたかはし氏の監修バナー、Xへのリンクとサンプルレシピ（メイン４３枚・エクストラ１５枚・サイド１５枚）を追加。"},
+  {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【クイック】","menuPage":"credits","credit":"1103-quick","change":"再掲載","summary":"1103環境の【水シンクロ】の右隣に、みどり氏の監修バナーとサンプルレシピ（メイン４３枚・エクストラ１５枚・サイド１５枚）を再掲載。"},
+  {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【カーム1kill】","menuPage":"credits","credit":"1103-caam","change":"再掲載","summary":"1103環境の【スクラップ】の下に、みどり氏の監修バナー２種とサンプルレシピ（メイン４３枚・エクストラ１５枚）を再掲載。"},
+  {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【墓守】","menuPage":"credits","credit":"1103-gravekeeper","change":"画像更新","summary":"墓守村の監修バナー３種を追加。一覧を開くたびにランダムで１枚を表示。"},
+  {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【歯車街・ギミック系】","menuPage":"credits","credit":"1103-gear","change":"画像更新","summary":"おーさん 氏の監修バナー２種を追加。一覧を開くたびにランダムで１枚を表示。"},
+  {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【剣闘獣】","menuPage":"credits","credit":"1103-gladiator","change":"背景画像更新","summary":"1103環境のサンプルレシピの背景画像を差し替え。"},
   {"date": "2026-12-24", "batch": "2026-12-24-v574", "implementer": "Codex", "card": "本サイトの表記統一", "change": "表記整理", "menuPage": "about", "summary": "サイトの呼称、用語、数字、漢字とひらがな、効果処理の説明、裁定を採用した根拠の書き方を統一。裁定の内容に変更はありません。"},
   {"date":"2026-12-24","batch":"2026-12-24-v573","implementer":"Codex","card":"ジェネティック・ウーマン","change":"カード追加","summary":"除外されたサイキック族の回収とエクストラデッキへの戻し方。","added":0,"qaIds":[]},
   {"date":"2026-12-24","batch":"2026-12-24-v573","implementer":"Codex","card":"カバリスト","change":"カード追加","summary":"戦闘破壊時の手札への追加とダメージステップ終了時の発動。","added":0,"qaIds":[]},
