@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v571";
+const CACHE_NAME = "rulings-1103-v572";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./card-phsw-jp015.webp",
@@ -244,6 +244,7 @@ const CORE = [
   "./rulings-update-v564.js?v=564",
   "./rulings-update-v570.js?v=570",
   "./rulings-update-v571.js?v=571",
+  "./rulings-update-v572.js?v=572",
   "./card-een-jp048.webp",
   "./card-pp11-jp001.webp",
   "./card-taev-jp048.webp",
@@ -748,9 +749,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=571",
+  "./site-release.js?v=572",
   "./menu-content.js?v=514",
-  "./recent-updates.js?v=571",
+  "./recent-updates.js?v=572",
   "./management-ids.js?v=461",
   "./contributors.js?v=563",
   "./card-margins.js?v=571",
