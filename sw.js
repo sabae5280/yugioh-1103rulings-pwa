@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v581";
+const CACHE_NAME = "rulings-1103-v582";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./card-crms-jp015.webp",
@@ -295,7 +295,7 @@ const CORE = [
   "./rulings-update-v572.js?v=572",
   "./rulings-update-v573.js?v=573",
   "./rulings-update-v578.js?v=578",
-  "./rulings-update-v580.js?v=580",
+  "./rulings-update-v580.js?v=582",
   "./card-een-jp048.webp",
   "./card-pp11-jp001.webp",
   "./card-taev-jp048.webp",
@@ -808,9 +808,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=581",
+  "./site-release.js?v=582",
   "./menu-content.js?v=574",
-  "./recent-updates.js?v=581",
+  "./recent-updates.js?v=582",
   "./management-ids.js?v=461",
   "./contributors.js?v=581",
   "./card-margins.js?v=580",
@@ -1094,7 +1094,7 @@ const CORE = [
   "./damage-data.js?v=550",
   "./damage-art.webp?v=420",
   "./damage-extra.webp?v=421",
-  "./decision-flow.js?v=574",
+  "./decision-flow.js?v=582",
   "./decision-flow.css?v=569",
   "./reference-library.js?v=517",
   "./menu-guide.js?v=574",

@@ -1,4 +1,6 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-24","batch":"2026-12-24-v582","implementer":"Codex","card":"大樹海","change":"Q&A追加","summary":"コントロールが移った昆虫族モンスターが破壊された場合の発動者と、2008年の記録と異なる処理を採用する根拠を掲載。","qaIds":["R-8055Q008"],"added":1},
+  {"date":"2026-12-24","batch":"2026-12-24-v582","implementer":"Codex","card":"幻獣の角","change":"Q&A修正","summary":"《TG1-EM1》でコントロールを入れ替えた場合の裁定根拠にTF6の検証結果を追記。","qaIds":["R-9006H001"]},
   {"date":"2026-12-24","batch":"2026-12-24-v581","implementer":"Codex","card":"【ワーム】","menuPage":"credits","credit":"1103-worm","change":"画像追加","summary":"1103環境に以外氏の監修バナー４種を追加。一覧を開くたびに１枚をランダムで選び、詳細にも同じ絵柄を表示。"},
   {"date":"2026-12-24","batch":"2026-12-24-v580","implementer":"Codex","card":"ブラック・ボンバー","change":"カード追加","summary":"召喚時の発動タイミングと特殊召喚したモンスターの効果の無効化。","added":0,"qaIds":[]},
   {"date":"2026-12-24","batch":"2026-12-24-v580","implementer":"Codex","card":"魔導雑貨商人","change":"カード追加","summary":"リバース時の処理と、魔法・罠カードが出なかった場合や《ライオウ》適用中の扱い。","added":3,"qaIds":["R-5663Q001","R-5663Q002","R-5663Q003"]},

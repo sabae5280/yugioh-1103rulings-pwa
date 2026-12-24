@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "d9aaee22e8c99a0e30ad76e07d92ffb48cff24f1",
+  "sourceCommit": "d36b86584d184cf50f23303861fd8d371b3ecacd",
   "entries": [
+    {
+      "sha": "d36b86584d184cf50f23303861fd8d371b3ecacd",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-24T22:20:26+09:00",
+      "date": "2026-12-24T22:20:26+09:00",
+      "message": "v581 1103環境のワームに以外氏の監修バナー４種を追加\n\n実装担当：Codex\n変更内容：【ワーム】の監修者一覧で４種からランダムに１枚を選び、詳細にも同じ絵柄を表示。更新履歴とオフラインキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "images/credits/igai-worm-1-sm.webp",
+        "images/credits/igai-worm-1.webp",
+        "images/credits/igai-worm-2-sm.webp",
+        "images/credits/igai-worm-2.webp",
+        "images/credits/igai-worm-3-sm.webp",
+        "images/credits/igai-worm-3.webp",
+        "images/credits/igai-worm-4-sm.webp",
+        "images/credits/igai-worm-4.webp",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d9aaee22e8c99a0e30ad76e07d92ffb48cff24f1",
       "author": "igaiundine",
