@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v575";
+const CACHE_NAME = "rulings-1103-v576";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./card-anpr-jp030.webp",
@@ -126,8 +126,8 @@ const CORE = [
   "./images/credits/osan-gear-1.webp",
   "./images/credits/osan-gear-2-sm.webp",
   "./images/credits/osan-gear-2.webp",
-  "./images/credits/takahashi-volcanic-dark-sm.webp",
-  "./images/credits/takahashi-volcanic-dark.webp",
+  "./images/credits/takahashi-volcanic-dark-576-sm.webp",
+  "./images/credits/takahashi-volcanic-dark-576.webp",
   "./images/credits/takayanagi-gusto-1-sm.webp",
   "./images/credits/takayanagi-gusto-1.webp",
   "./images/credits/takayanagi-gusto-2-sm.webp",
@@ -789,11 +789,11 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=575",
+  "./site-release.js?v=576",
   "./menu-content.js?v=574",
-  "./recent-updates.js?v=575",
+  "./recent-updates.js?v=576",
   "./management-ids.js?v=461",
-  "./contributors.js?v=575",
+  "./contributors.js?v=576",
   "./card-margins.js?v=573",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
@@ -1055,7 +1055,7 @@ const CORE = [
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-draw.js?v=496",
-  "./credit-cards.js?v=575",
+  "./credit-cards.js?v=576",
   "./humor-qa.js?v=556",
   "./editorial-style.js?v=574",
   "./app.js?v=574",

@@ -58,7 +58,7 @@
     { deck: "ラヴァル", name: "へびいちご", banners: ["hebiichigo-laval-1", "hebiichigo-laval-2", "hebiichigo-laval-3", "hebiichigo-laval-4"], links: hebiichigoLinks },
     { deck: "スクラップ", name: "へびいちご", ...bannerFiles("hebiichigo-scrap"), links: hebiichigoLinks },
     { deck: "ワーム", name: "以外", accent: "#b29ae6", links: igaiLinks },
-    { deck: "カーム1kill", name: "みどり", gallery: "1103-caam", banners: ["midori-caam-1", "midori-caam-2"], links: midoriLinks },
+    { deck: "サイキック", name: "みどり", gallery: "1103-caam", banners: ["midori-caam-1", "midori-caam-2"], links: midoriLinks },
     { deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", banners: ["osan-gear-1", "osan-gear-2"], newRow: true, links: {
       X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },
@@ -71,7 +71,7 @@
     { deck: "特殊ギミック・難解系", name: "どろーん", gallery: "1103-gimmicks", accent: "#8dd6e3", links: {
       X: "https://x.com/doromoco?s=11" } },
     { deck: "ガスタ", name: "高柳", gallery: "1103-gusto", banners: ["takayanagi-gusto-1", "takayanagi-gusto-2", "takayanagi-gusto-3", "takayanagi-gusto-4"], links: takayanagiLinks },
-    { deck: "ヴォルカニックダーク", name: "たかはし", gallery: "1103-volcanic-dark", ...bannerFiles("takahashi-volcanic-dark"),
+    { deck: "ヴォルカニックダーク", name: "たかはし", gallery: "1103-volcanic-dark", ...bannerFiles("takahashi-volcanic-dark-576"),
       links: { X: "https://x.com/ikkinisemeotosu?s=11" } }
   ];
   const byEnvironment = {

@@ -1,4 +1,7 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-24","batch":"2026-12-24-v576","implementer":"Codex","card":"【ヴォルカニックダーク】","menuPage":"credits","credit":"1103-volcanic-dark","change":"画像更新","summary":"1103環境のたかはし氏の監修バナーを、一覧・詳細ともに差し替え。"},
+  {"date":"2026-12-24","batch":"2026-12-24-v576","implementer":"Codex","card":"【サイキック】","menuPage":"credits","credit":"1103-caam","change":"名称・レシピ更新","summary":"1103環境の【カーム1kill】を【サイキック】に改称。みどり氏のサンプルレシピをメイン40枚・EX15枚・サイド15枚の構成に変更。"},
+  {"date":"2026-12-24","batch":"2026-12-24-v576","implementer":"Codex","card":"【クイック】","menuPage":"credits","credit":"1103-quick","change":"レシピ更新","summary":"1103環境のみどり氏のサンプルレシピをメイン40枚・EX15枚・サイド15枚の構成に変更。"},
   {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【ガスタ】","menuPage":"credits","credit":"1103-gusto","change":"デッキ追加","summary":"1103環境に高柳氏の監修バナー４種とサンプルレシピ（メイン４７枚・エクストラ１５枚）を追加。【魔轟神】と同じリンクを掲載。"},
   {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【ヴォルカニックダーク】","menuPage":"credits","credit":"1103-volcanic-dark","change":"デッキ追加","summary":"1103環境にたかはし氏の監修バナー、Xへのリンクとサンプルレシピ（メイン４３枚・エクストラ１５枚・サイド１５枚）を追加。"},
   {"date":"2026-12-24","batch":"2026-12-24-v575","implementer":"Codex","card":"【クイック】","menuPage":"credits","credit":"1103-quick","change":"再掲載","summary":"1103環境の【水シンクロ】の右隣に、みどり氏の監修バナーとサンプルレシピ（メイン４３枚・エクストラ１５枚・サイド１５枚）を再掲載。"},
