@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "633484bd10d86b2fe476aba22e65d17cc15abcc9",
+  "sourceCommit": "67de1bce642173ce5a5709994ab301df7974eef5",
   "entries": [
+    {
+      "sha": "67de1bce642173ce5a5709994ab301df7974eef5",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T12:44:27+09:00",
+      "date": "2026-12-24T12:44:27+09:00",
+      "message": "v569 ギアギアングラーのタグ確定と裁定決定フローチャートの整理\n\n実装担当：Codex\n変更内容：ギアギアングラーの「発動の制限」を「処理後の制限」に変更し「残存効果」を追加、保留解除と採用根拠をAGENTS.mdに記録。裁定決定フローチャートの「各環境における裁定の採用時期」を「記録の調べ方と補足」配下の折りたたみ項目へ移動（原文維持）。カード本文・概要・Q&Aとv568の変更を維持。更新履歴・公開情報・PWAキャッシュを更新。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-effect-rows.js",
+        "decision-flow.css",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "633484bd10d86b2fe476aba22e65d17cc15abcc9",
       "author": "YNF45450721",
