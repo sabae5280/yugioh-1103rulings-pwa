@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v563";
+const CACHE_NAME = "rulings-1103-v564";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./card-305-038.webp",
@@ -229,6 +229,7 @@ const CORE = [
   "./rulings-update-v558.js?v=560",
   "./rulings-update-v559.js?v=559",
   "./rulings-update-v561.js?v=561",
+  "./rulings-update-v564.js?v=564",
   "./card-een-jp048.webp",
   "./card-pp11-jp001.webp",
   "./card-taev-jp048.webp",
@@ -733,9 +734,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=563",
+  "./site-release.js?v=564",
   "./menu-content.js?v=514",
-  "./recent-updates.js?v=563",
+  "./recent-updates.js?v=564",
   "./management-ids.js?v=461",
   "./contributors.js?v=563",
   "./card-margins.js?v=559",
@@ -751,9 +752,9 @@ const CORE = [
   "./card-profile.css?v=545",
   "./card-records.js?v=550",
   "./card-effect-rows.js?v=559",
-  "./card-english-traps.js?v=529",
-  "./card-english-spells.js?v=529",
-  "./card-english-monsters.js?v=529",
+  "./card-english-traps.js?v=564",
+  "./card-english-spells.js?v=564",
+  "./card-english-monsters.js?v=564",
   "./card-profile.js?v=557",
   "./rulings-negation-overlap.js?v=458",
   "./rulings-negation-topic.js?v=461",

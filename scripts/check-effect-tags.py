@@ -1,4 +1,5 @@
 """Check the live card renderer against the card data in the current checkout."""
+from argparse import ArgumentParser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -9,6 +10,8 @@ import shutil
 import sys
 
 from playwright.sync_api import sync_playwright
+
+from english_cards import check_english
 
 
 # 管理者承認済みのカード名・質問・回答を改行で結合した原稿。変更時は AGENTS.md を参照。
@@ -60,6 +63,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def main():
+    parser = ArgumentParser()
+    parser.add_argument("--english", type=Path, metavar="JSON",
+                        help="未登録カードの米国版候補を新規JSONへ出力、または確認済みJSONを登録")
+    args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     handler = partial(QuietHandler, directory=str(root))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as playwright:
@@ -72,6 +79,10 @@ def main():
                    route.request.url.startswith(origin) and route.request.resource_type in
                    {"document", "script", "stylesheet"} else route.abort())
         page.goto(origin, wait_until="domcontentloaded")
+        try:
+            check_english(page, root, args.english)
+        except (ValueError, OSError) as error:
+            sys.exit(str(error))
         review = page.evaluate("() => GBProfile.auditEffectTags(allRulings)")
         check_humor(page)
         browser.close()
