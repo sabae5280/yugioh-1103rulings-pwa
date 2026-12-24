@@ -214,6 +214,7 @@ window.GBProfile = (() => {
     'デュエル中1度（使用）': '同一デュエル中、同名カードの効果を１度しか使用できません。発動や効果が無効になった場合も使用回数に数えます。',
     'デュエル中1度（適用）': '同一デュエル中に１度だけ効果を適用できます。発動・効果が無効になった場合の取り扱いは個別の補足を確認してください。',
     'デュエル中1度（特殊召喚）': '同一デュエル中に１度だけ、指定の特殊召喚を行えます。召喚無効時の扱いは個別の補足を確認してください。',
+    '相手エンドフェイズ': '相手のエンドフェイズに発動する効果です。',
     '回数制限': '効果を使える回数や、同じ方法で特殊召喚できる回数などに上限があります。',
     '発動条件': '発動を宣言するために満たしておく必要がある条件です。',
     '発動ターンの制限': 'カードや効果の発動に伴う、そのターン全体の行動制限です。発動前に制限対象の行動を済ませている場合や、発動・効果が無効になった場合の扱いは個別の補足を確認してください。',
@@ -440,6 +441,9 @@ window.GBProfile = (() => {
     const notes = basicLines(overview);
     if (fingerprint(notes.join('\n')) !== entry[1]) return '';
     const html = [];
+    if (entry[2][0]?.[2]?.separateActivation) {
+      html.push('<div class="gbp-tags">' + badge('カードの発動','active','bolt') + badge('魔法＆罠ゾーンで発動','place','zone') + badge('対象を取らない','target','noTarget') + (d.stats.type === 'trap' ? badge('ダメステ発動不可','rule','noDamage') : '') + '</div>');
+    }
     const hideActivationLabel = hideSimpleActivation(d, entry[2].map(([type, , options]) => ({type, ...options})));
     let line = 0, offset = 0;
     if (material) {

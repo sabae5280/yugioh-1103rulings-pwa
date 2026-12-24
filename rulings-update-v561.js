@@ -8,7 +8,7 @@
   window.CARD_TITLE_RUBY[name] = [["【"],["複数","ふくすう"],["の"],["誘発効果","ゆうはつこうか"],["が"],["発動","はつどう"],["する"],["場合","ばあい"],["】"]];
   window.RULINGS.push({
     name, reading, type: "category", environments: ["1103", "1209", "1402"],
-    coverImage: "./segoc-cover.webp",
+    coverImage: "./segoc-cover.webp?v=571",
     aliases: ["同時に複数のカードが発動した場合", "同時誘発", "誘発効果の発動順序", "SEGOC"],
     basicHeading: "基本情報", damageStepGuide: false,
     overview: `■同一タイミングに複数の誘発効果が発動する場合

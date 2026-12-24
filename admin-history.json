@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "67de1bce642173ce5a5709994ab301df7974eef5",
+  "sourceCommit": "b1acb36adca812085d75d4017caadd16af44dbfa",
   "entries": [
+    {
+      "sha": "b1acb36adca812085d75d4017caadd16af44dbfa",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T13:16:30+09:00",
+      "date": "2026-12-24T13:16:30+09:00",
+      "message": "v570 《おジャマ》通常モンスターとデルタハリケーンを追加し、同時誘発の画像と管理IDを更新\n\n実装担当：Codex\n変更内容：３枚の個別リンク・カード詳細、通常魔法、英語版４枚と提供画像５枚を登録。複数の誘発効果のQ&A２件は旧IDの互換性を維持し公開IDに統一。管理IDの登録ルール、更新履歴、公開情報、キャッシュを更新。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-305-003.webp",
+        "card-306-001.webp",
+        "card-306-002.webp",
+        "card-306-034.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-margins.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v561.js",
+        "rulings-update-v570.js",
+        "segoc-cover.webp",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "67de1bce642173ce5a5709994ab301df7974eef5",
       "author": "igaiundine",
