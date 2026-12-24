@@ -6267,7 +6267,6 @@
             "chain": true,
             "location": "フィールド",
             "targets": false,
-            "damageStep": false,
             "cost": "このカードのエクシーズ素材を１つ取り除いて",
             "lingering": true
           }

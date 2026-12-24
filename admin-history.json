@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "e4d59953e393fa9a98d58cae847cce979a6e955b",
+  "sourceCommit": "dacf09cde4b99e2a54fea83074e5acdebd7030f2",
   "entries": [
+    {
+      "sha": "dacf09cde4b99e2a54fea83074e5acdebd7030f2",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-24T21:12:29+09:00",
+      "date": "2026-12-24T21:12:29+09:00",
+      "message": "v577 サイキック・クイックの背景を追加し、全レシピの表示順を採用枚数順に変更\n\n実装担当：Codex\n変更内容：みどり氏の２デッキに提供画像を設定し、スマホ幅での表示位置を調整。各レシピのメイン・EX・サイドを採用枚数の多い順、同数ならレベル・ランクの高い順に表示。デッキの構成を維持し、更新履歴とオフラインキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "credit-cards.js",
+        "images/credit-backgrounds/1103-caam.png",
+        "images/credit-backgrounds/1103-quick.webp",
+        "images/credit-backgrounds/CREDITS.txt",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e4d59953e393fa9a98d58cae847cce979a6e955b",
       "author": "sabae5280",
