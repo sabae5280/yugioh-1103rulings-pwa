@@ -9,6 +9,12 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "8321:v1": [177201925,3241293874,[["起動効果",[4],{"location":"モンスターゾーン","targets":true,"cost":"１０００ライフポイントを払い","extraTags":["回数制限"]}]]], // ジェネティック・ウーマン
+  "7715:v1": [1953840164,1260822129,[["誘発効果（任意）",[2],{"location":"墓地","targets":false,"damageStep":6,"timing":"時の任意","cost":"８００ライフポイントを払う"}]]], // カバリスト
+  "8050:v1": [3576270631,4046292673,[["カードの発動",[1,4,5],{"location":"魔法＆罠ゾーン","targets":true,"damageStep":false}]]], // 念動収集機
+  "7567:v1": [3406770319,2205961559,[["永続効果",[2,3],{"length":63}],["誘発即時効果（任意）",[7,8,9],{"location":"モンスターゾーン","targets":false,"cost":"手札を１枚墓地へ送る","damageStep":true}]]], // マテリアルドラゴン
+  "9596:v1": [2177606011,2377404399,[["起動効果",[3,4,5,6],{"location":"モンスターゾーン","targets":true,"extraTags":["回数制限"]}]]], // ガスタの神官 ムスト
+  "9168:v1": [4272810575,506977087,[["起動効果",[3,5],{"location":"モンスターゾーン","targets":false,"cost":"自分の墓地の「ガスタ」と名のついたモンスター２体をデッキに戻して","extraTags":["発動条件","回数制限"]}]]], // ガスタの静寂 カーム
   "9733:v1": [2650817194,1946790176,[["永続効果",[2,3],{"extraTags":["発動の制限"]}]]], // フォトン・ケルベロス
   "6130:v1": [2377417546,2896190712,[["カードの発動",[2,4,5],{"location":"魔法＆罠ゾーン","targets":false,"extraTags":["発動条件"]}]]], // ハンマーシュート
   "5440:v1": [1384029511,333911976,[["効果の発動（強制）",[2,5,6,7],{"location":"魔法＆罠ゾーン","targets":false,"extraTags":["回数制限","相手エンドフェイズ"],"separateActivation":true,"length":40}],["効果の適用",[9,10,11],{"extraTags":["適用条件"]}]]], // 底なし流砂

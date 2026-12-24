@@ -314,7 +314,7 @@
 .gbp .gbp-tabs.gbp-members strong{font-size:clamp(11px,3.4cqi,14px);line-height:1.5}
 .gbp .gbp-tabs.gbp-members button{min-height:52px}
 @container (min-width:650px){
-  .gbp .gbp-images.gbp-members .category-card-images,.gbp .gbp-tabs.gbp-members{grid-template-columns:repeat(6,minmax(0,1fr));max-width:960px;gap:6px}
+  .gbp .gbp-images.gbp-members .category-card-images:has(> :nth-child(6)),.gbp .gbp-tabs.gbp-members:has(> :nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr));max-width:960px;gap:6px}
   .gbp .gbp-tabs.gbp-members strong{font-size:clamp(12px,1.8cqi,14px)}
   .gbp .gbp-tabs.gbp-members button span{font-size:clamp(11px,1.6cqi,13px)}
 }
