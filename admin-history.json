@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "5558e263cbbf664f51a487db2d797a4b4cc10054",
+  "sourceCommit": "85ea104b9c965e14e9e320d3a6e7e933d7612702",
   "entries": [
+    {
+      "sha": "85ea104b9c965e14e9e320d3a6e7e933d7612702",
+      "author": "YNF45450721",
+      "committer": "web-flow",
+      "authoredAt": "2026-12-24T23:07:28+09:00",
+      "date": "2026-12-24T23:07:28+09:00",
+      "message": "v583 エンドフェイズの優先権解説にサムネイルを追加\n\n実装担当：Codex\r\n変更内容：【エンドフェイズにおける優先権と効果処理】の概要上部に指定のサムネイルを掲載。",
+      "files": [
+        "admin-history.json",
+        "end-phase-priority-cover.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v572.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5558e263cbbf664f51a487db2d797a4b4cc10054",
       "author": "igaiundine",

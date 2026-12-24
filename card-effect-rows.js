@@ -9,6 +9,8 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "8430:v1": [1614372379,2518665867,[["召喚条件",[6]],["特殊召喚の手順",[3,4,5],{"chain":false}],["永続効果",[10]],["誘発効果（強制）",[13],{"location":"モンスターゾーン","targets":false}]]], // サイバー・エルタニン
+  "7809:v1": [138512668,3556498299,[["誘発効果（任意）",[2],{"location":"モンスターゾーン","targets":false,"timing":"時の任意"}]]], // ジェネクス・パワー・プランナー
   "8001:v1": [3733629134,159042455,[["誘発効果（任意）",[2,3,4,5,6],{"location":"モンスターゾーン","targets":true,"timing":"時の任意"}]]], // ブラック・ボンバー
   "5663:v1": [43898492,2399040155,[["リバース効果（強制）",[2,3,5,6],{"location":"モンスターゾーン","targets":false,"damageStep":5}]]], // 魔導雑貨商人
   "8055:v1": [3916812265,481676383,[["効果の発動（任意）",[3,4,5,6,7,9],{"location":"魔法＆罠ゾーン","targets":false,"separateActivation":true,"timing":"時の任意","damageStep":true}]]], // 大樹海
