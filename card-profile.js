@@ -23,7 +23,7 @@ window.GBProfile = (() => {
   // Bespoke notes, links and historical wording take precedence over the shared index.
   const effectTags = {
     9755: { // レスキュー・ラビット
-      verified: {basic: 1778743078, text: {v1: 1237533129}},
+      verified: {basic: 1020382963, text: {v1: 1237533129}},
       published: true, versions: ['v1'],
       breakBefore: 'この効果で特殊召喚したモンスターは',
       rows: [
@@ -41,7 +41,7 @@ window.GBProfile = (() => {
           notes: [
             'エンドフェイズの破壊処理にはチェーンできない。',
             '裏側表示になったモンスターには、以後この破壊処理を行わない。',
-            '当サイトでは、破壊を免れて表側表示で残ったモンスターには、次のターン以降も自分・相手のエンドフェイズごとに破壊処理を行う。'
+            '本サイトでは、破壊を免れて表側表示で残ったモンスターには、次のターン以降も自分・相手のエンドフェイズごとに破壊処理を行う。'
           ]},
         {type: '名称ターン1（使用）', tone: 'alert', icon: 'clock',
           notes: [
@@ -50,7 +50,7 @@ window.GBProfile = (() => {
       ]
     },
     8469: { // 鬼ガエル
-      verified: {basic: 3128404970, text: {v1: 1518945780, v2: 1855668762}},
+      verified: {basic: 3029971185, text: {v1: 1518945780, v2: 1855668762}},
       published: true, versions: ['v1', 'v2'],
       rows: [
         {type: '分類されない効果：召喚ルール', tone: 'rule', icon: 'summon',
@@ -80,7 +80,7 @@ window.GBProfile = (() => {
       ]
     },
     5399: { // 王宮の弾圧
-      verified: {basic: 3752670538, text: {v1: 2327906487, v2: 1924179418, v3: 3317614431}},
+      verified: {basic: 415031916, text: {v1: 2327906487, v2: 1924179418, v3: 3317614431}},
       published: true, versions: ['v1','v2','v3'],
       breakBefore: 'この効果は相手プレイヤーも使用する事ができる。',
       rows: [
@@ -186,7 +186,7 @@ window.GBProfile = (() => {
     '残存効果': '発動した効果の処理が終わった後も、その影響が残ることを指す通称です。',
     '残存効果による処理': '発動した効果が解決した後、エンドフェイズなど指定された時点に、改めて発動せずに行う処理です。元のカードがフィールドから離れても、適用済みの効果や処理の条件に従います。',
     'カードの発動': '魔法・罠カードを手札から表側で出すか、セットした状態から表側にして使うことです。',
-    '効果の発動': '効果を使うためにチェーンブロックを作ることです。すでに表側の魔法・罠が効果だけを発動する場合もあります。',
+    '効果の発動': '効果を使うためにチェーンブロックを作ることです。既に表側の魔法・罠が効果だけを発動する場合もあります。',
     '効果の発動（強制）': '魔法・罠カードとして扱うカードの効果が、条件を満たし発動できる状態であれば必ず発動します。',
     '効果の発動（任意）': '魔法・罠カードとして扱うカードの効果を、条件を満たした時に発動するか選べます。',
     'カードの発動・効果の適用': '魔法・罠カードを発動し、処理後は条件を満たす間、その効果が適用されます。',
@@ -255,7 +255,7 @@ window.GBProfile = (() => {
     if (timing) return damageSteps[timing][1];
     if (term.startsWith(unclassifiedPrefix)) {
       const detail = unclassifiedNotes[term.slice(unclassifiedPrefix.length)];
-      if (detail) return detail + '（当サイトの細分類）';
+      if (detail) return detail + '（本サイトの細分類）';
     }
     if (term === '手札または墓地で発動') return '発動する時に、このカードが手札か墓地にある必要があります。';
     if (term === '墓地または除外状態で発動') return '墓地へ送られた場合は墓地で、表側で除外された場合は除外状態で発動します。';

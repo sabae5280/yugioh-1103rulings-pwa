@@ -41,12 +41,13 @@ const environmentModes = {
   'all': ['1103', '1209', '1402'], '1103': ['1103'],
   '1209': ['1103', '1209'], '1209-only': ['1209'], '1402-only': ['1402']
 };
-const environmentNames = { all: 'すべての掲載カード', '1103': '1103環境', '1209': '1209環境', '1209-only': '1209新規カード・新規裁定', '1402-only': '1402新規カード・新規裁定' };
+const environmentNames = { all: '全ての掲載カード', '1103': '1103環境', '1209': '1209環境', '1209-only': '1209新規カード・新規裁定', '1402-only': '1402新規カード・新規裁定' };
 // Each new visit starts with all cards; old saved environment filters must not hide results.
 let environmentMode = 'all';
 function setEnvironmentMode(mode) {
   environmentMode = Object.hasOwn(environmentModes, mode) ? mode : 'all';
   updateMerrowExamples(environmentMode);
+  applyCardStyle(merrowCard);
   selectedEnvironments.clear();
   environmentModes[environmentMode].forEach(e => selectedEnvironments.add(e));
   document.querySelectorAll('input[name="environmentMode"]').forEach(input => {
@@ -463,6 +464,7 @@ window.applyRulingUpdates546(allRulings);
 
 allRulings.sort((a, b) => japaneseCollator.compare(kanaSortKey(a), kanaSortKey(b)));
 window.applyRulingUpdates551(allRulings);
+const applyEditorialStyle = window.prepareEditorialStyle(allRulings);
 window.RulingFavorites?.resolveMovedQuestions();
 
 // 《禁止令》では概要に案内があるため、個別QAへの追記は不要。
@@ -537,6 +539,8 @@ for (const card of allRulings) for (const entry of card.qa || []) {
 }
 
 window.applyRulingUpdates550(allRulings);
+const applyCardStyle = applyEditorialStyle(allRulings);
+const merrowCard = allRulings.find(item => item.name === "イビリチュア・メロウガイスト");
 
 const relatedCardsByName = new Map(allRulings.map((item) => [normalize(item.name), new Map()]));
 const cardsByNormalizedName = new Map();
@@ -981,7 +985,7 @@ function qaShareUrl(card, id, answer, mode = environmentMode) {
 
 const kaiserBoardSections = new Map([
   ["モンスターの数の制限", "overview-1"],
-  ["適用時にすでに相手のモンスターの数が自分のモンスターの数を超えている場合", "overview-2"],
+  ["適用時に既に相手のモンスターの数が自分のモンスターの数を超えている場合", "overview-2"],
   ["アドバンス召喚・アドバンスセット", "overview-3"],
   ["補足　リリースするモンスターの数を選べる場合", "overview-4"],
   ["相手フィールドのモンスターを使用する特殊召喚の手順", "overview-5"],

@@ -1,6 +1,34 @@
 {
-  "sourceCommit": "1dd446cd73f8e10b52c867580f743d6e614c1b34",
+  "sourceCommit": "3a8f8ecdc22de0240134087a4e83a436584c30bf",
   "entries": [
+    {
+      "sha": "3a8f8ecdc22de0240134087a4e83a436584c30bf",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T16:36:45+09:00",
+      "date": "2026-12-24T16:36:45+09:00",
+      "message": "v573 ジェネティック・ウーマンほか６枚とQ&A17件を追加し、おジャマ３枚を均等配置\n\n実装担当：Codex\n変更内容：カバリスト、念動収集機、マテリアルドラゴン、ガスタの神官 ムスト、ガスタの静寂 カームを含む６枚の日英情報・効果タグと画像を登録。Q&Aの掲載順確認を明文化し、《おジャマ》通常モンスターの画像と選択ボタンを３列に修正。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-anpr-jp030.webp",
+        "card-crms-jp055.webp",
+        "card-dtc1-jp101.webp",
+        "card-dtc4-jp011.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-exp1-jp030.webp",
+        "card-margins.js",
+        "card-profile.css",
+        "card-tdgs-jp017.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v573.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "1dd446cd73f8e10b52c867580f743d6e614c1b34",
       "author": "YNF45450721",

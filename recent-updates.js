@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date": "2026-12-24", "batch": "2026-12-24-v574", "implementer": "Codex", "card": "本サイトの表記統一", "change": "表記整理", "menuPage": "about", "summary": "サイトの呼称、用語、数字、漢字とひらがな、効果処理の説明、裁定を採用した根拠の書き方を統一。裁定の内容に変更はありません。"},
   {"date":"2026-12-24","batch":"2026-12-24-v573","implementer":"Codex","card":"ジェネティック・ウーマン","change":"カード追加","summary":"除外されたサイキック族の回収とエクストラデッキへの戻し方。","added":0,"qaIds":[]},
   {"date":"2026-12-24","batch":"2026-12-24-v573","implementer":"Codex","card":"カバリスト","change":"カード追加","summary":"戦闘破壊時の手札への追加とダメージステップ終了時の発動。","added":0,"qaIds":[]},
   {"date":"2026-12-24","batch":"2026-12-24-v573","implementer":"Codex","card":"念動収集機","change":"カード追加","summary":"特殊召喚とダメージの処理順、対象が一部除外された場合の扱い。","added":3,"qaIds":["R-8050Q001","R-8050Q002","R-8050Q003"]},
