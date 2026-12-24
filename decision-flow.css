@@ -75,19 +75,8 @@
   #decisionFlow .df-outcome {margin-inline:8px;}
 }
 
-#decisionFlow .df-dates {
-  margin:0 0 14px; padding:15px 16px 13px; border:1px solid #396475;
-  border-radius:10px; background:#11232e;
-}
-#menuPageBody #decisionFlow .df-dates h3 {
-  margin:0 0 12px; padding:0 0 0 10px; border:0; border-left:3px solid var(--flow);
-  font-size:16px; line-height:1.45; color:#f4fbff;
-}
-#menuPageBody #decisionFlow .df-dates p {padding:0 0 10px;}
 #decisionFlow .df-dates strong {color:var(--flow);}
 #menuPageBody #decisionFlow .df-dates .df-dates-note {
-  border-top:1px solid var(--flow-border); padding:10px 0 0 1em; text-indent:-1em; font-size:12px; line-height:1.6; color:#b5cbd9;
-}
-@media (max-width:400px) {
-  #decisionFlow .df-dates {padding:13px 12px;}
+  margin:0 13px 13px; border-top:1px solid var(--flow-border);
+  padding:10px 0 0 1em; text-indent:-1em; font-size:12px; line-height:1.6; color:#b5cbd9;
 }

@@ -1,6 +1,55 @@
 {
-  "sourceCommit": "ca5210a7df05bb99b1473183cebe313d0dbdec77",
+  "sourceCommit": "633484bd10d86b2fe476aba22e65d17cc15abcc9",
   "entries": [
+    {
+      "sha": "633484bd10d86b2fe476aba22e65d17cc15abcc9",
+      "author": "YNF45450721",
+      "committer": "web-flow",
+      "authoredAt": "2026-12-24T12:29:22+09:00",
+      "date": "2026-12-24T12:29:22+09:00",
+      "message": "Merge pull request #7 from sabae5280/codex/v568-segoc-qa\n\nv568 複数の誘発効果が発動する場合にQ&Aを2件追加\n\n実装担当：Codex\n変更内容：承認済みQ&A2件、管理ID、更新履歴、リリース・キャッシュ番号を更新。既存概要は維持。",
+      "files": [
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v561.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "c7124e847a729406acc059a0ab2820c96d5a8e54",
+      "author": "YNF45450721",
+      "committer": "web-flow",
+      "authoredAt": "2026-12-24T12:28:04+09:00",
+      "date": "2026-12-24T12:28:04+09:00",
+      "message": "v568 複数の誘発効果が発動する場合にQ&Aを2件追加\n\n実装担当：Codex\r\n変更内容：【複数の誘発効果が発動する場合】に承認済みQ&Aを2件追加。固有管理ID・更新履歴・リリース番号・キャッシュ番号を更新。既存概要と過去の履歴は維持。",
+      "files": [
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v561.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "0fbfb3bbf2d6678c70d666f08a0105c000f5135b",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T12:16:09+09:00",
+      "date": "2026-12-24T12:16:09+09:00",
+      "message": "v567 効果タグの分類・重複整理と登録ルール更新\n\n実装担当：Codex\n変更内容：単一のカード発動タグを240表示で省略、リバース関連を4分類、誘発即時効果・魔法罠効果の強制任意、回数制限、選択・条件別処理、残存処理、発動制約と表記を統一。回数制限4枚の登録漏れを補完。580掲載項目・581版の表示を変更し、AGENTS.mdの登録ルールと用語解説・監査を更新。ギアギアングラーの時期別制約の細分類は保留。カード本文・概要・Q&Aは維持。履歴・公開情報・PWAキャッシュを更新。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-profile.js",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ca5210a7df05bb99b1473183cebe313d0dbdec77",
       "author": "igaiundine",
