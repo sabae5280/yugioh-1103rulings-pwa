@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "d36b86584d184cf50f23303861fd8d371b3ecacd",
+  "sourceCommit": "5558e263cbbf664f51a487db2d797a4b4cc10054",
   "entries": [
+    {
+      "sha": "5558e263cbbf664f51a487db2d797a4b4cc10054",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-24T22:53:13+09:00",
+      "date": "2026-12-24T22:53:13+09:00",
+      "message": "v582 《大樹海》の難解Q&Aを追加し《幻獣の角》の裁定根拠にTF6の検証結果を追記\n\n実装担当：Codex\n変更内容：《大樹海》の発動者を難解番号Xに登録。当時の日英テキスト、万魔殿との違い、ゲームでの検証と公式DBに基づく採用理由を掲載。",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v580.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d36b86584d184cf50f23303861fd8d371b3ecacd",
       "author": "sabae5280",
@@ -234,23 +251,17 @@
     },
     {
       "sha": "1dd446cd73f8e10b52c867580f743d6e614c1b34",
-      "author": "YNF45450721",
-      "committer": "web-flow",
+      "author": "よんふ",
+      "committer": "GitHub",
       "authoredAt": "2026-12-24T16:15:37+09:00",
       "date": "2026-12-24T16:15:37+09:00",
       "message": "Merge pull request #8 from sabae5280/codex/v572-end-phase-priority\n\nv572 エンドフェイズにおける優先権と効果処理を追加",
-      "files": [
-        "index.html",
-        "recent-updates.js",
-        "rulings-update-v572.js",
-        "site-release.js",
-        "sw.js"
-      ]
+      "files": []
     },
     {
       "sha": "3022008db49d006679acb7a59c99ffc86cfa0fda",
-      "author": "YNF45450721",
-      "committer": "web-flow",
+      "author": "よんふ",
+      "committer": "GitHub",
       "authoredAt": "2026-12-24T16:12:51+09:00",
       "date": "2026-12-24T16:12:51+09:00",
       "message": "v572 エンドフェイズにおける優先権と効果処理を追加\n\n実装担当：Codex\r\n変更内容：共通ルール本文、鳳凰の例、システィとヴェーラーの強制力の区別、オネスト・ヒーロー・ブラスト及びトラップ・スタンのQ&A計3件、更新履歴・リリース・キャッシュを追加。既存の内容は維持。",
@@ -340,23 +351,17 @@
     },
     {
       "sha": "633484bd10d86b2fe476aba22e65d17cc15abcc9",
-      "author": "YNF45450721",
-      "committer": "web-flow",
+      "author": "よんふ",
+      "committer": "GitHub",
       "authoredAt": "2026-12-24T12:29:22+09:00",
       "date": "2026-12-24T12:29:22+09:00",
       "message": "Merge pull request #7 from sabae5280/codex/v568-segoc-qa\n\nv568 複数の誘発効果が発動する場合にQ&Aを2件追加\n\n実装担当：Codex\n変更内容：承認済みQ&A2件、管理ID、更新履歴、リリース・キャッシュ番号を更新。既存概要は維持。",
-      "files": [
-        "index.html",
-        "recent-updates.js",
-        "rulings-update-v561.js",
-        "site-release.js",
-        "sw.js"
-      ]
+      "files": []
     },
     {
       "sha": "c7124e847a729406acc059a0ab2820c96d5a8e54",
-      "author": "YNF45450721",
-      "committer": "web-flow",
+      "author": "よんふ",
+      "committer": "GitHub",
       "authoredAt": "2026-12-24T12:28:04+09:00",
       "date": "2026-12-24T12:28:04+09:00",
       "message": "v568 複数の誘発効果が発動する場合にQ&Aを2件追加\n\n実装担当：Codex\r\n変更内容：【複数の誘発効果が発動する場合】に承認済みQ&Aを2件追加。固有管理ID・更新履歴・リリース番号・キャッシュ番号を更新。既存概要と過去の履歴は維持。",

@@ -8,6 +8,8 @@
   window.CARD_TITLE_RUBY[name] = [["【"], ["エンドフェイズ"], ["における"], ["優先権", "ゆうせんけん"], ["と"], ["効果処理", "こうかしょり"], ["】"]];
   window.RULINGS.push({
     name, reading, type: "category", environments: ["1103", "1209", "1402"],
+    coverImage: "./end-phase-priority-cover.webp",
+    coverImageAlt: "１から４の数字の吹き出しを掲げて向かい合う４体のモンスター",
     aliases: ["エンドフェイズ", "エンドフェイズの優先権", "エンドフェイズの処理順序"],
     basicHeading: "基本情報", damageStepGuide: false,
     overview: `■エンドフェイズの基本処理
