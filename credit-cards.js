@@ -601,6 +601,30 @@ const recipes = {
       ["アーカナイト・マジシャン",1], ["ガチガチガンテツ",1],
     ],
   },
+  "1103-machina-gadget": {
+    Main: [
+      ["グリーン・ガジェット",3], ["レッド・ガジェット",3], ["イエロー・ガジェット",3],
+      ["マシンナーズ・ギアフレーム",2], ["マシンナーズ・フォートレス",2], ["魔導戦士ブレイカー",3],
+      ["ＢＦ－疾風のゲイル",1], ["トラゴエディア",1], ["ＴＧ ストライカー",1],
+      ["強欲で謙虚な壺",3], ["サイクロン",2], ["ブラック・ホール",1],
+      ["地砕き",3], ["精神操作",1], ["死者蘇生",1], ["禁じられた聖槍",3],
+      ["神の宣告",1], ["神の警告",2], ["奈落の落とし穴",2], ["次元幽閉",2],
+      ["強制脱出装置",1], ["聖なるバリア －ミラーフォース－",1], ["激流葬",1],
+      ["ダスト・シュート",1], ["血の代償",2], ["リビングデッドの呼び声",1],
+    ],
+    Side: [
+      ["D.D.クロウ",3], ["冥府の使者ゴーズ",1], ["エフェクト・ヴェーラー",2],
+      ["フォッシル・ダイナ パキケファロ",2], ["収縮",2], ["月の書",1],
+      ["強制脱出装置",1], ["砂塵の大竜巻",2], ["妖精の風",1],
+    ],
+    Extra: [
+      ["ブラック・ローズ・ドラゴン",1], ["カラクリ将軍 無零",1], ["ＢＦ－アーマード・ウィング",1],
+      ["氷結界の龍 ブリューナク",1], ["フレムベル・ウルキサス",1], ["ナチュル・パルキオン",1],
+      ["大地の騎士ガイアナイト",1], ["No.11 ビッグ・アイ",1], ["No.16 色の支配者ショック・ルーラー",1],
+      ["ヴァイロン・ディシグマ",1], ["No.39 希望皇ホープ",1], ["ジェムナイト・パール",1],
+      ["イビリチュア・メロウガイスト",1], ["インヴェルズ・ローチ",1], ["発条機甲ゼンマイスター",1],
+    ],
+  },
   "1103-scrap": {
     Main: [
       ["スクラップ・キマイラ",3], ["スクラップ・ビースト",3], ["ライオウ",2],
@@ -1284,6 +1308,7 @@ const backgrounds = {
   "1103-worm": ["images/credit-backgrounds/1103-worm.webp","44%"], // W星雲隕石
   "1103-morphtronic": ["images/credit-backgrounds/1103-morphtronic.webp","28%"], // ジャンクBOX
   "1103-infernity": ["images/credit-backgrounds/1103-infernity.webp","45%"], // インフェルニティ・ガン
+  "1103-machina-gadget": ["images/credit-backgrounds/1103-machina-gadget.jpg","61%"], // 機甲部隊の再編制
   "1103-falconbeat": ["images/credit-backgrounds/1103-falconbeat-548.webp","50%"],
   "1103-gear": ["images/credit-backgrounds/1103-gear.webp","40%"], // 歯車街
   "1103-scrap": ["images/credit-backgrounds/1103-scrap.webp","55%"], // スクラップ・スコール
@@ -1314,7 +1339,7 @@ window.mountCreditCards = function(host, person, onOpen) {
     host.classList.remove("pending");
     directory.querySelector("#creditDeck").textContent = "【" + deckName + "】";
   }
-  const label = recipe || person.pendingRecipe ? "サンプルレシピ" : "監修カード";
+  const label = recipe ? "サンプルレシピ" : "監修カード";
   const groups = recipe ? Object.keys(recipe) : [];
   let section = groups[0];
   function sectionData(key) {

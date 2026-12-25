@@ -48,6 +48,9 @@
     { deck: "ライトロード", name: "きょむ", gallery: "1103-lightsworn", banners: ["kyomu-1", "kyomu-2", "kyomu-3", "kyomu-4", "kyomu-5", "kyomu-6"], links: {
       X: "https://x.com/yugiohkyomu?s=11", blog: "https://yugiohkyomu.hatenablog.com/" } },
     powagucho,
+    { deck: "マシンガジェ", name: "ちゃまま", gallery: "1103-machina-gadget",
+      banners: ["chamama-machina-gadget-1", "chamama-machina-gadget-2", "chamama-machina-gadget-3", "chamama-machina-gadget-4"],
+      links: { X: "https://x.com/chiiyama111", note: "https://note.com/chiiyama111" } },
     { deck: "魔轟神", name: "高柳", gallery: "1103-fabled", banners: ["takayanagi-1", "takayanagi-2", "takayanagi-3", "takayanagi-4", "takayanagi-5"], links: takayanagiLinks },
     { deck: "墓守", name: "墓守村3名", banners: ["gravekeeper-1", "gravekeeper-2", "gravekeeper-3"], members: [
       { name: "menaka", links: { X: "https://x.com/kanamenakana", note: "https://note.com/menakanamenaka",
@@ -60,7 +63,7 @@
     { deck: "ワーム", name: "以外", banners: ["igai-worm-1", "igai-worm-2", "igai-worm-3", "igai-worm-4"], links: igaiLinks },
     { deck: "サイキック", name: "みどり", gallery: "1103-caam", banners: ["midori-caam-1", "midori-caam-2"], links: midoriLinks },
     { deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
-    { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", banners: ["osan-gear-1", "osan-gear-2"], newRow: true, links: {
+    { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", banners: ["osan-gear-1", "osan-gear-2"], links: {
       X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },
     { deck: "ファルコンビート", name: "わいるどまん", gallery: "1103-falconbeat", ...bannerFiles("wildman"), links: {
       X: "https://x.com/wildman248?s=11", blog: "https://wildheart.hatenadiary.org/",
@@ -72,10 +75,7 @@
       X: "https://x.com/doromoco?s=11" } },
     { deck: "ガスタ", name: "高柳", gallery: "1103-gusto", banners: ["takayanagi-gusto-1", "takayanagi-gusto-2", "takayanagi-gusto-3", "takayanagi-gusto-4"], links: takayanagiLinks },
     { deck: "ヴォルカニックダーク", name: "たかはし", gallery: "1103-volcanic-dark", ...bannerFiles("takahashi-volcanic-dark-576"),
-      links: { X: "https://x.com/ikkinisemeotosu?s=11" } },
-    { deck: "マシンガジェ", name: "ちゃまま", anchor: "1103-machina-gadget", pendingRecipe: true,
-      banners: ["chamama-machina-gadget-1", "chamama-machina-gadget-2", "chamama-machina-gadget-3", "chamama-machina-gadget-4"],
-      links: { X: "https://x.com/chiiyama111", note: "https://note.com/chiiyama111" } }
+      links: { X: "https://x.com/ikkinisemeotosu?s=11" } }
   ];
   const byEnvironment = {
     "1103": profiles,

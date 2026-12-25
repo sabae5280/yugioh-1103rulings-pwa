@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v586";
+const CACHE_NAME = "rulings-1103-v587";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./card-rgbt-jp048.webp",
@@ -644,6 +644,7 @@ const CORE = [
   "./images/credit-backgrounds/1103-worm.webp",
   "./images/credit-backgrounds/1103-morphtronic.webp",
   "./images/credit-backgrounds/1103-infernity.webp",
+  "./images/credit-backgrounds/1103-machina-gadget.jpg",
   "./images/credit-backgrounds/1103-falconbeat-548.webp",
   "./images/credit-backgrounds/1103-gear.webp",
   "./images/credit-backgrounds/1103-scrap.webp",
@@ -849,11 +850,11 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=586",
+  "./site-release.js?v=587",
   "./menu-content.js?v=574",
-  "./recent-updates.js?v=586",
+  "./recent-updates.js?v=587",
   "./management-ids.js?v=461",
-  "./contributors.js?v=586",
+  "./contributors.js?v=587",
   "./card-margins.js?v=585",
   "./card-image-previews.js?v=400",
   "./rulings-drill-to-heralds-20261205.js?v=329",
@@ -1115,7 +1116,7 @@ const CORE = [
   "./mezuki-pp11-jp004.webp",
   "./evigishki-merrowgeist-dtc1-jp109.webp",
   "./credit-draw.js?v=496",
-  "./credit-cards.js?v=586",
+  "./credit-cards.js?v=587",
   "./humor-qa.js?v=556",
   "./editorial-style.js?v=574",
   "./app.js?v=574",

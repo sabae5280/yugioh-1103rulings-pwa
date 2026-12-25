@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-25","batch":"2026-12-25-v587","implementer":"Codex","card":"【マシンガジェ】","menuPage":"credits","credit":"1103-machina-gadget","change":"レシピ追加","summary":"ちゃまま氏のサンプルレシピ（メイン４７枚・エクストラ１５枚・サイド１５枚）を追加。背景に《機甲部隊の再編制》を設定し、1103環境の一覧で【インフェルニティ】の右隣に移動。"},
   {"date":"2026-12-25","batch":"2026-12-25-v586","implementer":"Codex","card":"【マシンガジェ】","menuPage":"credits","credit":"1103-machina-gadget","change":"監修者追加","summary":"1103環境にちゃまま氏の監修枠を追加。４種のバナーとX・noteへのリンクを掲載。"},
   {"date":"2026-12-25","batch":"2026-12-25-v586","implementer":"Codex","card":"【インヴェルズ】","menuPage":"credits","credit":"1103-steelswarm","change":"画像追加","summary":"1103環境にへびいちご氏の監修バナー４種を追加。一覧を開くたびに１枚をランダムで表示。"},
   {"date":"2026-12-25","batch":"2026-12-25-v586","implementer":"Codex","card":"【特殊ギミック・難解系】","menuPage":"credits","credit":"1103-gimmicks","change":"画像追加","summary":"1103環境にどろーん氏の監修バナー７種を追加。一覧を開くたびに１枚をランダムで表示。"},
