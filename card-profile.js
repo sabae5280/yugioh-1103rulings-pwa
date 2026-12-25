@@ -270,6 +270,7 @@ window.GBProfile = (() => {
     }
     if (term === '手札または墓地で発動') return '発動する時に、このカードが手札か墓地にある必要があります。';
     if (term === '墓地または除外状態で発動') return '墓地へ送られた場合は墓地で、表側で除外された場合は除外状態で発動します。';
+    if (term === '手札・墓地・除外状態で発動') return 'フィールドを離れたこのカードが手札に戻った場合は手札で、墓地へ送られた場合は墓地で、表側で除外された場合は除外状態で発動します。';
     if (term === '移動先で発動') return 'フィールドを離れた後、発動条件を満たした場所で発動します。移動先によっては発動できない場合もあります。';
     if (term === '戦闘結果に応じた場所で発動') return '戦闘後も残ればフィールドで、戦闘破壊されれば墓地や除外状態など移動先で発動します。';
     if (term === '除外状態で発動') return 'このカードが除外されている状態で発動する効果です。';
@@ -280,8 +281,9 @@ window.GBProfile = (() => {
   function termAttrs(term, step) {
     return `type="button" data-gbp-term="${esc(term)}" aria-expanded="false" aria-controls="gbp-term-tip"${step ? ' data-gbp-step="'+esc(step)+'"' : ''}`;
   }
-  function badge(text, tone, symbol, step) {
-    return `<button ${termAttrs(text,step)} class="gbp-tag gbp-tag-${tone}">${icon(symbol)}${esc(text)}</button>`;
+  function badge(text, tone, symbol, step, note) {
+    const detail = note ? ` data-gbp-condition-note="${esc(note)}"` : '';
+    return `<button ${termAttrs(text,step)}${detail} class="gbp-tag gbp-tag-${tone}">${icon(symbol)}${esc(text)}</button>`;
   }
   function qaTag(name, id, label) {
     const hash = new URLSearchParams({card: name, qa: id, env: 'all'});
@@ -380,7 +382,7 @@ window.GBProfile = (() => {
     if (row.targets != null) {
       const label = row.targets === 'effectOnly' ? 'カードの発動のみなら対象を取らない' : row.activation ? 'カードの発動時に対象を取る' :
         targetLabels[row.targets] || (row.targets ? '対象を取る' : '対象を取らない');
-      tags.push(badge(label, 'target', row.targets && row.targets !== 'effectOnly' ? 'target' : 'noTarget'));
+      tags.push(badge(label, 'target', row.targets && row.targets !== 'effectOnly' ? 'target' : 'noTarget', undefined, row.targetNote));
     }
     if (row.chain != null) tags.push(badge(row.chain ? 'チェーンブロックを作る' : 'チェーンブロックを作らない', 'rule', 'chain'));
     if (row.damageStep) {
