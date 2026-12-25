@@ -842,6 +842,7 @@ const colors = {
   "魔轟神": ["#ad2842","#3b102b","#ffda77","#6be3c1"],
   "ガスタ": ["#69c59b","#145953","#ffedb8","#94ffe4"],
   "ヴォルカニックダーク": ["#493848","#190f25","#ffba57","#ff6732"],
+  "マシンガジェ": ["#297dc1","#102e52","#ffc677","#ff9136"],
   "墓守": ["#452a70","#1b132f","#ffd373","#b586fd"],
   "インフェルニティ": ["#4e5261","#181526","#ff806c","#fd5146"],
   "ワーム": ["#d6e78a","#54714c","#fff4a8","#c9fb8a"],
@@ -1313,7 +1314,7 @@ window.mountCreditCards = function(host, person, onOpen) {
     host.classList.remove("pending");
     directory.querySelector("#creditDeck").textContent = "【" + deckName + "】";
   }
-  const label = recipe ? "サンプルレシピ" : "監修カード";
+  const label = recipe || person.pendingRecipe ? "サンプルレシピ" : "監修カード";
   const groups = recipe ? Object.keys(recipe) : [];
   let section = groups[0];
   function sectionData(key) {
@@ -1341,7 +1342,7 @@ window.mountCreditCards = function(host, person, onOpen) {
       <div id="stage">
         <div class="idle">
           ${data.length ? `<button class="launch" type="button" aria-controls="pack">${deck}</button>` :
-             `${deck}<p>監修カードは準備中です</p>`}
+             `${deck}<p>${label}は準備中です</p>`}
         </div>
         <div class="particles" aria-hidden="true" hidden></div><div class="flash" hidden></div>
         ${switcher}

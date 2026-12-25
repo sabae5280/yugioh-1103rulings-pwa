@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "d011fa7d96c2568f3858fda859d1e76779137046",
+  "sourceCommit": "2f361042ec0199d6e9b8ae2d99609719b7ce5133",
   "entries": [
+    {
+      "sha": "2f361042ec0199d6e9b8ae2d99609719b7ce5133",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-25T07:49:11+09:00",
+      "date": "2026-12-25T07:49:11+09:00",
+      "message": "v585 監修者レシピの残り6枚を追加し、幻獣の角のQ&AとTF6検証結果を整理\n\n実装担当：Codex\n変更内容：新規6枚の基本情報・効果タグ・日英テキストとQ&A5件を追加。幻獣の角のコントロール変更時の裁定を具体例なしで記載。",
+      "files": [
+        "admin-history.json",
+        "card-drev-jp047.webp",
+        "card-dtc4-jp013.webp",
+        "card-dtc4-jp024.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-margins.js",
+        "card-rgbt-jp048.webp",
+        "card-tdgs-jp043.webp",
+        "card-ysd4-jp041.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v580.js",
+        "rulings-update-v585.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d011fa7d96c2568f3858fda859d1e76779137046",
       "author": "igaiundine",

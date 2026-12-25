@@ -1,4 +1,7 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-25","batch":"2026-12-25-v586","implementer":"Codex","card":"【マシンガジェ】","menuPage":"credits","credit":"1103-machina-gadget","change":"監修者追加","summary":"1103環境にちゃまま氏の監修枠を追加。４種のバナーとX・noteへのリンクを掲載。"},
+  {"date":"2026-12-25","batch":"2026-12-25-v586","implementer":"Codex","card":"【インヴェルズ】","menuPage":"credits","credit":"1103-steelswarm","change":"画像追加","summary":"1103環境にへびいちご氏の監修バナー４種を追加。一覧を開くたびに１枚をランダムで表示。"},
+  {"date":"2026-12-25","batch":"2026-12-25-v586","implementer":"Codex","card":"【特殊ギミック・難解系】","menuPage":"credits","credit":"1103-gimmicks","change":"画像追加","summary":"1103環境にどろーん氏の監修バナー７種を追加。一覧を開くたびに１枚をランダムで表示。"},
   {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"マジック・プランター","change":"カード追加","summary":"基本情報とQ&A3件を追加。","added":3,"qaIds":["R-8200Q001","R-8200Q002","R-8200Q003"]},
   {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"スクラップ・エリア","change":"カード追加","summary":"基本情報を追加。","added":0,"qaIds":[]},
   {"date":"2026-12-25","batch":"2026-12-25-v585","implementer":"Codex","card":"ロード・ウォリアー","change":"カード追加","summary":"基本情報を追加。","added":0,"qaIds":[]},

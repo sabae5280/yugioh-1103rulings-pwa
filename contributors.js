@@ -67,12 +67,15 @@
       遊戯王歴史保管庫: "https://yugiohleavehistory.com/", 主催: organizer("VCMoc") } },
     { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
     { deck: "天変地異コントロール", name: "へびいちご", banners: ["hebiichigo-convulsion-1", "hebiichigo-convulsion-2"], links: hebiichigoLinks },
-    { deck: "インヴェルズ", name: "へびいちご", accent: "#c39bff", links: hebiichigoLinks },
-    { deck: "特殊ギミック・難解系", name: "どろーん", gallery: "1103-gimmicks", accent: "#8dd6e3", links: {
+    { deck: "インヴェルズ", name: "へびいちご", banners: ["hebiichigo-steelswarm-1", "hebiichigo-steelswarm-2", "hebiichigo-steelswarm-3", "hebiichigo-steelswarm-4"], links: hebiichigoLinks },
+    { deck: "特殊ギミック・難解系", name: "どろーん", gallery: "1103-gimmicks", banners: ["drone-gimmicks-1", "drone-gimmicks-2", "drone-gimmicks-3", "drone-gimmicks-4", "drone-gimmicks-5", "drone-gimmicks-6", "drone-gimmicks-7"], links: {
       X: "https://x.com/doromoco?s=11" } },
     { deck: "ガスタ", name: "高柳", gallery: "1103-gusto", banners: ["takayanagi-gusto-1", "takayanagi-gusto-2", "takayanagi-gusto-3", "takayanagi-gusto-4"], links: takayanagiLinks },
     { deck: "ヴォルカニックダーク", name: "たかはし", gallery: "1103-volcanic-dark", ...bannerFiles("takahashi-volcanic-dark-576"),
-      links: { X: "https://x.com/ikkinisemeotosu?s=11" } }
+      links: { X: "https://x.com/ikkinisemeotosu?s=11" } },
+    { deck: "マシンガジェ", name: "ちゃまま", anchor: "1103-machina-gadget", pendingRecipe: true,
+      banners: ["chamama-machina-gadget-1", "chamama-machina-gadget-2", "chamama-machina-gadget-3", "chamama-machina-gadget-4"],
+      links: { X: "https://x.com/chiiyama111", note: "https://note.com/chiiyama111" } }
   ];
   const byEnvironment = {
     "1103": profiles,
