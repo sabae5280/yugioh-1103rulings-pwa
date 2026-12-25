@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "5fde43d7aa12e976ad32d585eb8d8334430980f0",
+  "sourceCommit": "869c13c16d9f065096aeebd3eda1caa169db172a",
   "entries": [
+    {
+      "sha": "869c13c16d9f065096aeebd3eda1caa169db172a",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-26T00:03:37+09:00",
+      "date": "2026-12-26T00:03:37+09:00",
+      "message": "v592 局地的大ハリケーンとシャインエルフのQ&A追加、共通補足の表示順修正\n\n実装担当：Codex\n変更内容：局地的大ハリケーンを登録し、シャインエルフのQ3を追加。環境別回答の共通補足を最後の対応環境と共有リンクの前に表示。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "card-english-traps.js",
+        "card-exvc-jp079.webp",
+        "card-margins.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v592.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "5fde43d7aa12e976ad32d585eb8d8334430980f0",
       "author": "igaiundine",

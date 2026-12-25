@@ -6,6 +6,7 @@
     preview: "./images/credits/" + file + "-sm.webp",
     detail: "./images/credits/" + file + ".webp"
   });
+  const carrierLinks = { X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") };
   const midoriLinks = { X: "https://x.com/mobukyara2008?s=11", note: "https://note.com/mobukyara" };
   const takayanagiLinks = {
     X: ["https://x.com/takayanagi_hame?s=11", "https://x.com/gunma201103?s=11"],
@@ -35,8 +36,7 @@
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
     { deck: "デブリ・ジャンド", name: "冥府", gallery: "1103-debris", banners: ["meifu-1", "meifu-2", "meifu-3"],
       links: { X: "https://x.com/meihu_arrows_xx?s=11" } },
-    { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", banners: ["carrier-1", "carrier-2", "carrier-3", "carrier-4", "carrier-5"], links: {
-      X: "https://x.com/PZFace", note: "https://note.com/brainy_roses651", 主催: organizer("PGKbY") } },
+    { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", banners: ["carrier-1", "carrier-2", "carrier-3", "carrier-4", "carrier-5"], links: carrierLinks },
     { deck: "水シンクロ", name: "以外", gallery: "1103-water-synchro", banners: ["water-synchro-1", "water-synchro-2-v544", "water-synchro-3"], links: igaiLinks },
     { deck: "クイック", name: "みどり", gallery: "1103-quick", ...bannerFiles("midori-quick"), links: midoriLinks },
     { deck: "BF", name: "みんまや", gallery: "1103-blackwing", preview: "./images/credits/minmaya-533-sm.webp", detail: "./images/credits/minmaya-533.webp", links: {
@@ -62,20 +62,25 @@
     { deck: "スクラップ", name: "へびいちご", ...bannerFiles("hebiichigo-scrap"), links: hebiichigoLinks },
     { deck: "ワーム", name: "以外", banners: ["igai-worm-1", "igai-worm-2", "igai-worm-3", "igai-worm-4"], links: igaiLinks },
     { deck: "サイキック", name: "みどり", gallery: "1103-caam", banners: ["midori-caam-1", "midori-caam-2"], links: midoriLinks },
-    { deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
+    { deck: "アンデット", name: "キャリア", gallery: "1103-undead",
+      banners: ["carrier-undead-1", "carrier-undead-2", "carrier-undead-3", "carrier-undead-4", "carrier-undead-5"], links: carrierLinks },
+    { deck: "エレキ", name: "すみやき", gallery: "1103-watt",
+      banners: ["sumiyaki-watt-1", "sumiyaki-watt-2", "sumiyaki-watt-3", "sumiyaki-watt-4", "sumiyaki-watt-5"],
+      links: { X: "https://x.com/sumiyaki_yugioh?s=11", note: "https://note.com/pokeyuugi" } },
     { deck: "歯車街・ギミック系", name: "おーさん", gallery: "1103-gear", banners: ["osan-gear-1", "osan-gear-2"], links: {
       X: "https://x.com/jinnseiowatta2?s=11", note: "https://note.com/jazzy_ixora3573" } },
     { deck: "ファルコンビート", name: "わいるどまん", gallery: "1103-falconbeat", ...bannerFiles("wildman"), links: {
       X: "https://x.com/wildman248?s=11", blog: "https://wildheart.hatenadiary.org/",
       遊戯王歴史保管庫: "https://yugiohleavehistory.com/", 主催: organizer("VCMoc") } },
-    { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
     { deck: "天変地異コントロール", name: "へびいちご", banners: ["hebiichigo-convulsion-1", "hebiichigo-convulsion-2"], links: hebiichigoLinks },
-    { deck: "インヴェルズ", name: "へびいちご", banners: ["hebiichigo-steelswarm-1", "hebiichigo-steelswarm-2", "hebiichigo-steelswarm-3", "hebiichigo-steelswarm-4"], links: hebiichigoLinks },
     { deck: "特殊ギミック・難解系", name: "どろーん", gallery: "1103-gimmicks", banners: ["drone-gimmicks-1", "drone-gimmicks-2", "drone-gimmicks-3", "drone-gimmicks-4", "drone-gimmicks-5", "drone-gimmicks-6", "drone-gimmicks-7"], links: {
       X: "https://x.com/doromoco?s=11" } },
-    { deck: "ガスタ", name: "高柳", gallery: "1103-gusto", banners: ["takayanagi-gusto-1", "takayanagi-gusto-2", "takayanagi-gusto-3", "takayanagi-gusto-4"], links: takayanagiLinks },
     { deck: "ヴォルカニックダーク", name: "たかはし", gallery: "1103-volcanic-dark", ...bannerFiles("takahashi-volcanic-dark-576"),
-      links: { X: "https://x.com/ikkinisemeotosu?s=11" } }
+      links: { X: "https://x.com/ikkinisemeotosu?s=11" } },
+    { newRow: true, deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
+    { deck: "ガスタ", name: "高柳", gallery: "1103-gusto", banners: ["takayanagi-gusto-1", "takayanagi-gusto-2", "takayanagi-gusto-3", "takayanagi-gusto-4"], links: takayanagiLinks },
+    { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
+    { deck: "インヴェルズ", name: "へびいちご", banners: ["hebiichigo-steelswarm-1", "hebiichigo-steelswarm-2", "hebiichigo-steelswarm-3", "hebiichigo-steelswarm-4"], links: hebiichigoLinks },
   ];
   const byEnvironment = {
     "1103": profiles,
