@@ -1044,17 +1044,17 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
                 </span>
                 <span class="qa-question">${entry.managementId === "R-7IW4A57R" ? linkedText(cleanQaText(entry.question), null, true) : linkedQaText(entry.question)}</span>
               </summary>
-              ${displayedAnswers(entry, item).map(answerEntry => {
+              ${displayedAnswers(entry, item).map((answerEntry, answerIndex, visibleAnswers) => {
                 const key = qaAnswerKey(answerEntry, item, answers);
                 const url = qaShareUrl(item.name, entry.managementId, key);
                 return `<div class="qa-answer-part" data-answer-key="${escapeHtml(key)}" tabindex="-1">
                   <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer, null, answerEntry.qaReference, answerEntry.answerLinks)}${answerEntry.displayRulingDate ? `<small>(${escapeHtml(answerEntry.displayRulingDate)})</small>` : ""}</div></div>
+                  ${entry.sharedAnswerNote && answerIndex === visibleAnswers.length - 1 ? `<div class="answer answer--shared-note"><div class="answer-body">${renderAnswer(entry.answer)}</div></div>` : ""}
                   <div class="qa-answer-footer">${entry.humor ? "" : `<p class="qa-environment">対応：${escapeHtml(environmentLabel(qaEnvironments(answerEntry, item)))}</p>`}
                     <a class="qa-share" href="${escapeHtml(url)}">${entry.humor ? "このQ&Aを共有" : "この裁定を共有"}</a>
                     <span class="qa-share-status" role="status"></span></div>
                 </div>`;
               }).join("")}
-              ${entry.sharedAnswerNote ? `<div class="answer answer--shared-note"><div class="answer-body">${renderAnswer(entry.answer)}</div></div>` : ""}
               ${kaiserBoardLink(item, entry.managementId, qaEnvironments(entry, item))}
               ${qaImagesPanel(entry, item)}
               ${qaCopyButton()}

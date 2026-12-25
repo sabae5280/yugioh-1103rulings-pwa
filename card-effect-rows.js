@@ -10,6 +10,7 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "9550:v1": [296073608,319528326,[["カードの発動",[1,2,3,4],{"location":"魔法＆罠ゾーン","targets":false,"damageStep":false}]]], // 局地的大ハリケーン
   "4947:v1": [1462713662,4226740913,[["カードの発動",[1,2,3,4],{"location":"魔法＆罠ゾーン","targets":false,"timing":"時の任意","damageStep":false}],["効果の適用",[6,7,8,9,10],{"chain":false,"extraTags":["ダメステ適用可"]}]]], // 便乗
   "7473:v1": [601473158,4061651803,[["カードの発動",[1,2,3,4,5],{"location":"魔法＆罠ゾーン","targets":false,"timing":"時の任意","damageStep":true}]]], // 強烈なはたき落とし
   "6075:v1": [4022372624,2471312101,[["誘発効果（強制）",[2,3,4,5],{"location":"モンスターゾーン","targets":false}],["誘発効果（強制）",[7,8,9],{"location":"除外状態","targets":false,"damageStep":true}]]], // ネクロフェイス

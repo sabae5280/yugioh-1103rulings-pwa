@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "b10ae21189677233e420c98389854243fa1a476d",
+  "sourceCommit": "5fde43d7aa12e976ad32d585eb8d8334430980f0",
   "entries": [
+    {
+      "sha": "5fde43d7aa12e976ad32d585eb8d8334430980f0",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-25T14:25:14Z",
+      "date": "2026-12-25T14:25:14Z",
+      "message": "v591 墓地に送られた場合の誘発効果と海皇の記録を追記し、４枚を追加\n\n実装担当：Codex\n変更内容：TF6の検証結果、環境別の裁定、皆既日蝕の書の処理順、共通項目へのリンクと画像を更新。",
+      "files": [
+        "admin-history.json",
+        "atk-def-minus-cover.jpg",
+        "card-dl1-112.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-traps.js",
+        "card-margins.js",
+        "card-profile.js",
+        "card-ptdn-jp074.webp",
+        "card-stbl-jp030.webp",
+        "card-tdgs-jp062.webp",
+        "card-vb09-jp001.webp",
+        "decision-flow.js",
+        "editorial-style.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v591.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "b10ae21189677233e420c98389854243fa1a476d",
       "author": "igaiundine",
