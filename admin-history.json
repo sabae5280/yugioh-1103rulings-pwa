@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "eaa13bd5a02a2304be9c46d9a21d75dd0d9080fe",
+  "sourceCommit": "a03edb2668e1a6cce15d949c3f0bfba16bef6af0",
   "entries": [
+    {
+      "sha": "a03edb2668e1a6cce15d949c3f0bfba16bef6af0",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-25T09:19:00Z",
+      "date": "2026-12-25T09:19:00Z",
+      "message": "v588 補足・効果タグの併記を補い、カードの発動と効果の発動・適用を区別\n\n実装担当：Codex\n変更内容：４６９枚の補足・効果タグを整理。個体ごとの回数制限３１４件と効果外テキスト１３９件を併記。永続・装備・フィールド魔法と永続罠の発動欄をそろえ、《暗黒界の門》の発動タイミングを２項目で明記。本文とコストの下線を維持し、効果タグの点検・更新履歴・キャッシュを更新。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-profile.css",
+        "card-profile.js",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "eaa13bd5a02a2304be9c46d9a21d75dd0d9080fe",
       "author": "sabae5280",
