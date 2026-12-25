@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "39d971c82d39d99e1058eaaca2f6f2a98af0dd10",
+  "sourceCommit": "eaa13bd5a02a2304be9c46d9a21d75dd0d9080fe",
   "entries": [
+    {
+      "sha": "eaa13bd5a02a2304be9c46d9a21d75dd0d9080fe",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-25T16:53:41+09:00",
+      "date": "2026-12-25T16:53:41+09:00",
+      "message": "v587 マシンガジェにサンプルレシピと背景を追加し、インフェルニティの右隣へ移動\n\n実装担当：Codex\n変更内容：ちゃまま氏の【マシンガジェ】にメイン４７枚・エクストラ１５枚・サイド１５枚と《機甲部隊の再編制》の背景を追加。1103環境の一覧で後続のデッキを１枠ずつ移動し、更新履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "images/credit-backgrounds/1103-machina-gadget.jpg",
+        "images/credit-backgrounds/CREDITS.txt",
+        "index.html",
+        "recent-updates.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "39d971c82d39d99e1058eaaca2f6f2a98af0dd10",
       "author": "sabae5280",

@@ -38,6 +38,18 @@
   border-top: 2px solid #7795aa;
 }
 .gbp .gbp-material + .gbp-passage {margin-top:10px}
+.gbp .gbp-activation {
+  padding:13px 14px;
+  background:linear-gradient(100deg,#17332f,#152630);
+  box-shadow:inset 3px 0 #63d2ba;
+  border-radius:5px;
+}
+.gbp .gbp-activation + .gbp-passage {margin-top:0;border-top:0;padding-top:14px}
+.gbp .gbp-card-activation .gbp-line p {font-size:14px;line-height:1.65;color:#ceede5}
+.gbp .gbp-supplement .gbp-more-qa {list-style:none}
+@container (max-width:420px) {
+  .gbp .gbp-activation {padding:12px 9px 12px 12px}
+}
 .gbp .gbp-tags {
   display: flex;
   flex-wrap: wrap;

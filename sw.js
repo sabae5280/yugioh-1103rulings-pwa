@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v587";
+const CACHE_NAME = "rulings-1103-v588";
 const MEDIA_CACHE = "gb-archive-media";
 const CORE = [
   "./card-rgbt-jp048.webp",
@@ -850,9 +850,9 @@ const CORE = [
   "./qa-environments-20261104.js?v=319",
   "./rulings-psychicker-rulings-20261123.js?v=461",
   "./rulings-rabbit-card-guard-and-four-20261124.js",
-  "./site-release.js?v=587",
+  "./site-release.js?v=588",
   "./menu-content.js?v=574",
-  "./recent-updates.js?v=587",
+  "./recent-updates.js?v=588",
   "./management-ids.js?v=461",
   "./contributors.js?v=587",
   "./card-margins.js?v=585",
@@ -865,13 +865,13 @@ const CORE = [
   "./rulings-infernity-general-20261207.js?v=356",
   "./damage-step-guide-corrections.js?v=340",
   "./rulings-end-phase-residual-effects.js?v=461",
-  "./card-profile.css?v=573",
+  "./card-profile.css?v=588",
   "./card-records.js?v=550",
-  "./card-effect-rows.js?v=585",
+  "./card-effect-rows.js?v=588",
   "./card-english-traps.js?v=580",
   "./card-english-spells.js?v=585",
   "./card-english-monsters.js?v=585",
-  "./card-profile.js?v=578",
+  "./card-profile.js?v=588",
   "./rulings-negation-overlap.js?v=458",
   "./rulings-negation-topic.js?v=461",
   "./effect-negation.jpg",
@@ -884,7 +884,7 @@ const CORE = [
   "./rulings-parshath-and-jinzo.js?v=461",
   "./rulings-ha-des.js?v=450",
   "./mr2-battle-cards.js?v=461",
-  "./mr2-34.js?v=578",
+  "./mr2-34.js?v=588",
   "./mr2-56.js?v=447",
   "./mr2-56-images/5780.webp",
   "./mr2-56-images/4262.webp",

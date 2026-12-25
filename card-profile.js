@@ -27,7 +27,7 @@ window.GBProfile = (() => {
       published: true, versions: ['v1'],
       breakBefore: 'この効果で特殊召喚したモンスターは',
       rows: [
-        {type: '効果外テキスト', tone: 'rule', icon: 'document',
+        {type: '特殊召喚の制限', tone: 'rule', icon: 'summon', extraTags: ['効果外テキスト'],
           notes: [
             'この制限が及ぶのはデッキからの特殊召喚に限られる。手札や墓地から特殊召喚する場合には適用されない。'
           ]},
@@ -69,7 +69,7 @@ window.GBProfile = (() => {
             v1: '自分フィールド上に存在するモンスター１体を手札に戻す',
             v2: '自分フィールド上のモンスター１体を手札に戻す'
           }},
-          lingering: true, environmentQa: 'R-LLDPSZ9B',
+          lingering: true, environmentQa: 'R-LLDPSZ9B', extraTags: ['回数制限'],
           notes: [
             'このカード自身もコストで手札に戻せる。解決後、このカードが場を離れても、追加の召喚はそのターンの自分メインフェイズに行える。',
             '通常の召喚と追加の召喚は好きな順で行える。追加分を使うときは相手に伝える。',
@@ -83,13 +83,20 @@ window.GBProfile = (() => {
       verified: {basic: 415031916, text: {v1: 2327906487, v2: 1924179418, v3: 3317614431}},
       published: true, versions: ['v1','v2','v3'],
       breakBefore: 'この効果は相手プレイヤーも使用する事ができる。',
+      cardActivation: {
+        text: 'カードの発動だけなら、ライフポイントを払う必要はない。',
+        targets: false, damageStep: false, cardActivationQa: 'R-EMV9FYAB',
+        warning: '特殊召喚そのものを無効にするタイミングで表にする場合は、カードの発動と同時に無効にする効果も発動する必要がある。',
+        notes: [
+          ['セットしたカードを表にする時', 'カードの発動と同時に効果を発動する場合は、同じチェーンブロックで処理する。ダメージステップにはカードの発動だけを行うこともできない。'],
+          'このカードを表にしたチェーンでは、カードの発動だけを行った場合でも、お互いに後から別のチェーンリンクでこのカードの効果を発動できない。'
+        ]
+      },
       rows: [
         {type: '効果の発動（任意）', icon: 'bolt', location: '魔法＆罠ゾーン', targets: false, chain: true, damageStep: false,
           cost: {kind: 'ＬＰを払う', text: {v1: '８００ライフを払う', v2: '８００ライフポイントを払う', v3: '８００ライフポイントを払う'}},
-          cardActivationQa: 'R-EMV9FYAB',
-          warning: '召喚無効タイミングで裏から表にする場合、必ずカードの発動と同時にその特殊召喚も無効にしなければならない。',
+          extraTags: ['同じチェーンブロックで発動可'],
           notes: [
-            ['セットしたカードを表にする時', 'カードの発動と同時に効果を発動する場合は、同じチェーンブロックで処理する。ダメージステップにはカードの発動だけを行うこともできない。'],
             ['特殊召喚そのものを無効にする場合', 'シンクロ召喚・エクシーズ召喚や《サイバー・ドラゴン》の手順による特殊召喚が成功する前に発動する。'],
             '《フォーミュラ・シンクロン》の効果がチェーン１なら、チェーン処理直後のシンクロ召喚を無効にできる。チェーン２以降では、まだチェーン処理中のため発動できない。',
             ['特殊召喚を含む効果を無効にする場合', '特殊召喚する処理を含むカードや効果の発動に直接チェーンする。効果を無効にしても、その発動自体は成立した扱いになる。'],
@@ -97,9 +104,8 @@ window.GBProfile = (() => {
           ]},
         {type: '効果を使えるプレイヤー', tone: 'rule', icon: 'people',
           notes: [
-            'この効果を使うたびに、使ったプレイヤーが８００ＬＰを払う。',
-            'そのチェーンの前から表側表示で存在していれば、同一チェーン上で複数回効果を発動できる。',
-            'セットされていたこのカードを発動したチェーンでは、お互いにそれより後のチェーンリンクで改めて効果を発動できない。カードの発動だけを行った場合も同様。'
+            'この効果を使うたびに、使ったプレイヤーが８００ライフポイントを払う。',
+            'そのチェーンの前から表側表示で存在していれば、同一チェーン上で複数回効果を発動できる。'
           ]}
       ],
       rowCounts: {v1: 1}
@@ -186,6 +192,8 @@ window.GBProfile = (() => {
     '残存効果': '発動した効果の処理が終わった後も、その影響が残ることを指す通称です。',
     '残存効果による処理': '発動した効果が解決した後、エンドフェイズなど指定された時点に、改めて発動せずに行う処理です。元のカードがフィールドから離れても、適用済みの効果や処理の条件に従います。',
     'カードの発動': '魔法・罠カードを手札から表側で出すか、セットした状態から表側にして使うことです。',
+    '同じチェーンブロックで発動可': '発動条件を満たしていれば、このカードを表にする時に、この効果も同時に発動できます。カードの発動と効果の発動を１つのチェーンブロックで行います。',
+    'カードの発動のみなら対象を取らない': 'このカードを表にするだけなら対象を取りません。同時に効果も発動する場合は、その効果の対象を選びます。',
     '効果の発動': '効果を使うためにチェーンブロックを作ることです。既に表側の魔法・罠が効果だけを発動する場合もあります。',
     '効果の発動（強制）': '魔法・罠カードとして扱うカードの効果が、条件を満たし発動できる状態であれば必ず発動します。',
     '効果の発動（任意）': '魔法・罠カードとして扱うカードの効果を、条件を満たした時に発動するか選べます。',
@@ -216,7 +224,7 @@ window.GBProfile = (() => {
     'デュエル中1度（特殊召喚）': '同一デュエル中に１度だけ、指定の特殊召喚を行えます。召喚無効時の扱いは個別の補足を確認してください。',
     '自分エンドフェイズ': '自分のエンドフェイズに発動する効果です。',
     '相手エンドフェイズ': '相手のエンドフェイズに発動する効果です。',
-    '回数制限': '効果を使える回数や、同じ方法で特殊召喚できる回数などに上限があります。',
+    '回数制限': 'このカード１枚ごとに、効果を発動・適用できる回数などが決まっています。何を１回と数えるか、いつまでの制限かは本文と補足を確認してください。同名カードで共有する制限は「名称ターン1」などのタグで示します。',
     '発動条件': '発動を宣言するために満たしておく必要がある条件です。',
     '発動ターンの制限': 'カードや効果の発動に伴う、そのターン全体の行動制限です。発動前に制限対象の行動を済ませている場合や、発動・効果が無効になった場合の扱いは個別の補足を確認してください。',
     '発動後の制限': 'カードや効果を発動した後の行動に課される制限です。効果処理の成否で適用が変わる制限とは区別します。',
@@ -275,17 +283,17 @@ window.GBProfile = (() => {
   }
   function qaTag(name, id, label) {
     const hash = new URLSearchParams({card: name, qa: id, env: 'all'});
-    return `<a class="gbp-tag gbp-tag-alert gbp-tag-link" href="#${esc(hash.toString())}" data-gbp-qa="${id}" aria-label="${esc(label)}のQ&Aを開く">${icon('alert')}${esc(label)}<span aria-hidden="true">↘</span></a>`;
+    return `<a class="gbp-tag gbp-tag-alert gbp-tag-link" href="#${esc(hash.toString())}" data-gbp-qa="${id}" aria-label="${esc(label.replace(/のＱ＆Ａ$/, ''))}のQ&Aを開く">${icon('alert')}${esc(label)}<span aria-hidden="true">↘</span></a>`;
   }
-  function supplement(notes) {
-    if (!notes?.length) return '';
-    const entries = notes.map(note => {
+  function supplement(notes, qaLink = '') {
+    if (!notes?.length && !qaLink) return '';
+    const entries = (notes || []).map(note => {
       const [title, body] = Array.isArray(note) ? note : ['', note];
       return `<li>${title ? `<strong>${esc(title)}</strong>` : ''}${esc(body)}</li>`;
     });
     return `<details class="gbp-supplement">
       <summary>${icon('book')}<span class="gbp-read">補足を読む</span><span class="gbp-close">補足を閉じる</span></summary>
-      <ul>${entries.join('')}</ul>
+      <ul>${entries.join('')}${qaLink ? '<li class="gbp-more-qa">' + qaLink + '</li>' : ''}</ul>
     </details>`;
   }
   const targetLabels = {
@@ -311,6 +319,7 @@ window.GBProfile = (() => {
   const activationType = /^(?:起動効果|誘発効果(?:（(?:強制|任意)）)?|誘発即時効果(?:（(?:強制|任意)）)?|リバース効果(?:（(?:強制|任意)）)?|リバース時の誘発効果（(?:強制|任意)）|カードの発動(?:・効果の適用)?|効果の発動(?:（(?:強制|任意)）)?)$/;
   const limitType = /^(?:名称ターン[13]（(?:発動|使用|特殊召喚)）|デュエル中1度（(?:使用|適用|特殊召喚)）)$/;
   const simpleActivationKinds = new Set(['通常魔法','速攻魔法','儀式魔法','通常罠','カウンター罠']);
+  const lastingKinds = new Set(['永続魔法','フィールド魔法','装備魔法','永続罠']);
   const singleActivationCompanions = new Set(['選択する効果','効果処理','コストに応じた効果処理','条件に応じた効果処理','発動条件','発動ターンの制限','発動後の制限','処理後の制限','発動の制限','攻撃制限','攻撃の制限','通常召喚の制限','特殊召喚の制限','回数制限','効果外テキスト']);
   function hideSimpleActivation(d, rows) {
     // A single one-shot card activation needs no type badge. Keep the underlying
@@ -367,9 +376,9 @@ window.GBProfile = (() => {
     if (row.delayed && row.type !== '残存効果による処理') tags.push(badge('残存効果による処理', 'residual', 'layers'));
     if (row.location) tags.push(badge(row.location + 'で発動', 'place', row.location === 'フィールド' ? 'board' : 'zone'));
     if (row.targets != null) {
-      const label = row.activation ? 'カードの発動時に対象を取る' :
+      const label = row.targets === 'effectOnly' ? 'カードの発動のみなら対象を取らない' : row.activation ? 'カードの発動時に対象を取る' :
         targetLabels[row.targets] || (row.targets ? '対象を取る' : '対象を取らない');
-      tags.push(badge(label, 'target', row.targets ? 'target' : 'noTarget'));
+      tags.push(badge(label, 'target', row.targets && row.targets !== 'effectOnly' ? 'target' : 'noTarget'));
     }
     if (row.chain != null) tags.push(badge(row.chain ? 'チェーンブロックを作る' : 'チェーンブロックを作らない', 'rule', 'chain'));
     if (row.damageStep) {
@@ -402,11 +411,13 @@ window.GBProfile = (() => {
       const costLabel = row.attackCost ? '攻撃コスト' : row.type === '維持コスト' ? '維持コスト' : 'コスト';
       body = esc(text.slice(0, start)) + `<span class="gbp-cost">${esc(cost.slice(0, -tail.length))}<span class="gbp-cost-end">${esc(tail)}<button ${termAttrs(costLabel)} class="gbp-cost-label">${icon('cost')}${costLabel}</button></span></span>` + esc(text.slice(start + cost.length));
     }
-    const caution = row.cardActivationQa
-      ? `<div class="gbp-activation-note">${qaTag(name, row.cardActivationQa, 'カードの発動のみならLP不要')}<small>${esc(row.warning)}</small></div>`
+    const caution = row.warning
+      ? `<div class="gbp-activation-note"><small>${esc(row.warning)}</small></div>`
       : '';
-    return `<div class="gbp-passage"><div class="gbp-tags">${tags.join('')}</div><div class="gbp-line"><p>${body}</p>${supplement(row.notes)}</div>${caution}</div>`;
-
+    const details = supplement(row.notes, row.cardActivationQa ? qaTag(name, row.cardActivationQa, 'カードの発動のみの場合のＱ＆Ａ') : '');
+    const band = row.type === 'カードの発動' && lastingKinds.has(d.stats.kind);
+    const cls = row.header ? 'gbp-card-activation' : 'gbp-passage';
+    return `<div class="${cls}${band ? ' gbp-activation' : ''}"><div class="gbp-tags">${tags.join('')}</div><div class="gbp-line"><p>${body}</p>${details}</div>${caution}</div>`;
   }
 
   // Keep the printed text authoritative. A changed overview must never silently
@@ -426,6 +437,7 @@ window.GBProfile = (() => {
   }
 
   function appearance(type) {
+    if (type === '同じチェーンブロックで発動可') return {icon:'chain', tone:'rule'};
     if (type.startsWith('誘発') || type.startsWith('リバース')) return {icon:'bell'};
     if (/^(起動効果|カードの発動|効果の発動(?:（(?:強制|任意)）)?|選択する効果)$/.test(type)) return {icon:'bolt'};
     if (/^(永続効果|効果の適用|装備中の効果|効果の付与|破壊の身代わり|残存効果|残存効果による処理)$/.test(type)) return {icon:'layers',tone:'residual'};
@@ -442,9 +454,6 @@ window.GBProfile = (() => {
     const notes = basicLines(overview);
     if (fingerprint(notes.join('\n')) !== entry[1]) return '';
     const html = [];
-    if (entry[2][0]?.[2]?.separateActivation) {
-      html.push('<div class="gbp-tags">' + badge('カードの発動','active','bolt') + badge('魔法＆罠ゾーンで発動','place','zone') + badge('対象を取らない','target','noTarget') + (d.stats.type === 'trap' ? badge('ダメステ発動不可','rule','noDamage') : '') + '</div>');
-    }
     const hideActivationLabel = hideSimpleActivation(d, entry[2].map(([type, , options]) => ({type, ...options})));
     let line = 0, offset = 0;
     if (material) {
@@ -494,6 +503,14 @@ window.GBProfile = (() => {
       tagged = indexedPassages(d, item, key, text, version, lines, material);
     }
     if (!tagged) return {plain};
+    // A supplemental activation line never consumes text or shifts printed row numbers.
+    const activation = config?.cardActivation ?? window.GBEffectRows?.[key]?.[3];
+    if (activation) {
+      tagged = effectPassage(activation.text, {
+        ...activation, type: 'カードの発動', icon: 'bolt', header: true,
+        location: d.stats.kind === 'フィールド魔法' ? 'フィールドゾーン' : '魔法＆罠ゾーン'
+      }, version, d.name, d) + tagged;
+    }
     const view = {key, plain, tagged};
     if (!reviewing) printViews.set(key, view);
     return view;
@@ -551,6 +568,14 @@ window.GBProfile = (() => {
             const panel = document.createElement('template');
             panel.innerHTML = view.tagged;
             const passages = panel.content.querySelectorAll('.gbp-passage');
+            if (lastingKinds.has(d.stats.kind)) {
+              const bands = panel.content.querySelectorAll('.gbp-activation');
+              const header = custom?.cardActivation ?? entry?.[3];
+              if (bands.length !== 1 || bands[0] !== panel.content.firstElementChild)
+                flag('カードの発動を先頭に１か所だけ表示してください。');
+              if (header && (!header.text || ![true, false, 'effectOnly'].includes(header.targets)))
+                flag('カードの発動時の説明と対象の有無を確認してください。');
+            }
             rows.forEach((rawRow, i) => {
               const printed = passages[i].querySelector('.gbp-line p').textContent;
               const row = normalizeEffectRow(printed, rawRow, d);
