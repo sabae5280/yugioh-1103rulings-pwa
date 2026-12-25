@@ -1,18 +1,43 @@
 // Apply house style only to editorial prose, after historical patches and ID assignment.
 window.prepareEditorialStyle = function (items) {
   const oldTitle = '【墓地に送られた時に発動する強制効果】';
-  const newTitle = oldTitle.replace('墓地に', '墓地へ');
+  const newTitle = '【墓地に送られた場合に発動する誘発効果】';
   const rule = items.find(c => c.name === oldTitle);
   if (rule) {
     rule.name = newTitle;
-    rule.reading = rule.reading?.replace('ぼちに','ぼちへ');
+    rule.reading = 'ぼちにおくられたばあいにはつどうするゆうはつこうか';
+    window.CARD_READINGS[newTitle] = window.CARD_TITLE_READINGS[newTitle] = rule.reading;
+    const aliases = [oldTitle, oldTitle.replace('墓地に','墓地へ'), '【墓地に送られた場合に発動する強制効果】','【墓地へ送られた場合に発動する強制効果】'];
+    rule.aliases = [...new Set([...(rule.aliases || []), ...aliases])];
+    for (const alias of aliases) {
+      categoryRenames.set(alias,newTitle);
+      categoryRenames.set(alias.slice(1,-1),newTitle);
+      categoryReferenceTitles.set(alias,newTitle);
+    }
+    for (const card of items) {
+      if (['ドッペル・ウォリアー','ファラオの化身','ヴァイロン・キューブ'].includes(card.name))
+        card.overview += '\n▷シンクロ召喚に成功する前に墓地から移動した場合の処理については、'+newTitle+'を参照。';
+      if (card.name === '皆既日蝕の書')
+        card.overview = `■フィールドの表側表示モンスターを全て裏側守備表示にする効果
+▷自分または相手のフィールドにモンスタートークン以外の表側表示モンスターが存在する場合に発動できる。
+▷相手にドローを禁止する効果・条件が適用されている場合や、相手のデッキが０枚の場合でも発動できる。
+▷効果処理時にお互いのフィールドに表側表示で存在するモンスターを全て裏側守備表示にする。
+
+■エンドフェイズに相手の裏側守備表示モンスターを全て表側守備表示にし、相手がドローする効果
+▷このカードの発動・効果が無効にならなかった場合、モンスターを裏側守備表示にする処理に成功したかどうかにかかわらず、エンドフェイズに処理を行う。
+▷このカードの効果以外で裏側守備表示になったモンスターも表側守備表示にする。
+▷その後、相手はこの処理で表側守備表示にしたモンスターの数だけドローする。表側守備表示にする処理とドローする処理は同時に行われない。
+▷エンドフェイズの処理はチェーンブロックを作らない。
+▷相手にドローできない効果が適用されている場合、表側守備表示にする処理のみ行う。
+▷相手のデッキの枚数がドローする枚数より少ない場合でも処理を行い、必要な枚数をドローできない相手は敗北する。`;
+    }
     for (const map of [categoryRenames, categoryReferenceTitles]) {
       for (const [k,v] of map) if (v === oldTitle) map.set(k,newTitle);
       map.set(oldTitle,newTitle);
     }
     categoryReferenceTitles.set(newTitle,newTitle);
     categoryRenames.set(oldTitle.slice(1,-1),newTitle);
-    window.CARD_TITLE_RUBY[newTitle] = [['【'],['墓地','ぼち'],['へ'],['送','おく'],['られた'],['時','とき'],['に'],['発動','はつどう'],['する'],['強制効果','きょうせいこうか'],['】']];
+    window.CARD_TITLE_RUBY[newTitle] = [['【'],['墓地','ぼち'],['に'],['送','おく'],['られた'],['場合','ばあい'],['に'],['発動','はつどう'],['する'],['誘発効果','ゆうはつこうか'],['】']];
   }
   const digits = n => n.replace(/[0-9]/g, d => String.fromCharCode(d.charCodeAt(0)+65248));
   // STYLEGUIDE.md: these legacy printings keep notes in the separate MR2 data.

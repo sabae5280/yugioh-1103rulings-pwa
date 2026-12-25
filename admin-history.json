@@ -1,6 +1,51 @@
 {
-  "sourceCommit": "a03edb2668e1a6cce15d949c3f0bfba16bef6af0",
+  "sourceCommit": "b10ae21189677233e420c98389854243fa1a476d",
   "entries": [
+    {
+      "sha": "b10ae21189677233e420c98389854243fa1a476d",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-25T12:41:29Z",
+      "date": "2026-12-25T12:41:29Z",
+      "message": "v590 万魔殿の基本情報を表記統一後の効果タグと照合\n\n実装担当：Codex\n変更内容：ライフポイントと魔法＆罠ゾーンの表記を統一し、補足・効果タグの表示とキャッシュを更新。",
+      "files": [
+        "card-effect-rows.js",
+        "index.html",
+        "rulings-update-v589.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "f91f4a730e45026d210f03f0a4197046d1208d70",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-25T12:38:59Z",
+      "date": "2026-12-25T12:38:59Z",
+      "message": "v589 新規カード9枚とQ&A39件を追加\n\n実装担当：Codex\n変更内容：ゾンビ・マスター、ハーピィの狩場、ハーピィ・クィーン、ヴァイロン・キューブ、ファラオの化身、万魔殿－悪魔の巣窟－、スカラベの大群、イナゴの軍勢、地獄の暴走召喚を追加。画像・英語版・効果タグ・更新履歴・キャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "card-be2-jp221.webp",
+        "card-be2-jp222.jpg",
+        "card-dp2-jp025.webp",
+        "card-dtc3-jp075.webp",
+        "card-ee1-jp256.webp",
+        "card-ee3-jp098.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-fotb-jp020.webp",
+        "card-margins.js",
+        "card-profile.js",
+        "card-taev-jp039.webp",
+        "card-tdgs-jp032.webp",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v589.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "a03edb2668e1a6cce15d949c3f0bfba16bef6af0",
       "author": "sabae5280",
