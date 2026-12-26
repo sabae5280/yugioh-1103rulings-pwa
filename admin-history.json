@@ -1,6 +1,34 @@
 {
-  "sourceCommit": "12ea2436dd0302a000a328b98693aac3870fbce1",
+  "sourceCommit": "a6f32a60a3e1891cb91d6009555c3eb1f13ce82c",
   "entries": [
+    {
+      "sha": "a6f32a60a3e1891cb91d6009555c3eb1f13ce82c",
+      "author": "igaiundine",
+      "committer": "GitHub",
+      "authoredAt": "2026-12-26T21:40:21+09:00",
+      "date": "2026-12-26T21:40:21+09:00",
+      "message": "言語道断侍難解、進化する人類、シモッチ、ナース",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-be2-jp202.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-english-traps.js",
+        "card-gx05-jp001.webp",
+        "card-margins.js",
+        "card-tdgs-jp060.webp",
+        "decision-flow.js",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-update-v599.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "12ea2436dd0302a000a328b98693aac3870fbce1",
       "author": "sabae5280",
@@ -161,8 +189,8 @@
       "sha": "3c0efffb65654d582ee81c6dd1d5877a1987bb64",
       "author": "sabae5280",
       "committer": "sabae5280",
-      "authoredAt": "2026-12-25T21:35:59Z",
-      "date": "2026-12-25T21:35:59Z",
+      "authoredAt": "2026-12-26T06:35:59+09:00",
+      "date": "2026-12-26T06:35:59+09:00",
       "message": "v593 1103環境に【アンデット】【エレキ】の監修枠とサンプルレシピを追加\n\n実装担当：Codex\n変更内容：キャリア氏の【アンデット】４１枚とすみやき氏の【エレキ】４０枚にそれぞれエクストラ・サイド１５枚、監修バナー５種、背景、リンクを登録。サイキック直下にエレキを配置し、最下段とその上の２段を整理。更新履歴、管理履歴とキャッシュを更新。",
       "files": [
         "admin-history.json",
@@ -222,8 +250,8 @@
       "sha": "5fde43d7aa12e976ad32d585eb8d8334430980f0",
       "author": "igaiundine",
       "committer": "igaiundine",
-      "authoredAt": "2026-12-25T14:25:14Z",
-      "date": "2026-12-25T14:25:14Z",
+      "authoredAt": "2026-12-25T23:25:14+09:00",
+      "date": "2026-12-25T23:25:14+09:00",
       "message": "v591 墓地に送られた場合の誘発効果と海皇の記録を追記し、４枚を追加\n\n実装担当：Codex\n変更内容：TF6の検証結果、環境別の裁定、皆既日蝕の書の処理順、共通項目へのリンクと画像を更新。",
       "files": [
         "admin-history.json",
@@ -251,8 +279,8 @@
       "sha": "b10ae21189677233e420c98389854243fa1a476d",
       "author": "igaiundine",
       "committer": "igaiundine",
-      "authoredAt": "2026-12-25T12:41:29Z",
-      "date": "2026-12-25T12:41:29Z",
+      "authoredAt": "2026-12-25T21:41:29+09:00",
+      "date": "2026-12-25T21:41:29+09:00",
       "message": "v590 万魔殿の基本情報を表記統一後の効果タグと照合\n\n実装担当：Codex\n変更内容：ライフポイントと魔法＆罠ゾーンの表記を統一し、補足・効果タグの表示とキャッシュを更新。",
       "files": [
         "card-effect-rows.js",
@@ -266,8 +294,8 @@
       "sha": "f91f4a730e45026d210f03f0a4197046d1208d70",
       "author": "igaiundine",
       "committer": "igaiundine",
-      "authoredAt": "2026-12-25T12:38:59Z",
-      "date": "2026-12-25T12:38:59Z",
+      "authoredAt": "2026-12-25T21:38:59+09:00",
+      "date": "2026-12-25T21:38:59+09:00",
       "message": "v589 新規カード9枚とQ&A39件を追加\n\n実装担当：Codex\n変更内容：ゾンビ・マスター、ハーピィの狩場、ハーピィ・クィーン、ヴァイロン・キューブ、ファラオの化身、万魔殿－悪魔の巣窟－、スカラベの大群、イナゴの軍勢、地獄の暴走召喚を追加。画像・英語版・効果タグ・更新履歴・キャッシュを更新。",
       "files": [
         "admin-history.json",
@@ -296,8 +324,8 @@
       "sha": "a03edb2668e1a6cce15d949c3f0bfba16bef6af0",
       "author": "sabae5280",
       "committer": "sabae5280",
-      "authoredAt": "2026-12-25T09:19:00Z",
-      "date": "2026-12-25T09:19:00Z",
+      "authoredAt": "2026-12-25T18:19:00+09:00",
+      "date": "2026-12-25T18:19:00+09:00",
       "message": "v588 補足・効果タグの併記を補い、カードの発動と効果の発動・適用を区別\n\n実装担当：Codex\n変更内容：４６９枚の補足・効果タグを整理。個体ごとの回数制限３１４件と効果外テキスト１３９件を併記。永続・装備・フィールド魔法と永続罠の発動欄をそろえ、《暗黒界の門》の発動タイミングを２項目で明記。本文とコストの下線を維持し、効果タグの点検・更新履歴・キャッシュを更新。",
       "files": [
         "AGENTS.md",
@@ -430,8 +458,8 @@
     },
     {
       "sha": "85ea104b9c965e14e9e320d3a6e7e933d7612702",
-      "author": "YNF45450721",
-      "committer": "web-flow",
+      "author": "よんふ",
+      "committer": "GitHub",
       "authoredAt": "2026-12-24T23:07:28+09:00",
       "date": "2026-12-24T23:07:28+09:00",
       "message": "v583 エンドフェイズの優先権解説にサムネイルを追加\n\n実装担当：Codex\r\n変更内容：【エンドフェイズにおける優先権と効果処理】の概要上部に指定のサムネイルを掲載。",
