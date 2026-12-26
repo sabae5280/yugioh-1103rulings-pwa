@@ -77,9 +77,12 @@
       X: "https://x.com/doromoco?s=11" } },
     { deck: "ヴォルカニックダーク", name: "たかはし", gallery: "1103-volcanic-dark", ...bannerFiles("takahashi-volcanic-dark-576"),
       links: { X: "https://x.com/ikkinisemeotosu?s=11" } },
+    { deck: "コアキメイル", name: "パライソ", gallery: "1103-koaki-meiru",
+      banners: ["paraiso-koaki-1", "paraiso-koaki-2", "paraiso-koaki-3"],
+      links: { X: "https://x.com/gemknight_poke?s=11" } },
     { newRow: true, deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "ガスタ", name: "高柳", gallery: "1103-gusto", banners: ["takayanagi-gusto-1", "takayanagi-gusto-2", "takayanagi-gusto-3", "takayanagi-gusto-4"], links: takayanagiLinks },
-    { deck: "エーリアン", name: "へびいちご", accent: "#a6e76b", links: hebiichigoLinks },
+    { deck: "エーリアン", name: "へびいちご", ...bannerFiles("hebiichigo-alien"), links: hebiichigoLinks },
     { deck: "インヴェルズ", name: "へびいちご", banners: ["hebiichigo-steelswarm-1", "hebiichigo-steelswarm-2", "hebiichigo-steelswarm-3", "hebiichigo-steelswarm-4"], links: hebiichigoLinks },
   ];
   const byEnvironment = {

@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "3c0efffb65654d582ee81c6dd1d5877a1987bb64",
+  "sourceCommit": "331ddda78e437a6f94bc6694593cacbf7b70c3c7",
   "entries": [
+    {
+      "sha": "331ddda78e437a6f94bc6694593cacbf7b70c3c7",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-26T07:43:39+09:00",
+      "date": "2026-12-26T07:43:39+09:00",
+      "message": "v594 言語道断侍の２枚目のQ&A追加と15枚の効果タグ修正\n\n実装担当：Codex\n変更内容：１枚ごとの回数制限、発動場所、コスト、対象、効果分類を修正。暗黒の瘴気の本文、アーティファクト２枚の概要と更新履歴を更新。",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-profile.js",
+        "card-records.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v594.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3c0efffb65654d582ee81c6dd1d5877a1987bb64",
       "author": "sabae5280",
