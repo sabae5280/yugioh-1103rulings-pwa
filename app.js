@@ -507,16 +507,6 @@ function referencedName(category, name, suffix) {
   return suffix && commonEffectTitles.has(title) ? title : name;
 }
 
-const referencePopularity = new Map();
-
-for (const item of allRulings) {
-  const text = [item.overview, item.summary, ...(item.details || []), ...(item.qa || []).flatMap((entry) => [entry.question, entry.answer])].filter(Boolean).join(" ");
-  for (const match of text.matchAll(referencePattern)) {
-    const key = normalize(referencedName(match[1], match[2], match[3]));
-    referencePopularity.set(key, (referencePopularity.get(key) || 0) + 1);
-  }
-}
-
 function normalize(value) {
   const normalized = String(value || "")
     .normalize("NFKC")
@@ -608,7 +598,7 @@ function escapeHtml(value) {
 }
 
 function searchableText(item) {
-  const qaText = (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, answerSearchText(entry, item), entry.managementId, isDifficultQa(entry) ? "難解" : ""]);
+  const qaText = (item.qa || []).filter(entry => environmentMode === "all" || environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, answerSearchText(entry, item), entry.managementId, isDifficultQa(entry) ? "難解" : ""]);
   return [
     item.name,
     ...cardSearchReadings(item),
@@ -889,28 +879,9 @@ function qaEnvironments(entry, item) {
   return window.supportedQaEnvironments(entry, item);
 }
 
-function qaBasePriority(entry, item) {
-  const question = entry.question || "";
-  const rulingText = `${question} ${entry.answer || ""}`;
-  const references = [...rulingText.matchAll(referencePattern)]
-    .map((match) => referencedName(match[1], match[2], match[3]))
-    .filter((name) => normalize(name) !== normalize(item.name));
-
-  if (references.length) {
-    const popularity = Math.max(...references.map((name) => referencePopularity.get(normalize(name)) || 0), 0);
-    return 1000 - popularity;
-  }
-  if (/(?:効果分類|効果の種別|種類|分類)/.test(question)) return 0;
-  if (/対象を取/.test(question)) return 10;
-  if (/(?:コスト|手順)/.test(question)) return 20;
-  if (/(?:発動条件|発動できますか|処理時|タイミング)/.test(question)) return 30;
-  if (/(?:ダメージステップ|ダメステ)/.test(question)) return 40;
-  return 50;
-}
-
 function orderedQa(item) {
   const outsideReference = referencedCardName === item.name && !environmentMatches(item.environments);
-  const entries = (item.qa || []).filter((entry) => outsideReference || environmentMatches(qaEnvironments(entry, item)));
+  const entries = (item.qa || []).filter((entry) => environmentMode === "all" || outsideReference || environmentMatches(qaEnvironments(entry, item)));
   const pinnedFirst = entries.filter((entry) => entry.pinFirst);
   const pinnedLast = entries.filter((entry) => (previousManagementIds.get(entry) ?? entry.managementId) === "R-W79LJTECPZ" && !entry.pinFirst);
   const pinnedFirstSet = new Set(pinnedFirst);
@@ -1525,54 +1496,51 @@ function overviewPanel(item) {
     </section>`;
 }
 
-function qaSearchableText(item) {
-  return (item.qa || []).filter(entry => environmentMatches(qaEnvironments(entry, item))).flatMap((entry) => [entry.question, answerSearchText(entry, item), entry.managementId, isDifficultQa(entry) ? "難解" : ""]).join(" ");
+// Name lookups are independent of the current format. Do not process the full
+// rulings until the visitor actually submits a query.
+const searchNames = new WeakMap();
+function searchName(item) {
+  if (!searchNames.has(item)) {
+    searchNames.set(item, {name: normalize(item.name), reading: normalize(cardSearchReadings(item).join(" "))});
+  }
+  return searchNames.get(item);
 }
 
-// Search strings are large; normalize them once instead of rebuilding them on every keystroke.
 let rulingSearchIndex = new WeakMap();
 let indexedEnvironmentMode;
-let warmIndex = 0;
-let warmScheduled = false;
+let searchGeneration = 0;
+let currentQaMatches = new WeakMap();
 function searchRecord(item) {
+  if (indexedEnvironmentMode !== environmentMode) {
+    indexedEnvironmentMode = environmentMode;
+    rulingSearchIndex = new WeakMap();
+  }
   const cached = rulingSearchIndex.get(item);
   if (cached) return cached;
+  let all, overview, qaEntries;
   const record = {
-    all: expandSearchText(searchableText(item)),
-    name: normalize(item.name),
-    reading: normalize(cardSearchReadings(item).join(" ")),
-    qa: expandSearchText(qaSearchableText(item)),
-    qaEntries: new Map(orderedQa(item).map(entry => [entry, expandSearchText([item.name, ...cardSearchReadings(item), entry.question, answerSearchText(entry, item), ...(entry.tags || [])].join(" "))])),
-    overview: expandSearchText([item.name, ...cardSearchReadings(item), item.overview, item.overviewGuide?.text, item.summary, ...(item.details || [])].join(" "))
+    get all() { return all ??= expandSearchText(searchableText(item), item); },
+    get overview() {
+      return overview ??= expandSearchText([item.name, ...cardSearchReadings(item), item.overview,
+        item.overviewGuide?.text, item.summary, ...(item.details || [])].join(" "));
+    },
+    get qaEntries() {
+      return qaEntries ??= new Map(orderedQa(item).map(entry => [entry, expandSearchText([
+        item.name, ...cardSearchReadings(item), entry.question, answerSearchText(entry, item),
+        ...(entry.tags || [])
+      ].join(" "))]));
+    }
   };
   rulingSearchIndex.set(item, record);
   return record;
 }
-// Build on demand for searching, and use spare frames to prepare later searches.
-function prepareSearchIndex() {
-  if (indexedEnvironmentMode !== environmentMode) {
-    indexedEnvironmentMode = environmentMode;
-    rulingSearchIndex = new WeakMap();
-    warmIndex = 0;
-  }
-  if (warmScheduled || warmIndex >= allRulings.length) return;
-  warmScheduled = true;
-  const warm = () => {
-    warmScheduled = false;
-    const until = performance.now() + 6;
-    while (warmIndex < allRulings.length && performance.now() < until) {
-      searchRecord(allRulings[warmIndex++]);
-    }
-    prepareSearchIndex();
-  };
-  if (window.requestIdleCallback) requestIdleCallback(warm);
-  else setTimeout(warm, 45);
-}
 
 const cardSearchForm = document.querySelector('#cardSearchForm');
 let searchIsComposing = cardSearchForm.dataset.composing === '1';
+let deferMuseum = /^#(?:credit=1103-[a-z0-9-]+|decision|simulator|dataSettings)$/.test(location.hash);
 function syncSearchGallery() {
-  window.syncCardMuseum?.(!submittedQuery && !searchInput.value.trim() && !referencedCardName &&
+  if (deferMuseum) return;
+  window.syncCardMuseum?.(!submittedQuery && !referencedCardName &&
     currentFilter === 'all' && environmentMode === 'all' && advancedPanel.hidden &&
     ![...advancedSelections.values()].some(values => values.size));
 }
@@ -1700,7 +1668,7 @@ function clearCardNavigation() {
   syncBackToCardButton();
 }
 
-function goBackToCard() {
+async function goBackToCard() {
   if (fromGuide && cardNavigationStack.length === 1) return returnToGuide();
   const previous = cardNavigationStack.pop();
   if (!previous) return;
@@ -1714,7 +1682,10 @@ function goBackToCard() {
   filters.querySelectorAll(".filter").forEach((item) => item.classList.toggle("is-active", item.dataset.filter === currentFilter));
   const hash = previous.linkedHash || (previous.cardName ? `#card=${encodeURIComponent(previous.cardName)}` : "");
   history.replaceState(null, "", `${location.pathname}${location.search}${hash}`);
-  render();
+  const restored = render();
+  const generation = searchGeneration;
+  await restored;
+  if (generation !== searchGeneration) return;
   appendCards(previous.shown);
   syncBackToCardButton();
   requestAnimationFrame(() => {
@@ -1791,6 +1762,7 @@ function resetAdvancedFilters() {
 }
 
 function goHome() {
+  deferMuseum = false;
   clearCardNavigation();
   submittedQuery = "";
   searchInput.value = "";
@@ -1822,7 +1794,8 @@ function openMenu(page = null, favoriteCard = null) {
   menuPageTitle.parentElement.hidden = onHome;
   menuPageTitle.textContent = content?.title || '';
   menuPageBody.innerHTML = content?.html || '';
-  if (page === "simulator") window.ShrinkSimulator.show(menuPageBody.querySelector("#shrinkSimulator"));
+  if (page === "dataSettings") window.ArchiveStorage.open(menuPageBody.querySelector("#dataSettings"));
+  if (page === "simulator") window.openSimulator(menuPageBody.querySelector("#shrinkSimulator"));
   if (page === "decision") window.DecisionFlow.render(menuPageBody.querySelector('#decisionFlow'));
   if (page === "favorites") window.RulingFavorites?.openSaved(favoriteCard);
   if (page === "credits") {
@@ -1844,15 +1817,19 @@ function openMenu(page = null, favoriteCard = null) {
   }
 }
 menuReturn.addEventListener('click', () => {
-  if (location.hash === "#simulator") history.replaceState(null, "", location.pathname + location.search);
+  if (location.hash === "#simulator" || location.hash === "#dataSettings") history.replaceState(null, "", location.pathname + location.search);
   openMenu();
   menuOrigin?.focus();
 });
 
 function closeMenu() {
-  if (location.hash === '#simulator' || location.hash === '#decision') history.replaceState(null, '', location.pathname + location.search);
+  if (['#simulator', '#decision', '#dataSettings'].includes(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   siteMenu.hidden = true;
   document.body.classList.remove("menu-open");
+  if (deferMuseum) {
+    deferMuseum = false;
+    syncSearchGallery();
+  }
   menuButton.focus();
 }
 
@@ -1867,11 +1844,11 @@ function newRulingsFor(item, environment) {
   });
 }
 
-function existingNewRulingGroups(tokens, directIdMatch) {
+function existingNewRulingGroups(records, tokens, directIdMatch) {
   if (!environmentMode.endsWith('-only')) return [];
   const environment = environmentMode.split('-')[0];
   const rank = { '1103': 0, '1209': 1, '1402': 2 };
-  return allRulings.flatMap(item => {
+  return records.flatMap(item => {
     if (rank[firstCardEnvironment(item)] >= rank[environment]) return [];
     if (currentFilter !== 'all' && item.type !== currentFilter) return [];
     if (directIdMatch && directIdMatch.item !== item) return [];
@@ -1891,19 +1868,44 @@ function existingNewRulingGroups(tokens, directIdMatch) {
   });
 }
 
-function renderExistingNewRulings(groups) {
-  if (!environmentMode.endsWith('-only')) return '';
-  const environment = environmentMode.split('-')[0];
-  return `<section class="existing-rulings-section" aria-labelledby="existing-rulings-title">
-    <h3 id="existing-rulings-title" class="row-section__title">既存カードの新規裁定 <small>${environment}環境</small></h3>
-    ${groups.length ? groups.map(({item, entries}, index) => `
+function existingRulingCard({item, entries}, index) {
+  return `
       <article class="ruling-card existing-ruling" data-card-name="${escapeHtml(item.name)}">
         <button class="ruling-toggle" type="button" aria-expanded="true" aria-controls="existing-ruling-${index}">
           ${typeBadge(item)}<span class="card-name">${cardTitle(item)}</span>${effectIcon(item)}<span class="chevron" aria-hidden="true">⌄</span>
         </button>
         <div id="existing-ruling-${index}" class="ruling-body" data-loaded="true" data-card-name="${escapeHtml(item.name)}">${qaPanel(item, entries)}</div>
-      </article>`).join('') : '<p class="existing-rulings-empty">この表示条件に該当する新規裁定は、まだ登録されていません。</p>'}
-  </section>`;
+      </article>`;
+}
+
+// A broad term can match hundreds of older cards. Split both lookup and DOM work.
+async function showExistingNewRulings(tokens, directIdMatch, generation) {
+  const environment = environmentMode.split('-')[0];
+  const section = document.createElement('section');
+  section.className = 'existing-rulings-section';
+  section.setAttribute('aria-labelledby', 'existing-rulings-title');
+  section.innerHTML = `<h3 id="existing-rulings-title" class="row-section__title">既存カードの新規裁定 <small>${environment}環境</small></h3>`;
+  let total = 0, index = 0, until = performance.now() + 7;
+  for (let i = 0; i < allRulings.length; i += 64) {
+    const batch = existingNewRulingGroups(allRulings.slice(i, i + 64), tokens, directIdMatch);
+    for (const group of batch) {
+      section.insertAdjacentHTML('beforeend', existingRulingCard(group, index++));
+      total += group.entries.length;
+      if (performance.now() >= until) {
+        await yieldSearch();
+        if (searchGeneration !== generation) return;
+        until = performance.now() + 7;
+      }
+    }
+    if (performance.now() >= until) {
+      await yieldSearch();
+      if (searchGeneration !== generation) return;
+      until = performance.now() + 7;
+    }
+  }
+  if (!total) section.insertAdjacentHTML('beforeend', '<p class="existing-rulings-empty">この表示条件に該当する新規裁定は、まだ登録されていません。</p>');
+  extraRulings.replaceChildren(section);
+  return total;
 }
 
 const pageSize = 32;
@@ -1931,9 +1933,9 @@ function appendCards(limit = (resultPage?.shown || 0) + pageSize) {
   moreCards.hidden = page.shown === page.total;
   if (moreCards.hidden) pageObserver?.unobserve(moreCards);
 }
-function showCardGroups(groups) {
-  list.replaceChildren();
-  const page = { groups: [], total: 0, shown: 0, groupIndex: 0 };
+function showCardGroups(groups, append = false) {
+  if (!append) list.replaceChildren();
+  const page = append ? resultPage : { groups: [], total: 0, shown: 0, groupIndex: 0 };
   for (const group of groups) {
     if (!group.items.length) continue;
     const section = document.createElement('section');
@@ -1969,24 +1971,40 @@ moreCards.addEventListener('click', () => {
 });
 window.addEventListener('beforeprint', () => { if (resultPage) appendCards(resultPage.total); });
 
-let lastSearchPreview = "";
-function warmSearchPreview(item) {
-  if (!item || document.hidden || navigator.connection?.saveData) return;
-  const original = item.imageVariants?.[0]?.src || item.image || item.cardImages?.[0];
-  if (!original) return;
-  const url = window.CARD_IMAGE_PREVIEWS[original] || original;
-  if (url === lastSearchPreview) return;
-  lastSearchPreview = url;
-  const image = new Image();
-  image.fetchPriority = "low";
-  image.src = url;
+// Keep input, scrolling and opening early results responsive, including on
+// browsers without scheduler.yield. Every render supersedes any earlier scan.
+function yieldSearch() {
+  return window.scheduler?.yield ? window.scheduler.yield() : new Promise(resolve => setTimeout(resolve, 0));
 }
 
-function render() {
+function primarySearchGroups(items, tokens, query) {
+  const names = [];
+  const readings = [];
+  for (const item of items) {
+    const key = searchName(item);
+    if (tokens.every(t => key.name.includes(t))) names.push(item);
+    else if (tokens.every(t => key.reading.includes(t))) readings.push(item);
+  }
+  names.sort((a,b) => (searchName(b).name === query) - (searchName(a).name === query) || a.name.localeCompare(b.name, 'ja'));
+  return [
+    { title: "カード名に該当", items: names },
+    { title: "読みがなに該当", items: readings }
+  ];
+}
+
+function setSearchBusy(busy) {
+  if (busy) cardSearchForm.setAttribute('aria-busy', 'true');
+  else cardSearchForm.removeAttribute('aria-busy');
+  if (searchButton.dataset.feedback === 'sent') searchButton.textContent = busy ? '検索中' : '検索済';
+}
+
+async function render() {
+  const generation = ++searchGeneration;
+  setSearchBusy(false);
+  currentQaMatches = new WeakMap();
   syncFilterSummary();
   if (!searchInput.value.trim()) resetSearchFeedback();
   clearButton.hidden = !searchInput.value;
-  prepareSearchIndex();
   pageObserver?.disconnect();
   resultPage = null;
   moreCards.hidden = true;
@@ -2017,20 +2035,57 @@ function render() {
   activeDifficultSearch = query === normalize("難解");
   activeQaSearchItem = directIdMatch?.entry ? directIdMatch.item : null;
   activeQaSearchId = directIdMatch?.entry ? normalizedManagementId(directIdMatch.entry.managementId) : null;
-  const items = allRulings.filter((item) => {
+  const candidates = allRulings.filter((item) => {
     const typeMatches = currentFilter === "all" || item.type === currentFilter;
     const environmentMatchesItem = environmentMode.endsWith('-only')
       ? firstCardEnvironment(item) === environmentMode.split('-')[0]
       : environmentMatches(item.environments);
     return typeMatches && environmentMatchesItem && advancedFilterMatches(item)
       && (!directIdMatch || item === directIdMatch.item)
-      && (!directIdMatch?.entry || environmentMatches(qaEnvironments(directIdMatch.entry, item)))
-      && (directIdMatch || !tokens.length || matchesSearch(item, tokens));
+      && (!directIdMatch?.entry || environmentMatches(qaEnvironments(directIdMatch.entry, item)));
   });
 
-  const existingGroups = existingNewRulingGroups(tokens, directIdMatch);
-  const existingCount = existingGroups.reduce((total, group) => total + group.entries.length, 0);
-  extraRulings.innerHTML = renderExistingNewRulings(existingGroups);
+  const staged = Boolean(query && !directIdMatch);
+  let items = candidates;
+  let primary = [];
+  const qaMatches = [], otherMatches = [];
+  if (staged) {
+    setSearchBusy(true);
+    emptyState.hidden = rowNavigation.hidden = true;
+    primary = pairSearch ? [] : primarySearchGroups(candidates, tokens, query);
+    showCardGroups(primary);
+    const initial = new Set(primary.flatMap(group => group.items));
+    count.textContent = (initial.size ? initial.size + '件を先に表示　' : '') + '裁定を検索中…';
+    document.querySelector('#showResults').textContent = '裁定を検索中…';
+    items = [...initial];
+    // Yield before the first batch so a name hit can be opened immediately.
+    await yieldSearch();
+    let until = performance.now() + 7;
+    for (const item of candidates) {
+      if (generation !== searchGeneration) return;
+      if (!initial.has(item) && matchesSearch(item, tokens)) {
+        items.push(item);
+        (matchingQa(item, tokens).length ? qaMatches : otherMatches).push(item);
+      }
+      if (performance.now() >= until) {
+        await yieldSearch();
+        until = performance.now() + 7;
+      }
+    }
+    if (generation !== searchGeneration) return;
+  }
+  let existingCount = 0;
+  if (environmentMode.endsWith('-only')) {
+    setSearchBusy(true);
+    if (!staged) {
+      list.replaceChildren();
+      emptyState.hidden = rowNavigation.hidden = true;
+      count.textContent = '裁定を読み込み中…';
+    }
+    existingCount = await showExistingNewRulings(tokens, directIdMatch, generation);
+    if (generation !== searchGeneration) return;
+  }
+  setSearchBusy(false);
   count.textContent = !query && items.length === allRulings.length && !existingCount
     ? archiveTotals
     : `${items.length}件${existingCount ? ` ＋ 既存カードの新規裁定 ${existingCount}件` : ''}`;
@@ -2052,7 +2107,7 @@ function render() {
     showCardGroups([{title:'この組み合わせのQ&A', items:qaItems}]);
     return;
   }
-  if (submittedQuery && !emptyState.hidden) {
+  if (submittedQuery && !emptyState.hidden && searchInput.value.trim() === submittedQuery) {
     queryNotice.textContent = '該当するカード・裁定がありません。カード名や検索条件を変えてお試しください。';
     queryNotice.hidden = false;
   }
@@ -2067,34 +2122,20 @@ function render() {
 
   rowNavigation.hidden = true;
 
-  const nameMatches = items
-    .filter((item) => tokens.every(token => searchRecord(item).name.includes(token)))
-    .sort((a, b) => {
-      const aExact = searchRecord(a).name === query;
-      const bExact = searchRecord(b).name === query;
-      if (aExact !== bExact) return bExact - aExact;
-      return a.name.localeCompare(b.name, "ja");
-    });
-  if (nameMatches.length && searchRecord(nameMatches[0]).name === query) warmSearchPreview(nameMatches[0]);
-  const nameSet = new Set(nameMatches);
-  const readingMatches = items.filter((item) =>
-    !nameSet.has(item) && tokens.every(token => searchRecord(item).reading.includes(token))
-  );
-  const readingSet = new Set(readingMatches);
-  const qaMatches = items.filter((item) =>
-    !nameSet.has(item) && !readingSet.has(item) && matchingQa(item, tokens).length > 0
-  );
-  const groupedSet = new Set([...nameMatches, ...readingMatches, ...qaMatches]);
-  const otherMatches = items.filter((item) => !groupedSet.has(item));
-
-  const groups = [
-    { title: "カード名に該当", items: nameMatches },
-    { title: "読みがなに該当", items: readingMatches },
+  // ID lookups still complete synchronously. For keyword searches, leave
+  // the already displayed DOM (open cards, focus and scroll position) intact.
+  if (!staged) {
+    primary = primarySearchGroups(items, tokens, query);
+    const initial = new Set(primary.flatMap(group => group.items));
+    for (const item of items) {
+      if (!initial.has(item)) (matchingQa(item, tokens).length ? qaMatches : otherMatches).push(item);
+    }
+  }
+  showCardGroups([
+    ...(staged ? [] : primary),
     { title: "Q&Aに該当カードあり", items: qaMatches },
     { title: "その他の該当カード", items: otherMatches }
-  ];
-
-  showCardGroups(groups);
+  ], staged);
 }
 
 document.querySelector(".result-section").addEventListener("click", async (event) => {
@@ -2287,9 +2328,18 @@ function openLinkedLocation() {
       }, { once: true });
       return;
     }
+    const loader = document.getElementById('archive-loader');
+    if (loader.open) {
+      loader.addEventListener('close', () => { if (location.hash === credit[0]) openLinkedLocation(); }, {once:true});
+      return;
+    }
     if (menuPageBody.querySelector('.credit-dialog[open]')) return;
     openMenu('credits');
     menuPageBody.querySelector(`[data-credit="${credit[1]}"]`)?.click();
+    return;
+  }
+  if (location.hash === "#dataSettings") {
+    openMenu("dataSettings");
     return;
   }
   if (location.hash === "#simulator") {
@@ -2389,7 +2439,8 @@ async function shareSite() {
   const siteUrl = new URL(location.href);
   siteUrl.search = "";
   siteUrl.hash = siteMenu.hidden ? "" : menuPageBody.querySelector("#shrinkSimulator") ? "simulator"
-    : menuPageBody.querySelector("#decisionFlow") ? "decision" : "";
+    : menuPageBody.querySelector("#decisionFlow") ? "decision"
+    : menuPageBody.querySelector("#dataSettings") ? "dataSettings" : "";
   const url = siteUrl.toString();
   const shareData = { title: document.title, text: "遊戯王 GB 裁定アーカイブ", url };
   return shareLink(shareData, shareStatus);
@@ -2478,7 +2529,6 @@ searchInput.addEventListener('input', () => {
   scheduleSearchCue();
   clearButton.hidden = !searchInput.value;
   document.querySelector('#queryNotice').hidden = true;
-  syncSearchGallery();
 });
 function submitCardSearch() {
   resetSearchFeedback();
@@ -2648,8 +2698,15 @@ iosTip.hidden = !(isIos && !isStandaloneDisplay);
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
+      const firstInstall = !navigator.serviceWorker.controller;
       const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
-      await registration.update();
+      if (firstInstall) {
+        navigator.serviceWorker.ready.then(({active}) => {
+          const urls = performance.getEntriesByType('resource').map(r => r.name)
+            .filter(url => /\.(?:png|jpe?g|gif|webp|svg|pdf)(?:\?|$)/i.test(url));
+          active?.postMessage({type:'GB_SAVE_VISIBLE_MEDIA', urls});
+        }).catch(() => {});
+      }
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) registration.update().catch(() => {});
       });
@@ -2677,7 +2734,7 @@ function resolveCardPair(value) {
     if (!key) return null;
     const exact = cardsByNormalizedName.get(cardSearchAliases.get(key) || key);
     if (exact) return exact;
-    const candidates = allRulings.filter(card => normalize(card.name).includes(key));
+    const candidates = allRulings.filter(card => searchName(card).name.includes(key));
     return candidates.length === 1 ? candidates[0] : null;
   }
   const pairs = new Map();
@@ -2694,9 +2751,38 @@ function pairMatchesEntry(item, entry) {
   return pairSearch.every(card => item === card || containsCardReference(body, card) || plain.includes(normalize(card.name)));
 }
 
-function expandSearchText(value) {
+// The optional build output stores only extra readings, never a second copy
+// of the rulings. A missing file, a new release or a changed text uses the
+// normal matcher. A search never waits for this fetch.
+let readingIndex;
+const readingSource = document.getElementById('searchReadings')?.dataset.offlineCore;
+if (readingSource) {
+  fetch(readingSource).then(r => r.ok && r.json()).then(index => {
+    if (index?.version === window.SITE_RELEASE?.version && index.cards && Array.isArray(index.words)) {
+      readingIndex = index;
+    }
+  }).catch(() => {});
+}
+
+function searchTextKey(text) {
+  let key = 0;
+  for (let i = 0; i < text.length; i++) key = (Math.imul(key, 31) + text.charCodeAt(i)) >>> 0;
+  return key;
+}
+
+const normalizedAliases = Object.entries(searchConfig.aliases).map(([alias, full]) => [normalize(alias), normalize(full)]);
+function searchBaseText(value) {
   let text = normalize(value);
-  for (const [alias, full] of Object.entries(searchConfig.aliases)) text = text.replaceAll(normalize(alias), normalize(full));
+  for (const [alias, full] of normalizedAliases) text = text.replaceAll(alias, full);
+  return text;
+}
+
+function expandSearchText(value, item) {
+  const text = searchBaseText(value);
+  const stored = item && environmentMode === 'all' && readingIndex?.cards[item.name];
+  if (stored && stored[0] === searchTextKey(text)) {
+    return [text, ...stored.slice(1).map(i => readingIndex.words[i])].join(' ');
+  }
   // Add the registered reading of mentioned cards, including references in Q&A.
   if (!expandSearchText.names) {
     const names = new Map();
@@ -2724,16 +2810,18 @@ function expandSearchText(value) {
 }
 
 function nameMatchesTokens(item, tokens) {
-  return tokens.every(token => normalize(item.name).includes(token) || cardSearchReadings(item).some(reading => normalize(reading).includes(token)));
+  const key = searchName(item);
+  return tokens.every(token => key.name.includes(token) || key.reading.includes(token));
 }
 
 function matchingQa(item, tokens) {
-  if (pairSearch) return orderedQa(item).filter(entry => pairMatchesEntry(item, entry));
-  const indexed = searchRecord(item);
-  return orderedQa(item).filter(entry => {
-    const text = indexed?.qaEntries.get(entry) || expandSearchText([item.name, ...cardSearchReadings(item), entry.question, answerSearchText(entry, item)].join(' '));
-    return tokens.every(token => text.includes(token));
-  });
+  const saved = currentQaMatches.get(item);
+  if (saved) return saved;
+  const matches = pairSearch
+    ? orderedQa(item).filter(entry => pairMatchesEntry(item, entry))
+    : [...searchRecord(item).qaEntries].filter(([, text]) => tokens.every(token => text.includes(token))).map(([entry]) => entry);
+  currentQaMatches.set(item, matches);
+  return matches;
 }
 
 function matchesSearch(item, tokens) {
@@ -2756,19 +2844,21 @@ function snippetNeedlesFor(tokens) {
     if (tokens.some(token => normalize(full).includes(token))) needles.add(normalize(alias));
   }
   for (const card of allRulings) {
-    if (tokens.some(token => cardSearchReadings(card).some(reading => normalize(reading).includes(token)))) needles.add(normalize(card.name));
+    if (tokens.some(token => searchName(card).reading.includes(token))) needles.add(normalize(card.name));
   }
   snippetNeedlesKey = key;
   snippetNeedlesCache = needles;
   return needles;
 }
 
+const snippetCharacters = new Map();
 function searchSnippet(value, tokens) {
   const text = displayBfText(value).replace(/\s+/g, ' ');
   let flat = '';
   const positions = [];
   for (let i = 0; i < text.length; i++) {
-    const chars = normalize(text[i]);
+    if (!snippetCharacters.has(text[i])) snippetCharacters.set(text[i], normalize(text[i]));
+    const chars = snippetCharacters.get(text[i]);
     flat += chars;
     for (let j = 0; j < chars.length; j++) positions.push(i);
   }

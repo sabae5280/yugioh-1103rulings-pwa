@@ -74,6 +74,7 @@
   </dialog>
   <script>
     (() => {
+      performance.setResourceTimingBufferSize?.(800);
       document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.add('archive-ready'), { once: true });
       // Keep the underlying 3D museum and the scrolling notice out of the first paint.
       if (/^#credit=1103-(?:agents|gear|gimmicks)$/.test(location.hash)) {
@@ -84,23 +85,24 @@
       }
       const loader = document.getElementById('archive-loader');
       const key = 'gb-rulings:initial-load-complete';
+      // 初回は従来のバーを１周。保存済みの端末では入力欄をすぐに使えるようにする。
       try {
-        if (sessionStorage.getItem(key)) return;
+        if (sessionStorage.getItem(key) || (navigator.serviceWorker?.controller && localStorage.getItem(key))) return;
       } catch { /* Storage can be unavailable in private browsing. */ }
 
       if (typeof loader.showModal !== 'function') return;
       loader.showModal();
-      if (!location.hash && !navigator.connection?.saveData) {
-        const firstBanner = new Image();
-        firstBanner.fetchPriority = 'low';
-        firstBanner.src = './images/credits/kyororo-533-sm.webp';
-      }
+      const started = performance.now();
       const dismiss = () => { if (loader.open) loader.close(); };
-      // The card scripts and the first search render run before DOMContentLoaded.
       document.addEventListener('DOMContentLoaded', () => {
-        dismiss();
-        try { sessionStorage.setItem(key, '1'); } catch { /* Keep working without storage. */ }
+        setTimeout(dismiss, Math.max(0, 1450 - (performance.now() - started)));
       }, { once: true });
+      document.addEventListener('gb-search-ready', () => {
+        try {
+          sessionStorage.setItem(key, '1');
+          localStorage.setItem(key, '1');
+        } catch { /* Keep working without storage. */ }
+      }, { capture: true, once: true });
       window.addEventListener('pagehide', dismiss, { once: true });
     })();
   </script>
@@ -113,7 +115,8 @@
   <link rel="stylesheet" href="./favorites.css?v=465">
   <link rel="stylesheet" href="./gallery.css?v=496">
   <link rel="stylesheet" href="./decision-flow.css?v=569">
-  <link rel="stylesheet" href="./simulator.css?v=596">
+  <link rel="stylesheet" href="./data-settings.css?v=598">
+  <meta data-offline-optional="./simulator.css?v=596" data-feature="simulator">
   <style>
 .manual-position-link,.reference-tools a.manual-link {
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -369,6 +372,7 @@
           <button type="button" data-menu-page="links">各種リンク集</button>
           <button type="button" data-menu-page="tiers">Tierリスト</button>
           <button type="button" data-menu-page="simulator">収縮ちゃん（ステータス自動計算シミュレーター）</button>
+          <button type="button" data-menu-page="dataSettings">データ管理・通信設定</button>
           <button type="button" data-menu-page="contact">お問い合わせ</button>
           <button type="button" data-menu-page="admin">管理者・主催モード</button>
         </nav>
@@ -400,7 +404,7 @@
   <script src="./rulings-w-row.js?v=342"></script>
   <script src="./rulings-m-row-fixes.js?v=535"></script>
   <script src="./rulings-a-o-j-row.js?v=439"></script>
-  <script src="./site-enhancements.js?v=442"></script>
+  <script src="./site-enhancements.js?v=598"></script>
   <script src="./rulings-update-20261004.js?v=450"></script>
   <script src="./rulings-instructions-20261004.js"></script>
   <script src="./rulings-instructions-20261007.js?v=333"></script>
@@ -415,7 +419,7 @@
   <script src="./rulings-ha-20261022.js?v=502"></script>
   <script src="./rulings-maya-20261022.js?v=461"></script>
   <script src="./rulings-ra-bk-20261022.js?v=406"></script>
-  <script src="./hero-background.js?v=319"></script>
+  <script src="./hero-background.js?v=598"></script>
   <script src="./rulings-galaxy-20261026.js?v=346"></script>
   <script src="./torrential-qa-order-20261026.js"></script>
   <script src="./rulings-return-cards-20261027.js?v=319"></script>
@@ -528,9 +532,9 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=461"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=597"></script>
-  <script src="./menu-content.js?v=596"></script>
-  <script src="./recent-updates.js?v=597"></script>
+  <script src="./site-release.js?v=598"></script>
+  <script src="./menu-content.js?v=598"></script>
+  <script src="./recent-updates.js?v=598"></script>
   <script src="./management-ids.js?v=461"></script>
   <script src="./contributors.js?v=597"></script>
   <script src="./card-margins.js?v=592"></script>
@@ -548,10 +552,11 @@
   <script src="./rulings-end-phase-residual-effects.js?v=461"></script>
   <script src="./card-records.js?v=594"></script>
   <script src="./card-effect-rows.js?v=594"></script>
-  <script src="./card-english-traps.js?v=592"></script>
-  <script src="./card-english-spells.js?v=590"></script>
-  <script src="./card-english-monsters.js?v=591"></script>
-  <script src="./card-profile.js?v=594"></script>
+  <meta data-offline-optional="./card-english-traps.js?v=592" data-feature="english">
+  <meta data-offline-optional="./card-english-spells.js?v=590" data-feature="english">
+  <meta data-offline-optional="./card-english-monsters.js?v=591" data-feature="english">
+  <script src="./optional-assets.js?v=598"></script>
+  <script src="./card-profile.js?v=598"></script>
   <script src="./rulings-negation-overlap.js?v=458"></script>
   <script src="./rulings-negation-topic.js?v=461"></script>
   <script src="./rulings-infernity-beetle.js?v=368"></script>
@@ -650,18 +655,21 @@
   <script src="./guide-cards.js?v=550"></script>
   <script src="./humor-qa.js?v=556"></script>
   <script src="./editorial-style.js?v=591"></script>
-  <script src="./simulator-cards.js?v=596"></script>
-  <script src="./simulator-engine.js?v=596"></script>
-  <script src="./simulator.js?v=596"></script>
-  <script src="./app.js?v=596"></script>
+  <meta data-offline-optional="./simulator-cards.js?v=596" data-feature="simulator">
+  <meta data-offline-optional="./simulator-engine.js?v=596" data-feature="simulator">
+  <meta data-offline-optional="./simulator.js?v=598" data-feature="simulator">
+  <script src="./data-settings.js?v=598"></script>
+  <meta id="searchReadings" data-offline-core="./search-readings.json?v=598">
+  <script src="./app.js?v=598"></script>
   <script src="./decision-flow.js?v=591"></script>
 
 <script src="./reference-library.js?v=517"></script>
-<script src="./menu-guide.js?v=596"></script>
+<script src="./menu-guide.js?v=598"></script>
 <dialog id="noticeDialog" aria-labelledby="noticeTitle"><h2 id="noticeTitle">ご利用にあたって</h2><p>本サイトはファンメイドの非公式サイトです。掲載する遊戯王関連の画像・名称等の権利は各権利者に帰属します。裁定は参考資料としてご活用いただき、イベントでは当日の運営・ジャッジの指示に従ってください。</p><button type="button" id="noticeClose">閉じて戻る</button></dialog>
 <script src="./menu-update.js?v=548"></script>
 
 <script src="./admin-config.js?v=319"></script>
-<script src="./admin-mode.js?v=384"></script>
+<meta id="olderUpdates" data-offline-optional="./updates-archive.json?v=598">
+<script src="./admin-mode.js?v=598"></script>
 </body>
 </html>

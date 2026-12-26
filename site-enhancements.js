@@ -123,9 +123,8 @@
   ]);
   const normalizeCardQuotes = (value) => {
     if (typeof value !== "string") return value;
-    let normalized = value.replace(/「《([^》]+)》」/g, "《$1》");
-    for (const name of knownCardNames) normalized = normalized.replaceAll(`「${name}」`, `《${name}》`);
-    return normalized;
+    return value.replace(/「《([^》]+)》」/g, "《$1》")
+      .replace(/「([^「」]+)」/g, (quoted, name) => knownCardNames.has(name) ? "《" + name + "》" : quoted);
   };
 
   for (const item of window.RULINGS) {

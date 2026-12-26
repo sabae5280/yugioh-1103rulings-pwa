@@ -24,7 +24,7 @@ window.ShrinkSimulator = (() => {
     const href=cards.href(name);
     return href ? `<a href="${esc(href)}" data-sim-link>${esc(text||name)}${icon("arrow")}</a>` : "";
   };
-  const image=(card,art=false)=>card?.img ? `<img src="${esc(art?card.img:card.thumb)}" alt="" decoding="async">` : "";
+  const image=card=>card?.img ? `<img src="${esc(card.thumb || card.img)}" alt="" decoding="async">` : "";
   const amount=(name,label,value=0,min=0,max=999999)=>`<label class="ss-field">${esc(label)}
     <input name="${name}" type="text" inputmode="numeric" autocomplete="off" required maxlength="7" data-min="${min}" data-max="${max}" value="${value??""}"></label>`;
   const group=(name,label,opts,current)=>`<fieldset><legend>${label}</legend><div class="ss-options">${opts.map(([v,text],i)=>
@@ -92,7 +92,7 @@ window.ShrinkSimulator = (() => {
     if (p.generic) return `<button data-effect="${key}" class="ss-custom"><b>${p.hint}</b>${p.name}</button>`;
     const card=cards.get(p.name);
     return `<button type="button" class="ss-effect ss-${card?.type}" data-effect="${key}" aria-label="${p.name}　${p.hint}" title="${p.name}　${p.hint}">
-      <span class="ss-art">${image(card,true)}</span>
+      <span class="ss-art">${image(card)}</span>
       <span>${esc(wide?p.name:p.short||p.name)}${wide?`<small>${p.hint}</small>`:""}</span></button>`;
   }
   function pad() {
@@ -116,7 +116,7 @@ window.ShrinkSimulator = (() => {
     const count=parts.find(p=>p.key==="counter");
     host.querySelectorAll("[data-era]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.era===era));
     $("#ssBoard").innerHTML=`<div class="ss-board">
-      <div class="ss-face">${image(target,true)||icon("pen")}</div>
+      <div class="ss-face">${image(target)||icon("pen")}</div>
       <div class="ss-data"><button class="ss-choose" data-act="choose"><span>${esc(target.name)}</span>${icon("find")}</button>
         <div class="ss-stats" aria-live="polite" aria-atomic="true">${stat("atk")}${stat("def")}</div></div>
       <div class="ss-target"><button data-act="choose">${icon("find")}モンスター検索</button>

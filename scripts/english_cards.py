@@ -90,7 +90,8 @@ def register(root, missing, drafts):
 
 def check_english(page, root, draft=None):
     # Shared pages may hold multiple cards. Tokens use their parent's entry.
-    cards, editions = page.evaluate("""() => {
+    cards, editions = page.evaluate("""async () => {
+        await Promise.all(["trap", "spell", "monster"].map(window.loadEnglishCards));
         const published = new Set(allRulings.map(item => item.name));
         const cards = Object.entries(GBCardRecords)
             .filter(([name]) => published.has(name))

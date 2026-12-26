@@ -1,0 +1,47 @@
+#archiveDataSettings {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+#archiveDataSettings section + section {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+#menuPageBody #archiveDataSettings h3 { margin: 0 0 9px; color: var(--accent-frame); }
+#menuPageBody #archiveDataSettings p { line-height: 1.7; margin-bottom: 10px; }
+#archiveDataSettings dl { margin: 0 0 12px; }
+#archiveDataSettings dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+#archiveDataSettings dt, #archiveDataSettings .storage-summary span { color: var(--muted); }
+#archiveDataSettings dd { text-align: right; margin: 0 0 0 auto; }
+#archiveDataSettings button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 700;
+  border: 1px solid #6ba4ab;
+  border-radius: 8px;
+  background: #2d4147;
+  color: #edfafa;
+  cursor: pointer;
+}
+#archiveDataSettings [data-clear] { background: transparent; border-color: #a87876; color: #ffb9b1; }
+#archiveDataSettings button:disabled { opacity: .55; cursor: default; }
+#archiveDataSettings button:focus-visible { outline: 2px solid var(--accent-link); outline-offset: 3px; }
+#archiveDataSettings .storage-summary {
+  padding: 10px 12px;
+  background: var(--surface-raised);
+  border-radius: 8px;
+  margin: 0 0 10px;
+}
+#archiveDataSettings .storage-summary span { display: block; font-size: 13px; margin-top: 3px; }
+#archiveDataSettings progress { width: 100%; height: 10px; accent-color: var(--accent-frame); }
+#archiveDataSettings [role=status]:not(:empty) { margin-top: 8px; color: var(--accent-link); overflow-wrap: anywhere; }

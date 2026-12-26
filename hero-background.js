@@ -3,7 +3,7 @@
   if (frames.length !== 2) return;
   const hero = document.querySelector('.hero');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let bag = [], last = 0, active = -1, timer, visible = true, pending, revision = 0;
+  let bag = [], last = 0, active = -1, timer, prepare, visible = true, pending, revision = 0;
   const animations = [];
   const running = () => !document.hidden && visible && !reduced.matches;
   function next() {
@@ -45,11 +45,13 @@
   }
   function schedule() {
     clearTimeout(timer);
+    clearTimeout(prepare);
     const current = ++revision;
     if (!running()) return;
-    pending ||= load(next());
+    // Don't download a second background for a brief visit or a quick search.
+    prepare = setTimeout(() => { pending ||= load(next()); }, 6000);
     timer = setTimeout(async () => {
-      const art = await pending;
+      const art = await (pending ||= load(next()));
       if (!running() || current !== revision) return;
       pending = null;
       if (art) show(art);

@@ -39,6 +39,10 @@ window.SITE_MENU_PAGES = {
     "title": "管理者・主催モード",
     "html": ""
   },
+  "dataSettings": {
+    "title": "データ管理・通信設定",
+    "html": "<div id='dataSettings'></div>"
+  },
   "simulator": {
     "title": "ステータス自動計算シミュレーター",
     "html": "<div id='shrinkSimulator'></div>"

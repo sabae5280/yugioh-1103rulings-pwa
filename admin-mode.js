@@ -8,11 +8,24 @@
  const dateKey=s=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s));
  const timestamp=s=>new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(s));
  let cardQuery='';
- function renderCardCredits(host){
+ let olderUpdates;
+ async function renderCardCredits(host){
+  host.innerHTML='<p role="status">過去の担当記録を読み込み中…</p>';
+  try {
+    if (!olderUpdates) {
+      const url = document.getElementById("olderUpdates").dataset.offlineOptional;
+      const response = await fetch(url);
+      if (!response.ok) throw Error("archive");
+      const data = await response.json();
+      olderUpdates = data.map(entry => ({...entry,card:publishedCategoryTitle(entry.card)}));
+    }
+  } catch { /* Show the recent records even if the archive isn't available offline. */ }
+  if (!host.isConnected) return;
   host.innerHTML='<label>カード名・担当者名<input type="search" id="admin-card-query"></label><p id="admin-card-count" role="status"></p><ul class="admin-history-list" id="admin-card-list" aria-label="カード別の実装担当" tabindex="0"></ul>';
   const input=host.querySelector('#admin-card-query');
   input.value=cardQuery;
-  const records=(window.RECENT_UPDATES||[]).filter(entry=>entry.implementer);
+  if (!olderUpdates) host.insertAdjacentHTML("afterbegin",'<p role="status">過去の記録を取得できなかったため、直近の記録のみ表示します。通信状況を確認して開き直してください。</p>');
+  const records=[...window.RECENT_UPDATES||[], ...olderUpdates||[]].filter(entry=>entry.implementer);
   function showMatches(){
    const query=cardQuery.trim().normalize('NFKC').toLocaleLowerCase('ja');
    const matches=records.filter(entry=>[entry.card,entry.implementer].some(text=>text.normalize('NFKC').toLocaleLowerCase('ja').includes(query)));

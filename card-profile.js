@@ -675,15 +675,18 @@ window.GBProfile = (() => {
     const plain = bodyText(view);
     // A token has no separate effect text. Only show its summoning clause from Gorz.
     const cid = d.cid ?? d.parent;
+    const type = d.parent ? 'monster' : d.stats.type;
     const edition = window.GBEnglishCards?.[cid];
-    if (!edition?.text || !edition.literal) return plain;
-    if (d.parent && (cid !== 6558 || !gorzTokenText(edition))) return plain;
+    if (!cid || (d.parent && cid !== 6558)) return plain;
+    if (edition) {
+      if (!edition.text || !edition.literal || (d.parent && !gorzTokenText(edition))) return plain;
+    } else if (!window.canLoadEnglishCards?.(type)) return plain;
     return `<div class="gbp-languages" role="group" aria-label="カードテキストの言語">
       <button type="button" data-gbp-lang="ja" aria-pressed="true">日本語</button>
       <button type="button" data-gbp-lang="en" aria-pressed="false" lang="en">English</button>
     </div>
     <div data-gbp-ja>${plain}</div>
-    <div data-gbp-us="${esc(cid)}"${d.parent ? ' data-gbp-token' : ''} hidden></div>`;
+    <div data-gbp-us="${esc(cid)}" data-gbp-type="${esc(type)}"${d.parent ? ' data-gbp-token' : ''} hidden></div>`;
   }
 
   function gorzTokenText(edition) {
@@ -722,14 +725,36 @@ window.GBProfile = (() => {
       </details>`;
   }
 
+  async function fillEnglish(panel) {
+    if (panel.hasAttribute('aria-busy') || panel.querySelector('.gbp-us-text')) return;
+    const cid = panel.dataset.gbpUs;
+    const token = panel.hasAttribute('data-gbp-token');
+    if (!window.GBEnglishCards[cid]) {
+      panel.setAttribute('aria-busy', 'true');
+      panel.innerHTML = '<p role="status">英語版を読み込んでいます…</p>';
+      try {
+        await window.loadEnglishCards(panel.dataset.gbpType);
+      } catch {
+        panel.innerHTML = '<p role="alert">英語版を読み込めませんでした。通信状況を確認して、もう一度「English」を押してください。</p>';
+        return;
+      } finally {
+        panel.removeAttribute('aria-busy');
+      }
+    }
+    // Loading may finish after switching back to Japanese. Only update this panel's content.
+    const edition = window.GBEnglishCards[cid];
+    if (!edition?.text || !edition.literal || (token && !gorzTokenText(edition))) {
+      panel.textContent = 'このカードの英語版は未掲載です。';
+      return;
+    }
+    panel.innerHTML = englishText(cid, edition, token);
+  }
+
   function changeLanguage(button) {
     const copy = button.closest('.gbp-copy');
     const panel = copy.querySelector('[data-gbp-us]');
     const en = button.dataset.gbpLang === 'en';
-    if (en && !panel.hasChildNodes()) {
-      const cid = panel.dataset.gbpUs;
-      panel.innerHTML = englishText(cid, window.GBEnglishCards[cid], panel.hasAttribute('data-gbp-token'));
-    }
+    if (en) fillEnglish(panel);
     copy.classList.toggle('gbp-show-us', en);
     copy.querySelector('[data-gbp-ja]').hidden = en;
     panel.hidden = !en;
