@@ -1,6 +1,39 @@
 {
-  "sourceCommit": "e762313d82b0d10fea7bd0873a25387636716ad3",
+  "sourceCommit": "12ea2436dd0302a000a328b98693aac3870fbce1",
   "entries": [
+    {
+      "sha": "12ea2436dd0302a000a328b98693aac3870fbce1",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-26T20:53:24+09:00",
+      "date": "2026-12-26T20:53:24+09:00",
+      "message": "v598 裁定検索の段階表示と裁定優先のオフライン保存を実装\n\n実装担当：Codex\n変更内容：初回の演出を維持し、検索の確定後に名前と読みを先に表示。全文照合を分割し、画像と追加機能を必要時に取得。データ管理・通信設定と差分更新を追加。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "admin-mode.js",
+        "app.js",
+        "card-profile.js",
+        "data-settings.css",
+        "data-settings.js",
+        "hero-background.js",
+        "index.html",
+        "media-list.json",
+        "menu-content.js",
+        "menu-guide.js",
+        "optional-assets.js",
+        "recent-updates.js",
+        "scripts/build-media-list.py",
+        "scripts/build-search-readings.py",
+        "scripts/english_cards.py",
+        "search-readings.json",
+        "simulator.js",
+        "site-enhancements.js",
+        "site-release.js",
+        "sw.js",
+        "updates-archive.json"
+      ]
+    },
     {
       "sha": "e762313d82b0d10fea7bd0873a25387636716ad3",
       "author": "sabae5280",
