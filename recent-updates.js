@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-26","batch":"2026-12-26-v596","implementer":"Codex","card":"収縮ちゃん","menuPage":"simulator","change":"シミュレーター追加","summary":"モンスター１体の攻撃力・守備力を計算できます。カード検索・手入力、効果の適用履歴、1103・1209・1402の裁定の切り替えに対応。"},
   {"date":"2026-12-26","batch":"2026-12-26-v595","implementer":"Codex","card":"【コアキメイル】","menuPage":"credits","credit":"1103-koaki-meiru","change":"監修者・レシピ追加","summary":"1103環境にパライソ氏の監修バナー３種とデッキ背景、サンプルレシピ（メイン４０枚・エクストラ１５枚・サイド１５枚）を追加。"},
   {"date":"2026-12-26","batch":"2026-12-26-v595","implementer":"Codex","card":"【エーリアン】","menuPage":"credits","credit":"1103-alien","change":"画像追加","summary":"1103環境にへびいちご氏の監修バナーを追加。"},
   {"date":"2026-12-26","batch":"2026-12-26-v594","implementer":"Codex","card":"言語道断侍","change":"裁定補足・Q&A追加","summary":"１枚ごとの発動回数を明記し、２枚目の効果を発動できることをQ&Aに追加。"},

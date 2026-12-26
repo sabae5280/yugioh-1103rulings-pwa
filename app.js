@@ -1682,7 +1682,7 @@ function syncBackToCardButton() {
   if (!backToCardButton) return;
   backToCardButton.hidden = cardNavigationStack.length === 0 || (fromGuide && cardNavigationStack.length === 1);
   const last = cardNavigationStack.at(-1);
-  const label = last?.destinationOrigin ? '早見表に戻る' : last?.flowOrigin ? 'フローチャートに戻る' : '前のカードに戻る';
+  const label = last?.destinationOrigin ? '早見表に戻る' : last?.simOrigin ? '収縮ちゃんに戻る' : last?.flowOrigin ? 'フローチャートに戻る' : '前のカードに戻る';
   backToCardButton.title = label;
   backToCardButton.setAttribute('aria-label', label);
 }
@@ -1704,6 +1704,7 @@ function goBackToCard() {
   if (fromGuide && cardNavigationStack.length === 1) return returnToGuide();
   const previous = cardNavigationStack.pop();
   if (!previous) return;
+  if (previous.simOrigin) setEnvironmentMode(previous.simOrigin.mode);
   if (previous.flowOrigin) setEnvironmentMode(previous.flowOrigin.mode);
   if (previous.favoriteOrigin) setEnvironmentMode(previous.favoriteOrigin.mode);
   currentFilter = previous.filter;
@@ -1734,6 +1735,14 @@ function goBackToCard() {
       const view = previous.creditOrigin;
       menuPageBody.querySelector('[data-gallery="' + (view.gallery || view.recipeKey) + '"]')?.click();
       menuPageBody.querySelector(".credit-gallery")?.restoreView?.(view);
+    }
+    if (previous.simOrigin) {
+      openMenu("simulator");
+      const {scrollTop, index} = previous.simOrigin;
+      const link = menuPageBody.querySelectorAll("[data-sim-link]")[index];
+      if (link?.closest("details")) link.closest("details").open = true;
+      link?.focus({preventScroll:true});
+      siteMenu.querySelector(".site-menu__drawer").scrollTop = scrollTop;
     }
     if (previous.flowOrigin) {
       openMenu('decision');
@@ -1813,6 +1822,7 @@ function openMenu(page = null, favoriteCard = null) {
   menuPageTitle.parentElement.hidden = onHome;
   menuPageTitle.textContent = content?.title || '';
   menuPageBody.innerHTML = content?.html || '';
+  if (page === "simulator") window.ShrinkSimulator.show(menuPageBody.querySelector("#shrinkSimulator"));
   if (page === "decision") window.DecisionFlow.render(menuPageBody.querySelector('#decisionFlow'));
   if (page === "favorites") window.RulingFavorites?.openSaved(favoriteCard);
   if (page === "credits") {
@@ -1834,12 +1844,13 @@ function openMenu(page = null, favoriteCard = null) {
   }
 }
 menuReturn.addEventListener('click', () => {
+  if (location.hash === "#simulator") history.replaceState(null, "", location.pathname + location.search);
   openMenu();
   menuOrigin?.focus();
 });
 
 function closeMenu() {
-  if (location.hash === '#decision') history.replaceState(null, '', location.pathname + location.search);
+  if (location.hash === '#simulator' || location.hash === '#decision') history.replaceState(null, '', location.pathname + location.search);
   siteMenu.hidden = true;
   document.body.classList.remove("menu-open");
   menuButton.focus();
@@ -2281,6 +2292,10 @@ function openLinkedLocation() {
     menuPageBody.querySelector(`[data-credit="${credit[1]}"]`)?.click();
     return;
   }
+  if (location.hash === "#simulator") {
+    openMenu("simulator");
+    return;
+  }
   if (location.hash === '#decision') {
     // decision-flow.js loads immediately after app.js on initial navigation.
     if (window.DecisionFlow) openMenu('decision');
@@ -2373,7 +2388,8 @@ function navigateToCard(name, sourceCardName = "", shared = null, destinationOri
 async function shareSite() {
   const siteUrl = new URL(location.href);
   siteUrl.search = "";
-  siteUrl.hash = !siteMenu.hidden && menuPageBody.querySelector("#decisionFlow") ? "decision" : "";
+  siteUrl.hash = siteMenu.hidden ? "" : menuPageBody.querySelector("#shrinkSimulator") ? "simulator"
+    : menuPageBody.querySelector("#decisionFlow") ? "decision" : "";
   const url = siteUrl.toString();
   const shareData = { title: document.title, text: "遊戯王 GB 裁定アーカイブ", url };
   return shareLink(shareData, shareStatus);
@@ -2550,6 +2566,23 @@ menuClose.addEventListener("click", closeMenu);
 siteMenu.addEventListener("click", (event) => {
   if (event.target.closest("[data-menu-close]")) {
     closeMenu();
+    return;
+  }
+  const simLink = event.target.closest("[data-sim-link]");
+  if (simLink && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
+    event.preventDefault();
+    const origin = {mode:environmentMode, scrollTop:siteMenu.querySelector(".site-menu__drawer").scrollTop,
+      index:[...menuPageBody.querySelectorAll("[data-sim-link]")].indexOf(simLink)};
+    const linkedHash = location.hash;
+    const params = new URLSearchParams(simLink.hash.slice(1));
+    simLink.closest("dialog")?.close();
+    closeMenu();
+    setEnvironmentMode("all");
+    navigateToCard(params.get("card"), "", null, null, params.get("member"));
+    Object.assign(cardNavigationStack.at(-1), {simOrigin:origin, linkedHash});
+    syncBackToCardButton();
+    const back = list.querySelector("[data-reference-back]");
+    if (back) back.textContent = "収縮ちゃんに戻る";
     return;
   }
   const flowLink = event.target.closest('[data-flow-qa]');

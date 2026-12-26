@@ -41,6 +41,6 @@ window.SITE_MENU_PAGES = {
   },
   "simulator": {
     "title": "ステータス自動計算シミュレーター",
-    "html": "<p>ステータス自動計算シミュレーター、</p><p>通称『収縮ちゃん』・・・</p><p>今後実装予定です。お楽しみに。</p>"
+    "html": "<div id='shrinkSimulator'></div>"
   }
 };

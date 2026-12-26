@@ -1,6 +1,40 @@
 {
-  "sourceCommit": "331ddda78e437a6f94bc6694593cacbf7b70c3c7",
+  "sourceCommit": "9382718e9a60be36dda7b2610a4e33620f7754da",
   "entries": [
+    {
+      "sha": "9382718e9a60be36dda7b2610a4e33620f7754da",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-26T09:08:52+09:00",
+      "date": "2026-12-26T09:08:52+09:00",
+      "message": "v595 1103環境に【コアキメイル】を追加し【エーリアン】に監修バナーを設定\n\n実装担当：Codex\n変更内容：パライソ氏の監修バナー３種、Ｘリンク、鋼核の背景、メイン４０枚・エクストラ１５枚・サイド１５枚のレシピと未掲載７種の公式見本画像を追加。へびいちご氏の【エーリアン】に監修バナーを設定。更新履歴、管理履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "images/credit-backgrounds/1103-koaki-meiru.jpeg",
+        "images/credit-backgrounds/CREDITS.txt",
+        "images/credits/hebiichigo-alien-sm.webp",
+        "images/credits/hebiichigo-alien.webp",
+        "images/credits/paraiso-koaki-1-sm.webp",
+        "images/credits/paraiso-koaki-1.webp",
+        "images/credits/paraiso-koaki-2-sm.webp",
+        "images/credits/paraiso-koaki-2.webp",
+        "images/credits/paraiso-koaki-3-sm.webp",
+        "images/credits/paraiso-koaki-3.webp",
+        "index.html",
+        "recent-updates.js",
+        "recipe-8225.png",
+        "recipe-8309.png",
+        "recipe-8312.png",
+        "recipe-8342.png",
+        "recipe-8364.png",
+        "recipe-8594.png",
+        "recipe-8636.png",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "331ddda78e437a6f94bc6694593cacbf7b70c3c7",
       "author": "igaiundine",

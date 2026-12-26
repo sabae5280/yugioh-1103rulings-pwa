@@ -1,0 +1,166 @@
+/* The simulator stays in the archive drawer. Use the full width on narrow screens. */
+.site-menu:has(#shrinkSimulator) {grid-template-columns:1fr min(720px,calc(100vw - 24px))}
+.site-menu:has(#shrinkSimulator) .site-menu__drawer {width:100%;scrollbar-gutter:stable}
+.site-menu:has(#shrinkSimulator) .site-menu__page {padding:0;border:0;margin-top:10px;background:none}
+.site-menu:has(#shrinkSimulator) #menuPageTitle {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+#shrinkSimulator {
+  --ss-ac:#7ce6dd;--ss-gold:#ffcf7b;--ss-blue:#90d7ff;--ss-edge:#3e505e;
+  --ss-plate:#111a21;--ss-key:#26333d;
+  color:#f1f6fb;line-height:1.5;font-size:14px;container-type:inline-size;
+}
+#shrinkSimulator [hidden] {display:none!important}
+#shrinkSimulator :is(button,a,summary,input) {touch-action:manipulation}
+#shrinkSimulator button {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;
+  font:inherit;font-weight:650;line-height:1.32;font-size:13px;text-align:center;
+  background:var(--ss-key);border:1px solid var(--ss-edge);border-radius:8px;
+  color:inherit;min-height:40px;padding:6px 9px;transition:background-color .15s,border-color .15s;
+}
+#shrinkSimulator button:disabled {opacity:.45;cursor:default}
+#shrinkSimulator svg {width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#shrinkSimulator :is(a,button,input,summary):focus-visible {outline:2px solid var(--ss-ac);outline-offset:2px}
+#shrinkSimulator h3 {font-size:16px;font-weight:750;letter-spacing:.01em;margin:0;color:inherit}
+#shrinkSimulator :is(.ss-bar,.ss-head,.ss-dialog-head,.ss-start) {display:flex;align-items:center;justify-content:space-between;gap:4px}
+#shrinkSimulator .ss-bar {margin:2px 0 10px}
+#shrinkSimulator .ss-bar strong {display:flex;align-items:center;gap:6px;font-size:clamp(19px,5.5cqw,24px);letter-spacing:.025em;white-space:nowrap}
+#shrinkSimulator .ss-bar strong svg {width:26px;height:26px;color:var(--ss-ac);stroke-width:2.2}
+#shrinkSimulator :is(.ss-segs,.ss-tabs) {display:flex;background:#10171c;border-radius:9px;border:1px solid #35444e;padding:3px;gap:2px}
+#shrinkSimulator :is(.ss-tabs,.ss-segs) button {min-height:32px;background:none;border:0;border-radius:6px;color:#a9bac8;flex:1;padding-inline:10px}
+#shrinkSimulator .ss-segs button {font:700 14px/1.2 ui-monospace,monospace;padding-inline:clamp(6px,2.4cqw,14px)}
+#shrinkSimulator .ss-segs [aria-pressed=true] {background:var(--ss-ac);color:#0c2a29}
+#shrinkSimulator .ss-tabs [aria-pressed=true] {background:#334550;color:#fff;box-shadow:0 1px 4px #0004}
+#shrinkSimulator .ss-board {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:clamp(70px,21cqw,96px) 1fr;
+  padding:12px 12px 0;column-gap:14px;
+  background:radial-gradient(ellipse at 20% -10%,#224559,transparent 65%),linear-gradient(115deg,#172932,#10171f);
+  border:1px solid #486171;border-radius:13px;box-shadow:inset 0 1px #a9fffb16;overflow:hidden;
+}
+.ss-board:before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:repeating-linear-gradient(118deg,transparent 0 7px,#81d3da0b 7px 8px);
+  mask-image:linear-gradient(90deg,black,transparent 63%,#0007);
+}
+#shrinkSimulator .ss-face {align-self:center;aspect-ratio:59/86;display:grid;place-items:center;border-radius:5px;background:#142731;box-shadow:0 3px 9px #01090f99;overflow:hidden;color:var(--ss-ac)}
+#shrinkSimulator .ss-face svg {width:34%;height:auto}
+.ss-face img {width:100%;height:100%;object-fit:cover}
+.ss-data {min-width:0;align-self:center}
+#shrinkSimulator .ss-choose {background:none;border:0;border-radius:2px;justify-content:space-between;width:100%;text-align:left;padding:0 0 7px;min-height:31px;font-size:clamp(14px,4.3cqw,18px)}
+.ss-choose svg {color:var(--ss-ac)}
+.ss-stats {display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #8cbbc042;padding-top:7px}
+.ss-stat {min-width:0;color:var(--ss-gold)}
+.ss-stat.def {border-left:1px solid #8cbbc042;padding-left:12px;color:var(--ss-blue)}
+.ss-stat span {font:bold 12px/1.4 system-ui;letter-spacing:.05em;display:flex;gap:6px;align-items:center}
+.ss-stat span small {font-size:11px;letter-spacing:0}
+.ss-stat b {display:block;font:800 clamp(28px,8.5cqw,42px)/1.07 system-ui,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ss-stat b.ss-large {font-size:clamp(16px,5.8cqw,27px)}
+.ss-stat>small {display:block;font-size:12px;color:#b8cad6;margin-top:3px}
+.ss-stat em {color:#ffc4aa;display:block;font-style:normal}
+.ss-target {grid-column:1/-1;display:flex;flex-wrap:wrap;background:#06121b70;border-top:1px solid #8cbbc035;margin:11px -12px 0}
+#shrinkSimulator .ss-target button {flex:auto;min-height:39px;background:none;border:0;border-radius:0;color:#cfebf2;padding:6px;font-size:12px}
+#shrinkSimulator .ss-target button+button {border-left:1px solid #8cbbc035}
+#shrinkSimulator .ss-target button svg {width:15px;color:var(--ss-ac)}
+.ss-actions,.ss-assist,.ss-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.ss-actions {grid-template-columns:1fr 1.16fr 1fr}
+#shrinkSimulator .ss-actions button {font-size:12px;padding:5px 2px}
+#shrinkSimulator .ss-actions button[data-act=turn] {color:var(--ss-gold)}
+.ss-current {margin:9px 1px 0;font-size:12px;line-height:1.65;color:#bdccd8}
+.ss-current b {color:#e2faf7}
+.ss-flags {display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.ss-flags span {font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px;background:#4d3423;color:#ffdc9b}
+#shrinkSimulator .ss-active {width:100%;min-height:35px;margin-top:7px;border-color:#42645f;background:#193434;color:var(--ss-ac);font-size:12px}
+#shrinkSimulator .ss-active svg:last-child {margin-left:auto}
+#shrinkSimulator .ss-head {margin:9px 0 6px;min-height:34px}
+#shrinkSimulator .ss-head small {font-size:12px;color:var(--muted)}
+#shrinkSimulator :is(.ss-head button,.ss-text) {color:var(--ss-ac);font-size:13px;border:0;min-height:36px;padding:3px 1px;background:none}
+#shrinkSimulator .ss-head svg {width:15px}
+#ssPad {display:grid;gap:8px;margin:10px 0}
+.ss-quick {grid-template-columns:repeat(4,minmax(0,1fr))}
+#shrinkSimulator .ss-quick button {display:flex;flex-direction:column;justify-content:flex-start;gap:0;overflow:hidden;background:#151d24;padding:0;box-shadow:0 2px 2px #0003}
+#shrinkSimulator .ss-quick button span+span {display:grid;place-items:center;flex:auto;padding:5px 1px;font-size:clamp(10px,3.25cqw,13px);min-height:32px;line-height:1.25}
+#shrinkSimulator .ss-quick button[data-effect=limiter] span+span {font-size:clamp(9px,2.85cqw,12px)}
+.ss-effect {--kind:#db995e}
+.ss-effect.ss-spell {--kind:#52c7a6}
+.ss-effect.ss-trap {--kind:#d98bd6}
+.ss-art {display:block;position:relative;background:var(--ss-plate);overflow:hidden;width:100%;aspect-ratio:1.45;border-bottom:2px solid var(--kind)}
+#shrinkSimulator .ss-art img {position:absolute;top:50%;left:50%;width:139%;max-width:none;height:auto;transform:translate(-50%,-45%)}
+.ss-generic {grid-template-columns:1fr 1fr}
+#shrinkSimulator .ss-custom {justify-content:flex-start;gap:8px;padding:9px 6px;font-size:12px}
+.ss-custom b {width:30px;color:var(--ss-ac);font-size:17px}
+#shrinkSimulator [data-effect=negate] b {font-size:12px}
+#ssLog {border-top:1px solid var(--ss-edge);margin-top:15px}
+#shrinkSimulator [data-sim-link] {display:inline-flex;gap:2px;align-items:center;font-weight:600;font-size:12px;color:var(--accent-link);text-decoration:none}
+#shrinkSimulator [data-sim-link] svg {width:13px}
+.ss-math {font:600 14px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:8px 11px;border-radius:8px;background:var(--ss-plate);color:var(--ss-gold)}
+.ss-math div+div {color:var(--ss-blue)}
+.ss-start {color:var(--muted);font-size:13px;padding:9px 21px 9px 2px}
+.ss-row {border-top:1px solid var(--ss-edge)}
+.ss-row summary {cursor:pointer;display:flex;gap:5px;align-items:center;padding:10px 0;list-style:none;font-size:13px}
+.ss-row summary::-webkit-details-marker {display:none}
+.ss-row summary svg {color:var(--muted)}
+.ss-row[open] summary svg {transform:rotate(90deg)}
+.ss-values {margin-left:auto;white-space:nowrap;font:600 13px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ss-values i {color:var(--ss-gold);font-style:normal}
+.ss-values i+i {color:var(--ss-blue)}
+.ss-step {min-width:23px;border-radius:5px;color:#c3d9ea;background:#30414d;text-align:center;font:600 12px/23px system-ui}
+.ss-explain {font-size:13px;line-height:1.65;margin:-2px 15px 9px 28px;color:#cbd8df}
+.ss-explain a {margin-right:9px;min-height:31px}
+.ss-assist {margin-bottom:18px}
+#ssDialog {color:var(--ink);border:1px solid #4d616e;background:#1b242c;box-shadow:0 18px 55px #0009;
+  border-radius:15px;padding:0;max-width:calc(100vw - 24px);width:440px;max-height:min(83dvh,720px);overscroll-behavior:contain;
+  font-size:14px;overflow-wrap:anywhere}
+#ssDialog::backdrop {background:rgb(2 8 13/.75)}
+.ss-dialog-head {padding:8px 12px 8px 16px;border-bottom:1px solid var(--ss-edge);background:#19232b;position:sticky;top:0;z-index:3}
+#ssDialog form {padding:12px 16px 17px}
+#ssDialog input:not([type=radio]) {width:100%;min-width:0;display:block;background:#0d171e;color:#f1fafa;font-size:16px;font-weight:500;border:1px solid #566d79;border-radius:7px;padding:11px}
+#ssDialog input::placeholder {color:#a3b7c2}
+#ssDialog #ssQuery {position:sticky;top:59px;z-index:2;box-shadow:0 -6px 0 #1b242c}
+#ssDialog :is(fieldset,.ss-field){display:block;font-weight:600;margin:11px 0 4px;padding:0;min-width:0;font-size:14px;border:none}
+#ssDialog :is(legend,.ss-field input) {padding-inline:0;margin-bottom:6px}
+#ssDialog .ss-field input {margin-top:5px}
+.ss-options {display:flex;flex-wrap:wrap;gap:6px}
+.ss-options label {flex:1 1 auto;cursor:pointer;position:relative}
+.ss-options input {position:absolute;opacity:0;width:1px;height:1px}
+.ss-options span {display:block;background:var(--ss-plate);padding:10px 9px;font-size:13px;text-align:center;border:1px solid var(--ss-edge);border-radius:7px}
+.ss-options input:checked+span {border-color:var(--ss-ac);color:var(--ss-ac);background:#183737}
+.ss-options input:focus-visible+span {outline:2px solid #fff;outline-offset:2px}
+#ssDialog .ss-apply {background:var(--ss-ac);color:#0b2a2d;width:100%;margin-top:14px;min-height:44px;font-size:15px}
+#ssError:not(:empty),.ss-warning {margin:5px 0 8px;padding:8px 10px;background:#482e24;color:#ffcca1;border-radius:6px;font-size:13px}
+.ss-note,.ss-help {color:#c2d1d9;line-height:1.7;font-size:13px}
+.ss-help h4 {margin:6px 0;color:var(--ink);font-size:15px}
+#shrinkSimulator .ss-help a[data-sim-link] {width:100%;justify-content:space-between;border-top:1px solid var(--ss-edge);padding:9px 0;font-size:13px}
+#ssDialog :is(#ssResults,#ssMatches) button,#ssDialog .ss-example {border-width:0 0 1px;background:none;border-radius:0;text-align:left;justify-content:flex-start;gap:10px;width:100%;padding:9px 2px;font-size:14px}
+#ssDialog #ssResults img {width:34px;flex:none}
+#ssDialog #ssResults svg,#ssDialog .ss-example svg {margin-left:auto}
+#ssDialog button small,.ss-live small {display:block;margin-top:3px;font-size:12px;color:#b9ccd9;font-weight:500;line-height:1.5}
+#ssDialog .ss-art {width:48px;flex:none;aspect-ratio:1;border-radius:5px}
+#ssMatches {margin-top:8px}
+.ss-live {padding:10px 0;border-bottom:1px solid var(--ss-edge)}
+.ss-live div {display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;font-size:12px}
+#ssDialog .ss-live button {min-height:36px}
+@container (min-width:520px) {
+  .ss-quick {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #shrinkSimulator .ss-board {grid-template-columns:90px 1fr;gap:0 18px}
+  #shrinkSimulator .ss-target button {font-size:14px}
+  #shrinkSimulator .ss-actions button {font-size:14px}
+  #shrinkSimulator .ss-current {font-size:14px}
+}
+@container (max-width:335px) {
+  #shrinkSimulator .ss-bar strong svg {display:none}
+  #shrinkSimulator .ss-segs button {padding-inline:5px;font-size:13px}
+  #shrinkSimulator .ss-board {column-gap:9px;padding-inline:8px}
+  #shrinkSimulator .ss-target {margin-inline:-8px}
+  #shrinkSimulator .ss-actions svg,.ss-stat span small {display:none}
+  #shrinkSimulator .ss-actions button,#shrinkSimulator .ss-assist button {font-size:11px}
+  #ssPad {gap:5px}
+  .ss-stat.def {padding-left:6px}
+}
+@media(max-width:699px) {
+  .site-menu:has(#shrinkSimulator) {grid-template-columns:0 minmax(0,1fr)}
+  .site-menu:has(#shrinkSimulator) .site-menu__drawer {padding-inline:12px;scrollbar-gutter:auto}
+}
+@media(hover:hover) {
+  #shrinkSimulator button:not(:disabled):hover {background-color:#334857;border-color:var(--ss-ac);color:white}
+  #shrinkSimulator button.ss-apply:hover {background:#9af9ed;color:#0b2a2d}
+  #shrinkSimulator a:hover {text-decoration:underline}
+}
+#shrinkSimulator button:not(:disabled):active {transform:translateY(1px)}
