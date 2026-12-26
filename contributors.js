@@ -1,6 +1,7 @@
 (() => {
   const environments = ["1103", "1209", "1402"];
   const igaiLinks = { X: "https://x.com/igaiundine", note: "https://note.com/igaiundine", blog: "https://igaiundine.hatenablog.com/" };
+  const paraisoLinks = { X: "https://x.com/gemknight_poke?s=11" };
   const organizer = id => "https://tonamel.com/organization/" + id + "?game=yugioh_ocg";
   const bannerFiles = file => ({
     preview: "./images/credits/" + file + "-sm.webp",
@@ -73,20 +74,31 @@
       X: "https://x.com/wildman248?s=11", blog: "https://wildheart.hatenadiary.org/",
       遊戯王歴史保管庫: "https://yugiohleavehistory.com/", 主催: organizer("VCMoc") } },
     { deck: "天変地異コントロール", name: "へびいちご", banners: ["hebiichigo-convulsion-1", "hebiichigo-convulsion-2"], links: hebiichigoLinks },
-    { deck: "特殊ギミック・難解系", name: "どろーん", gallery: "1103-gimmicks", banners: ["drone-gimmicks-1", "drone-gimmicks-2", "drone-gimmicks-3", "drone-gimmicks-4", "drone-gimmicks-5", "drone-gimmicks-6", "drone-gimmicks-7"], links: {
-      X: "https://x.com/doromoco?s=11" } },
     { deck: "ヴォルカニックダーク", name: "たかはし", gallery: "1103-volcanic-dark", ...bannerFiles("takahashi-volcanic-dark-576"),
       links: { X: "https://x.com/ikkinisemeotosu?s=11" } },
     { deck: "コアキメイル", name: "パライソ", gallery: "1103-koaki-meiru",
       banners: ["paraiso-koaki-1", "paraiso-koaki-2", "paraiso-koaki-3"],
-      links: { X: "https://x.com/gemknight_poke?s=11" } },
+      links: paraisoLinks },
+    { deck: "リチュア", name: "パライソ", gallery: "1103-gishki",
+      banners: ["paraiso-gishki-1", "paraiso-gishki-2", "paraiso-gishki-3", "paraiso-gishki-4"],
+      links: paraisoLinks },
     { newRow: true, deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "ガスタ", name: "高柳", gallery: "1103-gusto", banners: ["takayanagi-gusto-1", "takayanagi-gusto-2", "takayanagi-gusto-3", "takayanagi-gusto-4"], links: takayanagiLinks },
-    { deck: "エーリアン", name: "へびいちご", ...bannerFiles("hebiichigo-alien"), links: hebiichigoLinks },
+    { deck: "エーリアン", name: "へびいちご",
+      banners: ["hebiichigo-alien", "hebiichigo-alien-2", "hebiichigo-alien-3", "hebiichigo-alien-4", "hebiichigo-alien-5"],
+      links: hebiichigoLinks },
     { deck: "インヴェルズ", name: "へびいちご", banners: ["hebiichigo-steelswarm-1", "hebiichigo-steelswarm-2", "hebiichigo-steelswarm-3", "hebiichigo-steelswarm-4"], links: hebiichigoLinks },
   ];
+  // 1103の末尾２枠は固定。新しいデッキは上の profiles に追加する。
+  const lastRow1103 = [
+    { newRow: true, deck: "特殊ギミック・難解系", name: "どろーん", gallery: "1103-gimmicks", banners: ["drone-gimmicks-1", "drone-gimmicks-2", "drone-gimmicks-3", "drone-gimmicks-4", "drone-gimmicks-5", "drone-gimmicks-6", "drone-gimmicks-7"], links: {
+      X: "https://x.com/doromoco?s=11" } },
+    { deck: "サイドデッキパーツ", name: "さばえ", anchor: "1103-side-parts",
+      banners: ["sabae-side-parts-1", "sabae-side-parts-2", "sabae-side-parts-3", "sabae-side-parts-4"],
+      links: { X: "https://x.com/sabae5280?s=11", note: "https://note.com/sabae5280" } }
+  ];
   const byEnvironment = {
-    "1103": profiles,
+    "1103": [...profiles, ...lastRow1103],
     "1209": [{
       deck: "ヴェルズ", name: "momo", preview: "./preview-credit-229857d295.webp", detail: "./preview-credit-full-3364fcf73f.webp",
       links: { X: "https://x.com/momo_4u?s=20", note: "https://note.com/momo_4u", blog: "https://ameblo.jp/momoleon4u/" }

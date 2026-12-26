@@ -551,6 +551,26 @@ const recipes = {
       ["フレムベル・ウルキサス",1],
     ],
   },
+  "1103-gishki": {
+    Main: [
+      ["イビリチュア・ガストクラーケ",2], ["イビリチュア・テトラオーグル",2], ["イビリチュア・マインドオーガス",1],
+      ["ヴィジョン・リチュア",3], ["シャドウ・リチュア",3], ["リチュア・アビス",3],
+      ["リチュア・エリアル",1], ["リチュア・ビースト",1], ["深海のディーヴァ",3], ["フィッシュボーグ－ガンナー",1],
+      ["リチュアの儀水鏡",3], ["儀式の準備",3], ["サルベージ",3], ["強欲なウツボ",3], ["手札抹殺",1],
+      ["儀水鏡の瞑想術",3], ["フィッシャーチャージ",3], ["聖なるバリア －ミラーフォース－",1],
+    ],
+    Side: [
+      ["イビリチュア・ガストクラーケ",1], ["スノーマンイーター",3], ["ペンギン・ソルジャー",3],
+      ["サイクロン",2], ["ブラック・ホール",1], ["邪神の大災害",2], ["御前試合",3],
+    ],
+    Extra: [
+      ["Ａ・Ｏ・Ｊ ディサイシブ・アームズ",1], ["氷結界の龍 トリシューラ",1], ["スクラップ・ドラゴン",1],
+      ["メンタルスフィア・デーモン",1], ["スターダスト・ドラゴン",1], ["ブラック・ローズ・ドラゴン",1],
+      ["氷結界の龍 グングニール",1], ["氷結界の龍 ブリューナク",1], ["ＴＧハイパー・ライブラリアン",1],
+      ["A・O・J カタストル",1], ["アームズ・エイド",1], ["No.39 希望皇ホープ",1],
+      ["Ｎｏ．１７ リバイス・ドラゴン",1], ["シャインエルフ",1], ["ガチガチガンテツ",1],
+    ],
+  },
   "1103-gravekeeper": {
     Main: [
       ["墓守の番兵",1], ["墓守の偵察者",3], ["墓守の末裔",2],
@@ -885,6 +905,9 @@ const recipes = {
 
 // 未掲載のカードは公式DBの見本画像と詳細ページを使う。サイトに登録されたらそちらを優先。
 const recipeOnly = {
+  "強欲なウツボ": {"cid":8493,"en":"Moray of Greed","kind":"通常魔法","stats":"魔法カード"},
+  "儀水鏡の瞑想術": {"cid":9185,"en":"Aquamirror Meditation","kind":"通常罠","stats":"罠カード"},
+  "フィッシャーチャージ": {"cid":7768,"en":"Fish Depth Charge","kind":"通常罠","stats":"罠カード"},
   "コアキメイル・ウルナイト": {"cid":8636,"en":"Koa'ki Meiru Urnight","kind":"効果","stats":"地　獣戦士族　レベル4"},
   "コアキメイル・ロック": {"cid":8309,"en":"Koa'ki Meiru Boulder","kind":"効果","stats":"地　岩石族　レベル4"},
   "コアキメイル・マキシマム": {"cid":8594,"en":"Koa'ki Meiru Maximus","kind":"特殊召喚／効果","stats":"風　ドラゴン族　レベル8"},
@@ -1066,6 +1089,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .waiting .deck{width:min(29cqw,85cqh);animation:arrive .45s ease-out both}
 .waiting p{margin:0;font-size:clamp(12px,3.3cqw,15px);color:#d1ddeb}
 .waiting .illustrated .idle p{padding:.4em .75em;border-radius:6px;background:#0c1728d9;color:#fff}
+.waiting .center-art .idle{justify-content:space-between;padding-inline:4cqw}
+.waiting .center-art .idle p{max-width:8em;text-align:center;text-wrap:balance}
 #pack{position:absolute;inset:0;margin:auto;display:grid;grid-template-columns:repeat(var(--columns,10),minmax(0,1fr));width:min(97%,var(--grid-limit));height:max-content;align-content:center;isolation:isolate}
 .card{position:relative;width:100%;aspect-ratio:59/86;display:block;border-radius:4%;user-select:none;touch-action:pan-y}
 .face,.reverse{display:block;position:absolute;inset:3% 4%;border-radius:4%;overflow:hidden;pointer-events:none;background:#172133;box-shadow:0 2px 5px #000b,0 0 0 1px #ffffff30}
@@ -1391,6 +1416,8 @@ const backgrounds = {
   "1103-gusto": ["images/credit-backgrounds/1103-gusto.webp","36%"],
   "1103-volcanic-dark": ["images/credit-backgrounds/1103-volcanic-dark.jpeg","44%"],
   "1103-koaki-meiru": ["images/credit-backgrounds/1103-koaki-meiru.jpeg","38%"], // コアキメイルの鋼核
+  "1103-gishki": ["images/credit-backgrounds/1103-gishki.webp","50%"], // リチュアの儀水鏡
+  "1103-side-parts": ["images/credit-backgrounds/1103-side-parts.webp","36%","center-art"], // スノーマンイーター
   "1103-lightsworn": ["images/credit-backgrounds/1103-lightsworn-548.webp","60%"],
   "1103-fabled": ["images/credit-backgrounds/1103-fabled.jpeg","28%"], // 魔轟神獣ケルベラル
   "1103-gravekeeper": ["images/credit-backgrounds/1103-gravekeeper.webp","43%"], // 王家の眠る谷-ネクロバレー
@@ -1417,6 +1444,7 @@ const backgrounds = {
 
 // 同じ監修者でも環境ごとに背景を分ける。未登録のレシピには環境とデッキ名で対応する。
 const pendingBackgrounds = {
+  "1103": {"サイドデッキパーツ":"1103-side-parts"},
   "1209": {"ヴェルズ":"1209-evilswarm", "S・F・X":"1209-sfx", "インフェルニティ":"1209-infernity"},
   "1402": {"マドルチェ":"1402-madolche", "征竜":"1402-dragon-ruler"}
 };

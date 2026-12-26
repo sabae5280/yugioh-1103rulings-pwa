@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "9382718e9a60be36dda7b2610a4e33620f7754da",
+  "sourceCommit": "ecb2971795bd07e69cac0d0bbb67449980786590",
   "entries": [
+    {
+      "sha": "ecb2971795bd07e69cac0d0bbb67449980786590",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-26T10:11:07+09:00",
+      "date": "2026-12-26T10:11:07+09:00",
+      "message": "v596 ステータス自動計算シミュレーター「収縮ちゃん」を実装\n\n実装担当：Codex\n変更内容：モンスター１体の攻守をカード検索・手入力から計算。環境別の再計算と適用履歴、固定・無効化・装備解除、裁定リンク、検証用テストを追加。メニュー、更新履歴とキャッシュを更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "index.html",
+        "menu-content.js",
+        "menu-guide.js",
+        "recent-updates.js",
+        "scripts/check-simulator.js",
+        "simulator-cards.js",
+        "simulator-engine.js",
+        "simulator.css",
+        "simulator.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9382718e9a60be36dda7b2610a4e33620f7754da",
       "author": "sabae5280",

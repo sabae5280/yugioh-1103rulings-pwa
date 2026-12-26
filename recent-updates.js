@@ -1,4 +1,8 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-26","batch":"2026-12-26-v597","implementer":"Codex","card":"【リチュア】","menuPage":"credits","credit":"1103-gishki","change":"監修者・レシピ追加","summary":"1103環境にパライソ氏の監修バナー４種とデッキ背景、サンプルレシピ（メイン４０枚・エクストラ１５枚・サイド１５枚）を追加。"},
+  {"date":"2026-12-26","batch":"2026-12-26-v597","implementer":"Codex","card":"【エーリアン】","menuPage":"credits","credit":"1103-alien","change":"画像追加","summary":"1103環境のへびいちご氏の監修バナーを４種追加。全５種からランダムに表示。"},
+  {"date":"2026-12-26","batch":"2026-12-26-v597","implementer":"Codex","card":"【サイドデッキパーツ】","menuPage":"credits","credit":"1103-side-parts","change":"監修者・画像追加","summary":"1103環境にさばえ氏の監修バナー４種とデッキ背景を追加。デッキ内容は準備中です。"},
+  {"date":"2026-12-26","batch":"2026-12-26-v597","implementer":"Codex","card":"【特殊ギミック・難解系】","menuPage":"credits","credit":"1103-gimmicks","change":"表示順変更","summary":"1103環境の監修者一覧の最終行を、左からどろーん氏の【特殊ギミック・難解系】、さばえ氏の【サイドデッキパーツ】の順に固定。"},
   {"date":"2026-12-26","batch":"2026-12-26-v596","implementer":"Codex","card":"収縮ちゃん","menuPage":"simulator","change":"シミュレーター追加","summary":"モンスター１体の攻撃力・守備力を計算できます。カード検索・手入力、効果の適用履歴、1103・1209・1402の裁定の切り替えに対応。"},
   {"date":"2026-12-26","batch":"2026-12-26-v595","implementer":"Codex","card":"【コアキメイル】","menuPage":"credits","credit":"1103-koaki-meiru","change":"監修者・レシピ追加","summary":"1103環境にパライソ氏の監修バナー３種とデッキ背景、サンプルレシピ（メイン４０枚・エクストラ１５枚・サイド１５枚）を追加。"},
   {"date":"2026-12-26","batch":"2026-12-26-v595","implementer":"Codex","card":"【エーリアン】","menuPage":"credits","credit":"1103-alien","change":"画像追加","summary":"1103環境にへびいちご氏の監修バナーを追加。"},
