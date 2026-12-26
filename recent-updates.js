@@ -1,4 +1,6 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-26","batch":"2026-12-26-v601","implementer":"Codex","card":"【カエル帝】","menuPage":"credits","credit":"1103-frog-monarch","change":"監修者・レシピ追加","summary":"1103環境に以外氏の監修バナー４種とデッキ背景、サンプルレシピ（メイン４２枚・エクストラ１５枚・サイド１５枚）を追加。"},
+  {"date":"2026-12-26","batch":"2026-12-26-v601","implementer":"Codex","card":"【エレキ】","menuPage":"credits","credit":"1103-watt","change":"レシピ更新","summary":"1103環境で、すみやき氏のサンプルレシピ（メイン４０枚・エクストラ１５枚・サイド１５枚）を更新。"},
   {"date":"2026-12-26","batch":"2026-12-26-v600","implementer":"Codex","card":"コアキメイル・ウルナイト","change":"カード追加","summary":"獣戦士族を見せる維持コストとデッキからの特殊召喚を掲載。"},
   {"date":"2026-12-26","batch":"2026-12-26-v600","implementer":"Codex","card":"コアキメイル・マキシマム","change":"カード追加","summary":"手札からの特殊召喚手順、維持コストと破壊効果を掲載。"},
   {"date":"2026-12-26","batch":"2026-12-26-v600","implementer":"Codex","card":"コアキメイル・ロック","change":"カード追加","summary":"戦闘破壊された時の手札に加える効果とダメージステップ早見表を掲載。"},
