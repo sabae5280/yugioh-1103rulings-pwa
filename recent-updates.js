@@ -1,4 +1,7 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-28","batch":"2026-12-28-v609","implementer":"Codex","card":"【水精鱗】","menuPage":"credits","credit":"1209-mermail","change":"レシピ・監修バナー追加","summary":"1209環境で、スティーラー氏監修の純水精鱗とジェネクス型を同じページで切り替えられるように変更。ジェネクス型（メイン４３枚・エクストラ１５枚）と監修バナー１種を追加。"},
+  {"date":"2026-12-28","batch":"2026-12-28-v609","implementer":"Codex","card":"【魔導】","menuPage":"credits","credit":"1209-spellbook","change":"レシピ更新","summary":"1209環境で、れあ氏監修のサンプルレシピにエクストラデッキ１５枚を追加。"},
+  {"date":"2026-12-28","batch":"2026-12-28-v609","implementer":"Codex","card":"【ヴェルズ】","menuPage":"credits","credit":"1209-evilswarm","change":"監修バナー更新","summary":"1209環境の監修バナーを準備中の表示に変更。"},
   {"date":"2026-12-27","batch":"2026-12-27-v608","implementer":"Codex","card":"【セイクリッド】","menuPage":"credits","credit":"1209-constellar","change":"監修者・レシピ追加","summary":"1209環境にミラ氏の監修バナー３種とデッキ背景、サンプルレシピ（メイン４１枚・エクストラ１５枚・サイド１５枚）を追加。"},
   {"date":"2026-12-27","batch":"2026-12-27-v608","implementer":"Codex","card":"【魔導】","menuPage":"credits","credit":"1209-spellbook","change":"監修者・レシピ追加","summary":"1209環境にれあ氏の監修バナー５種とデッキ背景、サンプルレシピ（メイン４０枚・サイド１５枚）を追加。"},
   {"date":"2026-12-27","batch":"2026-12-27-v608","implementer":"Codex","card":"【水精鱗】","menuPage":"credits","credit":"1209-mermail","change":"監修者・レシピ追加","summary":"1209環境にスティーラー氏の監修バナー６種とデッキ背景、サンプルレシピ（メイン４０枚・エクストラ１５枚・サイド１５枚）を追加。"},

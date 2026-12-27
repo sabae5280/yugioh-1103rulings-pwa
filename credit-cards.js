@@ -961,6 +961,13 @@ const recipes = {
       ["サイクロン",2], ["大嵐",1], ["魔導書院ラメイソン",1],
       ["群雄割拠",3], ["聖なるバリア －ミラーフォース－",2],
     ],
+    Extra: [
+      ["スクラップ・ドラゴン",1], ["クリムゾン・ブレーダー",1], ["ブラック・ローズ・ドラゴン",1],
+      ["アーカナイト・マジシャン",1], ["ＴＧハイパー・ライブラリアン",1], ["A・O・J カタストル",1],
+      ["No.11 ビッグ・アイ",1], ["No.50 ブラック・コーン号",1], ["交響魔人マエストローク",1],
+      ["ガガガガンマン",1], ["虚空海竜リヴァイエール",1], ["発条機雷ゼンマイン",1],
+      ["シャインエルフ",1], ["ダイガスタ・フェニクス",1], ["ガチガチガンテツ",1],
+    ],
   },
   "1209-mermail": {
     Main: [
@@ -982,6 +989,25 @@ const recipes = {
       ["No.50 ブラック・コーン号",1], ["No.106 巨岩掌ジャイアント・ハンド",1], ["恐牙狼 ダイヤウルフ",1],
       ["No.11 ビッグ・アイ",1], ["水精鱗－ガイオアビス",1], ["E・HERO アブソルートZero",1],
       ["E・HERO The シャイニング",1],
+    ],
+  },
+  "1209-mermail-genex": {
+    Main: [
+      ["氷霊神ムーラングレイス",1], ["水精鱗－メガロアビス",2], ["水精鱗－アビスリンデ",3],
+      ["水精鱗－アビスパイク",2], ["エフェクト・ヴェーラー",2], ["深海のディーヴァ",3],
+      ["海皇の竜騎隊",3], ["海皇の狙撃兵",3], ["海皇の突撃兵",1],
+      ["海皇の重装兵",2], ["ジェネクス・ウンディーネ",3], ["ジェネクス・コントローラー",2],
+      ["サイクロン",3], ["貪欲な壺",1], ["サルベージ",1],
+      ["大嵐",1], ["死者蘇生",1], ["神の宣告",1],
+      ["神の警告",2], ["激流葬",2], ["血の代償",1],
+      ["アビスフィアー",3],
+    ],
+    Extra: [
+      ["アームズ・エイド",1], ["A・O・J カタストル",1], ["ＴＧハイパー・ライブラリアン",1],
+      ["氷結界の虎王ドゥローレン",1], ["氷結界の龍 グングニール",1], ["ブラック・ローズ・ドラゴン",1],
+      ["スクラップ・ドラゴン",1], ["ミスト・ウォーム",1], ["ガチガチガンテツ",1],
+      ["発条機雷ゼンマイン",1], ["Ｎｏ．１７ リバイス・ドラゴン",1], ["No.30 破滅のアシッド・ゴーレム",1],
+      ["水精鱗－アビストリーテ",1], ["バハムート・シャーク",1], ["No.11 ビッグ・アイ",1],
     ],
   },
 };
@@ -1201,6 +1227,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 @keyframes ray{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.1)}22%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--d)) scale(.35,1.9)}}
 .recipe:not(.focused) #stage{height:clamp(276px,calc(69cqw + 56px),min(66svh,650px))}
 .recipe #stage{--rail:clamp(46px,7cqw,54px)}
+#variants{display:flex;flex:none;gap:4px;width:min(calc(100% - 24px),464px);margin:8px auto;padding:4px;border-radius:14px;background:#090f18;box-shadow:inset 0 0 0 1px #ffffff1f}
+#variants button{flex:1;min-height:44px;border-radius:10px;font-weight:650;font-size:14px;color:#d5deec}
+#variants button[aria-pressed=true]{background:var(--metal);color:#0a2330;box-shadow:0 2px 6px #0003}
+#variants button[aria-pressed=true]::before{content:"";display:inline-block;width:5px;height:9px;margin-right:8px;transform:translateY(-1px) rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0}
+#variants button:focus-visible{outline-color:white;outline-offset:1px}
+.focused #variants{display:none}
 .recipe #pack{top:var(--rail);width:min(97%,calc((100cqh - var(--rail) - 12px)*var(--fit)))}
 #sections{position:absolute;display:flex;inset:0 0 auto;height:var(--rail);align-items:stretch;justify-content:center;gap:5px;z-index:2;padding:5px max(6px,calc(50% - 238px));background:#10151ef5;border-bottom:1px solid #eeddb530}
 #sections button{--tab:#ffcf7a;position:relative;display:flex;justify-content:center;align-items:center;gap:7px;flex:1;min-width:0;font-size:15px;font-weight:750;letter-spacing:.025em;border:1px solid #93a6b338;border-radius:6px;color:#e8edf3;background:linear-gradient(#242d3c,#1a212e)}
@@ -1230,6 +1262,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 :host(.expanded) .showcase{display:flex;flex-direction:column;height:100%}
 :host(.expanded) #stage{flex:1}
 :host(.expanded) .bar{flex-shrink:0}
+/* 横向きで拡大したときは、構築の切り替えとドローをカードの横に置く。 */
+@media (min-width:540px) and (max-height:560px){
+ :host(.expanded:not(.drawing)) .recipe:has(#variants):not(.focused){display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto 1fr auto}
+ :host(.expanded) .recipe:has(#variants):not(.focused) #stage{grid-column:2;grid-row:1/-1;height:100%}
+ :host(.expanded) .recipe:has(#variants):not(.focused) .bar strong{display:none}
+ :host(.expanded) #variants{align-self:center}
+}
 #detail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;padding:8px 9%;overflow:auto}
 .focused #stage{height:clamp(330px,57cqw,60svh)}
 .round{position:absolute;top:50%;transform:translateY(-50%);z-index:1;background:#0b1423e3;border:1px solid #96adbf66}
@@ -1526,22 +1565,24 @@ const pendingBackgrounds = {
 window.mountCreditCards = function(host, person, onOpen) {
   const directory = host.closest("#contributorDirectory");
   const recipeKey = person.gallery || (directory && active1103(directory) && recipes1103.get(person.deck));
-  const recipe = recipes[recipeKey];
+  const variants = person.variants || [];
+  let variantKey = recipeKey;
+  let recipe = recipes[variantKey];
   const deckName = recipe ? deckTitle(person.deck) : person.deck;
   if (recipe) {
     host.classList.remove("pending");
     directory.querySelector("#creditDeck").textContent = "【" + deckName + "】";
   }
   const label = recipe ? "サンプルレシピ" : "監修カード";
-  const groups = recipe ? Object.keys(recipe) : [];
-  let section = groups[0];
+  let section = recipe ? Object.keys(recipe)[0] : undefined;
+  let main = recipe && recipeCards(recipe.Main);
   function sectionData(key) {
     if (!recipe) return (galleries[person.gallery] || []).map(cardData);
-    return recipeCards(recipe[key]);
+    return key === "Main" ? main : recipeCards(recipe[key]);
   }
   let data = sectionData(section);
-  const switcher = recipe ? `<div id="sections" role="group" aria-label="デッキ切り替え" hidden>
-    ${groups.map(key => `<button type="button" data-deck="${key}" aria-pressed="${key===section}" aria-controls="pack">${icon(key)}${key}</button>`).join("")}
+  const variantPicker = variants.length ? `<div id="variants" role="group" aria-label="構築の切り替え">
+    ${variants.map(({key,label}) => `<button type="button" data-variant="${key}" aria-pressed="${key===variantKey}" aria-controls="stage">${label}</button>`).join("")}
   </div>` : "";
   const root = host.shadowRoot || host.attachShadow({mode:"open"});
   const dialog = host.closest(".credit-dialog");
@@ -1558,13 +1599,14 @@ window.mountCreditCards = function(host, person, onOpen) {
         <button id="repack" hidden>${icon("return")}ケースに戻す</button>
         <button id="enlarge" aria-label="大きく表示" hidden>${icon("expand")}</button>
       </div>
+      ${variantPicker}
       <div id="stage">
         <div class="idle">
           ${data.length ? `<button class="launch" type="button" aria-controls="pack">${deck}</button>` :
              `${deck}<p>${label}は準備中です</p>`}
         </div>
         <div class="particles" aria-hidden="true" hidden></div><div class="flash" hidden></div>
-        ${switcher}
+        ${recipe ? '<div id="sections" role="group" aria-label="デッキ切り替え" hidden></div>' : ""}
         <div id="pack" role="group" aria-label="${label}一覧" hidden></div>
         <div id="detail" hidden>
           <button class="round" id="prev" aria-label="前のカード">${icon("chev")}</button>
@@ -1605,7 +1647,7 @@ window.mountCreditCards = function(host, person, onOpen) {
   if (!data.length) return cleanup;
 
   const trial = recipe && window.mountCreditDraw({
-    box, main:data, showFace, icon, reduced, signal
+    box, getMain: () => main, showFace, icon, reduced, signal
   });
   launch.setAttribute("aria-label",deckName+"のデッキケースを開く　"+label+(recipe ? "" : data.length+"枚"));
 
@@ -1631,17 +1673,38 @@ window.mountCreditCards = function(host, person, onOpen) {
     pack.replaceChildren(...cards);
   }
 
-  function switchDeck(key, animate = false) {
-    if (!recipe || !groups.includes(key) || key === section) return;
+  function renderSections() {
+    sections.innerHTML = Object.keys(recipe).map(key =>
+      `<button type="button" data-deck="${key}" aria-pressed="${key===section}" aria-controls="pack">${icon(key)}${key}</button>`
+    ).join("");
+    for (const tab of sections.children) tab.onclick = () => switchDeck(tab.dataset.deck,true);
+  }
+  function switchDeck(key, animate = false, nextVariant = variantKey) {
+    const changingVariant = nextVariant !== variantKey;
+    if (!recipe || (!changingVariant && (key === section || !Object.hasOwn(recipe,key)))) return;
+    if (changingVariant && !variants.some(v => v.key === nextVariant)) return;
     if (cancelDeal) finish();
-    section = key;
+    if (changingVariant) {
+      variantKey = nextVariant;
+      recipe = recipes[variantKey];
+      main = recipeCards(recipe.Main);
+      // Keep the case open and preserve a shared section. Some builds have no Side.
+      section = Object.hasOwn(recipe,key) ? key : "Main";
+      for (const tab of $("#variants").children) tab.setAttribute("aria-pressed",String(tab.dataset.variant===variantKey));
+      renderSections();
+    } else {
+      section = key;
+      for (const tab of sections.children) tab.setAttribute("aria-pressed",String(tab.dataset.deck===key));
+    }
     data = sectionData(section);
-    for (const tab of sections.children) tab.setAttribute("aria-pressed",String(tab.dataset.deck===key));
     drawCards();
     if (animate) startDeal(null);
   }
   if (recipe) {
-    for (const tab of sections.children) tab.onclick = () => switchDeck(tab.dataset.deck,true);
+    renderSections();
+    for (const tab of root.querySelectorAll("[data-variant]")) {
+      tab.onclick = () => switchDeck(section, !pack.hidden, tab.dataset.variant);
+    }
   }
   drawCards();
 
@@ -1764,10 +1827,10 @@ window.mountCreditCards = function(host, person, onOpen) {
   $("#ruling").onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || selected<0 || data[selected].url) return;
     event.preventDefault();
-    onOpen(data[selected].target,{expanded, section, index:selected, recipeKey});
+    onOpen(data[selected].target,{expanded, section, index:selected, recipeKey, variantKey});
   };
   host.restoreView = view => {
-    switchDeck(view.section);
+    switchDeck(view.section, false, view.variantKey);
     const i = data[view.index]?.target === view.name ? view.index : data.findIndex(card => card.target === view.name);
     if (i<0) return;
     finish();

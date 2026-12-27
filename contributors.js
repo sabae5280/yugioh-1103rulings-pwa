@@ -103,7 +103,7 @@
   const byEnvironment = {
     "1103": [...profiles, ...lastRow1103],
     "1209": [{
-      deck: "ヴェルズ", name: "momo", preview: "./preview-credit-229857d295.webp", detail: "./preview-credit-full-3364fcf73f.webp",
+      deck: "ヴェルズ", name: "momo", accent: "#bc9bff",
       links: { X: "https://x.com/momo_4u?s=20", note: "https://note.com/momo_4u", blog: "https://ameblo.jp/momoleon4u/" }
     }, {
       deck: "セイクリッド", name: "ミラ", gallery: "1209-constellar",
@@ -119,7 +119,11 @@
       }
     }, {
       deck: "水精鱗", name: "スティーラー", gallery: "1209-mermail",
-      banners: ["stealer-mermail-1", "stealer-mermail-2", "stealer-mermail-3", "stealer-mermail-4", "stealer-mermail-5", "stealer-mermail-6"],
+      variants: [
+        { key: "1209-mermail", label: "純水精鱗" },
+        { key: "1209-mermail-genex", label: "ジェネクス型" }
+      ],
+      banners: ["stealer-mermail-1", "stealer-mermail-2", "stealer-mermail-3", "stealer-mermail-4", "stealer-mermail-5", "stealer-mermail-6", "stealer-mermail-7"],
       links: { X: "https://x.com/leveleater_yp?s=11", blog: "https://level-eater.hatenablog.jp/" }
     }, {
       deck: "S・F・X", name: "AXL", accent: "#ffca65",

@@ -98,7 +98,7 @@ function shuffle(main) {
   return deck;
 }
 
-window.mountCreditDraw = function({box, main, showFace, icon, reduced, signal}) {
+window.mountCreditDraw = function({box, getMain, showFace, icon, reduced, signal}) {
   box.insertAdjacentHTML("beforeend",`<style>${styles}</style>
     <div class="try-bar" hidden>
       <button type="button" class="draw-gold" id="tryDraw">${icon("cards")}お試し5枚ドロー${icon("arrow")}</button>
@@ -225,7 +225,7 @@ window.mountCreditDraw = function({box, main, showFace, icon, reduced, signal}) 
   }
   function shuffleAndDeal() {
     cancel();
-    deck = shuffle(main);
+    deck = shuffle(getMain());
     held = 0;
     hand.replaceChildren();
     // Reserve all five places so a new card never shifts the previous one.
