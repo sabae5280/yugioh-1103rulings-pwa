@@ -8,7 +8,11 @@
  const variantProbability=0.2; // 80% normal, 20% page-specific expression per 8-second selection.
  const messages = {"dataSettings":"裁定は自動で保存！\n画像の保存は\nここで選べマス！","simulator":"《収縮》と《ゲイル》、\nどっちが先デスか？\n\n解決する順番に\nタップしてみてネ！","admin":"更新の記録は\nこちらで確認できマス！","about": "ワタシのターン、ドローデース。\n1103から1402環境まで！\n\n裁定ツアーガイドは\nお任せアレ！", "precautions": "本サイトは非公式デス(TωT)\n\nイベントで活用する時は、\n運営さんとジャッジさんの\n指示に従ってくださいネ。\n\n対戦相手とも、仲良く\nコミュニケーションを取って\nご利用くださいデス。", "guide": "管理者の手が回らず、\n画像の用意が\nできてないデス。\n┐(´д｀)┌\n\n実際に使って\n覚えてほしいデス。", "philosophy": "実は元々、\nプレイヤー向けではなく\nイベントの主催とジャッジを\nサポートしたいという思いで\n本サイトは作られたデス。\n\n勿論、プレイヤーさんも\nたくさん使ってくださいネ。", "decision": "裁定を決めるまでの\n流れをご案内しマス！\n\n気になる項目から\n難解な裁定も\n読めマスよ。" , "credits": "様々なテーマに関して、\n今後協力者を追加予定デス！\n\n各デッキの知見がある\n様々なプレイヤーに\n協力していただきまシタ！", "links": "こちらから、各種イベントや\n様々な関連サイトにアクセス\nできマスよ～。", "contact": "気軽に裁定に関する質問、\n当時のルールや確認事項、\nご要望を教えてデス♪"};
  const mobileMessages={"about": "ワタシのターン、\nドローデース。\n1103から\n1402環境まで！\n\n裁定ツアーガイドは\nお任せアレ！", "simulator": "《収縮》と《ゲイル》、\nどっちが先デスか？\n\n解決する順番に\nタップしてみてネ！", "admin": "更新の記録は\nこちらで\n確認できマス！", "precautions": "本サイトは\n非公式デス(TωT)\n\nイベントで活用する時は、\n運営さんと\nジャッジさんの指示に\n従ってくださいネ。\n\n対戦相手とも、仲良く\nコミュニケーションを\n取ってご利用くださいデス。", "guide": "管理者の手が回らず、\n画像の用意が\nできてないデス。\n┐(´д｀)┌\n\n実際に使って\n覚えてほしいデス。", "philosophy": "実は元々、\nプレイヤー向けではなく\nイベントの主催と\nジャッジを\nサポートしたい\nという思いで\n本サイトは\n作られたデス。\n\n勿論、プレイヤーさんも\nたくさん使って\nくださいネ。", "decision": "裁定を決めるまでの\n流れをご案内しマス！\n\n気になる項目から\n難解な裁定も\n読めマスよ。" , "credits": "様々なテーマに関して、\n今後協力者を\n追加予定デス！\n\n各デッキの知見がある\n様々なプレイヤーに\n協力して\nいただきまシタ！", "links": "こちらから、\n各種イベントや\n様々な関連サイトに\nアクセスできマスよ～。", "contact": "気軽に裁定に関する\n質問、当時のルールや\n確認事項、ご要望を\n教えてデス♪"};
- function messageForPage(){const page=menu.querySelector("[data-menu-page].is-active")?.dataset.menuPage||"about";return (matchMedia("(max-width:600px)").matches?mobileMessages[page]:null)||messages[page]||messages.about;}
+ function guidePage() {
+   const page = menu.dataset.page;
+   return page && page !== 'menu' ? page : 'about';
+ }
+ function messageForPage(){const page=guidePage();return (matchMedia("(max-width:600px)").matches?mobileMessages[page]:null)||messages[page]||messages.about;}
  const host=document.createElement('div');host.className='menu-guide';
  host.innerHTML='<div class="menu-guide__bubble"><span aria-hidden="true" class="menu-guide__measure"></span><span aria-hidden="true" class="menu-guide__typed"></span><span class="visually-hidden"></span></div><div class="menu-guide__portrait"></div>';
  host.querySelector('.visually-hidden').textContent=messageForPage();
@@ -37,13 +41,13 @@
  }
  later(gesture,2300);later(gesture,5600);later(()=>randomSegment(page),8000);
  }
- async function start(){stop();if(menu.hidden||document.hidden||menu.dataset.profile||menu.dataset.page==="tools")return;const token=generation;const currentPage=menu.querySelector('[data-menu-page].is-active')?.dataset.menuPage||'about';loadFrame(0);if(currentPage==='simulator'){loadFrame(10);host.dataset.expression='troubled';frame(10);}const message=messageForPage();host.querySelector('.menu-guide__measure').textContent=message;host.querySelector('.visually-hidden').textContent=message;typed.textContent=reduced.matches?message:'';if(reduced.matches)return;
+ async function start(){stop();if(menu.hidden||document.hidden||menu.dataset.profile||menu.dataset.page==="tools")return;const token=generation;const currentPage=guidePage();loadFrame(0);if(currentPage==='simulator'){loadFrame(10);host.dataset.expression='troubled';frame(10);}const message=messageForPage();host.querySelector('.menu-guide__measure').textContent=message;host.querySelector('.visually-hidden').textContent=message;typed.textContent=reduced.matches?message:'';if(reduced.matches)return;
  let count=0;function type(){typed.textContent=message.slice(0,++count);if(count<message.length)later(type,55);}later(type,200);
  const base=pageVariants[currentPage] || 0;
  const frames=currentPage==='simulator'?[10,11]:[0,1,2,3];
  if(base>=4 && currentPage!=='simulator') frames.push(base,base+1);
  await Promise.all(frames.map(i=>loadFrame(i).decode().catch(()=>{})));
- if(token!==generation||menu.hidden||document.hidden)return;const page=menu.querySelector('[data-menu-page].is-active')?.dataset.menuPage||'about';
+ if(token!==generation||menu.hidden||document.hidden)return;const page=guidePage();
  if(page==='simulator'){host.dataset.expression='troubled';frame(10);function blink(){frame(11);later(()=>frame(10),140);later(blink,3000);}later(blink,3000);}else if(page==='about'){host.dataset.expression='normal';later(cycle,800+Math.random()*400);}else randomSegment(page);
  }
  new MutationObserver(start).observe(menu,{attributes:true,attributeFilter:['hidden','data-page','data-profile']});

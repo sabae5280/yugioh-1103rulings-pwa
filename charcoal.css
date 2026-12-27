@@ -136,15 +136,6 @@ body { background: var(--paper); }
 .site-menu__header { gap: 8px; }
 #menuReturn { padding: 0 6px; background: transparent; border-color: transparent; }
 .menu-header-actions #shareButton svg { fill: currentColor; }
-.menu-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin: 12px 0 18px; }
-.menu-feature {
-  position: relative; overflow: hidden; display: grid; grid-template-rows: 52px auto;
-  box-sizing: border-box; min-width: 0; padding: 0; border: 1px solid #52606a; border-radius: 8px;
-  background: #242d33; color: var(--ink); cursor: pointer; font: inherit; text-align: start;
-}
-.menu-feature > span:last-child { display: flex; align-items: center; padding: 9px 10px; font-size: clamp(13px, 3.6vw, 16px); font-weight: 740; }
-.menu-library-art { display: block; width: 100%; height: 100%; min-width: 0; object-fit: cover; object-position: center 27%; }
-.menu-credits-art { display: block; background: #20272c url('./images/credits/kyororo-533-sm.webp') 50% 25% / cover; }
 .site-menu__nav { margin-top: 14px; gap: 2px; }
 #menuHome .site-menu__nav > button, #menuHome .menu-group > summary {
   display: flex; align-items: center; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--line);
