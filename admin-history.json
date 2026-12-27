@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "f3116ddc3261388bd2981cc50195b4a325bf2a00",
+  "sourceCommit": "088728d64b29748ef35f28ceee75029e8a77cf19",
   "entries": [
+    {
+      "sha": "088728d64b29748ef35f28ceee75029e8a77cf19",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-27T21:10:23+09:00",
+      "date": "2026-12-27T21:10:23+09:00",
+      "message": "v607 対象に取り続ける効果のタグと装備中の説明を整備し、金華猫のQ&Aを追加\n\n実装担当：Codex\n変更内容：モンスター５枚と永続魔法・永続罠15枚の該当効果に「対象に取り続ける」を表示。特殊召喚後に対象が決まる４枚は発動時と分けて表示し、装備魔法22枚と装備カードになる罠２枚は対象タグの説明に装備中の扱いを記載。《金華猫》に《禁じられた聖杯》の適用中と解除後の除外を扱うQ&Aを追加。履歴・検索索引・オフライン用キャッシュを更新。\n保存者：igaiundine",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "card-profile.js",
+        "index.html",
+        "mr2-34.js",
+        "recent-updates.js",
+        "rulings-kinka-piper-20261106.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f3116ddc3261388bd2981cc50195b4a325bf2a00",
       "author": "igaiundine",

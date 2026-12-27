@@ -1,4 +1,8 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-27","batch":"2026-12-27-v608","implementer":"Codex","card":"【セイクリッド】","menuPage":"credits","credit":"1209-constellar","change":"監修者・レシピ追加","summary":"1209環境にミラ氏の監修バナー３種とデッキ背景、サンプルレシピ（メイン４１枚・エクストラ１５枚・サイド１５枚）を追加。"},
+  {"date":"2026-12-27","batch":"2026-12-27-v608","implementer":"Codex","card":"【魔導】","menuPage":"credits","credit":"1209-spellbook","change":"監修者・レシピ追加","summary":"1209環境にれあ氏の監修バナー５種とデッキ背景、サンプルレシピ（メイン４０枚・サイド１５枚）を追加。"},
+  {"date":"2026-12-27","batch":"2026-12-27-v608","implementer":"Codex","card":"【水精鱗】","menuPage":"credits","credit":"1209-mermail","change":"監修者・レシピ追加","summary":"1209環境にスティーラー氏の監修バナー６種とデッキ背景、サンプルレシピ（メイン４０枚・エクストラ１５枚・サイド１５枚）を追加。"},
+  {"date":"2026-12-27","batch":"2026-12-27-v608","implementer":"Codex","card":"【カエル帝】","menuPage":"credits","credit":"1103-frog-monarch","change":"レシピ更新","summary":"1103環境で、以外氏のサンプルレシピ（メイン４１枚・エクストラ１５枚・サイド１５枚）を更新。"},
   {"date":"2026-12-27","batch":"2026-12-27-v607","implementer":"Codex","card":"金華猫","change":"Q&A追加・効果タグ修正","summary":"《禁じられた聖杯》で効果が無効の間と、無効が解けた後にフィールドを離れる場合のQ&Aを追加。蘇生効果に「対象に取り続ける」を表示。","added":1,"qaIds":["R-607KB001"]},
   {"date":"2026-12-27","batch":"2026-12-27-v607","implementer":"Codex","card":"エーリアン・ヒュプノ","change":"効果タグ修正","summary":"コントロールを得たモンスターを対象に取り続けることを効果タグに表示。"},
   {"date":"2026-12-27","batch":"2026-12-27-v607","implementer":"Codex","card":"剣闘獣ダリウス","change":"効果タグ修正","summary":"蘇生した「剣闘獣」モンスターを対象に取り続けることを効果タグに表示。"},

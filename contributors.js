@@ -106,6 +106,22 @@
       deck: "ヴェルズ", name: "momo", preview: "./preview-credit-229857d295.webp", detail: "./preview-credit-full-3364fcf73f.webp",
       links: { X: "https://x.com/momo_4u?s=20", note: "https://note.com/momo_4u", blog: "https://ameblo.jp/momoleon4u/" }
     }, {
+      deck: "セイクリッド", name: "ミラ", gallery: "1209-constellar",
+      banners: ["mira-constellar-1", "mira-constellar-2", "mira-constellar-3"],
+      links: { X: "https://x.com/mirror_lilith?s=11" }
+    }, {
+      deck: "魔導", name: "れあ", gallery: "1209-spellbook",
+      banners: ["rea-spellbook-1", "rea-spellbook-2", "rea-spellbook-3", "rea-spellbook-4", "rea-spellbook-5"],
+      links: {
+        X: ["https://x.com/hanauta4?s=11", "https://x.com/grimoire_cs?s=11"],
+        note: "https://note.com/grimoire_cs", "lit.link": "https://lit.link/gurimocs",
+        YouTube: "https://www.youtube.com/@GrimoCS", 主催: organizer("gVnfo")
+      }
+    }, {
+      deck: "水精鱗", name: "スティーラー", gallery: "1209-mermail",
+      banners: ["stealer-mermail-1", "stealer-mermail-2", "stealer-mermail-3", "stealer-mermail-4", "stealer-mermail-5", "stealer-mermail-6"],
+      links: { X: "https://x.com/leveleater_yp?s=11", blog: "https://level-eater.hatenablog.jp/" }
+    }, {
       deck: "S・F・X", name: "AXL", accent: "#ffca65",
       links: { X: "https://x.com/axl_yugioh?s=11", note: "https://note.com/axl_yugioh" }
     }, powagucho],
@@ -153,6 +169,7 @@
   }
 
   const icons = {
+    "lit.link": '<path d="M9 15l6-6m-4 9-1 1a4.95 4.95 0 0 1-7-7l3-3a5 5 0 0 1 7 0m0-3 1-1a4.95 4.95 0 0 1 7 7l-3 3a5 5 0 0 1-7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     遊戯王歴史保管庫: '<path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
     Discord: '<path fill="currentColor" fill-rule="evenodd" d="M5 5a17 17 0 0 1 4.2-1.4l.7 1.5a16 16 0 0 1 4.2 0l.7-1.5A17 17 0 0 1 19 5c2.5 3.7 3.6 7.5 3.3 11.9a17 17 0 0 1-5.4 2.7l-1.2-1.9 2.2-1.2-.5-.4a13.7 13.7 0 0 1-10.8 0l-.5.4 2.2 1.2-1.2 1.9a17 17 0 0 1-5.4-2.7C1.4 12.5 2.5 8.7 5 5Zm3.5 5a1.9 2.2 0 1 0 0 4.4 1.9 2.2 0 1 0 0-4.4Zm7 0a1.9 2.2 0 1 0 0 4.4 1.9 2.2 0 1 0 0-4.4Z"/>',
     X: '<path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.5 5.4 22H2.2l8.3-9.5L1 2h6.5l5.8 8.7L18.9 2Zm-1 18h1.8L6.6 4H4.7L17.9 20Z"/>',
