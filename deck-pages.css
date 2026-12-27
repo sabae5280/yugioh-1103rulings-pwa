@@ -1,0 +1,32 @@
+/* The selected profile replaces the grid in the ordinary page scroll area. */
+#contributorDirectory .credit-dialog[open] {
+  position: static;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+#contributorDirectory .credit-dialog .credit-dialog-head {
+  position: static;
+  padding-inline: 12px;
+  color: var(--ink);
+}
+#contributorDirectory .credit-close { color: var(--accent-frame); }
+
+/* The enlarged recipe and trial draw share the space above the persistent dock. */
+#contributorDirectory .credit-dialog:has(.credit-gallery:is(.expanded, .drawing)) {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) var(--dock-room) env(safe-area-inset-left, 0px);
+  overflow: auto;
+  background: var(--paper);
+  z-index: 1400;
+}
+#contributorDirectory .credit-gallery:is(.expanded, .drawing) { height: 100%; }
+#contributorDirectory .credit-dialog:has(.drawing) > :not(.credit-gallery) { display: none; }

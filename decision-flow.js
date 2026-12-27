@@ -310,5 +310,4 @@
   }
 
   window.DecisionFlow = {render, save, restore};
-  if (location.hash === '#decision') openMenu('decision');
 })();

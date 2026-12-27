@@ -1,0 +1,20 @@
+/* The reference sheets scroll inside a fixed-height flex column. Keep its
+   measurement stable when the dock collapses so zoom and drag stay in sync. */
+@media screen {
+  body { padding-bottom: var(--dock-room); }
+  body.pot > footer, body.valley > footer { padding-bottom: 4px; }
+  @media (max-height: 400px) {
+    body { padding-bottom: calc(64px + var(--dock-inset)); }
+  }
+
+  /* The charts also style their own chapter navigation. */
+  #archiveNav {
+    gap: 0;
+    border: 0;
+    overflow: visible;
+    align-items: stretch;
+  }
+
+  /* Damage-step examples normally hide every sibling of #supplement. */
+  body.standalone > #archiveNav { display: grid !important; }
+}

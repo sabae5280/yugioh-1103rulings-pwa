@@ -122,7 +122,7 @@
     }]
   };
 
-  // Use the same responsive banner in the directory and the detail dialog.
+  // Use the same responsive banner in the directory and the detail page.
   function pendingBanner(person) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
       <defs>
@@ -182,6 +182,10 @@
     });
   }
 
+  // Resolve the current directory on demand, so leaving the page releases its images.
+  window.showArchiveCredit = key => document.getElementById("contributorDirectory")?.showProfile(key);
+  window.hideArchiveCredit = () => document.getElementById("contributorDirectory")?.hideProfile();
+
   window.openContributorDirectory = function (root) {
     root.innerHTML = `
       <div class="credit-tabs" role="tablist" aria-label="監修環境"></div>
@@ -193,9 +197,9 @@
         <div class="credit-dialog-head">
           <div class="credit-heading">
             <span class="credit-era" id="creditSpeaker"></span>
-            <strong id="creditDeck"></strong>
+            <strong id="creditDeck" tabindex="-1"></strong>
           </div>
-          <button type="button" class="credit-close" autofocus>閉じる</button>
+          <button type="button" class="credit-close">‹ 戻る</button>
         </div>
         <div class="credit-gallery" hidden></div>
         <div class="credit-art"><img alt=""></div>
@@ -216,39 +220,11 @@
     let current = [];
     let environment = environments[0];
     let index = 0;
-    let opener;
+    const drawer = root.closest(".site-menu__drawer");
     const gallery = dialog.querySelector(".credit-gallery");
-    let unmount;
-    let closing = false;
-    let motion;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const art = dialog.querySelector(".credit-art img");
-
-    function moveBanner(tile, returning) {
-      if ((!gallery.hidden && !gallery.classList.contains("pending")) || reducedMotion.matches || !dialog.animate || !tile?.isConnected) return null;
-      const from = tile.querySelector("img").getBoundingClientRect();
-      const to = art.getBoundingClientRect();
-      if (!from.width || !to.width || from.bottom <= 0 || from.top >= window.innerHeight) return null;
-      const frame = dialog.getBoundingClientRect();
-      const scale = from.width / to.width;
-      const x = from.left - frame.left - (to.left - frame.left) * scale;
-      const y = from.top - frame.top - (to.top - frame.top) * scale;
-      const small = { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: .85 };
-      const full = { transform: "none", opacity: 1 };
-      return dialog.animate(returning ? [full, small] : [small, full], {
-        duration: returning ? 185 : 295, easing: "cubic-bezier(.22,.75,.22,1)"
-      });
-    }
-
-    async function closePerson() {
-      if (closing || !dialog.open) return;
-      closing = true;
-      motion?.cancel();
-      const tile = grid.children[index];
-      motion = moveBanner(tile, true);
-      if (motion) await motion.finished.catch(() => {});
-      dialog.close();
-    }
+    let unmount;
+    let gridScroll = 0;
 
     function showPerson(position) {
       index = (position + current.length) % current.length;
@@ -259,8 +235,6 @@
       unmount?.();
       gallery.classList.toggle("pending", !person.gallery);
       unmount = window.mountCreditCards?.(gallery, person, (name, view) => {
-        motion?.cancel();
-        dialog.close();
         closeMenu();
         const linkedHash = location.hash;
         navigateToCard(name);
@@ -290,7 +264,6 @@
       } else {
         links.replaceChildren(...linkButtons(person));
       }
-      dialog.scrollTop = 0;
       dialog.querySelector(".credit-paging").hidden = current.length < 2;
     }
 
@@ -323,7 +296,6 @@
         if (person.deck.length >= 10) tile.classList.add("credit-long");
         if (person.newRow) tile.classList.add("credit-row-start");
         if (person.column) tile.style.gridColumnStart = person.column;
-        tile.setAttribute("aria-haspopup", "dialog");
         tile.innerHTML = '<span class="credit-caption"><strong></strong></span><img alt="" loading="lazy" width="960" height="540">';
         tile.querySelector("strong").textContent = "【" + person.deck + "】";
         tile.setAttribute("aria-label", "【" + person.deck + "】" + person.name + (person.members ? "" : " 氏") + "の詳細を開く");
@@ -332,13 +304,7 @@
         image.decoding = "async";
         image.onerror = () => { image.onerror = null; image.src = person.detail; };
         image.src = person.preview;
-        tile.addEventListener("click", () => {
-          if (dialog.open) return;
-          opener = tile;
-          showPerson(position);
-          dialog.showModal();
-          motion = moveBanner(tile, false);
-        });
+        tile.addEventListener("click", () => window.ArchivePages.credit(tile.dataset.credit));
         return tile;
       });
       grid.replaceChildren(...tiles);
@@ -364,21 +330,47 @@
       tabs.children[next].focus();
     });
 
-    dialog.querySelector(".credit-prev").onclick = () => !closing && showPerson(index - 1);
-    dialog.querySelector(".credit-next").onclick = () => !closing && showPerson(index + 1);
-    dialog.querySelector(".credit-close").onclick = closePerson;
-    dialog.addEventListener("cancel", event => { event.preventDefault(); closePerson(); });
-    dialog.addEventListener("close", () => {
-      if (dialog.open) return;
+    // Keep the directory mounted so the same banners and era are restored on Back.
+    root.showProfile = key => {
+      const era = key.split("-")[0];
+      if (!environments.includes(era)) return false;
+      if (era !== environment) tabs.querySelector("#creditTab" + era).click();
+      const position = [...grid.children].findIndex(tile => tile.dataset.credit === key);
+      if (position < 0) return false;
+      if (!dialog.open) gridScroll = drawer.scrollTop;
+      tabs.hidden = panel.hidden = true;
+      showPerson(position);
+      if (!dialog.open) dialog.show();
+      drawer.scrollTop = 0;
+      dialog.querySelector("#creditDeck").focus({preventScroll:true});
+      return true;
+    };
+    root.hideProfile = () => {
+      if (!dialog.open) return;
       unmount?.();
       unmount = null;
-      if (current.some(p => (p.anchor || p.gallery) && location.hash === "#credit=" + (p.anchor || p.gallery))) history.replaceState(null, "", location.pathname + location.search);
-      closing = false;
-      (grid.children[index] || opener)?.focus({ preventScroll: true });
-    });
-    dialog.addEventListener("keydown", event => {
-      // The parent menu also handles Escape and Tab. Leave these to the native dialog.
-      if (event.key === "Escape" || event.key === "Tab") event.stopPropagation();
+      dialog.close();
+      tabs.hidden = panel.hidden = false;
+      drawer.scrollTop = gridScroll;
+      const tile = grid.children[index];
+      if (tile && location.hash === "#credits") {
+        tile.focus({preventScroll:true});
+        tile.scrollIntoView({block:"nearest", behavior:"instant"});
+      }
+    };
+    function switchProfile(step) {
+      const next = (index + step + current.length) % current.length;
+      window.ArchivePages.credit(grid.children[next].dataset.credit, true);
+    }
+    const returnToGrid = () => window.ArchivePages.back("credits");
+    dialog.querySelector(".credit-prev").onclick = () => switchProfile(-1);
+    dialog.querySelector(".credit-next").onclick = () => switchProfile(1);
+    dialog.querySelector(".credit-close").onclick = returnToGrid;
+    root.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !dialog.open) return;
+      event.stopPropagation();
+      // Esc in the recipe first returns from a selected card or enlarged view.
+      if (!event.defaultPrevented) returnToGrid();
     });
     selectEnvironment(environment);
   };

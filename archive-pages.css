@@ -1,0 +1,122 @@
+/* The archive and the section pages are mutually exclusive main landmarks. */
+body.menu-open > :is(.site-notice, .hero, #archiveHome, footer, .back-to-top, .back-to-card),
+#siteMenu[hidden], #siteMenu [hidden]:is(#toolsHome, #menuLabel, #menuPageTitle, #menuReturn),
+#siteMenu[data-profile] :is(.site-menu__header, .menu-guide, .credits-notice),
+#siteMenu[data-page="tools"] .menu-guide { display: none !important; }
+
+#siteMenu {
+  display: block;
+  position: static;
+  color: var(--ink);
+  background: var(--paper);
+}
+#siteMenu .site-menu__drawer {
+  position: static;
+  margin-inline: auto;
+  width: min(100%, 56rem);
+  height: 100vh;
+  height: 100dvh;
+  padding: 0 max(16px,env(safe-area-inset-right)) calc(var(--dock-room) + 16px) max(16px,env(safe-area-inset-left));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: calc(72px + env(safe-area-inset-top)) var(--dock-room);
+  background: transparent;
+  box-shadow: none;
+}
+#siteMenu .site-menu__header {
+  gap: 8px;
+  min-height: 64px;
+  padding: calc(8px + env(safe-area-inset-top)) 0 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+#siteMenu #menuLabel {
+  flex: 1;
+  margin: 0;
+  font: 700 clamp(1.1rem, 4.8vw, 1.4rem)/1.32 system-ui, sans-serif;
+  white-space: normal;
+  color: var(--ink);
+}
+#siteMenu :is(#menuLabel, #menuPageTitle):focus { outline: none; }
+#siteMenu #menuReturn {
+  flex: none;
+  color: var(--accent-frame);
+  font-size: .94rem;
+  min-height: 44px;
+  padding: 0 4px;
+}
+#siteMenu .site-menu__page {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+#siteMenu .site-menu__page h2 { color: var(--ink); }
+#siteMenu:is([data-page="credits"],[data-page="simulator"],[data-page="decision"],[data-page="destinations"]) .site-menu__page {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+#siteMenu[data-profile] .site-menu__page { margin-top: max(8px, env(safe-area-inset-top)); }
+#siteMenu .menu-guide { max-width: 28rem; margin-inline: auto; }
+#siteMenu #toolsHome {
+  margin-block: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding-inline: 16px;
+}
+#toolsHome .tool-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 12px;
+  gap: 12px;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  padding-block: 16px;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+#toolsHome .tool-row + .tool-row { border-top: 1px solid var(--line); }
+#toolsHome .tool-row::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid var(--muted);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+#toolsHome svg {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  stroke: var(--accent-frame);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  background: var(--surface-raised);
+  border-radius: 12px;
+}
+#toolsHome small {
+  display: block;
+  margin-top: 4px;
+  font-size: .8125rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+#toolsHome .tool-row:is(:hover,:focus-visible) { color: var(--accent-frame); }
+@media (max-width: 380px) {
+  #siteMenu .site-menu__drawer { padding-inline: 12px; }
+  #siteMenu .site-menu__header { flex-wrap: wrap; }
+  #siteMenu #menuLabel { font-size: 1rem; }
+  #siteMenu .menu-header-actions { margin-left: auto; }
+  #siteMenu .site-menu__page, #siteMenu #toolsHome { padding-inline: 12px; }
+}
+@media print {
+  #siteMenu .site-menu__drawer { height: auto; padding: 0; overflow: visible; }
+  #siteMenu .site-menu__header { position: static; }
+  #siteMenu :is(.menu-header-actions,#menuReturn,.menu-guide) { display: none; }
+}

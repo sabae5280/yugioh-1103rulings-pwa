@@ -34,7 +34,7 @@
     --dock-room: calc(80px + var(--dock-inset));
     scroll-padding-bottom: var(--dock-room);
   }
-  body > footer { padding-bottom: calc(32px + var(--dock-room)); }
+  html:not([data-archive-page]) body > footer { padding-bottom: calc(32px + var(--dock-room)); }
   #backToTop, #backToCard, #backToDamage { bottom: var(--dock-room); }
   #backToTop { visibility: hidden; }
   body.nav-scrolled #backToTop { visibility: visible; }
@@ -44,17 +44,21 @@
     body.nav-compact :is(#backToTop, #backToCard, #backToDamage) { bottom: var(--dock-inset); }
   }
 }
-html:not(.archive-ready) #archiveNav { visibility: hidden; }
+html:not(.archive-ready):not([data-archive-page]) #archiveNav { visibility: hidden; }
 #archiveNav {
   container-type: inline-size;
   position: fixed;
-  z-index: 905;
+  z-index: 1800;
+  box-sizing: border-box;
+  top: auto;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: normal;
   inset-inline: 0;
   margin-inline: auto;
   bottom: var(--dock-inset);
   width: min(calc(100% - 24px - 2 * max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), 28rem, 520px);
   display: grid;
-  grid-template-columns: 1fr 1fr 1.24fr 1fr 1fr;
+  grid-template-columns: 1fr 1.32fr 1fr 1.86fr 1.08fr;
   padding: 8px;
   background-color: #202c36f2;
   color: #c2d0db;
@@ -64,7 +68,11 @@ html:not(.archive-ready) #archiveNav { visibility: hidden; }
   border-radius: 40px;
   transition: width .2s ease, padding .2s ease;
 }
-#archiveNav button {
+#archiveNav a {
+  text-decoration: none;
+  box-sizing: border-box;
+  text-align: center;
+  touch-action: manipulation;
   color: inherit;
   background: transparent;
   display: flex;
@@ -78,7 +86,7 @@ html:not(.archive-ready) #archiveNav { visibility: hidden; }
   border-radius: 28px;
   font-size: .75rem;
   /* Keep the five labels within their touch targets at large text sizes. */
-  font-size: min(.75rem, 4.25cqi);
+  font-size: min(.75rem, 3.96cqi);
   font-weight: 500;
   line-height: 1.25;
   white-space: nowrap;
@@ -91,27 +99,35 @@ html:not(.archive-ready) #archiveNav { visibility: hidden; }
   overflow: hidden;
   transition: max-height .2s ease, opacity .16s ease, margin .2s ease;
 }
-#archiveNav button[aria-current], #archiveNav button:active {
+#archiveNav a[aria-current], #archiveNav a:active {
   background: #26454f;
   font-weight: 700;
   color: var(--accent-frame);
 }
-#archiveNav button:focus-visible { outline: 2px solid var(--accent-frame); }
-[data-theme="light"] #archiveNav {
+#archiveNav a:focus-visible { outline: 2px solid var(--accent-frame); }
+#archiveNav[data-theme="light"], [data-theme="light"] #archiveNav {
+  --accent-frame: #006873;
+  --muted: #506475;
+  --selected: #d8f1f3;
+}
+html[data-archive-page] #archiveNav:not([data-theme="light"]) { --accent-frame: #8fe0e4; }
+[data-theme="light"] #archiveNav, #archiveNav[data-theme="light"] {
   background-color: #fffffff5;
   color: var(--muted);
   box-shadow: inset 0 0 0 1px #4272903b, 0 4px 20px #142b4526;
 }
-[data-theme="light"] #archiveNav button:is([aria-current], :active) { background: var(--selected); }
+[data-theme="light"] #archiveNav a:is([aria-current], :active),
+#archiveNav[data-theme="light"] a:is([aria-current], :active) { background: var(--selected); }
 .nav-compact #archiveNav:not(:has(:focus-visible)) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   width: min(calc(100% - 32px), 19rem, 360px);
   padding: 4px 8px;
 }
-.nav-compact #archiveNav:not(:has(:focus-visible)) button { min-height: 44px; }
+.nav-compact #archiveNav:not(:has(:focus-visible)) a { min-height: 44px; }
 .nav-compact #archiveNav:not(:has(:focus-visible)) span { margin: 0; max-height: 0; opacity: 0; }
 @media (max-width: 19.99rem), (max-height: 400px) {
-  #archiveNav { padding: 4px; }
-  #archiveNav button { min-height: 44px; }
+  #archiveNav { padding: 4px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #archiveNav a { min-height: 44px; }
   #archiveNav span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -119,7 +135,8 @@ html:not(.archive-ready) #archiveNav { visibility: hidden; }
 }
 @media (prefers-reduced-transparency: reduce) {
   #archiveNav { background-color: #202c36; }
-  [data-theme="light"] #archiveNav { background-color: white; }
+  [data-theme="light"] #archiveNav, #archiveNav[data-theme="light"] { background-color: white; }
 }
-body:is(.menu-open, .lightbox-open) #archiveNav { display: none; }
+body.lightbox-open .image-lightbox { padding-bottom: var(--dock-room); }
+body.lightbox-open .image-lightbox img { max-height: calc(100dvh - var(--dock-room) - 72px); }
 @media print { #archiveNav, #themeToggle { display: none; } }

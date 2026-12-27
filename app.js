@@ -15,9 +15,7 @@ const lightboxClose = document.querySelector("#lightboxClose");
 const advancedToggle = document.querySelector("#advancedToggle");
 const advancedPanel = document.querySelector("#advancedPanel");
 const advancedFilters = document.querySelector("#advancedFilters");
-const menuButton = document.querySelector("#menuButton");
 const siteMenu = document.querySelector("#siteMenu");
-const menuClose = document.querySelector("#menuClose");
 const menuPageTitle = document.querySelector("#menuPageTitle");
 const menuPageBody = document.querySelector("#menuPageBody");
 const homeButton = document.querySelector("#homeButton");
@@ -88,7 +86,6 @@ const filterGroups = [
   { id: 'otherTags', label: 'その他', options: ['難解な裁定・ジャッジ確認案件', 'エラッタ'] }
 ];
 
-const sitePages = window.SITE_MENU_PAGES;
 
 const handTrapArticle = {
   title: "〖1103〗TGワーウルフはいつ出せるのか？〖裁定〗",
@@ -1537,7 +1534,7 @@ function searchRecord(item) {
 
 const cardSearchForm = document.querySelector('#cardSearchForm');
 let searchIsComposing = cardSearchForm.dataset.composing === '1';
-let deferMuseum = /^#(?:credit=1103-[a-z0-9-]+|decision|simulator|dataSettings)$/.test(location.hash);
+let deferMuseum = window.ArchivePages.isPage(location.hash.slice(1));
 function syncSearchGallery() {
   if (deferMuseum) return;
   window.syncCardMuseum?.(!submittedQuery && !referencedCardName &&
@@ -1548,7 +1545,7 @@ function syncSearchGallery() {
 function guidePositionLinks(name) {
   const links = [];
   if (window.DAMAGE_MANUAL_CARDS?.has(name)) {
-    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=550&card=' + encodeURIComponent(name)]);
+    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=603&card=' + encodeURIComponent(name)]);
   }
   for (const [key, guide] of Object.entries(window.MR2Guides || {})) {
     if (guide.names.includes(name)) links.push([key, guide.title, window.mr2GuideURL(key, name)]);
@@ -1641,7 +1638,7 @@ function returnToGuide() {
   if (history.length > 1 && document.referrer.split('?')[0] === new URL(page, location.href).href) {
     history.back();
   } else {
-    location.replace(damage ? page + '?v=550&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
+    location.replace(damage ? page + '?v=603&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
   }
 }
 backToDamage?.addEventListener('click', returnToGuide);
@@ -1669,6 +1666,13 @@ function clearCardNavigation() {
 }
 
 async function goBackToCard() {
+  // Follow the same history entry as the browser Back button. The hashchange
+  // handler below then restores the source form, saved Q&A or selected recipe.
+  const sourcePage = cardNavigationStack.at(-1)?.sourcePage;
+  if (sourcePage && sourcePage !== location.hash) {
+    history.back();
+    return;
+  }
   if (fromGuide && cardNavigationStack.length === 1) return returnToGuide();
   const previous = cardNavigationStack.pop();
   if (!previous) return;
@@ -1681,12 +1685,11 @@ async function goBackToCard() {
   searchInput.value = previous.draft ?? submittedQuery;
   filters.querySelectorAll(".filter").forEach((item) => item.classList.toggle("is-active", item.dataset.filter === currentFilter));
   const hash = previous.linkedHash || (previous.cardName ? `#card=${encodeURIComponent(previous.cardName)}` : "");
-  history.replaceState(null, "", `${location.pathname}${location.search}${hash}`);
+  if (!sourcePage) history.replaceState(null, "", `${location.pathname}${location.search}${hash}`);
   const restored = render();
   const generation = searchGeneration;
   await restored;
   if (generation !== searchGeneration) return;
-  previous.restoreMuseum?.();
   appendCards(previous.shown);
   syncBackToCardButton();
   requestAnimationFrame(() => {
@@ -1703,9 +1706,8 @@ async function goBackToCard() {
     window.scrollTo({ top: previous.scrollY, behavior: "auto" });
     if (previous.destinationOrigin) window.DestinationGuide.restore(previous.destinationOrigin);
     if (previous.creditOrigin) {
-      openMenu("credits");
       const view = previous.creditOrigin;
-      menuPageBody.querySelector('[data-gallery="' + (view.gallery || view.recipeKey) + '"]')?.click();
+      window.ArchivePages.credit(sourcePage?.slice("#credit=".length) || view.gallery || view.recipeKey, true);
       menuPageBody.querySelector(".credit-gallery")?.restoreView?.(view);
     }
     if (previous.simOrigin) {
@@ -1727,6 +1729,7 @@ async function goBackToCard() {
       origin?.focus({preventScroll: true});
       siteMenu.querySelector('.site-menu__drawer').scrollTop = previous.favoriteOrigin.scrollTop;
     }
+    if (sourcePage && siteMenu.hidden) window.ArchivePages.follow();
   });
 }
 
@@ -1772,68 +1775,16 @@ function goHome() {
   filters.querySelectorAll(".filter").forEach((item) => item.classList.toggle("is-active", item.dataset.filter === "all"));
   advancedToggle.setAttribute("aria-expanded", "false");
   advancedPanel.hidden = true;
-  if (!siteMenu.hidden) {
-    siteMenu.hidden = true;
-    document.body.classList.remove("menu-open");
-  }
   history.replaceState(null, "", `${location.pathname}${location.search}`);
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-const menuHome = document.querySelector('#menuHome');
-const menuReturn = document.querySelector('#menuReturn');
-let menuOrigin;
-let menuLauncher = menuButton;
-function openMenu(page = null, favoriteCard = null) {
-  if (page === "ai") page = "admin";
-  window.AdminMode?.leave();
-  const content = sitePages[page];
-  const onHome = !content;
-  menuHome.hidden = !onHome;
-  menuReturn.hidden = onHome;
-  document.querySelector('#menuLabel').hidden = !onHome;
-  menuPageTitle.parentElement.hidden = onHome;
-  menuPageTitle.textContent = content?.title || '';
-  menuPageBody.innerHTML = content?.html || '';
-  if (page === "dataSettings") window.ArchiveStorage.open(menuPageBody.querySelector("#dataSettings"));
-  if (page === "simulator") window.openSimulator(menuPageBody.querySelector("#shrinkSimulator"));
-  if (page === "decision") window.DecisionFlow.render(menuPageBody.querySelector('#decisionFlow'));
-  if (page === "favorites") window.RulingFavorites?.openSaved(favoriteCard);
-  if (page === "credits") {
-    const directory = menuPageBody.querySelector("#contributorDirectory");
-    window.openContributorDirectory(directory);
-    window.bindCreditRecipes?.(directory);
-  }
-  siteMenu.hidden = false;
-  siteMenu.setAttribute('aria-labelledby', onHome ? 'menuLabel' : 'menuPageTitle');
-  document.body.classList.add("menu-open");
-  siteMenu.querySelectorAll("[data-menu-page]").forEach(button =>
-    button.classList.toggle("is-active", button.dataset.menuPage === page));
-  if (page === "admin") window.AdminMode?.open();
-  siteMenu.querySelector('.site-menu__drawer').scrollTop = 0;
-  if (onHome) menuClose.focus();
-  else {
-    menuPageTitle.tabIndex = -1;
-    menuPageTitle.focus({preventScroll: true});
-  }
+function openMenu(page = 'menu', favoriteCard = null) {
+  window.ArchivePages.open(page, false, favoriteCard);
 }
-menuReturn.addEventListener('click', () => {
-  if (location.hash === "#simulator" || location.hash === "#dataSettings") history.replaceState(null, "", location.pathname + location.search);
-  openMenu();
-  menuOrigin?.focus();
-});
-
 function closeMenu() {
-  if (['#simulator', '#decision', '#dataSettings'].includes(location.hash)) history.replaceState(null, '', location.pathname + location.search);
-  siteMenu.hidden = true;
-  document.body.classList.remove("menu-open");
-  if (deferMuseum) {
-    deferMuseum = false;
-    syncSearchGallery();
-  }
-  menuLauncher.focus({preventScroll: true});
-  menuLauncher = menuButton;
+  window.ArchivePages.closeForCard();
 }
 
 function firstCardEnvironment(item) {
@@ -2318,42 +2269,16 @@ imageLightbox.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !imageLightbox.hidden) closeLightbox();
-  if (event.key === "Escape" && !siteMenu.hidden && !document.querySelector("dialog[open]")) closeMenu();
+  if (event.key === "Escape" && !event.defaultPrevented && !siteMenu.hidden &&
+      !document.querySelector("dialog:modal")) window.ArchivePages.back();
 });
 
 function openLinkedLocation() {
-  const credit = /^#credit=(1103-[a-z0-9-]+)$/.exec(location.hash);
-  if (credit) {
-    // Wait for the initial loader dialog to close before presenting a profile.
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => {
-        if (location.hash === credit[0]) openLinkedLocation();
-      }, { once: true });
-      return;
-    }
-    const loader = document.getElementById('archive-loader');
-    if (loader.open) {
-      loader.addEventListener('close', () => { if (location.hash === credit[0]) openLinkedLocation(); }, {once:true});
-      return;
-    }
-    if (menuPageBody.querySelector('.credit-dialog[open]')) return;
-    openMenu('credits');
-    menuPageBody.querySelector(`[data-credit="${credit[1]}"]`)?.click();
+  if (siteMenu.hidden && location.hash && cardNavigationStack.at(-1)?.sourcePage === location.hash) {
+    goBackToCard();
     return;
   }
-  if (location.hash === "#dataSettings") {
-    openMenu("dataSettings");
-    return;
-  }
-  if (location.hash === "#simulator") {
-    openMenu("simulator");
-    return;
-  }
-  if (location.hash === '#decision') {
-    // decision-flow.js loads immediately after app.js on initial navigation.
-    if (window.DecisionFlow) openMenu('decision');
-    return;
-  }
+  if (window.ArchivePages.follow()) return;
   if (!location.hash.startsWith('#card=')) {
     scrollToLinkedRow();
     return;
@@ -2391,6 +2316,7 @@ function navigateToCard(name, sourceCardName = "", shared = null, destinationOri
   if (sourceCardName && normalize(sourceCardName) === normalize(name)) return;
   if (normalize(sourceCardName) !== normalize(name)) {
     cardNavigationStack.push({
+      sourcePage: history.state?.sourcePage,
       reference: referencedCardName,
       linkedHash: destinationOrigin || referencedCardName === sourceCardName ? location.hash : "",
       destinationOrigin,
@@ -2441,9 +2367,7 @@ function navigateToCard(name, sourceCardName = "", shared = null, destinationOri
 async function shareSite() {
   const siteUrl = new URL(location.href);
   siteUrl.search = "";
-  siteUrl.hash = siteMenu.hidden ? "" : menuPageBody.querySelector("#shrinkSimulator") ? "simulator"
-    : menuPageBody.querySelector("#decisionFlow") ? "decision"
-    : menuPageBody.querySelector("#dataSettings") ? "dataSettings" : "";
+  if (siteMenu.hidden) siteUrl.hash = "";
   const url = siteUrl.toString();
   const shareData = { title: document.title, text: "遊戯王 GB 裁定アーカイブ", url };
   return shareLink(shareData, shareStatus);
@@ -2610,24 +2534,11 @@ document.querySelector(".search-panel").addEventListener("change", (event) => {
   render();
 });
 
-menuButton.addEventListener("click", () => openMenu());
-document.querySelectorAll("#archiveNav [data-shortcut]").forEach(button => {
-  button.addEventListener("click", () => {
-    menuLauncher = button;
-    menuOrigin = menuHome.querySelector('[data-menu-page="' + button.dataset.shortcut + '"]');
-    openMenu(button.dataset.shortcut);
-  });
-});
 shareButton.addEventListener("click", shareSite);
 homeButton.addEventListener("click", goHome);
 backToTopButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 backToCardButton?.addEventListener("click", goBackToCard);
-menuClose.addEventListener("click", closeMenu);
 siteMenu.addEventListener("click", (event) => {
-  if (event.target.closest("[data-menu-close]")) {
-    closeMenu();
-    return;
-  }
   const simLink = event.target.closest("[data-sim-link]");
   if (simLink && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
     event.preventDefault();
@@ -2683,8 +2594,8 @@ siteMenu.addEventListener("click", (event) => {
     return;
   }
   const pageButton = event.target.closest("[data-menu-page]");
-  if (!pageButton) return;
-  menuOrigin = pageButton;
+  if (!pageButton || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
   openMenu(pageButton.dataset.menuPage);
 });
 
@@ -3022,7 +2933,7 @@ if (cardSearchForm.dataset.pending) {
 } else {
   render();
   if (searchInput.value.trim()) scheduleSearchCue();
-  if (document.activeElement !== searchInput) openLinkedLocation();
+  if (deferMuseum || document.activeElement !== searchInput) openLinkedLocation();
 }
 
 // Keep sharing available in browsers and installed PWAs alike.

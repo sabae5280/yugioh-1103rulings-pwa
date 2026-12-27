@@ -1,4 +1,4 @@
-// サンプルレシピのお試しドロー。監修者のダイアログ内の Shadow DOM で表示する。
+// サンプルレシピのお試しドロー。監修者ページ内の Shadow DOM で表示する。
 (() => {
 "use strict";
 const styles = `
@@ -9,9 +9,9 @@ const styles = `
 .draw-gold:disabled,.draw-alt:disabled{opacity:.45;cursor:default}
 #tryDraw{width:min(100%,315px);font-size:16px;gap:10px}
 #tryDraw .icon:last-child{width:18px}
-.trial{position:fixed;inset:0;margin:auto;width:min(96vw,1030px);height:min(91dvh,674px);max-width:none;max-height:none;border:1px solid #f9d39394;border-radius:16px;padding:0;overflow:hidden;overscroll-behavior:contain;color:#f9f8f3;background:#0c1522;box-shadow:0 18px 85px #000a,0 0 0 4px #111a22}
-.trial[open]{display:flex;flex-direction:column}
-.trial::backdrop{background:#03070de0;backdrop-filter:blur(5px)}
+:host(.drawing) .showcase{height:100%}
+:host(.drawing) .showcase>:not(.trial){display:none}
+.trial[open]{position:relative;display:flex;flex-direction:column;container-type:size;margin:auto;width:min(100%,1030px);height:100%;max-width:none;max-height:none;border:0;padding:0;overflow:hidden;overscroll-behavior:contain;color:#f9f8f3;background:#0c1522}
 .trial-head,.trial-foot{display:flex;align-items:center;gap:10px;padding:12px 18px;flex:none;background:linear-gradient(120deg,#1f2a3a,#0e1622)}
 .trial-head{border-bottom:1px solid #ffda8c44}
 .trial-head h2{flex:1;min-width:0;font-size:18px;letter-spacing:.07em;margin:0}
@@ -52,12 +52,12 @@ const styles = `
 .cut-stack i:first-child{top:6px}
 .cut-stack i:last-child{top:-6px}
 .trial-preview{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:14px;z-index:3;background:#070d16f7;cursor:zoom-out}
-.trial-preview .preview-image{position:relative;width:min(78vw,calc((min(91dvh,674px) - 133px)*.686),344px);aspect-ratio:59/86}
+.trial-preview .preview-image{position:relative;width:min(78vw,calc((100cqh - 133px)*.686),344px);aspect-ratio:59/86}
 .trial-preview .face{inset:0}
 .trial-preview strong{font-size:16px}
 .trial-preview span:last-child{color:#ffda91;font-size:14px}
 @media(min-width:621px) and (min-height:510px){
- .trial-hand{max-width:calc((91dvh - 226px)*3.35 + 24px)}
+ .trial-hand{max-width:calc((100cqh - 226px)*3.35 + 24px)}
 }
 @media(hover:hover){
  .draw-gold:enabled:hover{filter:brightness(1.08)}
@@ -65,7 +65,6 @@ const styles = `
  .hand-card:enabled:hover{transform:translateY(-4px);cursor:zoom-in}
 }
 @media(max-width:620px){
- .trial{height:min(89dvh,690px);border-radius:12px}
  .trial-head{padding:10px 12px;gap:8px}
  .trial-head h2{font-size:16px}
  .trial-foot{gap:2vw;padding:14px 8px 16px}
@@ -76,16 +75,15 @@ const styles = `
  .trial-hand{padding:13px 10px;row-gap:8px}
 }
 @media(max-width:620px) and (min-height:510px){
- .hand-card{width:min(33.333%,calc((89dvh - 180px)*.33))}
- .trial-hand{max-width:calc((89dvh - 180px)*.99 + 20px)}
+ .hand-card{width:min(33.333%,calc((100cqh - 180px)*.33))}
+ .trial-hand{max-width:calc((100cqh - 180px)*.99 + 20px)}
 }
 @media(max-width:375px){#redraw .icon,#drawOne .icon{display:none}}
 @media(max-height:509px){
- .trial{height:96dvh}
  .trial-head,.trial-foot{padding-block:4px 8px}
  .trial-head h2{font-size:15px}
- .trial-hand{max-width:calc((96dvh - 150px)*3.35 + 24px);padding-block:10px}
- .trial-preview .preview-image{width:calc((96dvh - 110px)*.686)}
+ .trial-hand{max-width:calc((100cqh - 150px)*3.35 + 24px);padding-block:10px}
+ .trial-preview .preview-image{width:calc((100cqh - 110px)*.686)}
  .draw-pile{width:30px}
  #drawOne,#redraw{height:44px}
 }
@@ -126,6 +124,7 @@ window.mountCreditDraw = function({box, main, showFace, icon, reduced, signal}) 
       </button>
     </dialog>`);
   const $ = sel => box.querySelector(sel);
+  const host = box.getRootNode().host;
   const dialog = $(".trial"), hand = $(".trial-hand"), scroll = $(".trial-scroll");
   const close = $("#drawClose"), skip = $("#drawSkip"), draw = $("#drawOne"), redraw = $("#redraw");
   const pile = $(".draw-pile"), cut = $(".cut-stack"), stack = cut.firstElementChild;
@@ -264,10 +263,13 @@ window.mountCreditDraw = function({box, main, showFace, icon, reduced, signal}) 
     cancel();
     if (inspecting) dismiss();
     dialog.close();
+    host.classList.remove("drawing");
     hand.replaceChildren();
+    if (!signal.aborted) $("#tryDraw").focus({preventScroll:true});
   }
   $("#tryDraw").onclick = () => {
-    dialog.showModal();
+    host.classList.add("drawing");
+    dialog.show();
     shuffleAndDeal();
   };
   draw.onclick = () => { if (!draw.disabled) reveal(motion()); };
@@ -275,16 +277,12 @@ window.mountCreditDraw = function({box, main, showFace, icon, reduced, signal}) 
   skip.onclick = finish;
   close.onclick = quit;
   preview.onclick = dismiss;
-  dialog.onkeydown = e => e.stopPropagation();
-  dialog.oncancel = e => {
+  dialog.onkeydown = e => {
+    e.stopPropagation();
+    if (e.key !== "Escape") return;
     e.preventDefault();
     if (inspecting) dismiss();
     else quit();
-  };
-  dialog.onclick = e => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) quit();
   };
   const stopMotion = () => { if (dialog.open && animations.size) finish(); };
   reduced.addEventListener?.("change",stopMotion,{signal});

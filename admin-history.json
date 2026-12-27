@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "405bdb47f12b0a883b6ca20a9eb4f12c94481b0c",
+  "sourceCommit": "d7d12540d396b1418d7bf38d3b93f19be494e69a",
   "entries": [
+    {
+      "sha": "d7d12540d396b1418d7bf38d3b93f19be494e69a",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-27T10:10:14+09:00",
+      "date": "2026-12-27T10:10:14+09:00",
+      "message": "v602 画面下部にナビゲーションを追加し、ライト／ダークの切り替えに対応\n\n実装担当：Codex\n変更内容：検索・図鑑・お気に入り・デッキ・メニューを下部に配置し、右上の太陽／月ボタンで配色を切り替えられるように変更。ブラウザに表示モードを保存し、図鑑を開いても検索条件を保持。カードの構成・本文・画像は従来どおり。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "gallery.js",
+        "index.html",
+        "light.css",
+        "menu-content.js",
+        "navigation.css",
+        "navigation.js",
+        "recent-updates.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "405bdb47f12b0a883b6ca20a9eb4f12c94481b0c",
       "author": "sabae5280",

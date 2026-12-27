@@ -1,0 +1,38 @@
+/* The reference views use the same scrolling page as the other tools. */
+#menuPageBody #referenceContent { padding: 0; }
+#referenceContent .reference-choice,
+#referenceContent #referenceZoom {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .9rem;
+}
+#referenceContent .reference-choice { margin-bottom: 8px; }
+#referenceContent .reference-choice span { color: var(--accent-frame); font-size: 1.25rem; }
+#referenceContent .dest-open { margin-bottom: 24px; }
+#referenceContent .reference-save-status { color: var(--muted); }
+#referenceContent .reference-image { max-height: none; overflow-x: auto; }
+#referenceContent .reference-image.is-zoomed img { width: max(180%, 960px); }
+#referenceContent .reference-choice:is(:hover, :focus-visible),
+#referenceContent #referenceZoom[aria-pressed="true"] { border-color: var(--accent-frame); }
+
+/* Keep the illustrated sheet and its own color scale, without a nested scrollbar. */
+#menuPageBody .dest-guide {
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border-radius: 12px;
+}
+#menuPageBody .dest-body { overflow: visible; }
+#menuPageBody .dest-guide .dest-head p { margin: 0; color: var(--warm); }
+#menuPageBody .dest-guide .dest-body p { margin: .8em 0; font-size: .95em; }
+#menuPageBody .dest-guide .dest-card { color: inherit; }
+#menuPageBody .dest-guide footer .dest-card { color: #b2e3ff; }
+#menuPageBody .dest-guide .dest-card:hover { color: var(--warm); }
+@media (max-width: 680px) {
+  .site-menu__page:has(.dest-guide) { padding-inline: 0; border-inline: 0; }
+}

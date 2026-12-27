@@ -38,11 +38,8 @@
     if(guide||entry.menuPage==='damageStep'||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
     if(entry.menuPage){
-     menuOrigin=heading;
-     if(entry.credit){
-      window.history.replaceState(window.history.state,'',heading.hash);
-      openLinkedLocation();
-     }else openMenu(entry.menuPage);
+     if(entry.credit) window.ArchivePages.credit(entry.credit);
+     else openMenu(entry.menuPage);
      return;
     }
     closeMenu();
@@ -65,19 +62,4 @@
  }
  showUpdates(false);
  toggleUpdates.addEventListener('click',()=>showUpdates(toggleUpdates.getAttribute('aria-expanded')==='false'));
- // Trap keyboard focus within the existing menu without changing guide behavior.
- const menu=document.querySelector('#siteMenu');
- // The standalone damage-step sheet has a direct return link, including in installed apps.
- if(location.hash==='#menu'){
-  window.history.replaceState(window.history.state,'',location.pathname+location.search);
-  openMenu();
-  document.getElementById('damageStepLink').focus({preventScroll:true});
- }
- menu.addEventListener('keydown',event=>{
-  if(event.key!=='Tab')return;
-  const items=[...menu.querySelectorAll('button,a[href],summary,[tabindex="0"]')].filter(el=>el.getClientRects().length&&!el.disabled);
-  const first=items[0],last=items.at(-1);
-  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
-  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
- });
 })();

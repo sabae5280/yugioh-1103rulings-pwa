@@ -31,7 +31,7 @@ window.DestinationGuide = (() => {
 
   function link(name) {
     if (!related.has(name)) return '';
-    return `<a class="dest-open" href="#destinations" data-dest-open aria-haspopup="dialog">
+    return `<a class="dest-open" href="#destinations" data-dest-open>
       <span>早見表</span><span>${title}</span><span aria-hidden="true">›</span></a>`;
   }
   function card(name, label = name, art = name) {
@@ -95,102 +95,70 @@ window.DestinationGuide = (() => {
     ).join('');
   }
 
-  let dialog, body, opener, library, view;
-  const scroll = {};
-  function select(next, position = 0) {
-    if (view) scroll[view] = body.scrollTop;
-    view = next;
-    dialog.querySelectorAll('[data-dest-view]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.destView === view));
-    });
-    body.querySelectorAll('[data-dest-panel]').forEach(panel => panel.hidden = panel.dataset.destPanel !== view);
-    body.scrollTop = position;
-  }
-  function build() {
-    dialog = document.createElement('dialog');
-    dialog.className = 'dest-guide';
-    dialog.setAttribute('aria-labelledby', 'dest-title');
-    dialog.innerHTML = `<header>
-      <div class="dest-head"><div><p>1103 ・ 1209 ・ 1402 環境</p><h2 id="dest-title">${title}</h2></div>
-        <button type="button" class="dest-close" aria-label="早見表を閉じる" autofocus>×</button></div>
+  // Each visit owns its active tab and positions within the shared page scroller.
+  function render(root) {
+    const page = document.createElement('div');
+    page.className = 'dest-guide';
+    page.innerHTML = `<header>
+      <div class="dest-head"><p>1103 ・ 1209 ・ 1402 環境</p></div>
       <div class="dest-switch" role="group" aria-label="表示切り替え">
         <button type="button" data-dest-view="table">早見表</button>
         <button type="button" data-dest-view="cards">カード一覧 <span>${cards.size}</span></button>
       </div>
     </header>
-    <div class="dest-body" tabindex="0">
+    <div class="dest-body">
       <div data-dest-panel="table">${comparison()}</div>
       <div data-dest-panel="cards" hidden>${index()}</div>
       <footer>${card(topic,'この早見表の解説・Q&Aを見る　›')}</footer>
     </div>`;
-    document.body.append(dialog);
-    body = dialog.querySelector('.dest-body');
-    dialog.querySelector('.dest-close').onclick = () => dialog.close();
-    dialog.addEventListener('close', () => {
-      document.documentElement.classList.remove('dest-active');
-      if (location.hash === '#destinations') history.replaceState(null, '', location.pathname + location.search);
-      if (opener?.isConnected) opener.focus({preventScroll:true});
-    });
-    dialog.addEventListener('click', event => {
+    root.replaceChildren(page);
+    const scroller = page.closest('.site-menu__drawer');
+    const scroll = {table:0, cards:0};
+    let view;
+    function select(next) {
+      if (view === next) return;
+      if (view) scroll[view] = scroller.scrollTop;
+      view = next;
+      page.querySelectorAll('[data-dest-view]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.destView === view));
+      });
+      page.querySelectorAll('[data-dest-panel]').forEach(panel => panel.hidden = panel.dataset.destPanel !== view);
+      scroller.scrollTop = scroll[view];
+    }
+    select('table');
+    page.addEventListener('click', event => {
       const tab = event.target.closest('[data-dest-view]');
       if (tab) {
-        const key = tab.dataset.destView;
-        if (key !== view) select(key, scroll[key]);
+        select(tab.dataset.destView);
         return;
       }
       const target = event.target.closest('[data-dest-card]');
       if (!target || modified(event)) return;
       event.preventDefault();
-      const origin = { view, scroll:{...scroll, [view]:body.scrollTop}, library,
-        focus: [...body.querySelectorAll('[data-dest-card]')].indexOf(target),
-        source: opener?.closest('.ruling-card')?.dataset.cardName };
-      opener = null;
-      dialog.close();
-      if (library) {
-        document.querySelector('.reference-dialog[open]')?.close();
-        if (!siteMenu.hidden) closeMenu();
-      }
+      const origin = {view, scroll:{...scroll, [view]:scroller.scrollTop},
+        focus:[...page.querySelectorAll('[data-dest-card]')].indexOf(target)};
+      closeMenu();
       navigateToCard(target.dataset.destCard, '', null, origin);
     });
-  }
-  function open(trigger, origin) {
-    if (!dialog) build();
-    if (dialog.open) return;
-    opener = trigger;
-    library = !!trigger?.closest('.reference-dialog');
-    view = null;
-    Object.assign(scroll, {table:0, cards:0}, origin?.scroll);
-    dialog.showModal();
-    document.documentElement.classList.add('dest-active');
-    const key = origin?.view || 'table';
-    select(key, scroll[key]);
-    if (origin) body.querySelectorAll('[data-dest-card]')[origin.focus]?.focus({preventScroll:true});
+    page.restore = origin => {
+      view = null;
+      Object.assign(scroll, origin.scroll);
+      select(origin.view);
+      page.querySelectorAll('[data-dest-card]')[origin.focus]?.focus({preventScroll:true});
+    };
   }
   function restore(origin) {
-    let trigger;
-    if (origin.library) {
-      openMenu();
-      document.querySelector('[data-open-library]').click();
-      trigger = document.querySelector('.reference-dialog [data-dest-open]');
-    } else if (origin.source) {
-      trigger = [...document.querySelectorAll('.ruling-card')].find(item =>
-        item.dataset.cardName === origin.source)?.querySelector('[data-dest-open]');
-    }
-    open(trigger, origin);
+    window.ArchivePages.open('destinations');
+    document.querySelector('#menuPageBody .dest-guide')?.restore(origin);
   }
   function modified(event) {
     return event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
   }
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-dest-open]');
-    if (!trigger || modified(event)) return;
+    if (!trigger || event.defaultPrevented || modified(event)) return;
     event.preventDefault();
-    open(trigger);
+    window.ArchivePages.open('destinations');
   });
-  function followHash() {
-    if (location.hash === '#destinations') open();
-  }
-  document.addEventListener('DOMContentLoaded', followHash);
-  window.addEventListener('hashchange', followHash);
-  return { link, restore, topic };
+  return { link, render, restore, title, topic };
 })();

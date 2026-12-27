@@ -1164,7 +1164,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .dealing .card.landed:after{content:"";position:absolute;inset:3% 4%;border-radius:4%;pointer-events:none;background:linear-gradient(117deg,#fff3,#fff9dc 42%,#fff2);animation:land .19s ease-out both}
 @keyframes land{0%,100%{opacity:0}22%{opacity:.75}}
 
-:host(.expanded) .showcase{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+:host(.expanded) .showcase{display:flex;flex-direction:column;height:100%}
 :host(.expanded) #stage{flex:1}
 :host(.expanded) .bar{flex-shrink:0}
 #detail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;padding:8px 9%;overflow:auto}
@@ -1398,12 +1398,16 @@ const active1103 = root => root.querySelector("#creditTab1103")?.getAttribute("a
 window.bindCreditRecipes = function(directory) {
   const tabs = directory.querySelector(".credit-tabs");
   function bindTiles() {
-    if (!active1103(directory)) return;
+    const era = tabs.querySelector('[aria-selected="true"]').textContent;
     for (const tile of directory.querySelectorAll(".credit-tile:not([data-gallery])")) {
       const caption = tile.querySelector(".credit-caption strong");
       const name = caption.textContent.slice(1, -1);
-      const key = recipes1103.get(name);
-      if (!key) continue;
+      const key = era === "1103" && recipes1103.get(name);
+      if (!key) {
+        const pending = pendingBackgrounds[era]?.[name];
+        if (pending) tile.dataset.credit = pending;
+        continue;
+      }
       tile.dataset.gallery = key;
       tile.dataset.credit = key;
       const label = "【" + deckTitle(name) + "】";
@@ -1415,11 +1419,6 @@ window.bindCreditRecipes = function(directory) {
   // タブの切替時に一覧が作り直される。
   tabs.addEventListener("click", bindTiles);
   tabs.addEventListener("keydown", bindTiles);
-  directory.querySelector(".credit-dialog").addEventListener("close", () => {
-    if ([...recipes1103.values()].some(key => location.hash === "#credit=" + key)) {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-  });
 };
 
 const backgrounds = {
@@ -1495,7 +1494,8 @@ window.mountCreditCards = function(host, person, onOpen) {
     ${groups.map(key => `<button type="button" data-deck="${key}" aria-pressed="${key===section}" aria-controls="pack">${icon(key)}${key}</button>`).join("")}
   </div>` : "";
   const root = host.shadowRoot || host.attachShadow({mode:"open"});
-  const dialog = host.closest("dialog");
+  const dialog = host.closest(".credit-dialog");
+  const drawer = host.closest(".site-menu__drawer");
   const $ = selector => root.querySelector(selector);
   const [shell, shade, metal, glow] = colors[deckName] || [person.accent || "#8ac3d5","#264562","#ffde8a","#a1e6ff"];
   host.hidden = false;
@@ -1647,7 +1647,7 @@ window.mountCreditCards = function(host, person, onOpen) {
     host.classList.toggle("expanded",value);
     enlarge.innerHTML = icon(value ? "shrink" : "expand");
     enlarge.setAttribute("aria-label",value ? "元の大きさに戻す" : "大きく表示");
-    dialog.scrollTop = 0;
+    drawer.scrollTop = 0;
   }
   enlarge.onclick = () => setExpanded(!expanded);
 
@@ -1679,7 +1679,7 @@ window.mountCreditCards = function(host, person, onOpen) {
       : card.target !== card.name ? "共通の裁定を見る"
       : card.qa ? "裁定を見る（"+card.qa+"件）" : "カード情報を見る";
     if (opening) {
-      dialog.scrollTop = 0;
+      drawer.scrollTop = 0;
       repack.focus({preventScroll:true});
     }
   }

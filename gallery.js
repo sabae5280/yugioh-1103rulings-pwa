@@ -30,13 +30,12 @@
       icon.setAttribute('aria-hidden', 'true');
       button.append(icon);
       button.onclick = () => {
-        if (inGallery === gallery) return;
+        if (inGallery === gallery || !eligible) return;
         listChosen = !gallery;
         present(gallery);
         const header = gallery ? section?.querySelector('.museum-head') : resultsHeading;
         const target = eligible ? header.querySelector('[aria-pressed="true"]') : resultsHeading;
         target.focus({preventScroll:true});
-        markLocation(gallery);
         header?.scrollIntoView({block:'nearest'});
       };
       bar.append(button);
@@ -73,25 +72,9 @@
     halt();
     destination = Math.round(cursor);
     draw(destination);
-    function visit() {
-      // A shortcut can open the gallery on top of an existing card.
-      if (referencedCardName === card.name) {
-        present(false);
-        const toggle = results.querySelector('.ruling-toggle');
-        if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
-        toggle?.focus({preventScroll:true});
-        toggle?.scrollIntoView({block:'start', behavior:reduceScroll()});
-        return;
-      }
-      const returnToMuseum = eligible;
-      navigateToCard(card.name, referencedCardName || '');
-      if (returnToMuseum) cardNavigationStack.at(-1).restoreMuseum = () => {
-        if (!section.hidden) markLocation(true);
-      };
-    }
     const faces = tile.querySelector('.museum-faces');
     if (reduceMotion?.matches || !faces?.animate) {
-      visit();
+      navigateToCard(card.name);
       return;
     }
     stage.classList.add('is-opening');
@@ -107,7 +90,7 @@
       if (opening !== spin) return;
       opening = null;
       stage.classList.remove('is-opening');
-      visit();
+      navigateToCard(card.name);
     }, () => {}); // A home, search or list action superseded this tap.
   }
 
@@ -371,7 +354,6 @@
     section.hidden = !show;
     results.classList.toggle('museum-hides-list', show);
     if (!show) {
-      markLocation(false);
       halt();
       drag = null;
       stage.classList.remove('is-dragging');
@@ -385,38 +367,11 @@
     present(eligible && !listChosen);
   };
   window.showMuseumList = () => { listChosen = true; present(false); };
-  // The dock may temporarily show the museum over a search or a card. Keep
-  // the rendered results, query, filters and back stack intact underneath.
-  const searchTab = document.querySelector('#navSearch');
-  const museumTab = document.querySelector('#navMuseum');
-  const input = document.querySelector('#searchInput');
-  const reduceScroll = () => reduceMotion?.matches ? 'instant' : 'smooth';
-  function markLocation(museum) {
-    const active = museum ? museumTab : searchTab;
-    const other = museum ? searchTab : museumTab;
-    other.removeAttribute('aria-current');
-    active.setAttribute('aria-current', 'location');
-  }
   document.querySelector('#archiveNav').addEventListener('click', cancelOpening, true);
-  input.addEventListener('focus', () => markLocation(false));
-  searchTab.addEventListener('click', () => {
-    if (!eligible && section && !section.hidden) present(false);
-    input.focus({preventScroll:true});
-    window.scrollTo({top:0, behavior:reduceScroll()});
-  });
-  museumTab.addEventListener('click', () => {
-    listChosen = false;
-    present(true);
-    if (!section) return;
-    markLocation(true);
-    section.querySelector('.museum-view-gallery').focus({preventScroll:true});
-    section.scrollIntoView({block:'start', behavior:reduceScroll()});
-  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelOpening(); });
   window.addEventListener('pagehide', cancelOpening);
   document.querySelector('#homeButton').addEventListener('click', () => {
     listChosen = false;
-    markLocation(false);
     if (!stage) return;
     halt();
     drag = null;

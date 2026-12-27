@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-27","batch":"2026-12-27-v603","implementer":"Codex","card":"使用方法","menuPage":"guide","change":"メニューの独立ページ化・下部ナビゲーションの変更","summary":"ホーム・お気に入り・ツール・デッキと監修者・メニューの５項目に変更しました。ダメージステップ表や早見表、デッキの閲覧中も画面下部から移動できます。"},
   {"date":"2026-12-27","batch":"2026-12-27-v602","implementer":"Codex","card":"使用方法","menuPage":"guide","change":"画面下部のナビゲーション・配色切り替え","summary":"画面下部から検索・図鑑・お気に入り・デッキ・メニューを開けるようにしました。右上の太陽・月ボタンでライト／ダークを切り替えられます。"},
   {"date":"2026-12-26","batch":"2026-12-26-v601","implementer":"Codex","card":"【カエル帝】","menuPage":"credits","credit":"1103-frog-monarch","change":"監修者・レシピ追加","summary":"1103環境に以外氏の監修バナー４種とデッキ背景、サンプルレシピ（メイン４２枚・エクストラ１５枚・サイド１５枚）を追加。"},
   {"date":"2026-12-26","batch":"2026-12-26-v601","implementer":"Codex","card":"【エレキ】","menuPage":"credits","credit":"1103-watt","change":"レシピ更新","summary":"1103環境で、すみやき氏のサンプルレシピ（メイン４０枚・エクストラ１５枚・サイド１５枚）を更新。"},

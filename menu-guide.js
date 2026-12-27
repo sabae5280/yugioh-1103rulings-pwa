@@ -37,7 +37,7 @@
  }
  later(gesture,2300);later(gesture,5600);later(()=>randomSegment(page),8000);
  }
- async function start(){stop();if(menu.hidden||document.hidden)return;const token=generation;const currentPage=menu.querySelector('[data-menu-page].is-active')?.dataset.menuPage||'about';loadFrame(0);if(currentPage==='simulator'){loadFrame(10);host.dataset.expression='troubled';frame(10);}const message=messageForPage();host.querySelector('.menu-guide__measure').textContent=message;host.querySelector('.visually-hidden').textContent=message;typed.textContent=reduced.matches?message:'';if(reduced.matches)return;
+ async function start(){stop();if(menu.hidden||document.hidden||menu.dataset.profile||menu.dataset.page==="tools")return;const token=generation;const currentPage=menu.querySelector('[data-menu-page].is-active')?.dataset.menuPage||'about';loadFrame(0);if(currentPage==='simulator'){loadFrame(10);host.dataset.expression='troubled';frame(10);}const message=messageForPage();host.querySelector('.menu-guide__measure').textContent=message;host.querySelector('.visually-hidden').textContent=message;typed.textContent=reduced.matches?message:'';if(reduced.matches)return;
  let count=0;function type(){typed.textContent=message.slice(0,++count);if(count<message.length)later(type,55);}later(type,200);
  const base=pageVariants[currentPage] || 0;
  const frames=currentPage==='simulator'?[10,11]:[0,1,2,3];
@@ -46,8 +46,7 @@
  if(token!==generation||menu.hidden||document.hidden)return;const page=menu.querySelector('[data-menu-page].is-active')?.dataset.menuPage||'about';
  if(page==='simulator'){host.dataset.expression='troubled';frame(10);function blink(){frame(11);later(()=>frame(10),140);later(blink,3000);}later(blink,3000);}else if(page==='about'){host.dataset.expression='normal';later(cycle,800+Math.random()*400);}else randomSegment(page);
  }
- menu.addEventListener('click',event=>{if(event.target.closest('[data-menu-page]'))start();});
- new MutationObserver(start).observe(menu,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(start).observe(menu,{attributes:true,attributeFilter:['hidden','data-page','data-profile']});
  matchMedia('(max-width:600px)').addEventListener('change',start);
  document.addEventListener('visibilitychange',start);reduced.addEventListener('change',start);
 })();
