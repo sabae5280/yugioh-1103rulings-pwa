@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "0277815a009e82fb6fb70ddb287c4e466bc1ef79",
+  "sourceCommit": "33f1e8464f5f94fc4f3df49057502b1960111409",
   "entries": [
+    {
+      "sha": "33f1e8464f5f94fc4f3df49057502b1960111409",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-28T00:22:49+09:00",
+      "date": "2026-12-28T00:22:49+09:00",
+      "message": "v609 水精鱗の２構築を切り替え可能にし、魔導のEXとヴェルズの準備中表示を反映\n\n実装担当：Codex\n変更内容：1209の水精鱗にジェネクス型と監修バナー１種を追加。選択中の構築にドローと裁定からの復帰を連動。魔導のEX１５枚を追加し、ヴェルズは監修バナーを準備中の表示に変更。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "credit-draw.js",
+        "images/credits/stealer-mermail-7-sm.webp",
+        "images/credits/stealer-mermail-7.webp",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "0277815a009e82fb6fb70ddb287c4e466bc1ef79",
       "author": "sabae5280",
