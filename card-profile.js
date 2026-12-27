@@ -205,7 +205,8 @@ window.GBProfile = (() => {
     '追加処理を行う場合のみ対象を取る': '相手の効果で捨てられ、追加処理を行う場合にだけ、発動時に対象を選びます。',
     '手札に戻す場合のみ対象を取る': 'リバースした場合は必ず発動します。手札に戻す場合は発動時に対象を選び、戻さない場合は対象を選びません。',
     '破壊する場合のみ対象を取る': 'リバースした場合は必ず発動し、破壊するかどうかをその時に決めます。破壊する場合は対象を１枚選びます。',
-    'カードの発動時に対象を取る': '装備魔法の発動時に装備先を選びます。装備中の効果を適用するたびに選び直す必要はありません。',
+    'カードの発動時に対象を取る': '魔法・罠カードを発動する時に対象を選びます。',
+    '対象に取り続ける': '発動時に対象を選び、効果処理が終わった後もそのカードを対象に取り続けます。対象関係がなくなる条件や、効果が無効になった場合の処理は、各カードの裁定を確認してください。',
     '処理によって対象の有無が異なる': '適用する効果によって、対象を取るかどうかが変わります。各項目のタグを確認してください。',
     '対象を取る': '発動する時に、効果を及ぼすカードなどを指定します。',
     '対象を取らない': '発動する時に対象を指定しません。効果の処理時にカードを選ぶ場合もあります。',
@@ -306,6 +307,7 @@ window.GBProfile = (() => {
     returnToHand: '手札に戻す場合のみ対象を取る',
     varies: '処理によって対象の有無が異なる'
   };
+  const equipTargetNote = 'カードの発動時に対象を選びます。装備中は装備モンスターを対象に取り続けるため、装備中の効果を適用するたびに選び直す必要はありません。';
   // Common conventions cover historical batches and custom rows without
   // modifying printed text, fingerprints, note references or pending decisions.
   const conditionLabels = {
@@ -380,10 +382,16 @@ window.GBProfile = (() => {
     if (row.delayed && row.type !== '残存効果による処理') tags.push(badge('残存効果による処理', 'residual', 'layers'));
     if (row.location) tags.push(badge(row.location + 'で発動', 'place', row.location === 'フィールド' ? 'board' : 'zone'));
     if (row.targets != null) {
-      const label = row.targets === 'effectOnly' ? 'カードの発動のみなら対象を取らない' : row.activation ? 'カードの発動時に対象を取る' :
-        targetLabels[row.targets] || (row.targets ? '対象を取る' : '対象を取らない');
-      tags.push(badge(label, 'target', row.targets && row.targets !== 'effectOnly' ? 'target' : 'noTarget', undefined, row.targetNote));
+      const equip = row.equips || (d.stats.kind === '装備魔法' && (row.type === 'カードの発動' || row.activation));
+      let label = targetLabels[row.targets] || (row.targets ? '対象を取る' : '対象を取らない');
+      if (row.targets === 'effectOnly') label = 'カードの発動のみなら対象を取らない';
+      else if (row.keepsTarget) label = '対象に取り続ける';
+      else if (row.targets === true && (equip || row.activation)) label = 'カードの発動時に対象を取る';
+      const note = row.targetNote || (equip ? equipTargetNote : undefined);
+      tags.push(badge(label, 'target', row.targets && row.targets !== 'effectOnly' ? 'target' : 'noTarget', undefined, note));
     }
+    // The summoned monster can differ from the activation target, or be summoned by a later non-chain process.
+    if (row.afterSummonTarget) tags.push(badge('特殊召喚後も対象に取り続ける', 'target', 'target', undefined, row.afterSummonTarget));
     if (row.chain != null) tags.push(badge(row.chain ? 'チェーンブロックを作る' : 'チェーンブロックを作らない', 'rule', 'chain'));
     if (row.damageStep) {
       const step = damageSteps[row.damageStep] ? row.damageStep : '';
@@ -583,6 +591,10 @@ window.GBProfile = (() => {
             rows.forEach((rawRow, i) => {
               const printed = passages[i].querySelector('.gbp-line p').textContent;
               const row = normalizeEffectRow(printed, rawRow, d);
+              if ((row.keepsTarget || row.equips) && row.targets !== true)
+                flag('第' + (i + 1) + '項の発動時に選ぶ対象を確認してください。');
+              if (row.afterSummonTarget != null && (row.keepsTarget || row.equips || typeof row.afterSummonTarget !== 'string' || !row.afterSummonTarget.trim()))
+                flag('第' + (i + 1) + '項の特殊召喚後の対象とその説明を確認してください。');
               if (['リバース効果','誘発即時効果','効果の発動','名称ターン1','効果の選択','攻撃の制限','効果の適用条件'].includes(rawRow.type) || row.namedLimit)
                 flag('第' + (i + 1) + '項の効果タグを新しい分類に更新してください。');
               if (row.limit && !limitType.test(row.limit))

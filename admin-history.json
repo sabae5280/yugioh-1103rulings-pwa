@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "d4c0bbb2700ab83cbe9b4235d56fde2d4547f8aa",
+  "sourceCommit": "f3116ddc3261388bd2981cc50195b4a325bf2a00",
   "entries": [
+    {
+      "sha": "f3116ddc3261388bd2981cc50195b4a325bf2a00",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-27T19:58:49+09:00",
+      "date": "2026-12-27T19:58:49+09:00",
+      "message": "v606 エーリアン・ヒュプノのQ&A４件を追加し、ジャイアント・ハンドの無効時の裁定を修正\n\n実装担当：Codex\n変更内容：ヒュプノの継続対象を概要に追記。スキルドレイン適用・解除を難解③、月の書と破壊を免れた２事例を通常Q&Aに追加。ジャイアント・ハンドは対象を維持し、無効中のみ両効果の適用を止める処理に変更。マスタールール２期の類似裁定とTF6の検証を綴じ込みに記載し、難解②に分類。効果補足・履歴・検索索引とオフライン公開版を更新。\n保存者：igaiundine",
+      "files": [
+        "admin-history.json",
+        "card-effect-rows.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-aliens-united-20261129.js",
+        "rulings-na-20261021.js",
+        "rulings-update-v542.js",
+        "rulings-update-v550.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d4c0bbb2700ab83cbe9b4235d56fde2d4547f8aa",
       "author": "sabae5280",

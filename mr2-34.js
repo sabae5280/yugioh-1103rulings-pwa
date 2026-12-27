@@ -6021,6 +6021,7 @@
           {
             "chain": true,
             "location": "魔法＆罠ゾーン",
+            "equips": true,
             "targets": true,
             "damageStep": "12",
             "activation": true
