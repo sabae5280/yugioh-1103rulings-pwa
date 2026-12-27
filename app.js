@@ -527,6 +527,7 @@ for (const card of allRulings) for (const entry of card.qa || []) {
 
 window.applyRulingUpdates550(allRulings);
 const applyCardStyle = applyEditorialStyle(allRulings);
+window.applyGraveyardLinks611(allRulings);
 const merrowCard = allRulings.find(item => item.name === "イビリチュア・メロウガイスト");
 
 const relatedCardsByName = new Map(allRulings.map((item) => [normalize(item.name), new Map()]));

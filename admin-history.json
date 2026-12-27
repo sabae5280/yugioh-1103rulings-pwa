@@ -1,6 +1,39 @@
 {
-  "sourceCommit": "33f1e8464f5f94fc4f3df49057502b1960111409",
+  "sourceCommit": "70f2e29621f92e3820f6638524c56c1bfdc085ff",
   "entries": [
+    {
+      "sha": "70f2e29621f92e3820f6638524c56c1bfdc085ff",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-28T07:08:20+09:00",
+      "date": "2026-12-28T07:08:20+09:00",
+      "message": "v610 新規６枚とQ&A10件を追加し、デュアルの共通説明を統一\n\n実装担当：Codex\n変更内容：《銀嶺の巨神》《聖なる輝き》《プロト・サイバー・ドラゴン》《スクラップ・リサイクラー》《ジェムナイト・オブシディア》《ジェムナイト・アンバー》を日英テキスト・画像・効果タグとともに登録。《ジュラック・グアイバ》と墓地で発動する誘発効果の例を修正。デュアル７枚の説明を統一し、今後の記載方法を明文化。検索索引・履歴・オフライン保存を更新。\n保存者：igaiundine",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-be1-jp084.webp",
+        "card-dtc1-jp087.webp",
+        "card-dtc1-jp089.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-traps.js",
+        "card-margins.js",
+        "card-redu-jp048.webp",
+        "card-soi-jp010.webp",
+        "card-sr10-jp017.webp",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-laggia-gemini-tuner-20261116.js",
+        "rulings-psychicker-rulings-20261123.js",
+        "rulings-t-row.js",
+        "rulings-update-v591.js",
+        "rulings-update-v610.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "33f1e8464f5f94fc4f3df49057502b1960111409",
       "author": "sabae5280",
