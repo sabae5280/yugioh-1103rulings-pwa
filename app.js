@@ -1686,6 +1686,7 @@ async function goBackToCard() {
   const generation = searchGeneration;
   await restored;
   if (generation !== searchGeneration) return;
+  previous.restoreMuseum?.();
   appendCards(previous.shown);
   syncBackToCardButton();
   requestAnimationFrame(() => {
@@ -1783,6 +1784,7 @@ function goHome() {
 const menuHome = document.querySelector('#menuHome');
 const menuReturn = document.querySelector('#menuReturn');
 let menuOrigin;
+let menuLauncher = menuButton;
 function openMenu(page = null, favoriteCard = null) {
   if (page === "ai") page = "admin";
   window.AdminMode?.leave();
@@ -1830,7 +1832,8 @@ function closeMenu() {
     deferMuseum = false;
     syncSearchGallery();
   }
-  menuButton.focus();
+  menuLauncher.focus({preventScroll: true});
+  menuLauncher = menuButton;
 }
 
 function firstCardEnvironment(item) {
@@ -2608,6 +2611,13 @@ document.querySelector(".search-panel").addEventListener("change", (event) => {
 });
 
 menuButton.addEventListener("click", () => openMenu());
+document.querySelectorAll("#archiveNav [data-shortcut]").forEach(button => {
+  button.addEventListener("click", () => {
+    menuLauncher = button;
+    menuOrigin = menuHome.querySelector('[data-menu-page="' + button.dataset.shortcut + '"]');
+    openMenu(button.dataset.shortcut);
+  });
+});
 shareButton.addEventListener("click", shareSite);
 homeButton.addEventListener("click", goHome);
 backToTopButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));

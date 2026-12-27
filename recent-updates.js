@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-27","batch":"2026-12-27-v602","implementer":"Codex","card":"使用方法","menuPage":"guide","change":"画面下部のナビゲーション・配色切り替え","summary":"画面下部から検索・図鑑・お気に入り・デッキ・メニューを開けるようにしました。右上の太陽・月ボタンでライト／ダークを切り替えられます。"},
   {"date":"2026-12-26","batch":"2026-12-26-v601","implementer":"Codex","card":"【カエル帝】","menuPage":"credits","credit":"1103-frog-monarch","change":"監修者・レシピ追加","summary":"1103環境に以外氏の監修バナー４種とデッキ背景、サンプルレシピ（メイン４２枚・エクストラ１５枚・サイド１５枚）を追加。"},
   {"date":"2026-12-26","batch":"2026-12-26-v601","implementer":"Codex","card":"【エレキ】","menuPage":"credits","credit":"1103-watt","change":"レシピ更新","summary":"1103環境で、すみやき氏のサンプルレシピ（メイン４０枚・エクストラ１５枚・サイド１５枚）を更新。"},
   {"date":"2026-12-26","batch":"2026-12-26-v600","implementer":"Codex","card":"コアキメイル・ウルナイト","change":"カード追加","summary":"獣戦士族を見せる維持コストとデッキからの特殊召喚を掲載。"},

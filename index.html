@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101316">
+  <script>
+    // Apply the saved palette before the first paint, even on a slow connection.
+    try {
+      if (localStorage.getItem('gb-rulings:theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#eef3f6';
+      }
+    } catch { /* Storage is optional. */ }
+  </script>
   <meta name="description" content="1103・1209・1402環境の裁定を検索・確認できる非公式アーカイブ">
   <title>遊戯王 GB 裁定アーカイブ</title>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -164,6 +173,8 @@
       visibility: hidden;
     }
   </style>
+  <link rel="stylesheet" href="./light.css?v=602">
+  <link rel="stylesheet" href="./navigation.css?v=602">
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
         <rect pathLength="100" />
@@ -181,8 +192,9 @@
       </div>
       <div class="hero-actions">
         <button id="installButton" class="install-button" type="button" hidden>ホーム画面に追加</button>
-        <button id="menuButton" class="menu-button" type="button" aria-haspopup="dialog" aria-controls="siteMenu">
-          <span aria-hidden="true">☰</span> メニュー
+        <button id="themeToggle" type="button" aria-label="ライトモードに切り替える">
+          <svg aria-hidden="true" class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+          <svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
         </button>
       </div>
     </div>
@@ -314,6 +326,28 @@
     <p>非公式の裁定資料です。<br>大会では主催者・ジャッジの判断を優先してください。</p>
   </footer>
 
+  <nav id="archiveNav" aria-label="メインナビゲーション">
+    <button type="button" id="navSearch" aria-label="検索欄へ" aria-current="location" aria-controls="searchInput">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="7.2"/><path d="m15.6 15.6 5.7 5.7"/></svg>
+      <span>検索</span>
+    </button>
+    <button type="button" id="navMuseum" aria-label="図鑑">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2.4-10-1v14c3-1.4 7-1 10 1 3-2 7-2.4 10-1V5c-3-1.4-7-1-10 1Zm0 0v14"/></svg>
+      <span>図鑑</span>
+    </button>
+    <button type="button" data-shortcut="favorites" aria-label="お気に入り" aria-haspopup="dialog" aria-controls="siteMenu">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.2 3.1 6.2 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.3 2 9.4l6.9-1Z"/></svg>
+      <span>お気に入り</span>
+    </button>
+    <button type="button" data-shortcut="credits" aria-label="デッキ" aria-haspopup="dialog" aria-controls="siteMenu">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-4 10 4-10 4zM2 12l10 4 10-4M2 17l10 4 10-4"/></svg>
+      <span>デッキ</span>
+    </button>
+    <button id="menuButton" type="button" aria-label="メニュー" aria-haspopup="dialog" aria-controls="siteMenu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      <span>メニュー</span>
+    </button>
+  </nav>
   <button id="backToDamage" class="back-to-card" style="left:12px;right:auto;min-width:0;font-size:12px;padding-inline:10px;background:#123c57" hidden>‹ ダメステ表に戻る</button>
   <button id="backToCard" class="back-to-card" type="button" aria-label="前のカードに戻る" title="前のカードに戻る" hidden>
     <span aria-hidden="true">←</span><small>Back</small>
@@ -532,9 +566,9 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=461"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=601"></script>
-  <script src="./menu-content.js?v=598"></script>
-  <script src="./recent-updates.js?v=601"></script>
+  <script src="./site-release.js?v=602"></script>
+  <script src="./menu-content.js?v=602"></script>
+  <script src="./recent-updates.js?v=602"></script>
   <script src="./management-ids.js?v=461"></script>
   <script src="./contributors.js?v=601"></script>
   <script src="./card-margins.js?v=600"></script>
@@ -546,7 +580,8 @@
   <script src="./rulings-virus-to-one-for-one-20261206.js?v=340"></script>
   <script src="./rulings-infernity-general-20261207.js?v=356"></script>
   <script src="./damage-step-guide-corrections.js?v=340"></script>
-  <script src="./gallery.js?v=379"></script>
+  <script src="./navigation.js?v=602" defer></script>
+  <script src="./gallery.js?v=602"></script>
   <script src="./category-titles.js?v=546"></script>
   <script src="./favorites.js?v=391"></script>
   <script src="./rulings-end-phase-residual-effects.js?v=461"></script>
@@ -661,8 +696,8 @@
   <meta data-offline-optional="./simulator-engine.js?v=596" data-feature="simulator">
   <meta data-offline-optional="./simulator.js?v=598" data-feature="simulator">
   <script src="./data-settings.js?v=598"></script>
-  <meta id="searchReadings" data-offline-core="./search-readings.json?v=601">
-  <script src="./app.js?v=598"></script>
+  <meta id="searchReadings" data-offline-core="./search-readings.json?v=602">
+  <script src="./app.js?v=602"></script>
   <script src="./decision-flow.js?v=600"></script>
 
 <script src="./reference-library.js?v=517"></script>

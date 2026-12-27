@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "29242c7d8c4a4d40bd945b1930e5554208672305",
+  "sourceCommit": "405bdb47f12b0a883b6ca20a9eb4f12c94481b0c",
   "entries": [
+    {
+      "sha": "405bdb47f12b0a883b6ca20a9eb4f12c94481b0c",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-27T00:04:22+09:00",
+      "date": "2026-12-27T00:04:22+09:00",
+      "message": "v601 1103に【カエル帝】を追加し、【エレキ】のレシピを更新\n\n実装担当：Codex\n変更内容：以外氏の監修バナー４種・デッキ背景・メイン４２枚のレシピを追加。すみやき氏のメイン・エクストラ・サイドを差し替え。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "images/credit-backgrounds/1103-frog-monarch.webp",
+        "images/credit-backgrounds/CREDITS.txt",
+        "images/credits/igai-frog-monarch-1-sm.webp",
+        "images/credits/igai-frog-monarch-1.webp",
+        "images/credits/igai-frog-monarch-2-sm.webp",
+        "images/credits/igai-frog-monarch-2.webp",
+        "images/credits/igai-frog-monarch-3-sm.webp",
+        "images/credits/igai-frog-monarch-3.webp",
+        "images/credits/igai-frog-monarch-4-sm.webp",
+        "images/credits/igai-frog-monarch-4.webp",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "29242c7d8c4a4d40bd945b1930e5554208672305",
       "author": "igaiundine",
