@@ -182,11 +182,33 @@
     });
   }
 
+  // Pick once per view. Opening a featured deck keeps the exact banner the visitor tapped.
+  let featured;
+  function entries(era) {
+    return byEnvironment[era].map(person => {
+      const info = window.archiveCreditInfo(era, person);
+      if (featured && featured.key === info.key) return featured;
+      const { banners } = person;
+      const item = { ...person, ...info, speaker: person.name + (person.members ? "" : " 氏") };
+      if (banners) return Object.assign(item, bannerFiles(banners[Math.floor(Math.random() * banners.length)]));
+      if (!item.preview) item.detail = item.preview = pendingBanner(person);
+      return item;
+    });
+  }
+  window.ArchiveContributors = {
+    environments, entries,
+    open(person) {
+      featured = person;
+      try { window.ArchivePages.credit(person.key); }
+      finally { featured = null; }
+    }
+  };
+
   // Resolve the current directory on demand, so leaving the page releases its images.
   window.showArchiveCredit = key => document.getElementById("contributorDirectory")?.showProfile(key);
   window.hideArchiveCredit = () => document.getElementById("contributorDirectory")?.hideProfile();
 
-  window.openContributorDirectory = function (root) {
+  window.openContributorDirectory = function (root, initialEra) {
     root.innerHTML = `
       <div class="credit-tabs" role="tablist" aria-label="監修環境"></div>
       <section id="creditPanel" role="tabpanel">
@@ -218,7 +240,7 @@
     const grid = root.querySelector(".credit-grid");
     const dialog = root.querySelector("dialog");
     let current = [];
-    let environment = environments[0];
+    let environment = environments.includes(initialEra) ? initialEra : environments[0];
     let index = 0;
     const drawer = root.closest(".site-menu__drawer");
     const gallery = dialog.querySelector(".credit-gallery");
@@ -229,9 +251,9 @@
     function showPerson(position) {
       index = (position + current.length) % current.length;
       const person = current[index];
-      const speaker = person.name + (person.members ? "" : " 氏");
+      const speaker = person.speaker;
       dialog.querySelector("#creditSpeaker").textContent = environment + "環境　" + speaker;
-      dialog.querySelector("#creditDeck").textContent = "【" + person.deck + "】";
+      dialog.querySelector("#creditDeck").textContent = "【" + person.title + "】";
       unmount?.();
       gallery.classList.toggle("pending", !person.gallery);
       unmount = window.mountCreditCards?.(gallery, person, (name, view) => {
@@ -269,17 +291,7 @@
 
     function selectEnvironment(era) {
       environment = era;
-      // 一覧を表示した時にだけ抽選し、詳細と前後移動でも同じ絵柄を使う。
-      current = byEnvironment[era].map(person => {
-        const { banners } = person;
-        if (banners) {
-          const file = banners[Math.floor(Math.random() * banners.length)];
-          return { ...person, ...bannerFiles(file) };
-        }
-        if (person.preview) return person;
-        const preview = pendingBanner(person);
-        return { ...person, preview, detail: preview };
-      });
+      current = entries(era);
       for (const tab of tabs.children) {
         const selected = tab.textContent === era;
         tab.setAttribute("aria-selected", String(selected));
@@ -290,15 +302,15 @@
       const tiles = current.map((person, position) => {
         const tile = document.createElement("button");
         tile.type = "button";
-        if (person.gallery) tile.dataset.gallery = person.gallery;
-        if (person.anchor || person.gallery) tile.dataset.credit = person.anchor || person.gallery;
+        if (person.galleryKey) tile.dataset.gallery = person.galleryKey;
+        tile.dataset.credit = person.key;
         tile.className = "credit-tile";
-        if (person.deck.length >= 10) tile.classList.add("credit-long");
+        if (person.title.length >= 10) tile.classList.add("credit-long");
         if (person.newRow) tile.classList.add("credit-row-start");
         if (person.column) tile.style.gridColumnStart = person.column;
         tile.innerHTML = '<span class="credit-caption"><strong></strong></span><img alt="" loading="lazy" width="960" height="540">';
-        tile.querySelector("strong").textContent = "【" + person.deck + "】";
-        tile.setAttribute("aria-label", "【" + person.deck + "】" + person.name + (person.members ? "" : " 氏") + "の詳細を開く");
+        tile.querySelector("strong").textContent = "【" + person.title + "】";
+        tile.setAttribute("aria-label", "【" + person.title + "】" + person.speaker + "の詳細を開く");
         const image = tile.querySelector("img");
         image.loading = position < 3 ? "eager" : "lazy";
         image.decoding = "async";

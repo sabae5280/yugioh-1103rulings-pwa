@@ -63,8 +63,7 @@ window.ArchivePages = (() => {
       if (page === 'admin') window.AdminMode.open();
       if (page === 'credits') {
         const directory = body.querySelector('#contributorDirectory');
-        window.openContributorDirectory(directory);
-        window.bindCreditRecipes?.(directory);
+        window.openContributorDirectory(directory, key?.split("-")[0]);
       }
     }
     if (profile && !window.showArchiveCredit(key)) {

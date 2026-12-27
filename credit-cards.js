@@ -1395,30 +1395,14 @@ const recipes1103 = new Map([
 const deckTitle = name => name === "D" ? "ディフォーマー" : name;
 const active1103 = root => root.querySelector("#creditTab1103")?.getAttribute("aria-selected") === "true";
 
-window.bindCreditRecipes = function(directory) {
-  const tabs = directory.querySelector(".credit-tabs");
-  function bindTiles() {
-    const era = tabs.querySelector('[aria-selected="true"]').textContent;
-    for (const tile of directory.querySelectorAll(".credit-tile:not([data-gallery])")) {
-      const caption = tile.querySelector(".credit-caption strong");
-      const name = caption.textContent.slice(1, -1);
-      const key = era === "1103" && recipes1103.get(name);
-      if (!key) {
-        const pending = pendingBackgrounds[era]?.[name];
-        if (pending) tile.dataset.credit = pending;
-        continue;
-      }
-      tile.dataset.gallery = key;
-      tile.dataset.credit = key;
-      const label = "【" + deckTitle(name) + "】";
-      tile.setAttribute("aria-label", tile.getAttribute("aria-label").replace(caption.textContent, label));
-      caption.textContent = label;
-    }
-  }
-  bindTiles();
-  // タブの切替時に一覧が作り直される。
-  tabs.addEventListener("click", bindTiles);
-  tabs.addEventListener("keydown", bindTiles);
+// The home carousel and directory must resolve the same URL, including pending recipes.
+window.archiveCreditInfo = (era, person) => {
+  const galleryKey = person.gallery || (era === "1103" && recipes1103.get(person.deck));
+  return {
+    galleryKey,
+    key: person.anchor || galleryKey || pendingBackgrounds[era]?.[person.deck],
+    title: deckTitle(person.deck)
+  };
 };
 
 const backgrounds = {

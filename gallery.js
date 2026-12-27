@@ -1,5 +1,6 @@
 // The gallery is the default view on the unfiltered homepage.
 (() => {
+  const showcase = document.getElementById('supervisorShowcase');
   const results = document.querySelector('.result-section');
   let section, stage, slider, title, position, rangeTimer;
   let cards = [], selected = 0, eligible = false, listChosen = false;
@@ -320,7 +321,7 @@
         <button type="button" class="museum-next" aria-label="次のカード">›</button></div>
       <div class="museum-index"><input aria-label="展示カードを選択" type="range" min="0" step="1"><span></span></div>`;
     section.querySelector('.museum-head').append(viewToolbar(true));
-    results.before(section);
+    showcase.before(section);
     stage = section.querySelector('.museum-stage');
     slider = section.querySelector('input');
     title = section.querySelector('h3');
@@ -351,7 +352,7 @@
   function present(show) {
     if (show && !section) mount();
     if (!section) return;
-    section.hidden = !show;
+    section.hidden = showcase.hidden = !show;
     results.classList.toggle('museum-hides-list', show);
     if (!show) {
       halt();

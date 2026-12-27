@@ -1,6 +1,28 @@
 {
-  "sourceCommit": "ac49488bf8aa52a4a1421d0706233ba947765e2d",
+  "sourceCommit": "e1874c21c9245840f46987a631cd390a209c0fe9",
   "entries": [
+    {
+      "sha": "e1874c21c9245840f46987a631cd390a209c0fe9",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-27T15:16:56+09:00",
+      "date": "2026-12-27T15:16:56+09:00",
+      "message": "v604 下部ナビとツールに重複する６項目をメニューから削除\n\n実装担当：Codex\n変更内容：お気に入りと監修者一覧は下部ナビ、裁定資料・早見表、ダメージステップ表、裁定決定のフローチャート、収縮ちゃんはツールから開く形に整理。ダメージステップ表の参照と監修者の案内を維持し、使用上の注意の導線を更新。",
+      "files": [
+        "admin-history.json",
+        "charcoal.css",
+        "favorites.css",
+        "index.html",
+        "light.css",
+        "media-list.json",
+        "menu-content.js",
+        "menu-guide.js",
+        "recent-updates.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ac49488bf8aa52a4a1421d0706233ba947765e2d",
       "author": "sabae5280",
