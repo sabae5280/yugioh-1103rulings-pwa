@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "e1874c21c9245840f46987a631cd390a209c0fe9",
+  "sourceCommit": "d4c0bbb2700ab83cbe9b4235d56fde2d4547f8aa",
   "entries": [
+    {
+      "sha": "d4c0bbb2700ab83cbe9b4235d56fde2d4547f8aa",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-27T17:09:40+09:00",
+      "date": "2026-12-27T17:09:40+09:00",
+      "message": "v605 ホームに環境別の監修協力者バナーを円筒状に回転表示\n\n実装担当：Codex\n変更内容：登録カード一覧の画像表示の下に監修バナーを追加。1103・1209・1402の切り替え、自動回転、慣性スワイプ、表示設定に対応し、同じ絵柄のまま監修者とデッキの詳細を開けるようにしました。",
+      "files": [
+        "admin-history.json",
+        "archive-pages.js",
+        "contributors.js",
+        "credit-cards.js",
+        "gallery.js",
+        "index.html",
+        "menu-content.js",
+        "recent-updates.js",
+        "search-readings.json",
+        "showcase.css",
+        "showcase.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "e1874c21c9245840f46987a631cd390a209c0fe9",
       "author": "sabae5280",
