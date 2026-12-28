@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "70f2e29621f92e3820f6638524c56c1bfdc085ff",
+  "sourceCommit": "d31e32bb89c73682767c22456a3994ac0683487f",
   "entries": [
+    {
+      "sha": "d31e32bb89c73682767c22456a3994ac0683487f",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-28T07:50:00+09:00",
+      "date": "2026-12-28T07:50:00+09:00",
+      "message": "v611 No.87の対象に取り続けるタグ、墓地の誘発効果の例と参照リンク、プリズムオーラを追加\n\n実装担当：Codex\n変更内容：《Ｎｏ．８７ 雪月花美神クイーン・オブ・ナイツ》のセットされた魔法・罠カードの発動を封じる効果に「対象に取り続ける」を設定。【墓地に送られた場合に発動する誘発効果】に21枚を追記し、各カードの参照案内を整備。《ジェムナイト・プリズムオーラ》の画像・日英テキスト・概要とQ&A１件を登録。\n保存者：igaiundine",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-dtc4-jp050.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-margins.js",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-update-v591.js",
+        "rulings-update-v611.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "70f2e29621f92e3820f6638524c56c1bfdc085ff",
       "author": "igaiundine",

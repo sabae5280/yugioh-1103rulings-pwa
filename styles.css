@@ -1314,3 +1314,17 @@ button:focus-visible, summary:focus-visible, input:focus-visible, a:focus-visibl
     overflow-wrap: break-word;
   }
 }
+
+.overview-table.fusion-outcomes { table-layout: fixed; font-variant-numeric: tabular-nums; }
+.fusion-outcomes caption { text-align: left; font-weight: bold; margin-bottom: .35em; }
+.overview-table.fusion-outcomes :is(th, td) { text-align: center; vertical-align: middle; padding: .52em .15em; overflow-wrap: anywhere; }
+.overview-table.fusion-outcomes th:first-child { width: 27%; }
+.fusion-outcomes thead th:nth-child(2) { width: 32%; }
+.fusion-outcomes thead th { background: rgba(125,144,168,.13); }
+.fusion-outcomes tbody th { font-weight: normal; }
+.fusion-outcomes td.survive { font-weight: bold; background: #153d33; color: #a4f5c5; }
+.fusion-outcomes td.destroy { font-weight: bold; background: #49262c; color: #ffc1bc; }
+html[data-theme="light"] .fusion-outcomes td.survive { background: #e0f5e8; color: #106038; }
+html[data-theme="light"] .fusion-outcomes td.destroy { background: #ffe9e7; color: #9d2723; }
+@media(max-width: 540px) { .overview-table.fusion-outcomes { font-size: clamp(11px, 3.1vw, 14px); } }
+.fusion-outcomes thead span { display: inline-block; white-space: nowrap; }

@@ -528,6 +528,7 @@ for (const card of allRulings) for (const entry of card.qa || []) {
 window.applyRulingUpdates550(allRulings);
 const applyCardStyle = applyEditorialStyle(allRulings);
 window.applyGraveyardLinks611(allRulings);
+window.applyFusionRulings612(allRulings);
 const merrowCard = allRulings.find(item => item.name === "イビリチュア・メロウガイスト");
 
 const relatedCardsByName = new Map(allRulings.map((item) => [normalize(item.name), new Map()]));
@@ -1379,9 +1380,11 @@ function renderOverviewBody(value, links = []) {
       flushPoint();
       flushProse();
       const [head, ...rows] = tables[Number(table[1])];
-      const headings = head.map(cell => `<th scope="col">${escapeHtml(cell)}</th>`).join("");
+      const fusion = head[0] === "幻想召喚師" && head[1] === "デス・デーモン・ドラゴン";
+      const headings = head.map(cell => `<th scope="col">${fusion ? escapeHtml(cell).replace("デス・デーモン・ドラゴン","<span>デス・</span><span>デーモン・</span><span>ドラゴン</span>").replace("1103・1209","1103<wbr>・1209") : escapeHtml(cell)}</th>`).join("");
       const body = rows.map(([label, ...values]) => {
         const cells = values.map((cell, index) => {
+          if (fusion && index > 0) return `<td class="${cell === "残る" ? "survive" : "destroy"}">${escapeHtml(cell)}</td>`;
           const content = linkedText(cell.replaceAll("<br>", "\n"), null, true);
           if (head[index + 1] !== "解決時の関係") return `<td>${content}</td>`;
           const items = content.split("<br><br>").map(item => `<span class="resolution-item">${item}</span>`);
@@ -1389,7 +1392,7 @@ function renderOverviewBody(value, links = []) {
         }).join("");
         return `<tr><th scope="row">${escapeHtml(label)}</th>${cells}</tr>`;
       }).join("");
-      const markup = `<table class="overview-table"><thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table>`;
+      const markup = `<table class="overview-table${fusion ? " fusion-outcomes" : ""}">${fusion ? '<caption>エンドフェイズの融合モンスターの処理</caption>' : ''}<thead><tr>${headings}</tr></thead><tbody>${body}</tbody></table>`;
       if (head.join("|") === "変動する数値|適用範囲|基準カード|裁定日") {
         output.push(`<div class="status-examples">
           <div class="status-examples-hint" aria-hidden="true">↔ 左右にスライドできます</div>
