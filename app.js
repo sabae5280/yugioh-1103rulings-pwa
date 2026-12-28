@@ -530,6 +530,7 @@ const applyCardStyle = applyEditorialStyle(allRulings);
 window.applyGraveyardLinks611(allRulings);
 window.applyFusionRulings612(allRulings);
 window.applyDisclosureUpdates613(allRulings);
+window.applyDisclosureUpdates614(allRulings, difficultRulingNotice);
 const merrowCard = allRulings.find(item => item.name === "イビリチュア・メロウガイスト");
 
 const relatedCardsByName = new Map(allRulings.map((item) => [normalize(item.name), new Map()]));

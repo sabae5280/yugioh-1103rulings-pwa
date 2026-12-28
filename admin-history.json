@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "22a4dad1abfde5c688ca86a0a6afd1ec89e04b5e",
+  "sourceCommit": "97d47cecb2273556d153df4e73a89979c16928e9",
   "entries": [
+    {
+      "sha": "97d47cecb2273556d153df4e73a89979c16928e9",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-28T23:10:21+09:00",
+      "date": "2026-12-28T23:10:21+09:00",
+      "message": "v613 Q&Aの綴じ込み規則と8件の根拠説明を整理し、禁止令の折り返しを修正\n\n実装担当 Codex。既存の裁定・管理ID・難解設定・対応環境を維持。",
+      "files": [
+        "AGENTS.md",
+        "STYLEGUIDE.md",
+        "admin-history.json",
+        "app.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v613.js",
+        "search-readings.json",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "22a4dad1abfde5c688ca86a0a6afd1ec89e04b5e",
       "author": "igaiundine",
