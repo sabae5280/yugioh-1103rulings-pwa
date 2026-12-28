@@ -1,4 +1,11 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-28","batch":"2026-12-28-v613","implementer":"Codex","card":"死者転生","change":"Q&A綴じ込み整理","summary":"手札に戻った場合の発動の可否と発動場所について、海皇の重装兵とダンディライオンの裁定から判断した経緯を整理。","qaIds":["R-QEHPP14C"]},
+  {"date":"2026-12-28","batch":"2026-12-28-v613","implementer":"Codex","card":"【墓地に送られた場合に発動する誘発効果】","change":"Q&A綴じ込み整理","summary":"死者転生で手札に戻った場合の1103環境の判断根拠を整理。","qaIds":["R-HOCROEFJ"]},
+  {"date":"2026-12-28","batch":"2026-12-28-v613","implementer":"Codex","card":"銀幕の鏡壁","change":"Q&A綴じ込み整理","summary":"攻撃力の半減を再計算する裁定と変更時期の推定を区別して整理。","qaIds":["R-WQQEHNUI","R-PLGWM1LR"]},
+  {"date":"2026-12-28","batch":"2026-12-28-v613","implementer":"Codex","card":"【攻守を一定の数値にする効果に伴うステータス固定】","change":"Q&A綴じ込み整理","summary":"銀幕の鏡壁とＢＦ－疾風のゲイルを適用した場合の再計算の根拠を整理。","qaIds":["R-OK9JLTBB"]},
+  {"date":"2026-12-28","batch":"2026-12-28-v613","implementer":"Codex","card":"ブラック・ガーデン","change":"Q&A綴じ込み整理","summary":"禁じられた聖槍の適用時とガードカウンターがある場合の判断根拠を整理。","qaIds":["R-HKEGG0TV","R-50ZDCG2L"]},
+  {"date":"2026-12-28","batch":"2026-12-28-v613","implementer":"Codex","card":"【自身の効果によるステータスの変動と効果の無効化】","change":"Q&A綴じ込み整理","summary":"ライトエンド・ドラゴンの裁定変更の経緯と当時の個別裁定を優先する理由を整理。","qaIds":["R-511ST008"]},
+  {"date":"2026-12-28","batch":"2026-12-28-v613","implementer":"Codex","card":"禁止令","change":"表示修正","summary":"狭い画面で回答と綴じ込みの全角スペースが行末からはみ出す問題を修正。","qaIds":["R-LZDMUEG8","R-47JGCF6E","R-4L2I7618","R-RHEWAH1I"]},
   {"date":"2026-12-28","batch":"2026-12-28-v612","implementer":"Codex","card":"幻想召喚師","change":"概要修正・Q&A追加","summary":"エンドフェイズの破壊処理を環境別の表に整理。既存２件の根拠を補い、《奈落の落とし穴》で除外された場合のＱ＆Ａを追加。","added":1,"qaIds":["R-612FS001","R-VD8ET24O","R-ZO8BG4EE"]},
   {"date":"2026-12-28","batch":"2026-12-28-v612","implementer":"Codex","card":"デス・デーモン・ドラゴン","change":"概要修正・Q&A追加","summary":"エンドフェイズの破壊処理を環境別の表に整理。既存２件の根拠を補い、《奈落の落とし穴》で除外された場合のＱ＆Ａを追加。","added":1,"qaIds":["R-612FD001","R-RN4GXLOS","R-2D4KOLLE"]},
   {"date":"2026-12-28","batch":"2026-12-28-v611","implementer":"Codex","card":"Ｎｏ．８７ 雪月花美神クイーン・オブ・ナイツ","change":"効果タグ修正","summary":"セットされた魔法・罠カードの発動を封じる効果に「対象に取り続ける」タグを追加。"},

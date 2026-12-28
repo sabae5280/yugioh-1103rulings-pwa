@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "d31e32bb89c73682767c22456a3994ac0683487f",
+  "sourceCommit": "22a4dad1abfde5c688ca86a0a6afd1ec89e04b5e",
   "entries": [
+    {
+      "sha": "22a4dad1abfde5c688ca86a0a6afd1ec89e04b5e",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-28T22:07:32+09:00",
+      "date": "2026-12-28T22:07:32+09:00",
+      "message": "v612 幻想召喚師とデス・デーモン・ドラゴンの破壊処理を環境別に整理\n\n実装担当：Codex\n変更内容：両カードの概要に比較表を追加。既存Q&A 4件の裁定根拠を補い、奈落の落とし穴で除外された場合の難解Q&AをTF6の検証結果とともに各1件追加。\n保存者：igaiundine",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-effect-rows.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v612.js",
+        "search-readings.json",
+        "site-release.js",
+        "styles.css",
+        "sw.js"
+      ]
+    },
     {
       "sha": "d31e32bb89c73682767c22456a3994ac0683487f",
       "author": "igaiundine",
