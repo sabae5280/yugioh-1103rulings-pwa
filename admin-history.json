@@ -1,6 +1,21 @@
 {
-  "sourceCommit": "6d8bd458711db3a6e4cc7b3441f57604dd54b839",
+  "sourceCommit": "976fb6f5a0b5547dc00ab3d4cd45df153d4f0c0d",
   "entries": [
+    {
+      "sha": "976fb6f5a0b5547dc00ab3d4cd45df153d4f0c0d",
+      "author": "よんふ",
+      "committer": "よんふ",
+      "authoredAt": "2026-12-29T16:15:01+09:00",
+      "date": "2026-12-29T16:15:01+09:00",
+      "message": "v617 裁定の判断基準ページのライト配色を白基調に変更\n\n実装担当：Codex\n変更内容：ライトモードの判断フロー・難解一覧と展開したQ&Aの配色を調整。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "light.css",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "6d8bd458711db3a6e4cc7b3441f57604dd54b839",
       "author": "よんふ",

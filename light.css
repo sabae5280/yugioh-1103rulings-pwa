@@ -86,14 +86,64 @@ html[data-theme="light"] #resetFilters:is(:hover, :active) { background: var(--s
   html[data-theme="light"] :is(#referenceOpen, #moreCards):hover { background-color: var(--selected); }
 }
 
-/* Calculator panels retain their original dark surfaces. */
-html[data-theme="light"] #shrinkSimulator {
-  color-scheme: dark;
-  background-color: #1a2025;
-  --ink: #eef1f3;
-  --muted: #bac4cd;
-  --accent-link: #a6d9f2;
+/* Reference library */
+html[data-theme="light"] #siteMenu[data-page="library"] .site-menu__page {
+  background: var(--card);
+  color: var(--ink);
 }
+html[data-theme="light"] #referenceContent :is(.manual-link, .reference-choice, .dest-open, #referenceZoom) {
+  background: var(--card);
+  border-color: var(--control-line);
+  color: var(--accent-link);
+}
+html[data-theme="light"] #referenceContent .dest-open span:first-child { color: #795100; border-color: #b99c60; }
+html[data-theme="light"] #referenceContent .dest-open span:last-child { color: var(--accent-frame); }
+html[data-theme="light"] #referenceContent :is(a, button):is(:hover, :focus-visible),
+html[data-theme="light"] #referenceContent #referenceZoom[aria-pressed="true"] { background: var(--selected); border-color: var(--accent-frame); }
+
+/* Stat simulator, including the card picker and effect settings */
+html[data-theme="light"] #shrinkSimulator {
+  --ss-ac: var(--accent-frame);
+  --ss-gold: #805400;
+  --ss-blue: var(--accent-link);
+  --ss-edge: var(--control-line);
+  --ss-plate: var(--surface-raised);
+  --ss-key: var(--card);
+  color: var(--ink);
+  background: var(--card);
+}
+html[data-theme="light"] #shrinkSimulator .ss-board {
+  background: linear-gradient(115deg, #edf7f8, #fff);
+  border-color: var(--control-line);
+}
+html[data-theme="light"] #shrinkSimulator :is(.ss-face, .ss-target, .ss-step, .ss-segs, .ss-tabs, .ss-dialog-head) {
+  background: var(--surface-raised); border-color: var(--line); color: var(--ink);
+}
+html[data-theme="light"] #shrinkSimulator :is(.ss-target, .ss-segs, .ss-tabs) button { color: var(--ink); }
+html[data-theme="light"] #shrinkSimulator :is(.ss-segs, .ss-tabs) [aria-pressed="true"],
+html[data-theme="light"] #ssDialog .ss-apply { background: var(--ss-ac); color: #fff; }
+html[data-theme="light"] #shrinkSimulator :is(.ss-current, .ss-explain, .ss-help, .ss-note, .ss-stat > small, .ss-live small),
+html[data-theme="light"] #ssDialog button small { color: var(--muted); }
+html[data-theme="light"] #shrinkSimulator .ss-current b { color: var(--ink); }
+html[data-theme="light"] #shrinkSimulator :is(.ss-flags span, .ss-warning, #ssError:not(:empty)) { background: #fff3dc; color: #72470a; }
+html[data-theme="light"] #shrinkSimulator .ss-stat em { color: #8f3e1c; }
+html[data-theme="light"] #shrinkSimulator :is(.ss-active, .ss-options input:checked + span) {
+  background: var(--selected); color: var(--ss-ac); border-color: var(--ss-ac);
+}
+html[data-theme="light"] #shrinkSimulator .ss-options input:focus-visible + span { outline-color: var(--ss-ac); }
+html[data-theme="light"] #shrinkSimulator .ss-quick button,
+html[data-theme="light"] #ssDialog,
+html[data-theme="light"] #ssDialog input:not([type=radio]) {
+  background: var(--card); color: var(--ink); border-color: var(--control-line);
+}
+html[data-theme="light"] #ssDialog input::placeholder { color: var(--muted); }
+html[data-theme="light"] #ssDialog #ssQuery { box-shadow: 0 -6px 0 var(--card); }
+@media (hover: hover) {
+  html[data-theme="light"] #shrinkSimulator button:not(:disabled):hover {
+    background-color: var(--selected); color: var(--ink); border-color: var(--ss-ac);
+  }
+}
+
 /* Decision guide */
 html[data-theme="light"] #decisionFlow {
   --flow: var(--accent-frame);
