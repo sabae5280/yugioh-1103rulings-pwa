@@ -86,14 +86,49 @@ html[data-theme="light"] #resetFilters:is(:hover, :active) { background: var(--s
   html[data-theme="light"] :is(#referenceOpen, #moreCards):hover { background-color: var(--selected); }
 }
 
-/* Independent illustrations and calculator panels retain their original dark surfaces. */
-html[data-theme="light"] :is(#shrinkSimulator, #decisionFlow) {
+/* Calculator panels retain their original dark surfaces. */
+html[data-theme="light"] #shrinkSimulator {
   color-scheme: dark;
   background-color: #1a2025;
   --ink: #eef1f3;
   --muted: #bac4cd;
   --accent-link: #a6d9f2;
 }
+/* Decision guide */
+html[data-theme="light"] #decisionFlow {
+  --flow: var(--accent-frame);
+  --flow-border: var(--line);
+  --flow-text: var(--ink);
+  color: var(--ink);
+  background: var(--card);
+}
+html[data-theme="light"] #decisionFlow .df-intro {
+  background: linear-gradient(125deg, #edf8f8, #fff 80%);
+  border-color: #abc9ce;
+}
+html[data-theme="light"] #menuPageBody #decisionFlow .df-intro p,
+html[data-theme="light"] #decisionFlow summary { color: var(--ink); }
+html[data-theme="light"] #decisionFlow .df-key { color: var(--accent-link); border-color: var(--line); }
+html[data-theme="light"] #decisionFlow .df-key :last-child { color: #17664c; }
+html[data-theme="light"] #decisionFlow .df-caption b { color: #795100; border-color: #b99c60; }
+html[data-theme="light"] #decisionFlow .df-n { color: #fff; }
+html[data-theme="light"] #decisionFlow :is(.df-stage, .df-note, .df-game, .df-list) { background: var(--card); }
+html[data-theme="light"] #decisionFlow .df-outcome,
+html[data-theme="light"] #decisionFlow .df-card > summary small,
+html[data-theme="light"] #decisionFlow .df-card a small,
+html[data-theme="light"] #decisionFlow .df-game small,
+html[data-theme="light"] #menuPageBody #decisionFlow .df-dates .df-dates-note { color: var(--muted); }
+html[data-theme="light"] #decisionFlow .df-outcome b { color: #175a43; background: #e7f5ed; border-color: #8ab7a3; }
+html[data-theme="light"] #decisionFlow .df-list > summary,
+html[data-theme="light"] #decisionFlow .df-list > summary b,
+html[data-theme="light"] #decisionFlow .df-card a strong { color: var(--accent-link); }
+html[data-theme="light"] #decisionFlow .df-card { background: var(--surface-raised); border-color: var(--line); }
+html[data-theme="light"] #decisionFlow .df-art { color: var(--flow); background: var(--selected); }
+html[data-theme="light"] #decisionFlow .df-card a { color: var(--ink); background: var(--card); border-color: var(--line); }
+@media (hover: hover) {
+  html[data-theme="light"] #decisionFlow :is(summary, .df-card a):hover { background: var(--selected); }
+}
+
 /* Card badges retain their type colors. The rest of the result row uses the
    theme's ink, muted text and surface variables from charcoal.css. */
 html[data-theme="light"] .ruling-card {

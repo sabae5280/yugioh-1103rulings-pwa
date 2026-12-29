@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "6862176a6aed812f99cd47420e62348bbef82260",
+  "sourceCommit": "6d8bd458711db3a6e4cc7b3441f57604dd54b839",
   "entries": [
+    {
+      "sha": "6d8bd458711db3a6e4cc7b3441f57604dd54b839",
+      "author": "よんふ",
+      "committer": "よんふ",
+      "authoredAt": "2026-12-29T10:48:33+09:00",
+      "date": "2026-12-29T10:48:33+09:00",
+      "message": "v616 先史遺産ゴールデン・シャトルの難解②を解除\n\n実装担当：Codex\n保存者：YNF45450721\n変更内容：R-01I3IG75の難解指定と注意文を解除し、裁定の根拠の綴じ込みを維持。",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v614.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "6862176a6aed812f99cd47420e62348bbef82260",
       "author": "igaiundine",
