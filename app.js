@@ -45,6 +45,7 @@ let environmentMode = 'all';
 function setEnvironmentMode(mode) {
   environmentMode = Object.hasOwn(environmentModes, mode) ? mode : 'all';
   updateMerrowExamples(environmentMode);
+  window.applyDisclosureUpdates615([merrowCard], environmentMode);
   applyCardStyle(merrowCard);
   selectedEnvironments.clear();
   environmentModes[environmentMode].forEach(e => selectedEnvironments.add(e));
@@ -531,6 +532,7 @@ window.applyGraveyardLinks611(allRulings);
 window.applyFusionRulings612(allRulings);
 window.applyDisclosureUpdates613(allRulings);
 window.applyDisclosureUpdates614(allRulings, difficultRulingNotice);
+window.applyDisclosureUpdates615(allRulings);
 const merrowCard = allRulings.find(item => item.name === "イビリチュア・メロウガイスト");
 
 const relatedCardsByName = new Map(allRulings.map((item) => [normalize(item.name), new Map()]));
