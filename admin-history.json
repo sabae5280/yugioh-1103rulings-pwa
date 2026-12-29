@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "976fb6f5a0b5547dc00ab3d4cd45df153d4f0c0d",
+  "sourceCommit": "fe14ae749f5bea71a0d1e486f6a8731a3101d086",
   "entries": [
+    {
+      "sha": "fe14ae749f5bea71a0d1e486f6a8731a3101d086",
+      "author": "よんふ",
+      "committer": "よんふ",
+      "authoredAt": "2026-12-29T16:22:41+09:00",
+      "date": "2026-12-29T16:22:41+09:00",
+      "message": "v618 裁定資料・早見表と収縮ちゃんのライト配色を白基調に変更\n\n実装担当：Codex\n変更内容：資料リンク、計算盤面、操作ボタン、カード選択画面をホワイトモードに対応。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "light.css",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "976fb6f5a0b5547dc00ab3d4cd45df153d4f0c0d",
       "author": "よんふ",

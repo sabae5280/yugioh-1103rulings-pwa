@@ -294,3 +294,36 @@ html[data-theme="light"] .kaiser-questions .qa-item > summary {
   color: var(--ink);
   border-color: var(--line);
 }
+
+/* Card destinations: keep matching colors across the full and narrow tables. */
+html[data-theme="light"] .dest-guide {
+  color-scheme: light;
+  --warm: #80540b;
+  --border: #b7c5d0;
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--ink);
+}
+html[data-theme="light"] .dest-guide header,
+html[data-theme="light"] .dest-guide thead th { background: var(--surface-raised); }
+html[data-theme="light"] .dest-guide .dest-switch button { color: var(--muted); }
+html[data-theme="light"] .dest-guide .dest-switch button[aria-pressed="true"] { color: var(--accent-frame); }
+html[data-theme="light"] .dest-guide :is(h3, .dest-body p, .dest-body ul) { color: var(--ink); }
+html[data-theme="light"] .dest-guide :is(td, th),
+html[data-theme="light"] .dest-guide .dest-example,
+html[data-theme="light"] .dest-guide .dest-grid .dest-card {
+  color: var(--ink); background-color: var(--card);
+}
+html[data-theme="light"] .dest-guide .dest-effect-0 :is(.dest-type, .dest-narrow th) { color: #714a12; background: #fff2d9; }
+html[data-theme="light"] .dest-guide .dest-effect-1 :is(.dest-type, .dest-narrow th) { color: #58417b; background: #f2ebfc; }
+html[data-theme="light"] .dest-guide .dest-bottom { color: #254f7c; background: #e8f1fc; }
+html[data-theme="light"] .dest-guide .dest-deck { color: #195e4b; background: #e4f4ec; }
+html[data-theme="light"] .dest-guide .dest-banish { color: #883e38; background: #fcebe7; }
+html[data-theme="light"] .dest-guide .dest-grave { color: #394b5b; background: #eef1f4; }
+html[data-theme="light"] .dest-guide .dest-body .dest-foot { color: var(--warm); }
+html[data-theme="light"] .dest-guide .dest-body .dest-callout { color: #195e4b; background: #e4f4ec; border-color: #438b76; }
+html[data-theme="light"] .dest-guide .dest-art { background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line); }
+html[data-theme="light"] .dest-guide .dest-card small { color: var(--muted); }
+html[data-theme="light"] #menuPageBody .dest-guide .dest-card { color: var(--accent-link); }
+html[data-theme="light"] .dest-guide .dest-card > span:last-child { text-decoration-color: currentColor; }
+html[data-theme="light"] #menuPageBody .dest-guide :is(button, .dest-card):hover { background: var(--selected); }
