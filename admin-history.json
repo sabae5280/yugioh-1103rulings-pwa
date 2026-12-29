@@ -1,6 +1,22 @@
 {
-  "sourceCommit": "fe14ae749f5bea71a0d1e486f6a8731a3101d086",
+  "sourceCommit": "b4e3476a90c87240f562e42d9c636f823fc005db",
   "entries": [
+    {
+      "sha": "b4e3476a90c87240f562e42d9c636f823fc005db",
+      "author": "よんふ",
+      "committer": "よんふ",
+      "authoredAt": "2026-12-29T19:30:23+09:00",
+      "date": "2026-12-29T19:30:23+09:00",
+      "message": "v619 カードの行き先の早見表をホワイトモードに対応\n\n実装担当：Codex\n変更内容：早見表とカード一覧を白基調にし、行き先を色分け。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "light.css",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "fe14ae749f5bea71a0d1e486f6a8731a3101d086",
       "author": "よんふ",

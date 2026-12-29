@@ -36,7 +36,7 @@
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
       主催: organizer("TGuqD"), YouTube: "https://www.youtube.com/channel/UC3Kwes-TXoH4D0AmOxBd2RQ" } },
     { deck: "デブリ・ジャンド", name: "冥府", gallery: "1103-debris", banners: ["meifu-1", "meifu-2", "meifu-3"],
-      links: { X: "https://x.com/meihu_arrows_xx?s=11" } },
+      links: { X: ["https://x.com/meihu_arrows_xx?s=11", "https://x.com/nanbatei_1103?s=11"], 主催: organizer("BGWyj") } },
     { deck: "カラクリ", name: "キャリア", gallery: "1103-karakuri", banners: ["carrier-1", "carrier-2", "carrier-3", "carrier-4", "carrier-5"], links: carrierLinks },
     { deck: "水シンクロ", name: "以外", gallery: "1103-water-synchro", banners: ["water-synchro-1", "water-synchro-2-v544", "water-synchro-3"], links: igaiLinks },
     { deck: "クイック", name: "みどり", gallery: "1103-quick", ...bannerFiles("midori-quick"), links: midoriLinks },
@@ -139,6 +139,13 @@
     }, {
       deck: "征竜", name: "よんふ", accent: "#ffb864",
       links: { X: "https://x.com/4betkm?s=11", note: "https://note.com/lovely_minnow640" }
+    }, {
+      deck: "ギアギア", name: "41", gallery: "1402-geargia",
+      banners: ["41-geargia-1", "41-geargia-2", "41-geargia-3", "41-geargia-4", "41-geargia-5"],
+      links: {
+        X: ["https://x.com/sagif41?s=11", "https://x.com/mio_cs_osaka?s=11", "https://x.com/xcg2015?s=11"],
+        note: "https://note.com/41y"
+      }
     }]
   };
 

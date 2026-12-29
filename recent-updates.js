@@ -1,4 +1,7 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-30","batch":"2026-12-30-v620","implementer":"Codex","card":"【ギアギア】","menuPage":"credits","credit":"1402-geargia","change":"監修者・レシピ追加","summary":"1402環境に41氏監修のサンプルレシピ（メイン４１枚・サイド１５枚・エクストラ１５枚）とデッキ背景、監修バナー５種、関連リンクを追加。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v620","implementer":"Codex","card":"【水精鱗】","menuPage":"credits","credit":"1209-mermail","change":"レシピ・背景更新","summary":"1209環境の純水精鱗（メイン４０枚）とジェネクス型（メイン４４枚）を更新。どちらもサイド・エクストラは各１５枚。構築に合わせてデッキ背景も切り替わります。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v620","implementer":"Codex","card":"【デブリ・ジャンド】","menuPage":"credits","credit":"1103-debris","change":"監修者リンク追加","summary":"1103環境の冥府氏の監修ページに、難波亭のXとTonamelの主催者ページを追加。"},
   {"date":"2026-12-29","batch":"2026-12-29-v616","implementer":"Codex","card":"先史遺産ゴールデン・シャトル","change":"Q&A修正","summary":"レベル変更後の効果無効化に関するQ&Aの難解②を解除。","qaIds":["R-01I3IG75"]},
   {"date":"2026-12-29","batch":"2026-12-29-v615","implementer":"Codex","card":"トライワイトゾーン","change":"カード追加","summary":"カード情報・概要とQ&A1件を追加。","qaIds":["R-09777Q01"]},
   {"date":"2026-12-29","batch":"2026-12-29-v615","implementer":"Codex","card":"おジャマ・キング","change":"カード追加","summary":"カード情報・概要とQ&A3件を追加。","qaIds":["R-06126Q01","R-06126Q02","R-06126Q03"]},
