@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-29","batch":"2026-12-29-v616","implementer":"Codex","card":"先史遺産ゴールデン・シャトル","change":"Q&A修正","summary":"レベル変更後の効果無効化に関するQ&Aの難解②を解除。","qaIds":["R-01I3IG75"]},
   {"date":"2026-12-29","batch":"2026-12-29-v615","implementer":"Codex","card":"トライワイトゾーン","change":"カード追加","summary":"カード情報・概要とQ&A1件を追加。","qaIds":["R-09777Q01"]},
   {"date":"2026-12-29","batch":"2026-12-29-v615","implementer":"Codex","card":"おジャマ・キング","change":"カード追加","summary":"カード情報・概要とQ&A3件を追加。","qaIds":["R-06126Q01","R-06126Q02","R-06126Q03"]},
   {"date":"2026-12-29","batch":"2026-12-29-v615","implementer":"Codex","card":"おジャマ・ナイト","change":"カード追加","summary":"カード情報・概要とQ&A3件を追加。","qaIds":["R-07179Q01","R-07179Q02","R-07179Q03"]},

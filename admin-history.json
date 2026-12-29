@@ -1,6 +1,50 @@
 {
-  "sourceCommit": "97d47cecb2273556d153df4e73a89979c16928e9",
+  "sourceCommit": "6862176a6aed812f99cd47420e62348bbef82260",
   "entries": [
+    {
+      "sha": "6862176a6aed812f99cd47420e62348bbef82260",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-29T10:04:21+09:00",
+      "date": "2026-12-29T10:04:21+09:00",
+      "message": "v615 難解マークなしの綴じ込み181件を整理し、トライワイトゾーンとおジャマ融合２枚・Q&A７件を追加",
+      "files": [
+        "app.js",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-margins.js",
+        "card-phsw-jp059.webp",
+        "card-sod-jp034.webp",
+        "card-taev-jp044.webp",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-update-v615.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "5de29cc6f6c72b09eaa5c5275bb14f0dc4fe3b10",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-29T00:06:21+09:00",
+      "date": "2026-12-29T00:06:21+09:00",
+      "message": "v614 Q&Aの綴じ込み149件を整理し、難解8問の解除と公式DB表記の統一を反映\n\n実装担当 Codex。禁止令の素材の扱いを明確化し、墓地の誘発効果2問の対応環境表示を回答原稿と一致させる。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v614.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "97d47cecb2273556d153df4e73a89979c16928e9",
       "author": "igaiundine",
