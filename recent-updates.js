@@ -1,4 +1,9 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-30","batch":"2026-12-30-v627","implementer":"Codex","card":"【ジェムナイト】","menuPage":"credits","credit":"1103-gem-knight","change":"監修デッキ追加","summary":"1103環境にいっとー氏監修の【ジェムナイト】を追加しました。メイン43枚、サイド15枚、エクストラ15枚です。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v627","implementer":"Codex","card":"【おジャマ】","menuPage":"credits","credit":"1103-ojama","change":"監修デッキ追加","summary":"1103環境にたかはし氏監修の【おジャマ】を追加しました。メイン51枚、サイド15枚、エクストラ15枚です。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v627","implementer":"Codex","card":"【特殊ギミック・難解系】","menuPage":"credits","credit":"1103-gimmicks","change":"監修カード追加","summary":"どろーん氏の監修カードに《禁じられた聖杯》《禁じられた聖槍》《禁じられた聖典》を追加し、全36枚を種類別に並べました。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v627","implementer":"Codex","card":"【幻想機皇】","menuPage":"credits","credit":"1103-illusion-meklord","change":"監修バナー更新","summary":"ひらぎ氏監修の【幻想機皇】のバナー３種を横長の画像に差し替えました。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v627","implementer":"Codex","card":"【サイドデッキパーツ】","menuPage":"credits","credit":"1103-side-parts","change":"監修バナー更新","summary":"さばえ氏監修の【サイドデッキパーツ】のバナー４種を差し替えました。"},
   {"date":"2026-12-30","batch":"2026-12-30-v626","implementer":"Codex","card":"ジェムナイト・ラズリー","change":"カード追加","summary":"カード画像と概要を追加。Q&Aを1件収録。","qaIds":["R-09981Q01"]},
   {"date":"2026-12-30","batch":"2026-12-30-v626","implementer":"Codex","card":"素早いアンコウ","change":"カード追加","summary":"カード画像と概要を追加。Q&Aを2件収録。","qaIds":["R-10253Q01","R-10253Q02"]},
   {"date":"2026-12-30","batch":"2026-12-30-v626","implementer":"Codex","card":"惑星探査車","change":"カード追加","summary":"カード画像と概要を追加。"},

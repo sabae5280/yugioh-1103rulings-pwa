@@ -2,40 +2,44 @@
 (() => {
 "use strict";
 const galleries = {
+  // モンスター（レベル順）→ 魔法・罠（種類別）→ エクストラ。
   "1103-gimmicks": [
-    "ライフチェンジャー",
-    "マジカル・エクスプロージョン",
-    "カイザーコロシアム",
-    "群雄割拠",
-    "御前試合",
-    "禁止令",
-    "王家の眠る谷-ネクロバレー",
-    "カオス・インフィニティ",
-    "毒蛇神ヴェノミナーガ",
-    "BF－精鋭のゼピュロス",
-    "幻想召喚師",
-    "極神聖帝オーディン",
-    "W星雲隕石",
-    "洗脳解除",
-    "ブラック・ガーデン",
     "邪神アバター",
     "邪神ドレッド・ルート",
-    "銀幕の鏡壁",
-    "ＢＦ－疾風のゲイル",
-    "メタル化・魔法反射装甲",
-    "イビリチュア・メロウガイスト",
     "時械神メタイオン",
+    "毒蛇神ヴェノミナーガ",
     "ゼンマイジャグラー",
-    "デモンズ・チェーン",
-    "転生の予言",
+    "ファントム・オブ・カオス",
+    "BF－精鋭のゼピュロス",
+    "幻想召喚師",
+    "ＢＦ－疾風のゲイル",
+    "サイ・ガール",
+    "アンノウン・シンクロン",
     "死者転生",
     "貪欲な壺",
-    "サイ・ガール",
-    "ファントム・オブ・カオス",
-    "ヴァイロン・ディシグマ",
+    "禁じられた聖杯",
+    "禁じられた聖槍",
+    "禁じられた聖典",
+    "カイザーコロシアム",
+    "禁止令",
+    "王家の眠る谷-ネクロバレー",
+    "ブラック・ガーデン",
+    "カオス・インフィニティ",
     "TG1-EM1",
+    "転生の予言",
+    "マジカル・エクスプロージョン",
+    "メタル化・魔法反射装甲",
+    "ライフチェンジャー",
+    "W星雲隕石",
+    "群雄割拠",
+    "御前試合",
+    "洗脳解除",
+    "デモンズ・チェーン",
+    "銀幕の鏡壁",
     "王家の呪い",
-    "アンノウン・シンクロン"
+    "極神聖帝オーディン",
+    "イビリチュア・メロウガイスト",
+    "ヴァイロン・ディシグマ"
   ]
 };
 
@@ -101,6 +105,53 @@ const gearRecipe = {
 
 // 種類・採用枚数・レベル／ランクが同じ場合は元画像の登録順を保つ。
 const recipes = {
+  "1103-gem-knight": {
+    Main: [
+      ["ジェムナイト・ガネット",3], ["ジェムナイト・アンバー",2], ["ジェムナイト・ルマリン",1],
+      ["ジェムナイト・オブシディア",3], ["ジェムナイト・アレキサンド",1], ["ジェムナイト・クリスタ",1],
+      ["ジェムレシス",3], ["ヴォルカニック・バレット",3], ["カードガンナー",2],
+      ["ライトロード・ハンター ライコウ",2], ["ライトロード・マジシャン ライラ",1], ["召喚僧サモンプリースト",1],
+      ["ジェムタートル",1], ["トラゴエディア",1], ["冥府の使者ゴーズ",1],
+      ["ブラック・ホール",1], ["未来融合－フューチャー・フュージョン",1], ["光の援軍",1],
+      ["強欲で謙虚な壺",1], ["サイクロン",2], ["禁じられた聖槍",2],
+      ["ジェムナイト・フュージョン",3], ["異次元からの帰還",1], ["聖なるバリア －ミラーフォース－",1],
+      ["スキル・サクセサー",1], ["鳳翼の爆風",3],
+    ],
+    Side: [
+      ["D.D.クロウ",3], ["ライトロード・ハンター ライコウ",1], ["素早いビッグハムスター",1],
+      ["砂塵の大竜巻",2], ["奈落の落とし穴",2], ["王宮のお触れ",3],
+      ["御前試合",3],
+    ],
+    Extra: [
+      ["ジェムナイト・マディラ",3], ["ジェムナイト・プリズムオーラ",3], ["ジェムナイト・ルビーズ",1],
+      ["ジェムナイト・パーズ",1], ["No.39 希望皇ホープ",1], ["ジェムナイト・パール",1],
+      ["インヴェルズ・ローチ",1], ["イビリチュア・メロウガイスト",1], ["カチコチドラゴン",1],
+      ["No.16 色の支配者ショック・ルーラー",1], ["No.11 ビッグ・アイ",1],
+    ],
+  },
+  "1103-ojama": {
+    Main: [
+      ["おジャマ・ブルー",3], ["おジャマ・レッド",3], ["おジャマ・イエロー",2],
+      ["おジャマ・グリーン",2], ["おジャマ・ブラック",2], ["素早いビッグハムスター",3],
+      ["ジャンク・シンクロン",2], ["トラゴエディア",1], ["オネスト",1],
+      ["ライトロード・ハンター ライコウ",1], ["おジャマジック",3], ["おジャマ・カントリー",3],
+      ["未来融合－フューチャー・フュージョン",1], ["トライワイトゾーン",3], ["おジャマ・デルタハリケーン！！",1],
+      ["ブラック・ホール",1], ["貪欲な壺",2], ["強欲で謙虚な壺",3],
+      ["サイクロン",2], ["手札抹殺",1], ["成金ゴブリン",3],
+      ["月の書",1], ["聖なるバリア －ミラーフォース－",1], ["激流葬",1],
+      ["神の警告",2], ["神の宣告",1], ["奈落の落とし穴",2],
+    ],
+    Side: [
+      ["ライトロード・ハンター ライコウ",2], ["D.D.クロウ",3], ["サイバー・ドラゴン",2],
+      ["Ｄ－ＨＥＲＯ Ｂｌｏｏ－Ｄ",2], ["次元幽閉",3], ["砂塵の大竜巻",3],
+    ],
+    Extra: [
+      ["おジャマ・キング",1], ["おジャマ・ナイト",1], ["ジャンク・ウォリアー",1],
+      ["氷結のフィッツジェラルド",1], ["A・O・J カタストル",1], ["ＴＧハイパー・ライブラリアン",1],
+      ["ダイガスタ・フェニクス",3], ["ガチガチガンテツ",3], ["ブラック・ローズ・ドラゴン",1],
+      ["氷結界の龍 トリシューラ",1], ["キメラテック・フォートレス・ドラゴン",1],
+    ],
+  },
   "1103-illusion-meklord": {
     Main: [
       ["墓守の偵察者",3], ["機皇兵スキエル・アイン",1], ["カオスポッド",3],
@@ -1124,6 +1175,12 @@ const recipes = {
 
 // 未掲載のカードは公式DBの見本画像と詳細ページを使う。サイトに登録されたらそちらを優先。
 const recipeOnly = {
+  "ジェムナイト・ルマリン": {"cid":8895,"en":"Gem-Knight Tourmaline","kind":"通常","stats":"地　雷族　レベル4"},
+  "ジェムナイト・アレキサンド": {"cid":8896,"en":"Gem-Knight Alexandrite","kind":"効果","stats":"地　岩石族　レベル4"},
+  "ジェムナイト・クリスタ": {"cid":9372,"en":"Gem-Knight Crystal","kind":"通常","stats":"地　岩石族　レベル7"},
+  "ジェムレシス": {"cid":8897,"en":"Gem-Armadillo","kind":"効果","stats":"地　岩石族　レベル4"},
+  "ジェムナイト・ルビーズ": {"cid":8911,"en":"Gem-Knight Ruby","kind":"融合／効果","stats":"地　炎族　レベル6"},
+  "ジェムナイト・パーズ": {"cid":8913,"en":"Gem-Knight Topaz","kind":"融合／効果","stats":"地　雷族　レベル6"},
   "スカー・ウォリアー": {"cid":9016,"en":"Scarred Warrior","kind":"シンクロ／効果","stats":"地　戦士族　レベル5"},
   "ヴェルズ・ヘリオロープ": {"cid":9813,"en":"Evilswarm Heliotrope","kind":"通常","stats":"闇　岩石族　レベル4"},
   "サイバー・ツイン・ドラゴン": {"cid":6396,"en":"Cyber Twin Dragon","kind":"融合／効果","stats":"光　機械族　レベル8"},
@@ -1180,6 +1237,8 @@ const recipeOnly = {
 
 // Case colour, shaded side, control accent and opening flash.
 const colors = {
+  "ジェムナイト": ["#275595","#152447","#ffe4a0","#90f2ff"],
+  "おジャマ": ["#248cdb","#0d3a80","#ffe476","#63ffec"],
   "代行天使": ["#ffffff","#a9bfd5","#ffdc8a","#a6e5ff"],
   "セイクリッド": ["#f6f1ff","#7367a0","#ffda7a","#fff5b3"],
   "魔導": ["#35759d","#152953","#8cf2e5","#46ebff"],
@@ -1288,6 +1347,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 .showcase{isolation:isolate;position:relative;background:var(--ink);overflow:hidden;container-type:inline-size;border-bottom:1px solid #ffffff24}
 #stage{position:relative;height:clamp(222px,58cqw,55svh);overflow:hidden;container-type:size;background:linear-gradient(160deg,#222c33,#171e23 85%)}
 #stage.illustrated{background:linear-gradient(#ffffff70,#ffffff70),#e4eff6 var(--art) center var(--art-y) / cover no-repeat}
+/* セリフがケースの後ろに隠れないよう、上部に余白をとる。 */
+#stage.ojama-art .launch .deck{top:min(13cqh,10cqw);width:min(47cqw,53cqh,260px)}
+#stage.ojama-art{isolation:isolate}
+#stage.ojama-art::before,#stage.ojama-art::after{content:"";position:absolute;z-index:-1;top:0;right:0;width:min(44cqw,50cqh);aspect-ratio:614/471;pointer-events:none;
+  background:url("./images/credit-backgrounds/1103-ojama-quote.jpeg") center / contain no-repeat;opacity:.37}
+/* 写真の髪や服の黒は残し、つぶやきの地色だけを透過する。 */
+#stage.ojama-art::before{filter:brightness(.83);right:-.6cqw;
+  clip-path:polygon(51% 34%,50% 21%,53% 14%,60% 6%,71% 3%,77% 6%,81% 12%,83% 23%,82% 35%,90% 38%,100% 45%,100% 100%,75% 100%,66% 92%,63% 95%,55% 89%,54% 81%,57% 63%,57% 55%,59% 46%,56% 38%);
+  mask-image:linear-gradient(black 79%,transparent)}
+#stage.ojama-art::after{filter:url(#ojama-ink) brightness(.72);clip-path:polygon(.6% 38%,54% 38%,53% 86%,56% 86%,58% 83%,64% 92%,64% 98%,.6% 98%)}
 .illustrated #detail{background:#0c1728d9}
 .bar{display:flex;align-items:center;gap:9px;padding:0 15px;height:47px;border-bottom:1px solid #ffffff1f;background:#151b20}
 .bar strong{font-size:15px;letter-spacing:.05em}
@@ -1434,6 +1503,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 const symbols = `
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
+<filter id="ojama-ink" color-interpolation-filters="sRGB">
+  <feFlood flood-color="#1a1a1a" result="paper"/>
+  <feBlend in="SourceGraphic" in2="paper" mode="difference"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 7 7 0 -0.29" result="silhouette"/>
+  <feGaussianBlur in="silhouette" stdDeviation=".85"/>
+  <feComponentTransfer result="matte"><feFuncA type="linear" slope="1.5" intercept="-.16"/></feComponentTransfer>
+  <feComposite in="SourceGraphic" in2="matte" operator="in"/>
+</filter>
 <symbol id="chev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M15 4h5v5M9 4H4v5m11 11h5v-5M9 20H4v-5"/></symbol>
@@ -1448,9 +1525,10 @@ const symbols = `
 const icon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 function cardData(name) {
-  // The three Gadgets have distinct scans but share a single ruling page.
-  const shared = /^(グリーン|レッド|イエロー)・ガジェット$/.test(name);
-  const card = findCard(shared ? "《ガジェット》共通効果" : name);
+  // 共通の裁定ページにまとめたカードも、レシピでは個別の名前と画像を表示する。
+  const shared = /^(グリーン|レッド|イエロー)・ガジェット$/.test(name) ? "《ガジェット》共通効果"
+    : /^おジャマ・(イエロー|グリーン|ブラック)$/.test(name) ? "《おジャマ》通常モンスター" : null;
+  const card = findCard(shared || name);
   const sample = recipeOnly[name];
   if (!card && sample) {
     const type = sample.stats === "魔法カード" ? "spell" : sample.stats === "罠カード" ? "trap" : "monster";
@@ -1626,6 +1704,8 @@ window.archiveCreditInfo = (era, person) => {
 };
 
 const backgrounds = {
+  "1103-gem-knight": ["images/credit-backgrounds/1103-gem-knight.webp","49%"],
+  "1103-ojama": ["images/credit-backgrounds/1103-ojama.webp","49%","ojama-art"],
   "1103-agents": ["credit-agents-sanctuary.jpg","10%"],
   "1103-darkworld": ["credit-darkworld.webp","55%"],
   "1103-samurai": ["credit-samurai.png","75%"],
