@@ -1,4 +1,8 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-30","batch":"2026-12-30-v625","implementer":"Codex","card":"【幻想機皇】","menuPage":"credits","credit":"1103-illusion-meklord","change":"監修デッキ追加","summary":"1103環境にひらぎ氏監修の【幻想機皇】を追加しました。バナーは３種類です。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v625","implementer":"Codex","card":"【炎星】","menuPage":"credits","credit":"1209-fire-fist","change":"サンプルレシピ追加","summary":"1209環境の【炎星】に４軸のレシピと背景、バナー７種を追加しました。監修にご協力いただける方を募集しています。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v625","implementer":"Codex","card":"【ゼンマイ】","menuPage":"credits","credit":"1209-wind-up","change":"監修デッキ追加","summary":"1209環境にmirror氏監修の【ゼンマイ】を追加しました。バナーは５種類です。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v625","implementer":"Codex","card":"【ヴェルズ】","menuPage":"credits","credit":"1209-evilswarm","change":"サンプルレシピ追加","summary":"1209環境のmomo氏監修【ヴェルズ】に、メイン41枚、サイド15枚、エクストラ15枚のレシピを追加しました。"},
   {"date":"2026-12-30","batch":"2026-12-30-v624","implementer":"Codex","card":"【ヴェルズ】","menuPage":"credits","credit":"1209-evilswarm","change":"監修バナー追加","summary":"1209環境の【ヴェルズ】にmomo氏の監修バナーを３種追加しました。"},
   {"date":"2026-12-30","batch":"2026-12-30-v624","implementer":"Codex","card":"裁定検索","menuPage":"guide","change":"表示不具合の修正","summary":"1209・1402の新規カードと新規裁定に絞り込んだ際、既存カードの新規裁定があると検索結果を表示できない不具合を修正しました。"},
   {"date":"2026-12-30","batch":"2026-12-30-v623","implementer":"Codex","card":"本サイトについて","change":"案内文の校正","summary":"本サイトの紹介、使用上の注意、理念・方針、監修協力者の役割、検索や保存の説明を見直しました。","menuPage":"about"},

@@ -82,6 +82,7 @@
     cell.caption.textContent = item.title;
     cell.caption.classList.toggle('long', item.title.length > 8);
     cell.speaker.textContent = item.speaker;
+    cell.image.parentElement.classList.toggle('credit-recruiting', Boolean(item.recruiting));
     cell.image.hidden = false;
     cell.image.src = item.preview;
   }

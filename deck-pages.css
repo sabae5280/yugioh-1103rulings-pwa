@@ -30,3 +30,31 @@
 }
 #contributorDirectory .credit-gallery:is(.expanded, .drawing) { height: 100%; }
 #contributorDirectory .credit-dialog:has(.drawing) > :not(.credit-gallery) { display: none; }
+
+/* 募集中のデッキでもバナーやレシピを開けるよう、画像にだけ重ねる。 */
+.credit-recruiting {
+  position: relative;
+  container-type: inline-size;
+}
+.credit-tile .credit-recruiting {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  border-radius: 6px;
+}
+.credit-recruiting::after {
+  content: "有識者募集中";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: rgb(0 0 0 / 55%);
+  color: white;
+  font-size: clamp(13px, 10cqi, 54px);
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+}
+.credit-dialog :is(.credit-signature, .credit-links)[hidden] { display: none; }

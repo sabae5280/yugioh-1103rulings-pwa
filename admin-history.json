@@ -1,6 +1,31 @@
 {
-  "sourceCommit": "3604a91e11f188d036313fc093d4677f3a19c7fc",
+  "sourceCommit": "2003644761593c8d5e952737d3e402d721978594",
   "entries": [
+    {
+      "sha": "2003644761593c8d5e952737d3e402d721978594",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-30T19:42:37+09:00",
+      "date": "2026-12-30T19:42:37+09:00",
+      "message": "v624 1209【ヴェルズ】にmomo氏の監修バナー３種を追加し、新規裁定の検索表示を修正\n\n実装担当：Codex\n保存者：sabae5280\n変更内容：1209の【ヴェルズ】に監修バナーの原寸・一覧用画像を登録し、３種から選んだ絵柄を詳細でも維持。1209・1402の新規カード・新規裁定検索で、既存カードの絞り込み済みQ&Aを直接表示するよう修正。更新履歴・読みがな索引・画像一覧・管理者用履歴を更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "contributors.js",
+        "images/credits/momo-evilswarm-1-sm.webp",
+        "images/credits/momo-evilswarm-1.webp",
+        "images/credits/momo-evilswarm-2-sm.webp",
+        "images/credits/momo-evilswarm-2.webp",
+        "images/credits/momo-evilswarm-3-sm.webp",
+        "images/credits/momo-evilswarm-3.webp",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "3604a91e11f188d036313fc093d4677f3a19c7fc",
       "author": "sabae5280",

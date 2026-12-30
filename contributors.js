@@ -85,6 +85,9 @@
     { deck: "カエル帝", name: "以外", gallery: "1103-frog-monarch",
       banners: ["igai-frog-monarch-1", "igai-frog-monarch-2", "igai-frog-monarch-3", "igai-frog-monarch-4"],
       links: igaiLinks },
+    { deck: "幻想機皇", name: "ひらぎ", gallery: "1103-illusion-meklord",
+      banners: ["hiragi-illusion-1", "hiragi-illusion-2", "hiragi-illusion-3"],
+      links: { X: "https://x.com/hiragi_dcg?s=11" } },
     { newRow: true, deck: "D", name: "以外", banners: ["igai-morphtronic-1", "igai-morphtronic-2"], links: igaiLinks },
     { deck: "ガスタ", name: "高柳", gallery: "1103-gusto", banners: ["takayanagi-gusto-1", "takayanagi-gusto-2", "takayanagi-gusto-3", "takayanagi-gusto-4"], links: takayanagiLinks },
     { deck: "エーリアン", name: "へびいちご",
@@ -103,7 +106,7 @@
   const byEnvironment = {
     "1103": [...profiles, ...lastRow1103],
     "1209": [{
-      deck: "ヴェルズ", name: "momo",
+      deck: "ヴェルズ", name: "momo", gallery: "1209-evilswarm",
       banners: ["momo-evilswarm-1", "momo-evilswarm-2", "momo-evilswarm-3"],
       links: { X: "https://x.com/momo_4u?s=20", note: "https://note.com/momo_4u", blog: "https://ameblo.jp/momoleon4u/" }
     }, {
@@ -126,6 +129,14 @@
       ],
       banners: ["stealer-mermail-1", "stealer-mermail-2", "stealer-mermail-3", "stealer-mermail-4", "stealer-mermail-5", "stealer-mermail-6", "stealer-mermail-7"],
       links: { X: "https://x.com/leveleater_yp?s=11", blog: "https://level-eater.hatenablog.jp/" }
+    }, {
+      deck: "ゼンマイ", name: "mirror", gallery: "1209-wind-up",
+      banners: ["mirror-wind-up-1", "mirror-wind-up-2", "mirror-wind-up-3", "mirror-wind-up-4", "mirror-wind-up-5"],
+      links: { X: "https://x.com/mi_norden?s=11" }
+    }, {
+      deck: "炎星", name: "有識者募集中", recruiting: true, gallery: "1209-fire-fist",
+      banners: ["fire-fist-1", "fire-fist-2", "fire-fist-3", "fire-fist-4", "fire-fist-5", "fire-fist-6", "fire-fist-7"],
+      links: {}
     }, {
       deck: "S・F・X", name: "AXL", accent: "#ffca65",
       links: { X: "https://x.com/axl_yugioh?s=11", note: "https://note.com/axl_yugioh" }
@@ -218,7 +229,7 @@
       const info = window.archiveCreditInfo(era, person);
       if (featured && featured.key === info.key) return featured;
       const { banners } = person;
-      const item = { ...person, ...info, speaker: person.name + (person.members ? "" : " 氏") };
+      const item = { ...person, ...info, speaker: person.name + (person.members || person.recruiting ? "" : " 氏") };
       if (banners) return Object.assign(item, bannerFiles(banners[Math.floor(Math.random() * banners.length)]));
       if (!item.preview) item.detail = item.preview = pendingBanner(person);
       return item;
@@ -297,10 +308,13 @@
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
       banner.src = person.detail;
-      banner.alt = person.deck + "　" + speaker + "の監修バナー" + (person.accent ? "（画像準備中です）" : "");
+      banner.alt = person.deck + "　" + speaker + (person.recruiting ? "" : "の監修バナー") + (person.accent ? "（画像準備中です）" : "");
+      banner.parentElement.classList.toggle("credit-recruiting", Boolean(person.recruiting));
+      dialog.querySelector(".credit-signature").hidden = Boolean(person.recruiting);
       dialog.querySelector("#creditName").textContent = person.name;
       dialog.querySelector("#creditHonorific").hidden = Boolean(person.members);
       const links = dialog.querySelector(".credit-links");
+      links.hidden = Boolean(person.recruiting);
       if (person.members) {
         links.replaceChildren(...person.members.map(member => {
           const group = document.createElement("section");
@@ -341,6 +355,12 @@
         tile.querySelector("strong").textContent = "【" + person.title + "】";
         tile.setAttribute("aria-label", "【" + person.title + "】" + person.speaker + "の詳細を開く");
         const image = tile.querySelector("img");
+        if (person.recruiting) {
+          const art = document.createElement("span");
+          art.className = "credit-recruiting";
+          image.replaceWith(art);
+          art.append(image);
+        }
         image.loading = position < 3 ? "eager" : "lazy";
         image.decoding = "async";
         image.onerror = () => { image.onerror = null; image.src = person.detail; };
