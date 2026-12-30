@@ -65,7 +65,7 @@ const isStandaloneDisplay = (typeof window.matchMedia === "function" && (
 )) || navigator.standalone === true;
 document.documentElement.classList.toggle("is-standalone", Boolean(isStandaloneDisplay));
 
-const typeLabels = { monster: "モンスター", spell: "魔法", trap: "罠", category: "テーマ共通効果" };
+const typeLabels = { monster: "モンスター", spell: "魔法", trap: "罠", category: "テーマ共通効果", guide: "詳細解説" };
 const kanaRows = [
   { id: "a", label: "ア行", pattern: /^[あいうえおぁぃぅぇぉ]/ },
   { id: "ka", label: "カ行", pattern: /^[かきくけこがぎぐげご]/ },
@@ -492,6 +492,10 @@ function rulingEntries(item) {
 const rulingTotal = allRulings.reduce((sum, item) => sum + rulingEntries(item).length, 0);
 const archiveTotals = `全${registeredCards.length.toLocaleString('ja-JP')}枚　裁定 ${rulingTotal.toLocaleString('ja-JP')}件`;
 
+applyTopicTitles629(allRulings);
+function filterType(item) {
+  return item.type === "category" && item.name.startsWith("【") ? "guide" : item.type;
+}
 const commonEffectTitles = new Set(allRulings
   .filter(item => item.type === "category" && /^《[^》]+》共通効果$/.test(item.name))
   .map(item => item.name));
@@ -803,7 +807,7 @@ function cardSearchReadings(item) {
     const records = window.GBCardRecords[item.name] || [];
     return [item.reading, ...records.flatMap(d => [d.name, d.reading])].filter(Boolean);
   }
-  return [...new Set([item.reading, item.previousTitle, window.CARD_TITLE_READINGS?.[item.previousTitle || item.name]].filter(Boolean))];
+  return [...new Set([item.reading, ...(item.alternateReadings || []), item.previousTitle, window.CARD_TITLE_READINGS?.[item.previousTitle || item.name]].filter(Boolean))];
 }
 
 function cardTitle(item) {
@@ -830,9 +834,9 @@ function cardTitle(item) {
 }
 
 function typeBadge(item) {
-  const label = typeLabels[item.type];
+  const label = typeLabels[filterType(item)];
   const modifier = item.type === "monster" ? ` monster-${item.cardClass || "effect"}` : "";
-  return `<span class="type-badge type-${escapeHtml(item.type)}${modifier}">${escapeHtml(label)}</span>`;
+  return `<span class="type-badge type-${escapeHtml(filterType(item))}${modifier}">${escapeHtml(label)}</span>`;
 }
 
 function effectIcon(item) {
@@ -1139,7 +1143,7 @@ function tagsFor(item) {
   if (/暫定回答/.test(articleText)) autoTags.push("暫定回答あり");
   if (/調整中|ジャッジ案件/.test(articleText)) autoTags.push("調整中・ジャッジ案件");
   let baseTags = [];
-  if (item.type === "category") baseTags = ["カテゴリ共通効果"];
+  if (item.type === "category") baseTags = [typeLabels[filterType(item)]];
   if (item.type === "monster") {
     const tags = [...(item.monsterTags || [])].map((tag) => tag === "召喚ルール" ? "召喚ルール効果" : tag);
     if (item.summonRule && !tags.includes("召喚ルール効果")) tags.push("召喚ルール効果");
@@ -1822,7 +1826,7 @@ function existingNewRulingGroups(records, tokens, directIdMatch) {
   const rank = { '1103': 0, '1209': 1, '1402': 2 };
   return records.flatMap(item => {
     if (rank[firstCardEnvironment(item)] >= rank[environment]) return [];
-    if (currentFilter !== 'all' && item.type !== currentFilter) return [];
+    if (currentFilter !== 'all' && filterType(item) !== currentFilter) return [];
     if (directIdMatch && directIdMatch.item !== item) return [];
     const entries = newRulingsFor(item, environment).filter(entry => {
       if (directIdMatch?.entry && directIdMatch.entry !== entry) return false;
@@ -2008,7 +2012,7 @@ async function render() {
   activeQaSearchItem = directIdMatch?.entry ? directIdMatch.item : null;
   activeQaSearchId = directIdMatch?.entry ? normalizedManagementId(directIdMatch.entry.managementId) : null;
   const candidates = allRulings.filter((item) => {
-    const typeMatches = currentFilter === "all" || item.type === currentFilter;
+    const typeMatches = currentFilter === "all" || filterType(item) === currentFilter;
     const environmentMatchesItem = environmentMode.endsWith('-only')
       ? firstCardEnvironment(item) === environmentMode.split('-')[0]
       : environmentMatches(item.environments);

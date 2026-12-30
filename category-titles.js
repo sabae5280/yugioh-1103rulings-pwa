@@ -60,3 +60,40 @@ for (const [oldName, title] of categoryRenames) {
     titleRuby[title] = [["【"], ...core, ["】"]];
   }
 }
+
+// Keep historical names until the older Q&A edits have been applied.
+function applyTopicTitles629(items) {
+  const union = "《ユニオン》共通効果";
+  const trap = "《罠モンスター》共通効果";
+  const titles = [
+    ["【ユニオンの共通効果】", union, "ユニオン", [["《ユニオン》"]]],
+    ["【罠（トラップ）モンスター】", trap, "トラップモンスター", [["《"], ["罠", "トラップ"], ["モンスター》"]]]
+  ];
+  for (const [old, title, reading, ruby] of titles) {
+    const item = items.find(c => c.name === old);
+    if (!item) continue;
+    item.name = title;
+    item.previousTitle = old;
+    item.reading = reading;
+    item.alternateReadings = [reading + "きょうつうこうか"];
+    if (title === trap) item.alternateReadings.push("わなモンスターきょうつうこうか");
+    window.CARD_TITLE_RUBY[title] = [...ruby, ["共通効果", "きょうつうこうか"]];
+    window.CARD_TITLE_READINGS[title] = window.CARD_READINGS[title] = reading + "きょうつうこうか";
+    for (const map of [categoryRenames, categoryReferenceTitles]) {
+      for (const [key, value] of map) if (value === old) map.set(key, title);
+      map.set(old, title);
+    }
+    categoryReferenceTitles.set(title, title);
+    categoryRenames.set(old.slice(1,-1), title);
+  }
+  categoryRenames.delete(union);
+  for (const item of items) {
+    for (const field of ["overview", "summary"]) {
+      if (typeof item[field] !== "string") continue;
+      item[field] = item[field].replaceAll("《罠（トラップ）モンスター》", trap)
+        .replaceAll("《ユニオン》の共通効果", union);
+    }
+    if (Array.isArray(item.related)) item.related = item.related.map(publishedCategoryTitle);
+  }
+  for (const entry of window.RECENT_UPDATES || []) entry.card = publishedCategoryTitle(entry.card);
+}

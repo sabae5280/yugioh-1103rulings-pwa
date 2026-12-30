@@ -2,7 +2,7 @@
 window.DestinationGuide = (() => {
   const title = 'カードの種類と行き先を変更する効果';
   const topic = '【' + title + '】';
-  const traps = '【罠（トラップ）モンスター】';
+  const traps = '《罠モンスター》共通効果';
   const beasts = '《宝玉獣》共通効果';
   const hat = 'マジカルシルクハット', fissure = '次元の裂け目';
   const zoma = '死霊ゾーマ', slime = 'メタル・リフレクト・スライム';
