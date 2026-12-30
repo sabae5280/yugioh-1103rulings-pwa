@@ -12,6 +12,11 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "10000:v1": [1061977890,3818641568,[["召喚条件",[1,2]],["永続効果",[4,5,6]]]],
+  "10001:v1": [761301872,3663396094,[["召喚条件",[1,2]],["永続効果",[4]],["起動効果",[6,7],{"targets":false,"location":"モンスターゾーン","damageStep":false,"cost":"自分の墓地のレベル７以下の「ジェムナイト」と名のついた融合モンスター１体をゲームから除外して"}]]],
+  "10412:v1": [2625283667,783184144,[["永続効果",[1]],["誘発即時効果（任意）",[3],{"targets":false,"location":"モンスターゾーン","damageStep":true,"cost":"このカードのエクシーズ素材を１つ取り除いて"}]]],
+  "10452:v1": [4221826795,3769043618,[["誘発効果（強制）",[1,2],{"targets":false,"location":"モンスターゾーン","damageStep":false}],["回数制限",[]],["起動効果",[4,5],{"targets":true,"location":"モンスターゾーン","damageStep":false}]]],
+  "10782:v1": [2085914397,1335288662,[["起動効果",[1,2],{"targets":false,"location":"モンスターゾーン","damageStep":false,"cost":"このカードのエクシーズ素材を１つ取り除いて"}],["永続効果",[4]]]],
   "10563:v1": [3589924525,3432762222,[["起動効果",[1,2,3,4,5],{"targets":true,"location":"モンスターゾーン"}],["回数制限",[6],{}],["分類されない効果：カード名の変更",[8],{}]]],
   "10546:v1": [3839756681,2394752932,[["カードの発動",[1,2],{"targets":false,"location":"魔法＆罠ゾーン","damageStep":false}],["効果の発動（強制）",[4,5,6],{"targets":false,"location":"墓地"}],["回数制限",[8],{}]]],
   "6722:v1": [1089755170,4281281430,[["カードの発動",[1,2,3,4,6,7],{"targets":false,"damageStep":false,"cost":"手札を１枚捨てる。","location":"魔法＆罠ゾーン"}]]],
