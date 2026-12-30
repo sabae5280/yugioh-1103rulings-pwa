@@ -535,6 +535,7 @@ window.applyDisclosureUpdates613(allRulings);
 window.applyDisclosureUpdates614(allRulings, difficultRulingNotice);
 window.applyDisclosureUpdates615(allRulings);
 window.applyCopyEdits623(allRulings);
+window.applyUpdates628(allRulings);
 const merrowCard = allRulings.find(item => item.name === "イビリチュア・メロウガイスト");
 
 const relatedCardsByName = new Map(allRulings.map((item) => [normalize(item.name), new Map()]));
