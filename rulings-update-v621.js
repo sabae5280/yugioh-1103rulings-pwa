@@ -23,8 +23,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q02",
@@ -35,8 +34,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q03",
@@ -47,8 +45,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q04",
@@ -59,8 +56,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q05",
@@ -82,8 +78,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/28"
+          ]
         },
         {
           "managementId": "R-10563Q07",
@@ -94,8 +89,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q08",
@@ -106,8 +100,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q09",
@@ -118,8 +111,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q10",
@@ -130,8 +122,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q11",
@@ -142,8 +133,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q12",
@@ -154,8 +144,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/21"
+          ]
         },
         {
           "managementId": "R-10563Q13",
@@ -166,8 +155,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/03/01"
+          ]
         },
         {
           "managementId": "R-10563Q14",
@@ -256,8 +244,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/20"
+          ]
         },
         {
           "managementId": "R-10546Q02",
@@ -279,8 +266,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/16"
+          ]
         },
         {
           "managementId": "R-10546Q04",
@@ -291,8 +277,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/16"
+          ]
         },
         {
           "managementId": "R-10546Q05",
@@ -303,8 +288,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/20"
+          ]
         },
         {
           "managementId": "R-10546Q06",
@@ -315,8 +299,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/22"
+          ]
         },
         {
           "managementId": "R-10546Q07",
@@ -327,8 +310,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/03/22"
+          ]
         },
         {
           "managementId": "R-10546Q08",
@@ -339,8 +321,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/03/22"
+          ]
         },
         {
           "managementId": "R-10546Q09",
@@ -351,8 +332,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/03/30"
+          ]
         },
         {
           "managementId": "R-10546Q10",
@@ -363,8 +343,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/03/30"
+          ]
         }
       ],
       "spellType": "永続魔法",
@@ -438,8 +417,7 @@
             "1103",
             "1209",
             "1402"
-          ],
-          "displayRulingDate": "08/03/30"
+          ]
         },
         {
           "managementId": "R-06722Q02",
@@ -454,8 +432,7 @@
             "1103",
             "1209",
             "1402"
-          ],
-          "displayRulingDate": "09/01/20"
+          ]
         },
         {
           "managementId": "R-06722Q03",
@@ -538,8 +515,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/06/13"
+          ]
         },
         {
           "managementId": "R-10516Q02",
@@ -550,8 +526,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/20"
+          ]
         }
       ],
       "attribute": "風",
@@ -635,8 +610,7 @@
             "1103",
             "1209",
             "1402"
-          ],
-          "displayRulingDate": "11/05/15"
+          ]
         }
       ],
       "spellType": "通常魔法",
@@ -710,8 +684,7 @@
             "1103",
             "1209",
             "1402"
-          ],
-          "displayRulingDate": "12/12/19"
+          ]
         },
         {
           "managementId": "R-04392Q02",
@@ -804,8 +777,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/05/16"
+          ]
         },
         {
           "managementId": "R-10536Q02",
@@ -816,8 +788,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/16"
+          ]
         },
         {
           "managementId": "R-10536Q03",
@@ -828,8 +799,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/16"
+          ]
         },
         {
           "managementId": "R-10536Q04",
@@ -840,8 +810,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/02/18"
+          ]
         },
         {
           "managementId": "R-10536Q05",
@@ -852,8 +821,7 @@
           ],
           "supportedEnvironments": [
             "1402"
-          ],
-          "displayRulingDate": "13/06/28"
+          ]
         }
       ],
       "attribute": "風",
@@ -946,7 +914,6 @@
             "1209",
             "1402"
           ],
-          "displayRulingDate": "12/12/19",
           "memberName": "ハーピィ・レディ１"
         },
         {
@@ -963,7 +930,6 @@
             "1209",
             "1402"
           ],
-          "displayRulingDate": "10/12/29",
           "memberName": "ハーピィ・レディ３"
         },
         {
@@ -980,7 +946,6 @@
             "1209",
             "1402"
           ],
-          "displayRulingDate": "13/10/11",
           "memberName": "ハーピィ・レディ３"
         },
         {
@@ -997,7 +962,6 @@
             "1209",
             "1402"
           ],
-          "displayRulingDate": "14/04/27",
           "memberName": "ハーピィ・レディ３"
         },
         {
@@ -1014,7 +978,6 @@
             "1209",
             "1402"
           ],
-          "displayRulingDate": "10/05/21",
           "memberName": "ハーピィ・レディ３"
         }
       ],
