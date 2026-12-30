@@ -63,9 +63,9 @@ window.DestinationGuide = (() => {
         </tbody>`).join('')}
       </table>
       <ul>
-        <li>グレイヴ・キーパーは、他のモンスター同士の戦闘にも適用する。</li>
-        <li>メロウガイストは、デッキに戻す効果を発動し、適用した場合。</li>
-        <li>混沌の黒魔術師は3環境とも禁止カード。比較のため、エラッタ前の効果を掲載。</li>
+        <li>《グレイヴ・キーパー》の効果は、他のモンスター同士の戦闘にも適用する。</li>
+        <li>《イビリチュア・メロウガイスト》の欄は、デッキに戻す効果を発動し、適用した場合の行き先を示す。</li>
+        <li>《混沌の黒魔術師》は３環境とも禁止カード。比較のため、エラッタ前の効果を掲載。</li>
       </ul>
     </section>
     <section aria-labelledby="dest-fissure">
@@ -86,7 +86,7 @@ window.DestinationGuide = (() => {
           <tr><th scope="row">永続魔法</th><td class="dest-example">${card(beasts,'魔法＆罠ゾーンに置かれた「宝玉獣」',pegasus)}</td>${result('grave')}</tr>
         </tbody>
       </table>
-      <p class="dest-foot">※ 3環境とも除外。1402環境のみ、当時は調整中だったため「難解」扱い。</p>
+      <p class="dest-foot">※ 本サイトでは３環境とも除外する。1402環境では当時「調整中」だったため、この環境のみ「難解」として扱う。</p>
     </section>`;
   }
   function index() {

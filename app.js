@@ -47,6 +47,7 @@ function setEnvironmentMode(mode) {
   updateMerrowExamples(environmentMode);
   window.applyDisclosureUpdates615([merrowCard], environmentMode);
   applyCardStyle(merrowCard);
+  window.applyCopyEdits623([merrowCard]);
   selectedEnvironments.clear();
   environmentModes[environmentMode].forEach(e => selectedEnvironments.add(e));
   document.querySelectorAll('input[name="environmentMode"]').forEach(input => {
@@ -533,6 +534,7 @@ window.applyFusionRulings612(allRulings);
 window.applyDisclosureUpdates613(allRulings);
 window.applyDisclosureUpdates614(allRulings, difficultRulingNotice);
 window.applyDisclosureUpdates615(allRulings);
+window.applyCopyEdits623(allRulings);
 const merrowCard = allRulings.find(item => item.name === "イビリチュア・メロウガイスト");
 
 const relatedCardsByName = new Map(allRulings.map((item) => [normalize(item.name), new Map()]));
@@ -770,7 +772,7 @@ function qaCopyButton() {
   return `<div class="qa-bottom">
     <button type="button" class="qa-copy copy-icon">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
-      <span aria-live="polite">QA全文をコピー</span>
+      <span aria-live="polite">Q&A全文をコピー</span>
     </button>
   </div>`;
 }
@@ -1553,7 +1555,7 @@ function syncSearchGallery() {
 function guidePositionLinks(name) {
   const links = [];
   if (window.DAMAGE_MANUAL_CARDS?.has(name)) {
-    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=603&card=' + encodeURIComponent(name)]);
+    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=623&card=' + encodeURIComponent(name)]);
   }
   for (const [key, guide] of Object.entries(window.MR2Guides || {})) {
     if (guide.names.includes(name)) links.push([key, guide.title, window.mr2GuideURL(key, name)]);
@@ -1653,7 +1655,7 @@ function returnToGuide() {
   if (history.length > 1 && document.referrer.split('?')[0] === new URL(page, location.href).href) {
     history.back();
   } else {
-    location.replace(damage ? page + '?v=603&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
+    location.replace(damage ? page + '?v=623&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
   }
 }
 backToDamage?.addEventListener('click', returnToGuide);
@@ -1763,7 +1765,7 @@ function buildAdvancedFilters() {
     <details class="filter-section filter-section--${group.id}">
       <summary>${escapeHtml(group.label)} <span class="selection-summary" data-group-summary="${group.id}">指定なし</span></summary>
       <fieldset class="advanced-filter-group"><legend class="visually-hidden">${escapeHtml(group.label)}</legend>
-      <p class="filter-help">複数選択時は、いずれかに該当するカードを表示します。</p>
+      <p class="filter-help">同じ項目で複数選ぶと、どれかに当てはまるカードを表示します。別の項目も選ぶと、両方の条件に合うカードに絞り込みます。</p>
       <div class="advanced-filter-options">${group.options.map((option, index) => {
         const id = `filter-${group.id}-${index}`;
         const term = searchConfig.terms.find(term => term.label === option);
@@ -1872,7 +1874,7 @@ async function showExistingNewRulings(tokens, directIdMatch, generation) {
       until = performance.now() + 7;
     }
   }
-  if (!total) section.insertAdjacentHTML('beforeend', '<p class="existing-rulings-empty">この表示条件に該当する新規裁定は、まだ登録されていません。</p>');
+  if (!total) section.insertAdjacentHTML('beforeend', '<p class="existing-rulings-empty">この条件に合う新規裁定は、まだ登録されていません。</p>');
   extraRulings.replaceChildren(section);
   return total;
 }
@@ -1994,7 +1996,7 @@ async function render() {
     const target = findCard(referencedCardName);
     count.textContent = target ? 'カード参照中' : '未掲載';
     const outside = target && !environmentMatches(target.environments);
-    list.innerHTML = `<div class="reference-notice" role="status">${outside ? `このカードは選択中の${escapeHtml(environmentMode.split('-')[0])}環境${environmentMode.endsWith('-only') ? '（新規のみ）' : ''}の表示対象外です。参考として表示しています。` : '選択中の環境を維持してカードを参照しています。'}<button type="button" data-reference-back>${fromGuide && cardNavigationStack.length === 1 ? guideBackLabel : cardNavigationStack.at(-1)?.destinationOrigin ? '早見表に戻る' : '元の裁定へ戻る'}</button></div>` + (target ? renderCard(target, 'reference') : '<p>このカードは未掲載です。</p>');
+    list.innerHTML = `<div class="reference-notice" role="status">${outside ? `このカードは選択中の${escapeHtml(environmentMode.split('-')[0])}環境${environmentMode.endsWith('-only') ? '（新規のみ）' : ''}の表示対象外です。参考として表示しています。` : '環境の設定はそのままです。'}<button type="button" data-reference-back>${fromGuide && cardNavigationStack.length === 1 ? guideBackLabel : cardNavigationStack.at(-1)?.destinationOrigin ? '早見表に戻る' : '元の裁定へ戻る'}</button></div>` + (target ? renderCard(target, 'reference') : '<p>このカードは未掲載です。</p>');
     return;
   }
   const tokens = searchTokens(submittedQuery);
@@ -2077,7 +2079,7 @@ async function render() {
     return;
   }
   if (submittedQuery && !emptyState.hidden && searchInput.value.trim() === submittedQuery) {
-    queryNotice.textContent = '該当するカード・裁定がありません。カード名や検索条件を変えてお試しください。';
+    queryNotice.textContent = 'カードや裁定が見つかりませんでした。カード名や絞り込み条件を変えて、もう一度検索してください。';
     queryNotice.hidden = false;
   }
   if (!query) {
@@ -2102,7 +2104,7 @@ async function render() {
   }
   showCardGroups([
     ...(staged ? [] : primary),
-    { title: "Q&Aに該当カードあり", items: qaMatches },
+    { title: "Q&Aが検索条件に合うカード", items: qaMatches },
     { title: "その他の該当カード", items: otherMatches }
   ], staged);
 }
@@ -2141,7 +2143,7 @@ document.querySelector(".result-section").addEventListener("click", async (event
     const url = qaShareUrl(name);
     openMenu("contact");
     menuPageBody.insertAdjacentHTML("afterbegin", `<section class="card-contact-link"><h3>《${escapeHtml(name)}》のお問い合わせ</h3>
-      <p>下のカードリンクを問い合わせに添えてください。</p>
+      <p>お問い合わせの際は、下にあるカードのリンクを添えてください。</p>
       <a class="inquiry-share" href="${escapeHtml(url)}">カードリンクを共有・コピー</a>
       <span role="status"></span></section>`);
     return;
@@ -2196,7 +2198,7 @@ document.querySelector(".result-section").addEventListener("click", async (event
     label.textContent = copied ? "コピーしました" : "コピーできませんでした";
     copyButton.classList.toggle("is-copied", copied);
     window.setTimeout(() => {
-      label.textContent = "QA全文をコピー";
+      label.textContent = "Q&A全文をコピー";
       copyButton.classList.remove("is-copied");
     }, 1600);
     return;

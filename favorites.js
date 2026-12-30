@@ -10,7 +10,7 @@
   let selectedCard = null;
   window.SITE_MENU_PAGES.favorites = {
     title: 'お気に入りカード',
-    html: '<p class="favorites-note">対戦中によく聞かれる裁定は、質問の横にある☆で保存できます。カード画像をタップすると、そのカードに保存した裁定の一覧が開きます。</p><p class="favorites-device">このブラウザに保存されます。</p><div id="favoriteRulings"></div>'
+    html: '<p class="favorites-note">質問の横の☆を押すと、その裁定がお気に入りに入ります。カードを選ぶと、保存した裁定を一覧で確認できます。★を押すとお気に入りから外せます。</p><p class="favorites-device">お気に入りはこのブラウザに保存されます。</p><div id="favoriteRulings"></div>'
   };
 
   function currentLocation(record) {
@@ -55,7 +55,7 @@
     const preview = original && (window.CARD_IMAGE_PREVIEWS?.[original] || original);
     const image = preview ? `<img src="${escapeHtml(preview)}" data-original="${escapeHtml(original)}" alt="" loading="lazy" decoding="async">` : '';
     const label = escapeHtml(displayBfText(name));
-    return `<button type="button" class="favorite-tile" data-favorite-select="${escapeHtml(name)}" aria-label="${label}の保存した裁定" title="${label}">${image}<span${image ? ' hidden' : ''}>${label}</span></button>`;
+    return `<button type="button" class="favorite-tile" data-favorite-select="${escapeHtml(name)}" aria-label="${label}に関する保存済みの裁定" title="${label}">${image}<span${image ? ' hidden' : ''}>${label}</span></button>`;
   }
 
   function savedQuestions(name, records) {
@@ -90,7 +90,7 @@
     selectedCard = null;
     pageIndex = Math.max(0, Math.min(pageIndex, pageCount - 1));
     if (!pageCount) {
-      host.innerHTML = '<p class="favorites-empty">まだ保存した裁定はありません。</p>';
+      host.innerHTML = '<p class="favorites-empty">お気に入りに登録した裁定はまだありません。</p>';
       return;
     }
     const start = pageIndex * pageSize;

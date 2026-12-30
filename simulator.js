@@ -130,7 +130,7 @@ window.ShrinkSimulator = (() => {
     const live=parts.filter(p=>p.id && !p.ended && (p.aura||p.equip||p.turn||p.generic||p.self));
     $("#ssStatus").innerHTML=`${states.length?`<div class="ss-flags">${states.map(v=>`<span>${v}</span>`).join("")}</div>`:""}
       <div class="ss-current" role="status">${last?`<b>${esc(last.label)}${last.skipped?"（適用なし）":""}</b> ${esc(last.note)}`:
-      "モンスターを選び、効果を解決する順にタップしてください。適用条件はご自身でご確認ください。"}</div>
+      "モンスターを選び、効果を解決する順にカードをタップしてください。適用条件はご自身で確認してください。"}</div>
       ${!destroyed && live.length?`<button class="ss-active" data-act="active">${icon("stack")}効果の変更・解除（${live.length}）${icon("arrow")}</button>`:""}`;
     $(".ss-controls").hidden=destroyed;
     pad();
@@ -201,7 +201,7 @@ window.ShrinkSimulator = (() => {
     }
     submit(data);
   }
-  const replacing=()=>events.length?'<div class="ss-warning">対象を変更すると現在の履歴を消去します。</div>':"";
+  const replacing=()=>events.length?'<div class="ss-warning">計算するモンスターを変更すると、今の計算履歴が消えます。</div>':"";
   function choose() {
     panel("モンスターを検索",`<input id="ssQuery" type="search" placeholder="カード名・読み・通称" aria-label="モンスターを検索" autocomplete="off">
       <button data-act="manual" class="ss-text">${icon("pen")}攻守を手入力する</button>${replacing()}<div id="ssResults"></div>`);
@@ -211,7 +211,7 @@ window.ShrinkSimulator = (() => {
         ["サイバー・ドラゴン","青眼の白龍","神聖なる球体","カードガンナー","魔導戦士ブレイカー","トラゴエディア","神獣王バルバロス","冥府の使者カイエントークン","ガチガチガンテツ"].map(n=>cards.get(n)).filter(Boolean);
       list.innerHTML=choices.map(c=>`<button type="button" data-target="${esc(c.name)}">${image(c)}
         <span>${esc(c.name)}<small>${esc(c.attribute)}　${esc(c.race)}　攻 ${num(c.atk)} / 守 ${num(c.def)}</small></span>${icon("arrow")}</button>`).join("")
-        || "該当するモンスターが見つかりません。攻守を手入力できます。";
+        || "モンスターが見つかりません。「攻守を手入力する」から数値を入力できます。";
     }
     input.oninput=search;
     input.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();list.querySelector("button")?.click();}};
@@ -246,7 +246,7 @@ window.ShrinkSimulator = (() => {
         return tokens.every(t=>values.some(s=>s.includes(t)));
       });
       $("#ssMatches").innerHTML=names.map(k=>padButton(k,true)).join("") ||
-        '<div class="ss-note">該当する効果は未対応です。汎用効果から数値を指定できます。</div><button type="button" class="ss-text" data-act="generic">汎用効果を開く</button>';
+        '<div class="ss-note">この効果には対応していません。「汎用効果」で数値を指定できます。</div><button type="button" class="ss-text" data-act="generic">汎用効果を開く</button>';
     }
     $("#ssQuery").oninput=search;
     search();
@@ -349,11 +349,11 @@ window.ShrinkSimulator = (() => {
       case "help":
         return panel("使い方・計算根拠",`<div class="ss-help">
           <h4>１体の攻撃力・守備力を計算</h4>
-          <p>モンスターを検索するか、元々の攻守を手入力します。カードをタップして、効果を解決する順に追加します。発動条件、対象にできるか、適用するタイミングはご自身で確認してください。</p>
+          <p>モンスターを検索するか、元々の攻撃力・守備力を手入力します。効果を解決する順にカードをタップしてください。発動条件を満たすか、対象に取れるか、いつ適用するかはご自身で確認してください。</p>
           <p>選択したモンスター自身の効果も、必要に応じて「対応カード」や「汎用効果」から追加します。手札や素材の数などを最初に指定した効果は、自動で計算に含めます。</p>
-          <p>環境を切り替えると同じ履歴で再計算します。環境ごとのカードの使用可否は判定しません。</p>
-          <h4>効果が外れたとき</h4><p>「効果の変更・解除」で、装備の破壊や適用終了を記録できます。処理済みの効果の発動を取り消すには「１つ戻す」を使います。</p>
-          <p>汎用効果は指定した数値の操作です。個別の裁定や盤面の変化は自動で判定しません。半分にしたときの端数は<a href="https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=11530&amp;ope=5&amp;request_locale=ja" target="_blank" rel="noopener noreferrer">公式データベース</a>に従い四捨五入します。</p>
+          <p>環境を切り替えると、同じ履歴で再計算します。その環境で各カードを使えるかどうかは判定しません。</p>
+          <h4>効果が外れたとき</h4><p>装備の破壊や効果の適用終了は「効果の変更・解除」で記録します。計算履歴の最後の操作は「１つ戻す」で取り消せます。</p>
+          <p>「汎用効果」では、指定した数値や計算方法で攻撃力・守備力を計算します。個別の裁定や盤面の変化は自動で判定しません。半分にしたときの端数は<a href="https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=11530&amp;ope=5&amp;request_locale=ja" target="_blank" rel="noopener noreferrer">公式データベース</a>に従い四捨五入します。</p>
           <h4>本サイトの関連項目</h4>${[rules.add,rules.fix,rules.self,"収縮","巨大化"].map(n=>link(n)).join("")}</div>`);
     }
   }

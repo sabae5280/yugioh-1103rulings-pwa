@@ -24,7 +24,7 @@
     figures.src='./valley-characters.webp?v=519';
   }
   try {await Promise.all([load(mode+'-examples'),load(mode+'-board'),paper.decode(),figures?.decode()]);}
-  catch {viewport.textContent='早見表を読み込めませんでした。通信を確認し、再読み込みしてください。';return;}
+  catch {viewport.textContent='早見表を読み込めませんでした。通信状況を確認して、ページを再読み込みしてください。';return;}
   const rows=window.chartRows, notes=window.chartNotes;
   // Drawing coordinates are points on the original 792 × 612 artboard. Keep four CSS pixels per unit.
   const [ox,oy,width,height]=valley?[28.4,34.4,738.4,547.7]:[6.8,5.7,777.1,573.7];
@@ -253,7 +253,7 @@
       if(matching)caption.append(button(matching.title+'　›',()=>showGroup(matching),'categoryLink'));
       top.append(art(id),caption);body.append(top,node('p','desc',note||a.desc));
       if(note&&note!==a.desc)body.append(p(a.desc));
-      if(cid)body.append(sub('サイト未収録のため、カード情報は公式DBで開きます。現行のテキストと当時の扱いが異なる場合があります。'));
+      if(cid)body.append(sub('このカードは本サイトに未掲載のため、公式DBでカード情報を開きます。現行のテキストと当時の扱いが異なる場合があります。'));
       body.append(link(cid?'公式カード情報を開く ↗':'サイトの個別裁定を見る　›',cardLink(id),'detail',!!cid));
       body.append(line('表の掲載位置を見る',()=>go(key,id)));
       const other=listFor(id).filter(k=>k!==key);
@@ -334,9 +334,9 @@
   // An unsuccessful attempt still counts unless the activation itself was negated.
   function judge(step=0){
     const steps=[
-      ['⓪　発動の前提','次の３つをすべて満たしていますか？','デッキに３枚以上ある。デッキからカードを手札に加えられる。このターン、自分は《強欲で謙虚な壺》をまだ発動していない。発動自体を無効にされた分は数えません。'],
-      ['①　このターンの行動','自分が特殊召喚に成功したか、特殊召喚を試みましたか？','特殊召喚を行う効果の発動も含めます。任意の特殊召喚を実際に選ばなかっただけなら、その件は数えません。'],
-      ['②　特殊召喚の成否','このターン、１度でも自分が特殊召喚に成功しましたか？','すでに場を離れていても数えます。相手の《カオスポッド》の効果で自分が特殊召喚した場合も含みます。']
+      ['⓪　発動の前提','次の３つの条件を全て満たしていますか？','デッキに３枚以上ある。デッキからカードを手札に加えられる。このターン、自分は《強欲で謙虚な壺》をまだ発動していない。発動自体を無効にされた分は数えません。'],
+      ['①　このターンの行動','このターン、自分は特殊召喚に成功したか、特殊召喚を試みましたか？','特殊召喚を行う効果を発動した場合も含みます。特殊召喚するかどうかを選べる効果で、特殊召喚を選ばなかった場合は数えません。'],
+      ['②　特殊召喚の成否','このターン、１度でも自分が特殊召喚に成功しましたか？','特殊召喚したモンスターが既にフィールドを離れていても数えます。相手の《カオスポッド》の効果で自分が特殊召喚した場合も含みます。']
     ];
     function verdict(ok,reason,key){
       open('判定結果',()=>{
@@ -352,11 +352,11 @@
       open(label,()=>{
         body.append(node('h3','',q),p(hint));
         body.append(line('はい',()=>step===2?verdict(false,'自分が特殊召喚を行ったターンには発動できません。','intro'):judge(step+1)));
-        body.append(line('いいえ',()=>step===0?verdict(false,'３つの前提をすべて満たす必要があります。','intro'):step===1?verdict(true,'このターン、自分は特殊召喚を試みていません。','intro'):judge(3)));
+        body.append(line('いいえ',()=>step===0?verdict(false,'発動には３つの条件を全て満たす必要があります。','intro'):step===1?verdict(true,'このターン、自分は特殊召喚を試みていません。','intro'):judge(3)));
       });
     }else{
       open('③　何が無効になりましたか？',()=>{
-        body.append(p('該当するものをすべて選択してください。複数回試みた場合は、すべての結果を確認します。'));
+        body.append(p('該当するものを全て選んでください。特殊召喚を複数回試みた場合は、１回ごとの結果を確認してください。'));
         const form=node('form');
         const cases=[
           ['A',true,'魔法・罠カードの発動自体が無効'],
@@ -371,7 +371,7 @@
           const items=cases.filter((_,i)=>form.elements[i].checked);
           const blocked=items.find(c=>!c[1]);
           if(!items.length)return;
-          verdict(!blocked,blocked?blocked[0]+' に該当する行動があり、特殊召喚を試みたことが残ります。':'選択したすべての効果・カードについて、発動そのものが無効になっています。',(blocked||items[0])[0]);
+          verdict(!blocked,blocked?blocked[0]+'に該当するため、このターンは特殊召喚を試みた扱いになります。':'選んだカードや効果は、いずれも発動自体が無効になっています。',(blocked||items[0])[0]);
         },'primary line');
         apply.disabled=true;
         for(const [key,,message] of cases){
@@ -429,7 +429,7 @@
       body.append(node('h3','','発動を無効にしたか、効果を無効にしたか'),p('《神の警告》で《死者蘇生》の発動を無効にされた場合はＡ、シンクロ召喚を無効にされた場合はＤです。《王宮の弾圧》は特殊召喚する効果の発動自体を無効にはしません。'),
         node('h3','','環境による違い'),p('《王宮の弾圧》と旧効果の《未来融合－フューチャー・フュージョン》は1103では制限、1209では禁止です。両環境の例を併記しています。'));
     }
-    body.append(sub('個別の回答が残っていない例には、当時の共通ルールや類似裁定による判断も含まれます。大会では当日のジャッジの判断を優先してください。'),
+    body.append(sub('個別の回答が残っていない事例の一部は、当時の共通ルールや類似裁定をもとに本サイトで判断しています。大会では当日のジャッジの判断を優先してください。'),
       link('関連する個別Ｑ＆Ａを見る　›',cardLink(0)));
   });
   $('print').onclick=()=>open('Ａ３横・１ページ',()=>{

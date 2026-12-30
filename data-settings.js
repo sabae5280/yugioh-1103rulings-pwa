@@ -24,11 +24,11 @@ window.ArchiveStorage = (() => {
       </section>
       <section>
         <h3>画像の一括保存</h3>
-        <p>通常は裁定を優先し、画像は表示時に保存します。オフラインで画像も見たいときは、事前に一括保存できます。</p>
-        <p>カード・デッキ・監修バナー・資料などが対象です。外部の画像とPDFは除きます。</p>
+        <p>裁定データは自動で保存されます。画像は表示したときに保存されます。まだ開いていない画像もオフラインで見たい場合は、事前に「全画像を保存」を押してください。</p>
+        <p>カードやデッキ、監修バナー、資料などの画像を保存します。外部サイトの画像とPDFは対象外です。</p>
         <div class="storage-summary">
           <strong data-plan>未保存の画像を確認中…</strong>
-          <span>Wi-Fi推奨。この画面を離れると中断します。</span>
+          <span>Wi-Fiでの保存をおすすめします。この画面を離れると保存が中断されます。</span>
           <progress data-progress aria-label="画像の保存状況" hidden></progress>
           <div role="status" data-result></div>
         </div>
@@ -126,8 +126,8 @@ window.ArchiveStorage = (() => {
       item("core").textContent = saved.core ? "保存済み" : "保存を確認できません";
       item("images").textContent = count(saved.images) + " 枚";
       item("size").textContent = size(saved.bytes) + (saved.partial ? "（一部を除く）" : "");
-      item("plan").textContent = !catalog ? "画像一覧を取得できません。「更新を確認」で再試行できます。"
-        : !saved.core ? "裁定データの保存後に利用できます。「更新を確認」をお試しください。"
+      item("plan").textContent = !catalog ? "画像一覧を読み込めませんでした。「更新を確認」を押してもう一度お試しください。"
+        : !saved.core ? "裁定データの保存が終わると、画像を一括保存できます。「更新を確認」を押してください。"
         : available ? `未保存 ${count(saved.missing.length)} 枚 ／ 約 ${size(saved.remaining)}`
         : `全 ${count(catalog.size)} 枚を保存済みです。`;
     } else if (!busy) {
@@ -200,7 +200,7 @@ window.ArchiveStorage = (() => {
           }
         } catch (e) {
           if (!controller.signal.aborted) {
-            error = e.name === "QuotaExceededError" ? "端末の空き容量が不足しています。" : "画像を保存できませんでした。通信と空き容量をご確認ください。";
+            error = e.name === "QuotaExceededError" ? "端末の空き容量が不足しています。" : "画像を保存できませんでした。通信状況と端末の空き容量をご確認ください。";
             stop();
           }
         } finally {
@@ -216,14 +216,14 @@ window.ArchiveStorage = (() => {
       transfer = null;
       progress.hidden = true;
     }
-    return controller.signal.aborted ? (error || "保存を中断しました。") + "次回は未保存分から再開できます。"
+    return controller.signal.aborted ? (error || "保存を中断しました。") + "次回はまだ保存していない画像から再開できます。"
       : `${count(done)} 枚を保存しました。`;
   }
 
   async function run(action) {
     if (busy) return;
     if (action === "save" && !confirm(`未保存の画像 ${count(saved.missing.length)} 枚（約 ${size(saved.remaining)}）を保存しますか？\nWi-Fiでのご利用をおすすめします。`)) return;
-    if (action === "clear" && !confirm("このサイトに保存した画像を削除しますか？\n裁定データとお気に入りは残ります。")) return;
+    if (action === "clear" && !confirm("この端末に保存した本サイトの画像を削除しますか？\n裁定データとお気に入りは残ります。")) return;
     busy = action;
     display();
     const label = {check: "version", clear: "cleared", save: "result"}[action];
