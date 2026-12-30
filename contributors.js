@@ -103,7 +103,8 @@
   const byEnvironment = {
     "1103": [...profiles, ...lastRow1103],
     "1209": [{
-      deck: "ヴェルズ", name: "momo", accent: "#bc9bff",
+      deck: "ヴェルズ", name: "momo",
+      banners: ["momo-evilswarm-1", "momo-evilswarm-2", "momo-evilswarm-3"],
       links: { X: "https://x.com/momo_4u?s=20", note: "https://note.com/momo_4u", blog: "https://ameblo.jp/momoleon4u/" }
     }, {
       deck: "セイクリッド", name: "ミラ", gallery: "1209-constellar",

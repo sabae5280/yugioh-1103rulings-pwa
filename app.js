@@ -1845,7 +1845,7 @@ function existingRulingCard({item, entries}, index) {
         <button class="ruling-toggle" type="button" aria-expanded="true" aria-controls="existing-ruling-${index}">
           ${typeBadge(item)}<span class="card-name">${cardTitle(item)}</span>${effectIcon(item)}<span class="chevron" aria-hidden="true">⌄</span>
         </button>
-        <div id="existing-ruling-${index}" class="ruling-body" data-loaded="true" data-card-name="${escapeHtml(item.name)}">${memberSections((card, subset) => qaPanel(item, subset))}</div>
+        <div id="existing-ruling-${index}" class="ruling-body" data-loaded="true" data-card-name="${escapeHtml(item.name)}">${qaPanel(item, entries)}</div>
       </article>`;
 }
 

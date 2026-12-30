@@ -1,4 +1,6 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-30","batch":"2026-12-30-v624","implementer":"Codex","card":"【ヴェルズ】","menuPage":"credits","credit":"1209-evilswarm","change":"監修バナー追加","summary":"1209環境の【ヴェルズ】にmomo氏の監修バナーを３種追加しました。"},
+  {"date":"2026-12-30","batch":"2026-12-30-v624","implementer":"Codex","card":"裁定検索","menuPage":"guide","change":"表示不具合の修正","summary":"1209・1402の新規カードと新規裁定に絞り込んだ際、既存カードの新規裁定があると検索結果を表示できない不具合を修正しました。"},
   {"date":"2026-12-30","batch":"2026-12-30-v623","implementer":"Codex","card":"本サイトについて","change":"案内文の校正","summary":"本サイトの紹介、使用上の注意、理念・方針、監修協力者の役割、検索や保存の説明を見直しました。","menuPage":"about"},
   {"date":"2026-12-30","batch":"2026-12-30-v623","implementer":"Codex","card":"ダメージステップ表","change":"説明文の校正","summary":"ダメージ計算後の区分とリバース効果の説明を整理しました。","menuPage":"damageStep"},
   {"date":"2026-12-30","batch":"2026-12-30-v623","implementer":"Codex","card":"アーマード・サイキッカー","change":"概要校正","summary":"概要の表記と言い回しを整えました。"},
