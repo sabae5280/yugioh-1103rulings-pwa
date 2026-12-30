@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v620";
+const CACHE_NAME = "rulings-1103-v621";
 const MEDIA_CACHE = "gb-archive-media";
 const VERSION = CACHE_NAME.split("-v").pop();
 const SCOPE = self.registration.scope;

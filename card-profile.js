@@ -154,6 +154,7 @@ window.GBProfile = (() => {
   };
   const unclassifiedPrefix = '分類されない効果：';
   const unclassifiedNotes = {
+    '攻撃宣言の制限': 'ダメージ計算時に適用し、戦闘を行った相手モンスターの攻撃宣言を指定された期間封じます。',
     '儀式召喚のリリース': '指定された儀式モンスターを儀式召喚する際、このカード１枚を必要な分のリリースとして使用できます。',
     '表示形式による効果の獲得': '攻撃表示か守備表示かに応じて、記載された効果を得ます。「ディフォーマー」の分類は2014年1月10日付の共通裁定に基づきます。',
     'バトルフェイズのスキップ': '指定されたターンのバトルフェイズを飛ばします。この処理はチェーンを作りません。',
@@ -461,7 +462,7 @@ window.GBProfile = (() => {
 
   function indexedPassages(d, item, key, text, version, lines, material) {
     const entry = window.GBEffectRows?.[key];
-    const overview = item.overview || item.summary || '';
+    const overview = item.memberOverviews?.[d.name] || item.overview || item.summary || '';
     if (!entry || fingerprint(text) !== entry[0]) return '';
     const notes = basicLines(overview);
     if (fingerprint(notes.join('\n')) !== entry[1]) return '';
@@ -561,7 +562,7 @@ window.GBProfile = (() => {
               continue;
             }
             const text = d.parent ? d.note : d.texts[version];
-            const basic = basicLines(item.overview || item.summary || '');
+            const basic = basicLines(item.memberOverviews?.[d.name] || item.overview || item.summary || '');
             if (fingerprint(text) !== (custom ? custom.verified.text[version] : entry[0])) {
               flag('カードテキストが登録時から変わっています。');
               continue;
@@ -896,6 +897,9 @@ window.GBProfile = (() => {
     const btn=e.target.closest('[data-gbp-tab]');
     if(!btn)return;
     const panel=btn.closest('.gbp');
+    panel.closest('.ruling-body')?.querySelectorAll('[data-member-content]').forEach(el => {
+      el.hidden = el.dataset.memberContent !== btn.dataset.profileName;
+    });
     panel.querySelectorAll('[data-gbp-tab]').forEach(t=>t.setAttribute('aria-pressed',String(t===btn)));
     panel.querySelectorAll('[data-gbp-sheet]').forEach(el=>el.hidden=el.dataset.gbpSheet!==btn.dataset.gbpTab);
   });

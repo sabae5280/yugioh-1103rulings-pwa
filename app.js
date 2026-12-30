@@ -1570,14 +1570,21 @@ function renderCardBody(item, sharedEntry = null) {
   const entries = visibleQaEntries(item);
   // A ruling listed under an existing card's new rulings can have separate environment metadata.
   if (sharedEntry && !entries.includes(sharedEntry)) entries.push(sharedEntry);
-  const jump = entries.length ? `<button type="button" class="qa-section-jump">Q&amp;A ${entries.length}件 ↓</button>` : "";
+  function memberSections(renderSection) {
+    if (!item.memberOverviews) return renderSection(item, entries);
+    return Object.entries(item.memberOverviews).map(([name, overview], index) => {
+      const content = renderSection({...item, overview}, entries.filter(entry => entry.memberName === name));
+      return `<div data-member-content="${escapeHtml(name)}"${index ? " hidden" : ""}>${content}</div>`;
+    }).join("");
+  }
+  const jump = memberSections((card, entries) => entries.length ? `<button type="button" class="qa-section-jump">Q&amp;A ${entries.length}件 ↓</button>` : "");
   const category = item.type === "category";
   const art = (category ? categoryCoverPanel(item) : imagePanel(item)).replaceAll("クリックで拡大", "拡大表示");
   const profile = window.GBProfile?.render(item, art, environmentMode);
   const cover = profile || (category ? art :
     `<div class="image-column${item.imageVariants?.length ? " image-column--variants" : ""}">${art}</div>`);
   const content = `<div class="${category ? 'category-overview' : 'card-profile'}">
-    ${cover}${overviewPanel(item)}
+    ${cover}${memberSections(overviewPanel)}
   </div>`;
 
   return `${jump}${content}
@@ -1586,7 +1593,7 @@ function renderCardBody(item, sharedEntry = null) {
       ${guidePositionLinks(item.name)}
       ${damageStepReferencePanel(item)}
       ${supplementalImagesPanel(item)}
-      ${qaPanel(item, entries)}
+      ${memberSections((card, subset) => qaPanel(item, subset))}
       ${relatedPanel(item)}
       ${externalArticlesPanel(item)}
       ${tagsPanel(item)}
@@ -1836,7 +1843,7 @@ function existingRulingCard({item, entries}, index) {
         <button class="ruling-toggle" type="button" aria-expanded="true" aria-controls="existing-ruling-${index}">
           ${typeBadge(item)}<span class="card-name">${cardTitle(item)}</span>${effectIcon(item)}<span class="chevron" aria-hidden="true">⌄</span>
         </button>
-        <div id="existing-ruling-${index}" class="ruling-body" data-loaded="true" data-card-name="${escapeHtml(item.name)}">${qaPanel(item, entries)}</div>
+        <div id="existing-ruling-${index}" class="ruling-body" data-loaded="true" data-card-name="${escapeHtml(item.name)}">${memberSections((card, subset) => qaPanel(item, subset))}</div>
       </article>`;
 }
 
@@ -2123,7 +2130,7 @@ document.querySelector(".result-section").addEventListener("click", async (event
   }
   const sectionJump = event.target.closest('.qa-section-jump');
   if (sectionJump) {
-    const heading = sectionJump.closest('.ruling-body').querySelector('.qa-section-heading');
+    const heading = [...sectionJump.closest('.ruling-body').querySelectorAll('.qa-section-heading')].find(el => !el.closest('[data-member-content][hidden]'));
     heading.focus({preventScroll: true});
     heading.scrollIntoView({block: 'start'});
     return;
@@ -2157,7 +2164,7 @@ document.querySelector(".result-section").addEventListener("click", async (event
     body.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     const qa = [...body.querySelectorAll('[data-qa-id]')].find(el => el.dataset.qaId === qaJump.dataset.qaJump);
-    if (qa) { qa.open = true; qa.scrollIntoView({behavior:'smooth', block:'start'}); qa.querySelector('summary').focus({preventScroll:true}); }
+    if (qa) { focusProfileMember(body, qa.closest('[data-member-content]')?.dataset.memberContent); qa.open = true; qa.scrollIntoView({behavior:'smooth', block:'start'}); qa.querySelector('summary').focus({preventScroll:true}); }
     return;
   }
   const copyButton = event.target.closest(".qa-copy");
@@ -2351,7 +2358,7 @@ function navigateToCard(name, sourceCardName = "", shared = null, destinationOri
     const body = document.getElementById(button.getAttribute("aria-controls"));
     const entry = shared && target.qa?.find(qa => qaMatchesId(qa, normalizedManagementId(shared.get("qa"))));
     populateCardBody(body, entry);
-    if (member) focusProfileMember(body, member);
+    if (entry?.memberName || member) focusProfileMember(body, entry?.memberName || member);
     button.setAttribute("aria-expanded", "true");
     body.hidden = false;
     if (entry) {
