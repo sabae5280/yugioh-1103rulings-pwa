@@ -1,6 +1,23 @@
 // Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
 (() => {
   const margins = {
+    "./card-dtc3-jp091.webp": [7,9,10,5],
+    "./card-abyr-jp031.webp": [8,11,9,2],
+    "./card-abyr-jp010.webp": [2,8,7,1],
+    "./card-ep12-jp001.webp": [4,7,6,3],
+    "./card-cblz-jp043.webp": [6,8,8,4],
+    "./card-pr03-jp007.webp": [7,10,12,5],
+    "./card-pr03-jp006.webp": [6,10,12,5],
+    "./card-pr03-jp016.webp": [4,7,6,2],
+    "./card-trc1-jp024.webp": [7,10,11,4],
+    "./card-jotl-jp039.webp": [2,4,6,5],
+    "./card-exp4-jp005.webp": [1,7,13,8],
+    "./card-pr02-jp009.webp": [0,5,1,1],
+    "./card-be1-jp051.webp": [6,3,1,2],
+    "./card-dt14-jp043.webp": [0,0,0,0],
+    "./card-abyr-jp057.webp": [7,10,8,3],
+    "./card-ep12-jp042.webp": [7,11,7,1],
+    "./card-ltgy-jp079.webp": [3,9,1,2],
     "./recipe-11074.png": [3,4,3,4],
     "./card-phsw-jp059.webp": [2,7,2,2],
     "./card-sod-jp034.webp": [2,2,3,2],
