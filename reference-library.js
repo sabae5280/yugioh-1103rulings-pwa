@@ -37,7 +37,7 @@
 
   function list(content) {
     content.innerHTML = '<h3>デジタル版</h3><div class="reference-tools"></div>'
-      + window.DestinationGuide.link(window.DestinationGuide.topic)
+      + window.DestinationGuide.link(window.DestinationGuide.topic).replace(window.DestinationGuide.title, 'カードの行き先早見表')
       + '<h3>原本の画像・PDF</h3>'
       + entries.map(e => `<a class="reference-choice" href="#reference=${e.key}" data-reference="${e.key}">${e.name}<span aria-hidden="true">›</span></a>`).join('');
     content.querySelector('.reference-tools').append(...entries.map(entry => chartLink(entry)));

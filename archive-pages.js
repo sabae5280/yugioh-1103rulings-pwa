@@ -14,6 +14,11 @@ window.ArchivePages = (() => {
   const toolPages = ['library','destinations','decision','simulator'];
   let current = '', homeHash = '', homeScroll = 0;
 
+  // One live shelf shared by the home page and the #links bookmark.
+  const bookshelf = document.getElementById('eventBookshelf');
+  function restoreShelf() {
+    if (bookshelf && body.contains(bookshelf)) document.getElementById('archiveHome').append(bookshelf);
+  }
   function isPage(route) {
     return Object.hasOwn(sections, route) || Object.hasOwn(window.SITE_MENU_PAGES, route)
       || toolPages.includes(route) || /^(credit|reference)=[a-z0-9-]+$/.test(route);
@@ -55,7 +60,9 @@ window.ArchivePages = (() => {
     host.querySelectorAll('[data-menu-page]').forEach(link =>
       link.classList.toggle('is-active', link.dataset.menuPage === page));
     if (!keepDirectory) {
-      body.innerHTML = content?.html || '';
+      restoreShelf();
+      if (page === 'links' && bookshelf?.childElementCount) body.replaceChildren(bookshelf);
+      else body.innerHTML = content?.html || '';
       if (page === 'dataSettings') window.ArchiveStorage.open(body.querySelector('#dataSettings'));
       if (page === 'simulator') window.openSimulator(body.querySelector('#shrinkSimulator'));
       if (page === 'decision') window.DecisionFlow.render(body.querySelector('#decisionFlow'));
@@ -88,6 +95,7 @@ window.ArchivePages = (() => {
     delete host.dataset.page;
     delete host.dataset.profile;
     host.hidden = true;
+    restoreShelf();
     body.replaceChildren();
     document.getElementById('archiveHome').hidden = false;
     document.body.classList.remove('menu-open');
@@ -131,7 +139,7 @@ window.ArchivePages = (() => {
     }
     const page = host.dataset.page;
     const parent = fallback || (host.dataset.profile ? 'credits' :
-      current.startsWith('reference=') ? 'library' :
+      current.startsWith('reference=') || page === 'destinations' ? 'library' :
       Object.hasOwn(sections, page) ? 'home' : toolPages.includes(page) ? 'tools' : 'menu');
     if (parent === 'home') {
       history.replaceState(null, '', location.pathname);

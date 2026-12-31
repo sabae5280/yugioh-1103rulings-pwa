@@ -32,10 +32,10 @@
   }
   const links = [
     ['home', 'ホーム', '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.25v-7.5h-5.5V21H4a1 1 0 0 1-1-1Z"/>'],
-    ['favorites', 'お気に入り', '<path d="m12 2.2 3.1 6.2 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.3 2 9.4l6.9-1Z"/>'],
-    ['tools', 'ツール', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7m-3.5-3.5v7"/>'],
     ['credits', 'デッキと監修者', '<path d="m2 7 10-4 10 4-10 4zM2 12l10 4 10-4M2 17l10 4 10-4"/>'],
-    ['menu', 'メニュー', '<g fill="currentColor"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></g>']
+    ['tools', 'ツール', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7m-3.5-3.5v7"/>'],
+    ['favorites', 'お気に入り', '<path d="m12 2.2 3.1 6.2 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.3 2 9.4l6.9-1Z"/>'],
+    ['menu', 'メニュー', '<path d="M3 5.5h18M3 12h18M3 18.5h18" stroke-width="2.5"/>']
   ];
   for (const [page, label, icon] of links) {
     const link = document.createElement('a');

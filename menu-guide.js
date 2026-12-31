@@ -1,56 +1,58 @@
 (() => {
- const menu=document.querySelector('#siteMenu');
- const names=['00-idle','01-blink','02-wave-in','03-wave-smile'];
- const paths=names.map(n=>`./images/guide/death-guide-${n}-site.webp`);
- const variants=['explain','serious','thanks','think'];
- variants.forEach(n=>paths.push(`./images/guide/${n}-open.webp`,`./images/guide/${n}-closed.webp`));
- const pageVariants={admin:4,ai:4,guide:4,links:4,precautions:6,credits:8,philosophy:10,decision:10,contact:3};
- const variantProbability=0.2; // 80% normal, 20% page-specific expression per 8-second selection.
- const messages = {"dataSettings":"裁定は自動で保存！\n画像の保存は\nここで選べマス！","simulator":"《収縮》と《ゲイル》、\nどっちが先デスか？\n\n解決する順番に\nタップしてみてネ！","admin":"更新の記録は\nこちらで確認できマス！","about": "ワタシのターン、ドローデース。\n1103から1402環境まで！\n\n裁定ツアーガイドは\nお任せアレ！", "precautions": "大会ではジャッジの\n指示を優先してネ。", "guide": "２枚のカードは、\n空白で区切って\n検索デス！", "philosophy": "実は元々、\nプレイヤー向けではなく\nイベントの主催とジャッジを\nサポートしたいという思いで\n本サイトは作られたデス。\n\n勿論、プレイヤーさんも\nたくさん使ってくださいネ。", "decision": "裁定を決めるまでの\n流れをご案内しマス！\n\n気になる項目から\n難解な裁定も\n読めマスよ。" , "credits": "様々なテーマに関して、\n今後協力者を追加予定デス！\n\n各デッキの知見がある\n様々なプレイヤーに\n協力していただきまシタ！", "links": "こちらから、各種イベントや\n様々な関連サイトにアクセス\nできマスよ～。", "contact": "カード名や裁定IDを\nDMで教えてネ！"};
- const mobileMessages={"about": "ワタシのターン、\nドローデース。\n1103から\n1402環境まで！\n\n裁定ツアーガイドは\nお任せアレ！", "simulator": "《収縮》と《ゲイル》、\nどっちが先デスか？\n\n解決する順番に\nタップしてみてネ！", "admin": "更新の記録は\nこちらで\n確認できマス！", "precautions": "大会ではジャッジの\n指示を優先してネ。", "guide": "２枚のカードは、\n空白で区切って\n検索デス！", "philosophy": "実は元々、\nプレイヤー向けではなく\nイベントの主催と\nジャッジを\nサポートしたい\nという思いで\n本サイトは\n作られたデス。\n\n勿論、プレイヤーさんも\nたくさん使って\nくださいネ。", "decision": "裁定を決めるまでの\n流れをご案内しマス！\n\n気になる項目から\n難解な裁定も\n読めマスよ。" , "credits": "様々なテーマに関して、\n今後協力者を\n追加予定デス！\n\n各デッキの知見がある\n様々なプレイヤーに\n協力して\nいただきまシタ！", "links": "こちらから、\n各種イベントや\n様々な関連サイトに\nアクセスできマスよ～。", "contact": "カード名や裁定IDを\nDMで教えてネ！"};
- function guidePage() {
-   const page = menu.dataset.page;
-   return page && page !== 'menu' ? page : 'about';
- }
- function messageForPage(){const page=guidePage();return (matchMedia("(max-width:600px)").matches?mobileMessages[page]:null)||messages[page]||messages.about;}
- const host=document.createElement('div');host.className='menu-guide';
- host.innerHTML='<div class="menu-guide__bubble"><span aria-hidden="true" class="menu-guide__measure"></span><span aria-hidden="true" class="menu-guide__typed"></span><span class="visually-hidden"></span></div><div class="menu-guide__portrait"></div>';
- host.querySelector('.visually-hidden').textContent=messageForPage();
- const portrait=host.querySelector('.menu-guide__portrait');
- const images=paths.map((src,i)=>{const img=new Image(512,696);img.fetchPriority="low";img.alt=i===0?'ガイドキャラクターのデスガイド':'';img.className=i===0?'is-current':'';portrait.append(img);return img;});
- menu.querySelector('.site-menu__page').after(host);
- function loadFrame(index){
-  const img=images[index];
-  if(!img.hasAttribute('src')) img.src=paths[index];
-  return img;
- }
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');let generation=0,timers=new Set();
- const typed=host.querySelector('.menu-guide__typed');
- function frame(i){host.dataset.frame=String(i);images.forEach((img,n)=>img.classList.toggle('is-current',n===i));}
- function later(fn,ms){const id=setTimeout(()=>{timers.delete(id);fn();},ms);timers.add(id);}
- function stop(){generation++;timers.forEach(clearTimeout);timers.clear();frame(0);}
- function cycle(){const steps=[[1,90],[0,120],[2,150],[3,220],[2,150]];let i=0;function next(){if(i===steps.length){frame(0);later(cycle,2300+Math.random()*700);return;}const [f,ms]=steps[i++];frame(f);later(next,ms);}next();}
- function randomSegment(page){
- const special=Math.random()<variantProbability;
- const base=special?(pageVariants[page]??0):0;
- host.dataset.expression=base===0?'normal':'variant';frame(base);
- function gesture(){
-  if(base>=4){frame(base+1);later(()=>frame(base),base===8?350:140);}
-  else if(base===3){frame(2);later(()=>frame(3),170);}
-  else {const steps=[[1,0],[0,110],[2,310],[3,480],[2,780],[0,950]];steps.forEach(([f,t])=>later(()=>frame(f),t));}
- }
- later(gesture,2300);later(gesture,5600);later(()=>randomSegment(page),8000);
- }
- async function start(){stop();if(menu.hidden||document.hidden||menu.dataset.profile||menu.dataset.page==="tools")return;const token=generation;const currentPage=guidePage();loadFrame(0);if(currentPage==='simulator'){loadFrame(10);host.dataset.expression='troubled';frame(10);}const message=messageForPage();host.querySelector('.menu-guide__measure').textContent=message;host.querySelector('.visually-hidden').textContent=message;typed.textContent=reduced.matches?message:'';if(reduced.matches)return;
- let count=0;function type(){typed.textContent=message.slice(0,++count);if(count<message.length)later(type,55);}later(type,200);
- const base=pageVariants[currentPage] || 0;
- const frames=currentPage==='simulator'?[10,11]:[0,1,2,3];
- if(base>=4 && currentPage!=='simulator') frames.push(base,base+1);
- await Promise.all(frames.map(i=>loadFrame(i).decode().catch(()=>{})));
- if(token!==generation||menu.hidden||document.hidden)return;const page=guidePage();
- if(page==='simulator'){host.dataset.expression='troubled';frame(10);function blink(){frame(11);later(()=>frame(10),140);later(blink,3000);}later(blink,3000);}else if(page==='about'){host.dataset.expression='normal';later(cycle,800+Math.random()*400);}else randomSegment(page);
- }
- new MutationObserver(start).observe(menu,{attributes:true,attributeFilter:['hidden','data-page','data-profile']});
- matchMedia('(max-width:600px)').addEventListener('change',start);
- document.addEventListener('visibilitychange',start);reduced.addEventListener('change',start);
+  const menu = document.querySelector('#siteMenu');
+  const art = {
+    welcome:'./images/guide635/g01.webp', bow:'./images/guide635/g05.webp',
+    think:'./images/guide635/g06.webp', wink:'./images/guide635/g07.webp',
+    mini:'./images/guide635/g08.webp'
+  };
+  // The original lines are all available on the menu, including those for nested pages.
+  // A bar is an optional break at a Japanese phrase boundary; a newline starts a sentence.
+  const topics = {
+    about:['ようこそ','welcome','ワタシのターン、|ドローデース。\n1103から|1402環境まで！\n裁定ツアーガイドは|お任せアレ！'],
+    guide:['検索のコツ','wink','２枚のカードは、|空白で区切って|検索デス！'],
+    philosophy:['サイトについて','think','実は元々、|プレイヤー向けではなく|イベントの主催と|ジャッジを|サポートしたい|という思いで|本サイトは|作られたデス。\n勿論、|プレイヤーさんも|たくさん使って|くださいネ。'],
+    precautions:['ご利用上の注意','bow','大会ではジャッジの|指示を優先してネ。'],
+    credits:['デッキと監修者','bow','様々なテーマに関して、|今後協力者を|追加予定デス！\n各デッキの知見がある|様々なプレイヤーに|協力して|いただきまシタ！'],
+    links:['各種リンク集','mini','こちらから、|各種イベントや|様々な関連サイトに|アクセスできマスよ～。'],
+    simulator:['収縮ちゃん','think','《収縮》と《ゲイル》、|どっちが先デスか？\n解決する順番に|タップしてみてネ！'],
+    decision:['裁定決定の流れ','think','裁定を決めるまでの|流れをご案内しマス！\n気になる項目から|難解な裁定も|読めマスよ。'],
+    dataSettings:['データ管理','mini','裁定は自動で保存！\n画像の保存は|ここで選べマス！'],
+    admin:['更新記録','mini','更新の記録は|こちらで|確認できマス！'],
+    contact:['お問い合わせ','wink','カード名や裁定IDを|DMで教えてネ！']
+  };
+  const keys = Object.keys(topics);
+  let position = 0;
+  const host = document.createElement('aside');
+  host.className = 'menu-guide';
+  host.setAttribute('aria-label','デスガイドの案内');
+  host.innerHTML = '<div class="guide-lines"><div class="menu-guide__bubble" aria-live="polite" aria-atomic="true"></div>'+
+    '<div class="guide-pager"><button type="button" aria-label="前のセリフ">‹</button><span></span><button type="button" aria-label="次のセリフ">›</button></div></div>'+
+    '<button type="button" class="guide-actor" aria-label="デスガイドをタップして次のセリフへ"></button>';
+  const bubble = host.querySelector('.menu-guide__bubble');
+  const actor = host.querySelector('.guide-actor');
+  const pager = host.querySelector('.guide-pager');
+  function say(n) {
+    position = (n + keys.length) % keys.length;
+    const [subject, pose, line] = topics[keys[position]];
+    bubble.innerHTML = line.split('\n').map(sentence=>'<div>'+window.ArchivePhrases(sentence)+'</div>').join('');
+    actor.replaceChildren(window.ArchiveCharacter(art[pose],'デスガイド'));
+    actor.dataset.pose = pose;
+    pager.querySelector('span').textContent = subject+'　'+(position+1)+' / '+keys.length;
+  }
+  pager.firstElementChild.onclick = () => say(position-1);
+  actor.onclick = pager.lastElementChild.onclick = () => say(position+1);
+  function sync() {
+    const page = menu.dataset.page;
+    if (menu.hidden || menu.dataset.profile || page==='tools' || !page) {
+      host.remove();
+      actor.replaceChildren();
+      return;
+    }
+    if (page==='menu') menu.querySelector('#menuHome').before(host);
+    else menu.querySelector('.site-menu__page').after(host);
+    say(Math.max(0, keys.indexOf(page)));
+  }
+  new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['hidden','data-page','data-profile']});
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',sync);
+  sync();
 })();

@@ -1,0 +1,82 @@
+/* Use the same badges for the main answers, related cards and search results. */
+html .ruling-card :is(.qa-item, .related-ruling, .qa-search-preview) .qa-marker {
+  background: #96dcff;
+  color: #072d47;
+}
+html .ruling-card .answer > span {
+  background: #ffc367;
+  color: #442304;
+}
+html[data-theme="light"] .ruling-card :is(.qa-item, .related-ruling, .qa-search-preview) .qa-marker {
+  background: #126696;
+  color: #fff;
+}
+html[data-theme="light"] .ruling-card :is(.qa-item, .related-ruling) .answer > span {
+  background: #ffcf81;
+  color: #512b00;
+}
+@media (forced-colors: active) {
+  .ruling-card .answer > span { outline: 1px solid currentColor; }
+}
+
+.ruling-card :is(.qa-item, .related-ruling:not(.related-ruling--overview))[open] > summary {
+  background: color-mix(in srgb, var(--accent-link) 8%, var(--card));
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.qa-item > p:has(> .overview-table-link) { margin: 0 12px 10px; }
+.qa-item > p > .overview-table-link { color: var(--accent-link); font-size: .875rem; }
+
+/* Keep both actions the same size even when a status message appears. */
+.ruling-card .qa-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-inline-start: auto;
+  width: min(calc(100% - 24px), 23rem);
+  column-gap: 8px;
+  container: qa-actions / inline-size;
+}
+.qa-bottom .qa-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 3px;
+  background: var(--surface-raised);
+  color: var(--accent-frame);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .8125rem;
+  font-size: clamp(.75rem, 4.05cqi, .875rem);
+  font-weight: 650;
+  line-height: 1.4;
+  text-wrap: balance;
+  scroll-margin-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+.qa-bottom .qa-action svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qa-bottom .qa-action:is(:focus-visible, :hover) { border-color: currentColor; }
+.qa-bottom .qa-copy.is-copied { background: #193e33; color: #abefd6; }
+.qa-site-status {
+  grid-column: 1 / -1;
+  font-size: .8125rem;
+  color: var(--muted);
+  text-align: end;
+}
+.qa-site-status:not(:empty) { padding-top: 5px; }
+@container qa-actions (max-width: 280px) {
+  .qa-bottom .qa-action { flex-direction: column; gap: 3px; padding-inline: 2px; }
+}
+
+/* Activation summaries can include separate paragraphs before the printed effect. */
+.gbp .gbp-card-activation .gbp-line p { white-space: pre-line; }

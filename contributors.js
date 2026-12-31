@@ -260,8 +260,12 @@
 
   window.openContributorDirectory = function (root, initialEra) {
     root.innerHTML = `
-      <div class="credit-tabs" role="tablist" aria-label="監修環境"></div>
+      <div class="credit-view-switch">
+        <div class="credit-tabs" role="tablist" aria-label="監修環境"></div>
+        <button type="button" class="tier-toggle" aria-controls="creditTiers" aria-pressed="false">Tier表</button>
+      </div>
       <section id="creditPanel" role="tabpanel">
+        <div id="creditTiers" class="showcase-tiers" hidden></div>
         <div class="credit-grid"></div>
         <p class="credit-empty" hidden>後日追加予定です。</p>
       </section>
@@ -286,6 +290,9 @@
       </dialog>`;
 
     const tabs = root.querySelector(".credit-tabs");
+    const toolbar = root.querySelector(".credit-view-switch");
+    const tierButton = toolbar.querySelector(".tier-toggle");
+    const tierPanel = root.querySelector("#creditTiers");
     const panel = root.querySelector("#creditPanel");
     const grid = root.querySelector(".credit-grid");
     const dialog = root.querySelector("dialog");
@@ -295,14 +302,14 @@
     const drawer = root.closest(".site-menu__drawer");
     const gallery = dialog.querySelector(".credit-gallery");
     const art = dialog.querySelector(".credit-art img");
-    // Keep normal directory pages recipe-first. The corridor opens on the selected artwork.
-    const fromHall = Boolean(featured);
+    // Keep normal directory pages recipe-first. The carousel opens on the selected artwork.
+    const fromCarousel = Boolean(featured);
     const variants = document.createElement("div");
     variants.className = "credit-variants";
     const copyRecipe = document.createElement("button");
     copyRecipe.type = "button";
     copyRecipe.className = "credit-copy-recipe";
-    if (fromHall) {
+    if (fromCarousel) {
       art.parentElement.after(variants);
       dialog.querySelector(".credit-links").after(copyRecipe, gallery);
     }
@@ -347,7 +354,7 @@
         if (back) back.textContent = view.section ? "サンプルレシピに戻る" : "監修カードに戻る";
       });
       const banner = art;
-      if (fromHall) {
+      if (fromCarousel) {
         clearTimeout(copiedTimer);
         copyRecipe.textContent = "レシピをコピー";
         copyRecipe.hidden = !gallery.recipeText;
@@ -397,6 +404,17 @@
       dialog.querySelector(".credit-paging").hidden = current.length < 2;
     }
 
+    function showTiers(active) {
+      tierButton.textContent = active ? "デッキ一覧" : "Tier表";
+      tierButton.setAttribute("aria-pressed", String(active));
+      tierPanel.hidden = !active;
+      grid.hidden = active;
+      panel.querySelector(".credit-empty").hidden = active || Boolean(current.length);
+      tierPanel.replaceChildren();
+      if (active) window.renderArchiveTiers(tierPanel, environment, current);
+    }
+    tierButton.addEventListener("click", () => showTiers(tierPanel.hidden));
+
     function selectEnvironment(era) {
       environment = era;
       current = entries(era);
@@ -406,7 +424,6 @@
         tab.tabIndex = selected ? 0 : -1;
         if (selected) panel.setAttribute("aria-labelledby", tab.id);
       }
-      panel.querySelector(".credit-empty").hidden = Boolean(current.length);
       const tiles = current.map((person, position) => {
         const tile = document.createElement("button");
         tile.type = "button";
@@ -434,6 +451,7 @@
         return tile;
       });
       grid.replaceChildren(...tiles);
+      showTiers(!tierPanel.hidden);
     }
 
     for (const era of environments) {
@@ -464,7 +482,7 @@
       const position = [...grid.children].findIndex(tile => tile.dataset.credit === key);
       if (position < 0) return false;
       if (!dialog.open) gridScroll = drawer.scrollTop;
-      tabs.hidden = panel.hidden = true;
+      toolbar.hidden = panel.hidden = true;
       showPerson(position);
       if (!dialog.open) dialog.show();
       drawer.scrollTop = 0;
@@ -476,9 +494,10 @@
       unmount?.();
       unmount = null;
       dialog.close();
-      tabs.hidden = panel.hidden = false;
+      toolbar.hidden = panel.hidden = false;
       drawer.scrollTop = gridScroll;
-      const tile = grid.children[index];
+      const tile = tierPanel.hidden ? grid.children[index] :
+        tierPanel.querySelector('[data-key="' + current[index]?.key + '"]');
       if (tile && location.hash === "#credits") {
         tile.focus({preventScroll:true});
         tile.scrollIntoView({block:"nearest", behavior:"instant"});

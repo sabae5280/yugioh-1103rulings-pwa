@@ -128,9 +128,9 @@
   <link rel="stylesheet" href="./menu-update.css?v=536">
   <link rel="stylesheet" href="./charcoal.css?v=604">
 <link rel="stylesheet" href="./admin-mode.css?v=319">
-  <link rel="stylesheet" href="./cyber.css?v=634">
+  <link rel="stylesheet" href="./cyber.css?v=635">
   <link rel="stylesheet" href="./favorites.css?v=604">
-  <link rel="stylesheet" href="./gallery.css?v=496">
+  <link rel="stylesheet" href="./gallery.css?v=635">
   <link rel="stylesheet" href="./decision-flow.css?v=569">
   <link rel="stylesheet" href="./data-settings.css?v=598">
   <meta data-offline-optional="./simulator.css?v=596" data-feature="simulator">
@@ -161,11 +161,15 @@
     }
   </style>
   <link rel="stylesheet" href="./light.css?v=619">
-  <link rel="stylesheet" href="./navigation.css?v=632">
+  <link rel="stylesheet" href="./navigation.css?v=635">
   <link rel="stylesheet" href="./archive-pages.css?v=603">
   <link rel="stylesheet" href="./deck-pages.css?v=625">
-  <link rel="stylesheet" href="./showcase.css?v=633">
+  <link rel="stylesheet" href="./showcase.css?v=635">
   <link rel="stylesheet" href="./reference-pages.css?v=603">
+  <link rel="stylesheet" href="./qa-actions.css?v=635">
+  <link rel="stylesheet" href="./bookshelf.css?v=635">
+  <link rel="stylesheet" href="./archive-home.css?v=635">
+  <link rel="stylesheet" href="./characters.css?v=635">
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
         <rect pathLength="100" />
@@ -206,7 +210,6 @@
             </span>
           </button>
         </h1>
-        <p class="hero-subtitle">Master Rule 2 《1103・1209・1402》</p>
       </div>
       <div class="hero-actions">
         <button id="installButton" class="install-button" type="button" hidden>ホーム画面に追加</button>
@@ -217,22 +220,16 @@
 
   <main class="container" id="archiveHome">
     <section class="search-panel" aria-label="裁定検索">
-      <div class="search-label-line">
-        <label for="searchInput">カード名・ルビ・略称・裁定内容を検索</label>
-        <div class="search-help-wrap">
-          <button type="button" id="searchHelp" aria-label="検索のコツ" aria-expanded="false" aria-controls="searchHelpBody"><span aria-hidden="true">ⓘ</span></button>
-          <div id="searchHelpBody" class="term-tooltip" hidden>２枚のカードの組み合わせを調べるには、カード名をスペースで区切り、「検索」を押してください。登録済みの略称も使えます。
-            <button type="button" id="searchExample">例：スタダ　弾圧</button>
-          </div>
-        </div>
-      </div>
       <form id="cardSearchForm" role="search">
         <div class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input id="searchInput" type="search" placeholder="例　スタダ　弾圧　ダメステ" enterkeyhint="search" autocomplete="off">
+          <input id="searchInput" type="search" aria-label="カード名・ルビ・略称・裁定内容を検索" placeholder="カード名・略称・裁定を検索" enterkeyhint="search" autocomplete="off">
           <button id="clearButton" hidden type="button" aria-label="検索文字を消去">×</button>
         </div>
         <button id="submitSearch" type="submit">検索</button>
+        <button id="advancedToggle" class="advanced-toggle" type="button" aria-label="詳細検索" title="詳細検索" aria-expanded="false" aria-controls="advancedPanel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>詳細検索
+        </button>
       </form>
       <p id="queryNotice" role="status" hidden></p>
       <script>
@@ -275,7 +272,18 @@
           }, opts);
         })();
       </script>
-      <div class="search-options">
+      <p id="shareStatus" class="visually-hidden" aria-live="polite"></p>
+      <div id="activeConditions" class="active-conditions" aria-label="適用中の絞り込み条件"></div>
+      <div id="advancedPanel" class="advanced-panel" hidden>
+      <div class="search-label-line">
+        <label for="searchInput">カード名・ルビ・略称・裁定内容を検索</label>
+        <div class="search-help-wrap">
+          <button type="button" id="searchHelp" aria-label="検索のコツ" aria-expanded="false" aria-controls="searchHelpBody"><span aria-hidden="true">ⓘ</span></button>
+          <div id="searchHelpBody" class="term-tooltip" hidden>２枚のカードの組み合わせを調べるには、カード名をスペースで区切り、「検索」を押してください。登録済みの略称も使えます。
+            <button type="button" id="searchExample">例：スタダ　弾圧</button>
+          </div>
+        </div>
+      </div>
         <details id="formatPicker" class="filter-section environment-section">
           <summary>環境　<span id="environmentSummary" class="selection-summary">全ての掲載カード</span></summary>
           <fieldset class="environment-filter">
@@ -289,11 +297,6 @@
             </div>
           </fieldset>
         </details>
-        <button id="advancedToggle" class="advanced-toggle" type="button" aria-expanded="false" aria-controls="advancedPanel">詳細検索 <span aria-hidden="true">⌄</span></button>
-      </div>
-      <p id="shareStatus" class="visually-hidden" aria-live="polite"></p>
-      <div id="activeConditions" class="active-conditions" aria-label="適用中の絞り込み条件"></div>
-      <div id="advancedPanel" class="advanced-panel" hidden>
         <div class="filter-toolbar">
           <strong>絞り込み条件 <span id="filterSelectionCount" role="status">指定なし</span></strong>
           <button type="button" id="resetFilters" aria-describedby="resetFiltersHelp">
@@ -312,48 +315,35 @@
         <button class="filter" type="button" data-filter="guide">詳細解説</button>
       </div>
 
+        <fieldset class="direct-tags"><legend class="visually-hidden">裁定の特徴</legend>
+          <label><input type="checkbox" data-filter-group="otherTags" value="難解な裁定・ジャッジ確認案件">難解な裁定・ジャッジ確認案件</label>
+          <label><input type="checkbox" data-filter-group="otherTags" value="エラッタ">エラッタ</label>
+        </fieldset>
         <div id="advancedFilters" class="advanced-filter-groups"></div>
         <div class="filter-actions"><button id="clearConditions" type="button">絞り込みを解除</button><button id="showResults" type="button">結果を見る</button></div>
       </div>
     </section>
 
-    <section id="supervisorShowcase" aria-labelledby="showcase-title" hidden>
-      <div class="showcase-body">
-        <div class="showcase-head">
-          <h2 id="showcase-title"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 40 40" style="stroke:none;fill:currentColor"><path opacity=".55" d="M2 10 9 8v24l-7-2Z"/><path opacity=".8" d="M12 7 21 4v32l-9-3Z"/><path d="m24 3 13-3v40l-13-3Z"/></svg>デッキと監修者</h2>
-          <div class="showcase-environments" role="group" aria-label="監修環境"></div>
-          <div class="showcase-actions">
-            <button type="button" class="tier-toggle" aria-pressed="false" aria-controls="showcase-tiers">Tier表</button>
-            <button type="button" class="showcase-list" aria-pressed="false" aria-controls="showcase-list"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>一覧</span></button>
-            <button type="button" class="showcase-expand" aria-label="回廊を全画面表示" title="全画面表示" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-          </div>
-        </div>
-        <div id="showcase-tiers" hidden></div>
-        <div id="showcase-list" hidden>
-          <label><input type="search" aria-label="デッキ名・監修者名で検索" placeholder="デッキ名・監修者名で検索" autocomplete="off"><span role="status"></span></label>
-          <div class="showcase-grid"></div>
-        </div>
-        <div class="showcase-hall">
-          <div class="showcase-stage" role="group" aria-label="監修者バナーの３Ｄ回廊" tabindex="0">
-            <canvas aria-hidden="true"></canvas>
-            <div class="showcase-world"></div>
-          </div>
-          <div class="showcase-controls">
-            <span class="showcase-hint"></span>
-            <div class="showcase-player">
-              <button type="button" class="showcase-prev" aria-label="前の組"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-              <button type="button" class="showcase-play" aria-label="自動再生" title="自動再生" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="play-icon" d="M6 4v16l14-8Z"/></svg></button>
-              <button type="button" class="showcase-next" aria-label="次の組"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-              <button type="button" class="showcase-mix" aria-label="バナーを再抽選" title="バナーを再抽選"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2.4c5.6 0 7 12 12.5 12H21m-3.3-3.3L21 18l-3.3 3.3M3 18h2.4c2.1 0 3.6-1.6 4.8-3.4M14 9.3C15.4 7.1 16.2 6 18.6 6H21m-3.3-3.3L21 6l-3.3 3.3"/></svg></button>
-            </div>
-            <div class="showcase-track">
-              <div class="showcase-scrub"><div class="showcase-bars"></div><input type="range" min="1" value="1" aria-label="回廊の位置"></div>
-              <span class="showcase-index"></span>
-            </div>
-          </div>
+    <section id="supervisorShowcase" aria-labelledby="showcase-title" aria-roledescription="カルーセル" hidden>
+      <div class="showcase-head">
+        <h2 id="showcase-title"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>監修協力者</h2>
+        <div class="showcase-environments" role="group" aria-label="監修環境"></div>
+        <div class="showcase-actions">
+          <button type="button" class="tier-toggle" aria-pressed="false" aria-controls="showcase-tiers">Tier表</button>
+          <button type="button" class="showcase-play" aria-label="自動回転を一時停止">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="play-icon" d="M6 4v16l14-8Z"/></svg>
+          </button>
         </div>
       </div>
-      <dialog class="showcase-full" aria-label="デッキと監修者　全画面"></dialog>
+      <div id="showcase-tiers" class="showcase-tiers" hidden></div>
+      <div class="showcase-stage" role="group" aria-label="監修バナー。左右の矢印キーで選択" tabindex="0">
+        <div class="showcase-camera"><div class="showcase-ring"></div></div>
+      </div>
+      <div class="showcase-controls">
+        <button type="button" class="showcase-prev" aria-label="前のデッキ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="showcase-open"><strong></strong><span>詳細を見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" class="showcase-next" aria-label="次のデッキ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
     </section>
 
     <section class="result-section">
@@ -371,15 +361,8 @@
       </div>
     </section>
 
-    <aside id="iosTip" class="ios-tip" hidden>
-      <strong>iPhone・iPadへの追加方法</strong>
-      <span>共有ボタンから「ホーム画面に追加」を選択してください。</span>
-    </aside>
+    <section id="eventBookshelf" aria-labelledby="bs-heading"></section>
   </main>
-
-  <footer>
-    <p>非公式の裁定資料です。<br>大会では主催者・ジャッジの判断を優先してください。</p>
-  </footer>
 
   <nav id="archiveNav" aria-label="メインナビゲーション"></nav>
   <button id="backToDamage" class="back-to-card" style="left:12px;right:auto;min-width:0;font-size:12px;padding-inline:10px;background:#123c57" hidden>‹ ダメステ表に戻る</button>
@@ -427,25 +410,21 @@
         </nav>
       </div>
       <nav id="toolsHome" aria-label="ツール一覧" hidden>
-        <a id="damageStepLink" class="tool-row" href="./damage-step.html?v=629">
+        <a id="damageStepLink" class="tool-row" href="./damage-step.html?v=635">
           <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14h18M9 9v11"/></svg>
           <span>ダメージステップ表<small>バトルフェイズの進行と発動タイミング</small></span>
-        </a>
-        <a class="tool-row" href="#library" data-menu-page="library">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2.4-10-1v14c3-1.4 7-1 10 1 3-2 7-2.4 10-1V5c-3-1.4-7-1-10 1Zm0 0v14"/></svg>
-          <span>裁定資料・早見表<small>デジタル版、原本の画像・PDF</small></span>
-        </a>
-        <a class="tool-row" href="#destinations" data-menu-page="destinations">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="10" height="15" rx="2"/><path d="M9 12h13m-4-4 4 4-4 4"/></svg>
-          <span>カードの行き先早見表<small>カードの種類と行き先を変更する効果</small></span>
-        </a>
-        <a class="tool-row" href="#decision" data-menu-page="decision">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/></svg>
-          <span>裁定決定のフローチャート<small>本サイトで裁定を決める手順</small></span>
         </a>
         <a class="tool-row" href="#simulator" data-menu-page="simulator">
           <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 7h8M9 12h.1M12 12h.1M15 12h.1M9 16h.1M12 16h.1M15 16h.1"/></svg>
           <span>収縮ちゃん<small>ステータス自動計算シミュレーター</small></span>
+        </a>
+        <a class="tool-row" href="#library" data-menu-page="library">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2.4-10-1v14c3-1.4 7-1 10 1 3-2 7-2.4 10-1V5c-3-1.4-7-1-10 1Zm0 0v14"/></svg>
+          <span>裁定資料・早見表<small>カードの行き先早見表、デジタル版、原本の画像・PDF</small></span>
+        </a>
+        <a class="tool-row" href="#decision" data-menu-page="decision">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/></svg>
+          <span>裁定決定のフローチャート<small>本サイトで裁定を決める手順</small></span>
         </a>
       </nav>
       <article class="site-menu__page" hidden>
@@ -603,11 +582,11 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=610"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=634"></script>
-  <script src="./menu-content.js?v=632"></script>
-  <script src="./recent-updates.js?v=632"></script>
+  <script src="./site-release.js?v=635"></script>
+  <script src="./menu-content.js?v=635"></script>
+  <script src="./recent-updates.js?v=635"></script>
   <script src="./management-ids.js?v=461"></script>
-  <script src="./contributors.js?v=633"></script>
+  <script src="./contributors.js?v=635"></script>
   <script src="./card-margins.js?v=630"></script>
   <script src="./card-image-previews.js?v=400"></script>
   <script src="./rulings-drill-to-heralds-20261205.js?v=329"></script>
@@ -617,13 +596,13 @@
   <script src="./rulings-virus-to-one-for-one-20261206.js?v=340"></script>
   <script src="./rulings-infernity-general-20261207.js?v=356"></script>
   <script src="./damage-step-guide-corrections.js?v=340"></script>
-  <script src="./navigation.js?v=632"></script>
-  <script src="./gallery.js?v=605"></script>
+  <script src="./navigation.js?v=635"></script>
+  <script src="./gallery.js?v=635"></script>
   <script src="./category-titles.js?v=629"></script>
   <script src="./favorites.js?v=623"></script>
   <script src="./rulings-end-phase-residual-effects.js?v=461"></script>
   <script src="./card-records.js?v=594"></script>
-  <script src="./card-effect-rows.js?v=631"></script>
+  <script src="./card-effect-rows.js?v=635"></script>
   <meta data-offline-optional="./card-english-traps.js?v=626" data-feature="english">
   <meta data-offline-optional="./card-english-spells.js?v=626" data-feature="english">
   <meta data-offline-optional="./card-english-monsters.js?v=630" data-feature="english">
@@ -738,21 +717,23 @@
   <script src="./credit-draw.js?v=609"></script>
   <script src="./credit-cards.js?v=633"></script>
   <script src="./destination-guide.js?v=629"></script>
-  <script src="./guide-cards.js?v=623"></script>
+  <script src="./guide-cards.js?v=635"></script>
   <script src="./humor-qa.js?v=556"></script>
   <script src="./editorial-style.js?v=623"></script>
   <meta data-offline-optional="./simulator-cards.js?v=596" data-feature="simulator">
   <meta data-offline-optional="./simulator-engine.js?v=596" data-feature="simulator">
   <meta data-offline-optional="./simulator.js?v=623" data-feature="simulator">
   <script src="./data-settings.js?v=623"></script>
-  <meta id="searchReadings" data-offline-core="./search-readings.json?v=634">
-  <script src="./archive-pages.js?v=632"></script>
-  <script src="./showcase.js?v=633"></script>
-  <script src="./app.js?v=629"></script>
+  <meta id="searchReadings" data-offline-core="./search-readings.json?v=635">
+  <script src="./archive-pages.js?v=635"></script>
+  <script src="./tier-intro.js?v=635"></script>
+  <script src="./showcase.js?v=635"></script>
+  <script src="./app.js?v=635"></script>
+  <script src="./bookshelf.js?v=635"></script>
   <script src="./decision-flow.js?v=623"></script>
 
-<script src="./reference-library.js?v=603"></script>
-<script src="./menu-guide.js?v=632"></script>
+<script src="./reference-library.js?v=635"></script>
+<script src="./menu-guide.js?v=635"></script>
 <dialog id="noticeDialog" aria-labelledby="noticeTitle"><h2 id="noticeTitle">ご利用にあたって</h2><p>本サイトはファンメイドの非公式サイトです。掲載する遊戯王関連の画像・名称等の権利は各権利者に帰属します。掲載した裁定は参考資料です。イベントでは当日の運営・ジャッジの指示に従ってください。</p><button type="button" id="noticeClose">閉じて戻る</button></dialog>
 <script src="./menu-update.js?v=603"></script>
 

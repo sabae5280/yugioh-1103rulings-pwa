@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-31","batch":"2026-12-31-v635","implementer":"Codex","card":"カイザーコロシアム","change":"効果の補足","summary":"相手が出せるモンスターの数の上限と、モンスターを入れ替える場合の注意点を追記しました。"},
   {"date":"2026-12-31","batch":"2026-12-31-v632","implementer":"Codex","card":"【甲虫装機】","menuPage":"credits","credit":"1209-inzektor","change":"監修デッキ追加","summary":"1209環境にきたじま氏の構築「終末ゼピュロス」を追加しました。"},
   {"date":"2026-12-31","batch":"2026-12-31-v632","implementer":"Codex","card":"【マドルチェ】","menuPage":"credits","credit":"1402-madolche","change":"監修デッキ追加","summary":"1402環境にohkami氏のサンプルレシピと監修バナーを追加しました。"},
   {"date":"2026-12-31","batch":"2026-12-31-v632","implementer":"Codex","card":"【代行天使】","menuPage":"credits","credit":"1103-agents","change":"監修画像更新","summary":"きょろろ氏の監修バナーを8種類に差し替えました。"},

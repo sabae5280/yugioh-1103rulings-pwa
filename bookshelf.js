@@ -1,0 +1,420 @@
+// The visible links are the catalogue. Hidden entries in menu-content.js stay hidden.
+(() => {
+  const shelf = document.getElementById('eventBookshelf');
+  const source = window.SITE_MENU_PAGES?.links?.html;
+  if (!shelf || !source) return;
+
+  // Keyed by Tonamel organization ID, or the banner filename for reference sites.
+  // Optional local image URLs: icon (event), portrait (organizer/author), banner.
+  // Optional details: location, format, frequency, capacity, since, venue, rules,
+  // variants, beginners, rental, features, intro, quote, bio, results, recipes,
+  // reports, videos, related. The last five are URLs. Leave unknown values out.
+  // Only add a quote once supplied by its author.
+  const profiles = {
+    Wy098: { name:'寒波', role:'運営', x:'https://x.com/na_lark1103', color:'#19698a', social:'https://x.com/kanpatei1103', note:'https://note.com/kanpatei1103',
+      location:'神奈川県横浜市・川崎市', format:'個人戦・３人チーム戦' },
+    MW8fT: { portrait:'./images/books/tanbobobobo.jpg', color:'#ad4d16', location:'大阪府大阪市浪速区ほか', social:'https://x.com/tcglegacy' },
+    wrXCz: { portrait:'./images/books/takayanagi_hame.jpg', color:'#313139', location:'東京都新宿区', role:'運営',
+      other:{role:'第１回群馬亭Open 主催', name:'どん', x:'https://x.com/donden00'}, social:'https://x.com/gunma201103' },
+    jw3Rz: { portrait:'./images/books/kanamenakana.jpg', color:'#44617d', location:'兵庫県神戸市',
+      venue:'御影公会堂（開催実績）', format:'チーム戦（開催例）', reports:'https://note.com/menakanamenaka/n/n98c6189f5a61',
+      results:'https://x.com/menaka1103ygo/status/2083378540595257551', social:'https://x.com/menaka1103ygo' },
+    PGKbY: { portrait:'./images/books/PZFace.jpg', color:'#627421', title:'カンブリア紀CS',
+      location:'東京都渋谷区', results:'https://x.com/PZFace/status/2103820758862675970', rules:'2011年選考会形式（開催例）', related:'https://tonamel.com/competition/DAgsP' },
+    '0Q3Oo': { name:'TakeChinpan', role:'運営', x:'https://x.com/Tk_Pricone7', color:'#182451', location:'青森県弘前市・五所川原市' },
+    '9W04L': { portrait:'./images/books/T_Morikawa_F.jpg', color:'#654567' },
+    TGuqD: { portrait:'./images/books/ayumirrorforce.jpg', color:'#915335', results:'https://x.com/ayumirrorforce/status/2109515924688846939' },
+    MFVsa: { name:'ハモン', role:'運営', x:'https://x.com/hamon_1209', color:'#514376', location:'東京都墨田区' },
+    j8XR5: { portrait:'./images/books/wildman248.jpg', color:'#a3282b', name:'わいるどまん', role:'主催（開催例）', location:'東京都渋谷区',
+      other:{role:'ミニ大会 主催', name:'さばえ', portrait:'./images/books/sabae5280.jpg', x:'https://x.com/sabae5280', note:'https://note.com/sabae5280'},
+      bio:'共同主催の実績　おおぬき氏', reports:'https://note.com/sabae5280/n/ne82d700ebea4',
+      venue:'渋谷区本町コミュニティセンター（開催実績）', related:'https://tonamel.com/competition/CJgnT' },
+    PqgkD: { env:'2015 XCG', group:'2015 XCG', intro:'OCG × TCG', color:'#3b527d', social:'https://x.com/xcg2015',
+      portrait:'./images/books/sagif41.jpg', name:'41', role:'運営', location:'東京・大阪', related:'https://note.com/41y/n/n6245931c8a5c' },
+    wiki: { color:'#436794', kind:'Wiki', emblem:'W', intro:'カードの解説や過去の裁定記録を調べられます。' },
+    official: { color:'#123f64', kind:'公式', emblem:'遊', intro:'遊戯王OCGの公式カードデータベースです。カードテキストや公式Q&Aを検索できます。' },
+    tanken: { portrait:'./images/books/andal_po.jpg', color:'#27634b', kind:'ブログ', name:'あんだるぽ' },
+    'foru-events': { portrait:'./images/books/T_Morikawa_F.jpg', color:'#155a8a', kind:'大会情報', name:'ふぉる' }
+  };
+  const groups = ['1103環境', '1209・その他の環境', '参考サイト・個人ブログ'];
+  const tpl = document.createElement('template');
+  tpl.innerHTML = source;
+  const catalogue = [];
+  tpl.content.querySelectorAll('.link-category').forEach(section => {
+    const group = section.querySelector('summary').textContent.trim();
+    const env = group.replace(/環境$/, '');
+    const row = env === '1103' ? 0 : group.endsWith('環境') ? 1 : 2;
+    section.querySelectorAll('a.link-tile').forEach(link => {
+      const title = link.querySelector('span').textContent.trim().replace(/\s*様$/, '');
+      const src = link.querySelector('img')?.getAttribute('src') || '';
+      const id = row === 2 ? src.split('/').pop().split('.')[0] : new URL(link.href).pathname.split('/').pop();
+      catalogue.push({id, title, row, env, group, url:link.href, banner:src.includes('placeholder') ? '' : src,
+        color:'#38515b', order:catalogue.length, ...profiles[id]});
+    });
+  });
+  if (!catalogue.length) return;
+  // Resolve the names, social links and decks from the same directory used by the site.
+  if (window.ArchiveContributors && window.archiveCreditInfo) {
+    for (const deck of ['1103','1402'].flatMap(era => window.ArchiveContributors.entries(era))) {
+      for (const person of deck.members || [deck]) {
+        const links = person.links || {};
+        for (const book of catalogue) {
+          if (links.主催 !== book.url && (!book.name || person.name !== book.name)) continue;
+          book.name = person.name;
+          book.x ??= [].concat(links.X || [])[0];
+          for (const k of ['note','blog','YouTube']) book[k] ??= links[k];
+          if (deck.key && !deck.anchor) (book.decks ||= []).push([deck.title, deck.key]);
+        }
+      }
+    }
+  }
+  const escape = str => String(str).replace(/[&<>"']/g, ch =>
+    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[ch]);
+  const serif = text => escape(text).replace(/CS|XCG|Wiki|[a-z]+/gi, s => '<span class="bs-latin">'+s+'</span>');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const animate = (node, frames, ms, options={}) => {
+    if (!node?.animate || reduced.matches) return Promise.resolve();
+    return node.animate(frames, { duration:ms, easing:'cubic-bezier(.3,.02,.18,1)', ...options }).finished.catch(() => {});
+  };
+  const badge = (b, person=false) => {
+    const src = person ? b.portrait : b.icon || (b.kind && b.portrait);
+    const char = person ? b.name?.[0] : b.emblem || b.title[0];
+    return '<span class="bs-seal" aria-hidden="true">'+escape(char || b.title[0])+
+      (src ? '<img alt="" loading="lazy" src="'+escape(src)+'">' : '')+'</span>';
+  };
+  function spine(b) {
+    const by = b.kind ? '著者' : '運営';
+    return `<span class="bs-spine"><span class="bs-stamp">${escape(b.kind || b.env.slice(0,4))}</span>
+      <span class="bs-inscription"><strong>${serif(b.title)}</strong>${b.name ? '<span>'+by+'：'+serif(b.name)+'氏</span>' : ''}</span>
+      ${badge(b)}</span>`;
+  }
+  const linework = `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
+    <circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="34"/>
+    <path d="M50 1 99 50 50 99 1 50Z M17 17 83 17 83 83 17 83Z M50 1V99M1 50H99"/>
+    <path d="M50 10 59 41 90 50 59 59 50 90 41 59 10 50 41 41Z" fill="currentColor"/>
+  </svg>`;
+  const jacket = b => ({
+    j8XR5:'リアル<br>アラサー杯', PqgkD:'XCG<br>（クロス）CS',
+    wiki:'遊戯王<br>カードWiki', official:'遊戯王<br>公式サイト'
+  })[b.id] || escape(b.title);
+  const cover = b => `<span class="bs-cover"><span class="bs-corners"></span><small>${escape(b.kind || b.group)}</small>
+    <span class="bs-ornament">${linework}${badge(b)}</span><strong>${jacket(b)}</strong>
+    <small>${b.name ? (b.kind ? '著者' : '運営')+'<wbr> <span>'+escape(b.name)+'氏</span>' : '◆'}</small></span>`;
+  const stage = document.createElement('dialog');
+  stage.className = 'bs-stage';
+  stage.setAttribute('aria-labelledby','bs-title');
+  shelf.setAttribute('aria-labelledby','bs-heading');
+  shelf.innerHTML = `<div class="bs-heading"><h2 id="bs-heading">協力・サポート関係にあるイベント<wbr>／各種リンク集</h2>
+    <button class="bs-sort" type="button" aria-pressed="false" aria-label="本を色順に並べ替え">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h4v16H3zM10 4h3v16h-3zM15 6l3-1 4 14-3 1z"/></svg>
+      <span>色順</span></button></div>
+    <div class="bs-case">${groups.map((name, i) => `<div class="bs-bay" role="group" aria-label="${name}">
+      <div class="bs-row"><div class="bs-collection"></div>
+      ${i === 1 ? '<button type="button" aria-label="本棚の照明" title="本棚の照明" aria-pressed="true" class="bs-lamp"><span></span></button>' : ''}
+      ${i === 2 ? '<span class="bs-astrolabe" aria-hidden="true">'+linework+'</span>' : ''}</div>
+      <div class="bs-plank"><span>${name}</span></div></div>`).join('')}</div>`;
+  shelf.append(stage);
+  const cabinet = shelf.querySelector('.bs-case');
+  const lamp = shelf.querySelector('.bs-lamp');
+  const sort = shelf.querySelector('.bs-sort');
+  const shelves = Array.from(shelf.querySelectorAll('.bs-collection'));
+  lamp.onclick = () => {
+    const off = cabinet.classList.toggle('bs-unlit');
+    lamp.setAttribute('aria-pressed', String(!off));
+  };
+
+  // Leather colors above are individually matched to the banner artwork.
+  for (const b of catalogue) {
+    const button = document.createElement('button');
+    b.button = button;
+    button.type = 'button';
+    button.className = 'bs-volume';
+    button.style.setProperty('--binding',b.color);
+    button.style.setProperty('--cut', [5,12,2,8,1,1,11,0,5,1,2,5,6,1,0][b.order%15]+'%');
+    button.dataset.book = b.id;
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-label',b.title + (b.name ? '　'+(b.kind?'著者':'運営')+'：'+b.name+'氏' : '')+'を開く');
+    button.innerHTML = spine(b)+cover(b);
+    button.onclick = () => take(b);
+    shelves[b.row].append(button);
+  }
+  const dye = b => {
+    const [r,g,blue] = b.color.slice(1).match(/../g).map(v => parseInt(v,16));
+    return (Math.atan2(Math.sqrt(3)*(g-blue),2*r-g-blue)*180/Math.PI+360)%360;
+  };
+  sort.onclick = () => {
+    const sorted = sort.getAttribute('aria-pressed') !== 'true';
+    sort.setAttribute('aria-pressed',String(sorted));
+    const before = catalogue.map(b => b.button.getBoundingClientRect());
+    [...catalogue].sort((a,b) => sorted ? dye(a)-dye(b) : a.order-b.order).forEach(b => shelves[b.row].append(b.button));
+    const after = catalogue.map(b => b.button.getBoundingClientRect());
+    catalogue.forEach((b,i) => {
+      const dx = before[i].left-after[i].left;
+      const dy = before[i].bottom-after[i].bottom;
+      const lift = 22+(i*17)%45;
+      animate(b.button, [
+        {transform:`translate(${dx}px,${dy}px)`},
+        {transform:`perspective(600px) translate3d(${dx*.52}px,-${lift}px,48px) rotate(${i%2?6:-6}deg) rotateY(${i%2?-23:23}deg)`,offset:.46},
+        {transform:'none'}
+      ], 760, {delay:(i%5)*45,fill:'backwards',easing:'ease-in-out'});
+    });
+  };
+
+  // Each pair is one paper spread. On narrow screens every occupied side gets its own view.
+  function pages(b) {
+    const link = (label,url,primary=false) => url ? `<a class="${primary?'bs-primary':''}" target="_blank" rel="noopener noreferrer" href="${escape(url)}">${escape(label)}<span aria-hidden="true">↗</span></a>` : '';
+    const facts = rows => rows.filter(([,value]) => value).map(([k,value]) =>
+      `<div class="bs-fact"><b>${k}</b><span>${escape(value)}</span></div>`).join('');
+    const head = title => '<h3>'+escape(title)+'</h3>';
+    const para = text => text ? '<p>'+escape(text)+'</p>' : '';
+    const firstLink = link(b.kind ? 'サイトを開く' : 'Tonamelで大会を見る',b.url,true);
+    const few = !b.venue && !b.frequency && !b.since && !b.capacity && !b.variants && !b.beginners && !b.rental && !b.features;
+    const first = `<span class="bs-chapter">${escape(b.kind || b.group)}</span>`+
+      (b.banner ? `<img class="bs-banner" src="${escape(b.banner)}" alt="${escape(b.title)}">` : '<div class="bs-vignette">'+linework+'</div>')+
+      head(b.title)+facts([['開催地の例',b.location],['対応環境',b.row < 2 && b.env!=='その他' ? b.env : ''],['開催形式',few && b.format],['採用ルール',few && b.rules]])+para(b.intro);
+    const who = p => p.role || (p.kind ? '著者' : '主催');
+    const identify = p => p.name ? `<div class="bs-author">${badge(p,true)}<span><small>${who(p)}</small><strong>${escape(p.name)}氏</strong></span></div>`
+      : '<div class="bs-author">'+badge(p)+'<strong>'+escape(p.kind ? p.title : '大会情報')+'</strong></div>';
+    const contact = p => link((p.role ? p.name+'氏' : p.kind ? '著者' : '主催者')+'のX',p.x)+link('イベント公式X',p.social)+
+      link('ブログ',p.blog!==p.url && p.blog)+link('note',p.note)+link('YouTube',p.YouTube);
+    const links = contact(b);
+    const mobileLink = firstLink.replace('bs-primary','bs-primary bs-direct');
+    const spreads = [[first+mobileLink, identify(b)+links+firstLink]];
+    const info = facts([['開催形式',!few && b.format],['開催頻度',b.frequency],['参加規模',b.capacity],['初開催',b.since],['主な会場',b.venue]]);
+    const rules = facts([['採用ルール',!few && b.rules],['特殊規定',b.variants],['初参加・復帰',b.beginners],['貸出デッキ',b.rental],['特徴',b.features]]);
+    if (info || rules) spreads.push([info && head('開催情報')+info, rules && head('大会の特徴')+rules].filter(Boolean));
+    const profile = (b.quote ? head(b.kind ? '著者からのひとこと':'主催者からのひとこと')+para(b.quote):'')+para(b.bio);
+    const history = link('過去の大会結果',b.results)+link('入賞デッキレシピ',b.recipes)+link('大会レポート',b.reports)+
+      link('配信・対戦動画',b.videos)+link(b.kind || b.related?.startsWith('https://note.com/') ? '関連記事' : '開催例を見る',b.related);
+    const decks = b.decks?.map(([title,key]) => `<a href="#credit=${escape(key)}" data-bs-deck="${escape(key)}">${escape(title)}<span aria-hidden="true">›</span></a>`).join('') || '';
+    const background = b.other ? identify(b.other)+contact(b.other) : '';
+    const tail = [background,profile, history && head(b.kind?'関連記事':'活動記録')+history, decks && head('監修デッキ')+decks].filter(Boolean);
+    if (spreads.length===2 && spreads[1].length===1 && tail.length) spreads[1].push(tail.shift());
+    if (tail.length && !background && !profile && spreads.length===1 && (links.match(/<a /g)||[]).length+tail.length+(b.decks?.length||0)<=4) {
+      spreads[0][1] += tail.join('');
+    } else if (tail.length) {
+      const cut = Math.ceil(tail.length/2);
+      spreads.push([tail.slice(0,cut).join(''),tail.slice(cut).join('')].filter(Boolean));
+    }
+    return spreads;
+  }
+
+  const narrow = matchMedia('(max-width: 650px)');
+  let current, preview, model, reading, paper, status, spreads, page, drag;
+  let part = 'closed', angle = 22, limit = 0;
+  function setAngle(value) {
+    angle = value;
+    model.style.transform = 'rotateX(-4deg) rotateY('+angle+'deg)';
+  }
+  function position() {
+    const a = current.button.getBoundingClientRect();
+    const z = preview.querySelector('.bs-pivot').getBoundingClientRect();
+    const dx = a.left+a.width/2-z.left-z.width/2;
+    const dy = a.top+a.height/2-z.top-z.height/2;
+    return `translate(${dx}px,${dy}px) scale(${a.height/z.height})`;
+  }
+  function fly(back=false) {
+    const pivot = preview.querySelector('.bs-pivot');
+    const dir = back ? 'reverse' : 'normal';
+    const angleFrom = current.button.offsetWidth > current.button.offsetHeight*.5 ? 24 : 89;
+    const path = [position(), 'translate(0,0) scale(1)'];
+    animate(preview.querySelector('.bs-info'),[{ opacity:0 },{ opacity:0, offset:.44 },{opacity:1}],640,{direction:dir});
+    animate(model,[{transform:'rotateY('+angleFrom+'deg)'},{transform:'rotateX(-4deg) rotateY('+angle+'deg)'}],640,{direction:dir});
+    return animate(pivot,path.map(transform=>({transform})),640,{direction:dir});
+  }
+  async function take(b) {
+    if (stage.open) return;
+    current = b;
+    part = 'entering';
+    stage.style.setProperty('--binding',b.color);
+    stage.innerHTML = `<button type="button" class="bs-return" autofocus>×　棚に戻す</button>
+      <div class="bs-preview">
+        <div class="bs-pivot"><button type="button" class="bs-model" aria-label="表紙を開く。左右にドラッグして本を回転">
+          ${cover(b)}${spine(b)}<span class="bs-back">${linework}</span><span class="bs-edge"></span><span class="bs-edge bs-top"></span></button></div>
+        <div class="bs-info"><small>${escape(b.kind || b.group)}</small><h2 id="bs-title">${escape(b.title)}</h2>
+          ${b.name ? '<p>'+(b.kind?'著者':'運営')+'　'+escape(b.name)+'氏</p>' : ''}
+          <button type="button" class="bs-open">本を開く　›</button>
+          <small class="bs-hint">左右にドラッグして回転</small></div>
+      </div>
+      <div class="bs-reading" hidden><div class="bs-paper"></div>
+        <div class="bs-control"><button type="button" aria-label="前のページ">‹</button><span role="status"></span><button type="button" aria-label="次のページ">›</button></div>
+      </div>`;
+    preview = stage.querySelector('.bs-preview');
+    model = stage.querySelector('.bs-model');
+    reading = stage.querySelector('.bs-reading');
+    paper = stage.querySelector('.bs-paper');
+    status = stage.querySelector('[role=status]');
+    stage.querySelector('.bs-return').onclick = () => close();
+    stage.querySelector('.bs-open').onclick = open;
+    const [prev,next] = reading.querySelectorAll('button');
+    prev.onclick = () => turn(-1);
+    next.onclick = () => turn(1);
+    spreads = pages(b);
+    setAngle(22);
+    stage.showModal();
+    document.documentElement.classList.add('bs-reading-open');
+    b.button.classList.add('bs-taken');
+    await fly();
+    if (part==='entering' && current === b) part = 'preview';
+  }
+
+  function draw() {
+    const book = narrow.matches ? spreads.flat().map(x => [x]) : spreads;
+    // A direct URL without a contact person needs just the page containing its link.
+    if (narrow.matches && !current.name && !current.social && !current.note && book.length===2) book.pop();
+    limit = book.length;
+    page = Math.max(0,Math.min(page,limit-1));
+    const sides = book[page];
+    paper.classList.toggle('bs-single',sides.length===1);
+    const offset = book.slice(0,page).flat().length;
+    paper.innerHTML = sides.map((html,i) => `<section class="bs-side" aria-label="${offset+i+1}ページ">
+      <div class="bs-copy">${html}</div><span class="bs-folio">${offset+i+1}</span></section>`).join('')+'<span class="bs-ribbon"></span>';
+    status.textContent = (page+1)+' / '+limit;
+    status.previousElementSibling.disabled = page===0;
+    status.nextElementSibling.disabled = page===limit-1;
+    status.parentElement.style.visibility = limit > 1 ? '' : 'hidden';
+  }
+  async function turn(step) {
+    if (part==='opening' && stage.querySelector('.bs-lid')) {
+      paper.getAnimations({subtree:true}).forEach(a => a.finish());
+      part='reading';
+    }
+    if (part !== 'reading' || page+step<0 || page+step>=limit) return;
+    part = 'turning';
+    const leaf = paper.children[step>0 && !paper.classList.contains('bs-single') ? 1 : 0].cloneNode(true);
+    const single = paper.classList.contains('bs-single');
+    page += step;
+    draw();
+    leaf.classList.add('bs-turn');
+    leaf.inert = true;
+    leaf.setAttribute('aria-hidden','true');
+    leaf.style.cssText = `width:${single?'100%':'50%'};${step>0?'right':'left'}:0;transform-origin:${step>0?'left':'right'} center`;
+    paper.append(leaf);
+    await animate(leaf, [{transform:'rotateY(0deg)'}, {transform:`rotateY(${-92*step}deg)`, filter:'brightness(.72)'}, {transform:`rotateY(${-179*step}deg)`,opacity:0}], 495);
+    leaf.remove();
+    if (part==='turning') part = 'reading';
+  }
+  function openCover(shut=false) {
+    const lid = document.createElement('div');
+    lid.className = 'bs-lid';
+    lid.innerHTML = cover(current);
+    lid.setAttribute('aria-hidden','true');
+    paper.append(lid);
+    const direction = shut ? 'reverse' : 'normal';
+    animate(paper,[{transform:narrow.matches?'scale(.84)':'translateX(-25%) scale(.85)'},{transform:'none'}],560,{direction});
+    animate(paper.children[0],[{opacity:0},{opacity:1}],460,{direction});
+    return animate(lid,[{transform:'rotateY(0deg)'},{transform:'rotateY(-100deg)',offset:.62},{transform:'rotateY(-179deg)',opacity:0}],590,{direction}).then(()=>lid.remove());
+  }
+  async function open() {
+    if (part==='entering') {
+      preview.getAnimations({subtree:true}).forEach(a => a.finish());
+    } else if (part!=='preview') return;
+    part='opening';
+    const old = model.style.transform;
+    setAngle(0);
+    await animate(model,[{transform:old},{transform:'rotateY(0deg)'}],195);
+    if (part!=='opening') return;
+    page = 0;
+    preview.hidden = true;
+    reading.hidden = false;
+    draw();
+    await openCover();
+    if (part!=='opening') return;
+    part='reading';
+    stage.querySelector('.bs-return').focus({preventScroll:true});
+  }
+  async function close() {
+    if (part==='closed' || part==='leaving') return;
+    if (part==='entering') { finish(); return; }
+    if (part==='opening') {
+      if (!stage.querySelector('.bs-lid')) { finish(); return; }
+      paper.getAnimations({subtree:true}).forEach(a => a.finish());
+      part='reading';
+    }
+    if (!stage.open) return;
+    drag = null;
+    const closingBook = current;
+    if (part==='reading' || part==='turning') {
+      part = 'leaving';
+      await openCover(true);
+      if (current!==closingBook || part!=='leaving') return;
+      reading.hidden = true;
+      preview.hidden = false;
+      setAngle(22);
+    }
+    part='leaving';
+    await fly(true);
+    if (current===closingBook && part==='leaving') finish();
+  }
+  function finish() {
+    current?.button.classList.remove('bs-taken');
+    current=null;
+    drag=null;
+    document.documentElement.classList.remove('bs-reading-open');
+    stage.close();
+    stage.replaceChildren();
+    part = 'closed';
+  }
+  stage.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  stage.addEventListener('keydown', e => {
+    if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+      e.preventDefault();
+      const step = e.key==='ArrowLeft' ? -1 : 1;
+      if (part==='preview') setAngle(angle + step*24);
+      else turn(step);
+    }
+  });
+  shelf.addEventListener('error', e => {
+    if (e.target.tagName==='IMG') e.target.remove();
+  }, true);
+  let suppress = false;
+  stage.addEventListener('pointerdown', e => {
+    suppress = false;
+    if (!e.isPrimary || e.button!==0 || e.target.closest('button:not(.bs-model)')) return;
+    const rotate = e.target.closest('.bs-model');
+    if ((part==='preview' && rotate) || (part==='reading' && e.target.closest('.bs-paper'))) {
+      drag = {x:e.clientX, y:e.clientY, angle, rotate, id:e.pointerId};
+      e.target.setPointerCapture(e.pointerId);
+    }
+  });
+  stage.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return;
+    const dx=e.clientX-drag.x;
+    if (Math.abs(dx)>9) {
+      suppress = true;
+      if (drag.rotate) setAngle(drag.angle + dx*1.25);
+    }
+  });
+  stage.addEventListener('pointerup',e => {
+    if (drag?.id!==e.pointerId) return;
+    const dx=e.clientX-drag.x;
+    if (!drag.rotate && Math.abs(dx)>Math.max(34,Math.abs(e.clientY-drag.y))) {
+      suppress=true;
+      turn(dx<0?1:-1);
+    }
+    drag=null;
+  });
+  stage.addEventListener('pointercancel',() => { drag=null; });
+  stage.addEventListener('click',e => {
+    if (suppress && e.detail) { suppress=false; e.preventDefault(); return; }
+    const link=e.target.closest('[data-bs-deck]');
+    if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      e.preventDefault();
+      finish();
+      window.ArchivePages.credit(link.dataset.bsDeck);
+      return;
+    }
+    if (e.target===stage) close();
+    else if (e.target.closest('.bs-model')) open();
+    else if (part==='reading' && e.target.closest('.bs-paper') && !e.target.closest('a,button')) {
+      const r=paper.getBoundingClientRect(), x=(e.clientX-r.left)/r.width;
+      if (x<.18 || x>.82) turn(x<.18 ? -1 : 1);
+    }
+  });
+  narrow.addEventListener('change', () => {
+    if (!stage.open || part!=='reading' && part!=='turning') return;
+    page = narrow.matches ? spreads.slice(0,page).flat().length : spreads.findIndex((_,i) => spreads.slice(0,i+1).flat().length > page);
+    draw();
+  });
+  window.addEventListener('hashchange', () => { if (stage.open) finish(); });
+})();

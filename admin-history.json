@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "bd5220bbd4626fe2c3c488bedd8021a432915041",
+  "sourceCommit": "6e9763856c2db995895dfc630bc67b31021a03bf",
   "entries": [
+    {
+      "sha": "6e9763856c2db995895dfc630bc67b31021a03bf",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-31T08:06:38Z",
+      "date": "2026-12-31T08:06:38Z",
+      "message": "v634 ホームのタイトルを透過し、ラビットのQと表示演出を修正\n\n実装担当：Codex\n変更内容：Qの下の円弧をラビットのお腹の手前でつなぎ、文字に沿う半透明の白い縁に変更。初回と再訪時にQからタイトルが広がり、下線が残るようにしました。監修者ギャラリーとカードの内容は変更していません。",
+      "files": [
+        "admin-history.json",
+        "cyber.css",
+        "cyber.js",
+        "images/showcase/q-rabbit.webp",
+        "index.html",
+        "media-list.json",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "bd5220bbd4626fe2c3c488bedd8021a432915041",
       "author": "sabae5280",

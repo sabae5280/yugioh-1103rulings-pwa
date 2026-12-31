@@ -80,3 +80,24 @@ body > .archive-field::after {
 @media print, (forced-colors: active) {
   .archive-grid, body > .archive-field::after { display: none; }
 }
+
+/* Keep the original circular wipe, then dock the title at the lower left.
+   The banner's layout stays fixed during the whole animation. */
+.hero .hero__inner { position:relative; }
+.hero .hero-copy { position:absolute; inset:0; pointer-events:none; }
+.hero .hero-copy h1 {
+  margin:0; position:absolute; bottom:3%; left:0; width:clamp(176px,52vw,320px);
+  max-width:100%; line-height:1; pointer-events:auto;
+}
+.hero .hero-copy #homeButton, .hero .hero-copy .archive-title { width:100%; }
+.hero .hero-actions { margin-left:auto; }
+.hero .hero-copy .archive-title { height:auto; }
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .hero .hero-copy h1:has(.archive-title.circular) {
+    animation:archive-dock .86s 4s cubic-bezier(.24,.84,.23,1) both;
+  }
+  @keyframes archive-dock {
+    from { left:50%; bottom:50%; transform:translate(-50%,50%); width:min(83vw,570px); }
+    to { left:0; bottom:3%; transform:translate(0,0); width:clamp(176px,52vw,320px); }
+  }
+}

@@ -8,7 +8,6 @@ const resetButton = document.querySelector("#resetButton");
 const emptyState = document.querySelector("#emptyState");
 const filters = document.querySelector("#filters");
 const installButton = document.querySelector("#installButton");
-const iosTip = document.querySelector("#iosTip");
 const imageLightbox = document.querySelector("#imageLightbox");
 const lightboxImage = document.querySelector("#lightboxImage");
 const lightboxClose = document.querySelector("#lightboxClose");
@@ -85,7 +84,7 @@ const filterGroups = [
   { id: 'monsterTags', label: 'モンスターの分類', options: ['通常モンスター', '効果モンスター', 'リバース効果', 'チューナー', '儀式', '融合', 'シンクロ', 'エクシーズ', 'トゥーン', 'スピリット', 'ユニオン', 'デュアル'] },
   { id: 'spellType', label: '魔法の分類', options: ['通常魔法', '速攻魔法', '装備魔法', '永続魔法', 'フィールド魔法', '儀式魔法'] },
   { id: 'trapType', label: '罠の分類', options: ['通常罠', '永続罠', 'カウンター罠'] },
-  { id: 'otherTags', label: 'その他', options: ['難解な裁定・ジャッジ確認案件', 'エラッタ'] }
+  { id: 'otherTags', label: '裁定の特徴', options: ['難解な裁定・ジャッジ確認案件', 'エラッタ'] }
 ];
 
 
@@ -773,12 +772,17 @@ function linkedQaText(value, currentCardName = null) {
   return linkedText(cleanQaText(value), currentCardName);
 }
 
-function qaCopyButton() {
+function qaActions() {
   return `<div class="qa-bottom">
-    <button type="button" class="qa-copy copy-icon">
+    <button type="button" class="qa-action qa-copy copy-icon">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
       <span aria-live="polite">Q&A全文をコピー</span>
     </button>
+    <button type="button" class="qa-action qa-share-site">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg>
+      <span>このサイトを共有</span>
+    </button>
+    <span class="qa-site-status" role="status"></span>
   </div>`;
 }
 
@@ -1038,7 +1042,7 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
               }).join("")}
               ${kaiserBoardLink(item, entry.managementId, qaEnvironments(entry, item))}
               ${qaImagesPanel(entry, item)}
-              ${qaCopyButton()}
+              ${qaActions()}
             </details>${window.RulingFavorites?.rulingStar(item, entry) || ''}</div>`;
           }).join("")}
         </div>
@@ -1122,7 +1126,7 @@ function relatedPanel(item) {
             <details class="related-ruling">
               <summary><span class="qa-marker">Q</span><span class="qa-question">${linkedQaText(ruling.question, item.name)}</span></summary>
               <div class="answer"><span>A</span><div class="answer-body">${relatedAnswer(ruling.entry, card, item.name)}</div></div>
-              ${qaCopyButton()}
+              ${qaActions()}
             </details>` : `
             <details class="related-ruling related-ruling--overview">
               <summary>${escapeHtml(ruling.label)}内の関連記述</summary>
@@ -1560,7 +1564,7 @@ function syncSearchGallery() {
 function guidePositionLinks(name) {
   const links = [];
   if (window.DAMAGE_MANUAL_CARDS?.has(name)) {
-    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=623&card=' + encodeURIComponent(name)]);
+    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=635&card=' + encodeURIComponent(name)]);
   }
   for (const [key, guide] of Object.entries(window.MR2Guides || {})) {
     if (guide.names.includes(name)) links.push([key, guide.title, window.mr2GuideURL(key, name)]);
@@ -1660,7 +1664,7 @@ function returnToGuide() {
   if (history.length > 1 && document.referrer.split('?')[0] === new URL(page, location.href).href) {
     history.back();
   } else {
-    location.replace(damage ? page + '?v=623&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
+    location.replace(damage ? page + '?v=635&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
   }
 }
 backToDamage?.addEventListener('click', returnToGuide);
@@ -1766,7 +1770,8 @@ function advancedFilterMatches(item) {
 }
 
 function buildAdvancedFilters() {
-  advancedFilters.innerHTML = filterGroups.map(group => `
+  // Keep the term index for free-text search. The two direct checkboxes sit just below card type.
+  advancedFilters.innerHTML = filterGroups.filter(group => !['rulingTerms','otherTags'].includes(group.id)).map(group => `
     <details class="filter-section filter-section--${group.id}">
       <summary>${escapeHtml(group.label)} <span class="selection-summary" data-group-summary="${group.id}">指定なし</span></summary>
       <fieldset class="advanced-filter-group"><legend class="visually-hidden">${escapeHtml(group.label)}</legend>
@@ -2153,6 +2158,11 @@ document.querySelector(".result-section").addEventListener("click", async (event
       <span role="status"></span></section>`);
     return;
   }
+  const siteShare = event.target.closest(".qa-share-site");
+  if (siteShare) {
+    await shareSite(siteShare.nextElementSibling);
+    return;
+  }
   const share = event.target.closest('.qa-share');
   if (share) {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -2386,13 +2396,13 @@ function navigateToCard(name, sourceCardName = "", shared = null, destinationOri
   });
 }
 
-async function shareSite() {
+async function shareSite(status, includePage = false) {
   const siteUrl = new URL(location.href);
   siteUrl.search = "";
-  if (siteMenu.hidden) siteUrl.hash = "";
+  if (!includePage || siteMenu.hidden) siteUrl.hash = "";
   const url = siteUrl.toString();
   const shareData = { title: document.title, text: "遊戯王 GB 裁定アーカイブ", url };
-  return shareLink(shareData, shareStatus);
+  return shareLink(shareData, status);
 }
 
 async function shareLink(shareData, status) {
@@ -2481,6 +2491,8 @@ searchInput.addEventListener('input', () => {
 });
 function submitCardSearch() {
   resetSearchFeedback();
+  advancedToggle.setAttribute('aria-expanded', 'false');
+  advancedPanel.hidden = true;
   submittedQuery = searchInput.value.trim();
   if (submittedQuery) {
     searchButton.dataset.feedback = 'sent';
@@ -2490,7 +2502,10 @@ function submitCardSearch() {
   setSearchHelp(false);
   searchInput.blur();
   render();
-  if (!submittedQuery) window.showMuseumList?.();
+  if (!submittedQuery && !document.querySelector('.card-museum')?.hidden) {
+    document.querySelector('.card-museum')?.scrollIntoView({block:'start'});
+    return;
+  }
   if (!document.querySelector('#queryNotice').hidden) {
     document.querySelector('#cardSearchForm').scrollIntoView({block:'nearest'});
     return;
@@ -2556,7 +2571,7 @@ document.querySelector(".search-panel").addEventListener("change", (event) => {
   render();
 });
 
-shareButton.addEventListener("click", shareSite);
+shareButton.addEventListener("click", () => shareSite(shareStatus, true));
 homeButton.addEventListener("click", goHome);
 backToTopButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 backToCardButton?.addEventListener("click", goBackToCard);
@@ -2635,8 +2650,6 @@ installButton.addEventListener("click", async () => {
   installButton.hidden = true;
 });
 
-const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-iosTip.hidden = !(isIos && !isStandaloneDisplay);
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {

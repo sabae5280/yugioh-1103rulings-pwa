@@ -1,0 +1,39 @@
+#archiveHome .search-panel { padding:clamp(8px,2vw,14px); }
+#cardSearchForm { gap:8px; }
+#cardSearchForm .search-box { margin:0; min-height:46px; }
+#cardSearchForm #advancedToggle {
+  display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; gap:6px;
+  min-height:46px; min-width:48px; padding:0 12px; border-radius:10px;
+  color:var(--accent-frame); border:1px solid var(--line); background:var(--card); font-size:14px;
+}
+#cardSearchForm #advancedToggle[aria-expanded=true],#cardSearchForm #advancedToggle:hover {
+  background:var(--selected); border-color:var(--accent-frame);
+}
+#archiveHome #formatPicker { margin:8px 0 14px; width:100%; }
+#archiveHome .active-conditions:empty { display:none; }
+.direct-tags { display:flex; flex-wrap:wrap; padding:0; gap:6px; border:0; margin:8px 0 12px; min-width:0; }
+.direct-tags label {
+  flex:0 1 auto; display:flex; align-items:center; gap:6px; min-height:41px;
+  padding:6px 12px; font-size:clamp(12px,3.25vw,14px); font-weight:600;
+  background:var(--card); color:var(--ink); border:1px solid var(--line);
+  border-radius:10px; cursor:pointer; text-wrap:balance;
+}
+.direct-tags label:has(:checked) { color:var(--accent-frame); border-color:currentColor; background:var(--selected); }
+.direct-tags input { width:16px; height:16px; margin:0; accent-color:var(--accent-frame); }
+#archiveHome .result-section:not(.museum-hides-list) ~ #eventBookshelf { display:none; }
+#siteMenu[data-page="links"] .site-menu__page { padding:0; border:none; background:none; }
+#siteMenu[data-page="links"] #menuPageTitle { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+#siteMenu[data-page="links"] #menuLabel { display:block!important; }
+@media(max-width:560px) {
+  #cardSearchForm { gap:6px; }
+  #cardSearchForm #advancedToggle { flex-direction:column; line-height:1.1; gap:3px; padding:3px 5px; font-size:10.5px; }
+  #cardSearchForm .search-box { padding-inline:8px; gap:5px; }
+  #cardSearchForm input::placeholder { font-size:clamp(11px,3.2vw,14px); }
+  #cardSearchForm #submitSearch { min-width:50px; padding-inline:.6rem; font-size:14px; }
+  .direct-tags label { flex-grow:1; justify-content:center; padding-inline:7px; gap:4px; }
+  .museum-head h2 { justify-content:space-between; width:100%; }
+}
+@media(max-width:365px) {
+  #cardSearchForm .search-box { grid-template-columns:minmax(0,1fr) auto; }
+  #cardSearchForm .search-box>span { display:none; }
+}
