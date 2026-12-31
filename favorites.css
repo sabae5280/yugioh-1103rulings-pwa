@@ -42,3 +42,23 @@
 .favorite-card .ruling-star { flex: none; }
 .favorites-empty, .favorite-error { color: var(--muted); }
 .favorite-error { display: block; padding: .5rem; font-size: .85rem; }
+
+#siteMenu[data-page="favorites"] .site-menu__page {border:0;padding:0;background:none}
+#menuPageBody .favorite-help:not([hidden]) {display:grid;gap:6px;margin-bottom:1rem}
+#menuPageBody .favorite-help p,#favoriteRulings {background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0;padding:12px;line-height:1.65}
+#menuPageBody .favorite-help p {border-inline-start:3px solid var(--accent-frame);font-size:.91rem}
+#menuPageBody .favorite-help p:last-child {color:var(--muted);font-size:.84rem}
+#favoriteRulings .favorite-deck {margin:auto;width:100%}
+#favoriteRulings .favorite-card li {position:relative;display:block;padding-block:14px}
+#favoriteRulings .favorite-card .ruling-star {position:absolute;right:0;top:6px}
+#favoriteRulings :is(.favorite-answer,.favorite-question) {display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:8px;align-items:start;line-height:1.65}
+#favoriteRulings .favorite-question {padding:0 42px 10px 0;color:var(--ink);font-weight:650;text-decoration:none}
+#favoriteRulings .favorite-answer {padding:10px 0;border-top:1px dashed var(--line);overflow-wrap:anywhere}
+#favoriteRulings :is(.favorite-answer,.favorite-question)>b {text-align:center;border-radius:6px;line-height:1.6rem;background:#ffcf81;color:#412200}
+#favoriteRulings .favorite-question>b {background:#126696;color:white}
+#favoriteRulings .favorite-format {display:block;margin-top:8px;color:var(--muted)}
+#favoriteRulings .favorite-source {display:block;text-align:right;color:var(--accent-link);font-size:.86rem;padding:8px 0}
+#favoriteRulings .answer-body {min-width:0}
+#favoriteRulings .favorite-card img {max-width:100%}
+
+#favoriteRulings .favorite-question span {white-space:pre-line}

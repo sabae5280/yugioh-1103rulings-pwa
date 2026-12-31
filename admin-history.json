@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "edc8b21e750865c9cae492bcdefdce1a6e428d43",
+  "sourceCommit": "c300d3b9b9fb7c4d10409f067540558210f5283c",
   "entries": [
+    {
+      "sha": "c300d3b9b9fb7c4d10409f067540558210f5283c",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-31T23:09:48+09:00",
+      "date": "2026-12-31T23:09:48+09:00",
+      "message": "v640 分類検索の漏れを修正し、監修者レシピの掲載順を統一\n\n実装担当：Codex\n変更内容：カードの種別に基づいて検索分類を反映。全監修者レシピの画面とコピー順を統一し、エクストラを融合・シンクロ・エクシーズの順にする規則をAGENTS.mdに追記。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "credit-cards.js",
+        "index.html",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "edc8b21e750865c9cae492bcdefdce1a6e428d43",
       "author": "igaiundine",

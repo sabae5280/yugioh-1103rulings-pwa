@@ -36,7 +36,7 @@
     tanken: { portrait:'./images/books/andal_po.jpg', color:'#27634b', kind:'ブログ', name:'あんだるぽ' },
     'foru-events': { portrait:'./images/books/T_Morikawa_F.jpg', color:'#155a8a', kind:'大会情報', name:'ふぉる' }
   };
-  const groups = ['1103環境', '1209・その他の環境', '参考サイト・個人ブログ', '展示スペース'];
+  const groups = ['1103環境', '1209・その他の環境', '大会チャンネル', '参考サイト・個人ブログ'];
   const tpl = document.createElement('template');
   tpl.innerHTML = source;
   const catalogue = [];
@@ -109,7 +109,7 @@
       <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h4v16H3zM10 4h3v16h-3zM15 6l3-1 4 14-3 1z"/></svg>
       <span>色順</span></button></div>
     <div class="bs-case">${groups.map((name, i) => `<div class="bs-bay" role="group" aria-label="${name}">
-      <div class="bs-row"><div class="bs-collection"></div>
+      <div class="bs-row">${i === 2 ? '<div class="bs-television"></div>' : '<div class="bs-collection"></div>'}
       ${i === 1 ? '<button type="button" aria-label="本棚の照明" title="本棚の照明" aria-pressed="true" class="bs-lamp"><span></span></button>' : ''}
       ${i === 3 ? '<button type="button" class="bs-astrolabe" aria-label="魔法陣を広げる" title="魔法陣を広げる">'+linework+'</button>' : ''}</div>
       <div class="bs-plank"><span>${name}</span></div></div>`).join('')}</div>`;
@@ -122,6 +122,58 @@
     const off = cabinet.classList.toggle('bs-unlit');
     lamp.setAttribute('aria-pressed', String(!off));
   };
+
+  // Only the live tournament links are channels. Never open the book dialog here.
+  const television = cabinet.querySelector('.bs-television');
+  const channels = catalogue.filter(b => b.row < 2 && new URL(b.url).hostname === 'tonamel.com');
+  const handheld = (type, name) => `<button type="button" class="bs-console bs-${type}" aria-label="${name}の電源" title="${name}の電源" aria-pressed="false">
+      ${type === 'ds' ? '<span class="bs-lid-screen"><span class="bs-lcd"></span></span>' : ''}
+      <span class="bs-controls"><span class="bs-lcd"></span></span></button>`;
+  television.innerHTML = `<div class="bs-crt">
+      <a class="bs-screen" target="_blank" rel="noopener noreferrer">
+        <span class="bs-broadcast"></span>
+        <span class="bs-station" aria-live="polite" aria-atomic="true"></span>
+      </a>
+      <button type="button" class="bs-channel" aria-label="次の大会に切り替える" title="チャンネルを切り替える">
+        <span aria-hidden="true">CH ▸</span></button>
+    </div>
+    ${handheld('gba','ゲームボーイアドバンス')}${handheld('ds','ニンテンドーDS')}`;
+  const screen = television.querySelector('.bs-screen');
+  const dial = television.querySelector('.bs-channel');
+  const broadcast = television.querySelector('.bs-broadcast');
+  const station = television.querySelector('.bs-station');
+  let channel = Math.floor(Math.random()*channels.length);
+  function tune() {
+    const event = channels[channel];
+    screen.href = event.url;
+    screen.setAttribute('aria-label', event.title+'のTonamelを開く（新しいタブ）');
+    station.textContent = event.banner ? event.title : event.group;
+    broadcast.style.setProperty('--binding',event.color);
+    // A title card also works for CS events without artwork and while offline.
+    broadcast.innerHTML = linework+'<strong>'+escape(event.title)+'</strong>';
+    if (event.banner) {
+      const image = new Image();
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.alt = '';
+      image.src = event.banner;
+      broadcast.append(image);
+    }
+  }
+  if (channels.length) {
+    tune();
+    dial.disabled = channels.length < 2;
+    dial.onclick = () => {
+      channel = (channel + 1) % channels.length;
+      tune();
+      animate(broadcast,[{opacity:.15,transform:'scaleY(.1)'},{opacity:1,transform:'none'}],180);
+    };
+  } else {
+    television.querySelector('.bs-crt').remove();
+  }
+  for (const power of television.querySelectorAll('.bs-console')) {
+    power.onclick = () => power.setAttribute('aria-pressed',String(power.getAttribute('aria-pressed') !== 'true'));
+  }
 
   // Generate only on demand. Each layer is one flat SVG animated with transform/opacity.
   const astrolabe = shelf.querySelector('.bs-astrolabe');

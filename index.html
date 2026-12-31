@@ -76,7 +76,7 @@
       .archive-load-track::before { animation: none; }
     }
   </style>
-  <script defer src="./cyber.js?v=634"></script>
+  <script defer src="./cyber.js?v=641"></script>
   <link rel="stylesheet" href="./card-profile.css?v=588">
 <script defer src="./image-guard.js?v=376"></script>
 </head>
@@ -102,9 +102,10 @@
       }
       const loader = document.getElementById('archive-loader');
       const key = 'gb-rulings:initial-load-complete';
-      // 初回は従来のバーを１周。保存済みの端末では入力欄をすぐに使えるようにする。
+      // 共有されたトップを開く時は保存済みでもロード画面を表示する。サイト内の移動では再生しない。
       try {
-        if (sessionStorage.getItem(key) || (navigator.serviceWorker?.controller && localStorage.getItem(key))) return;
+        const topEntry = !location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+        if (!topEntry && (sessionStorage.getItem(key) || (navigator.serviceWorker?.controller && localStorage.getItem(key)))) return;
       } catch { /* Storage can be unavailable in private browsing. */ }
 
       if (typeof loader.showModal !== 'function') return;
@@ -125,11 +126,11 @@
   </script>
   <link rel="stylesheet" href="./styles.css?v=629">
   <link rel="stylesheet" href="./destination-guide.css?v=514">
-  <link rel="stylesheet" href="./menu-update.css?v=536">
+  <link rel="stylesheet" href="./menu-update.css?v=641">
   <link rel="stylesheet" href="./charcoal.css?v=604">
 <link rel="stylesheet" href="./admin-mode.css?v=319">
   <link rel="stylesheet" href="./cyber.css?v=635">
-  <link rel="stylesheet" href="./favorites.css?v=604">
+  <link rel="stylesheet" href="./favorites.css?v=641">
   <link rel="stylesheet" href="./gallery.css?v=635">
   <link rel="stylesheet" href="./decision-flow.css?v=569">
   <link rel="stylesheet" href="./data-settings.css?v=598">
@@ -164,12 +165,13 @@
   <link rel="stylesheet" href="./navigation.css?v=636">
   <link rel="stylesheet" href="./archive-pages.css?v=603">
   <link rel="stylesheet" href="./deck-pages.css?v=636">
-  <link rel="stylesheet" href="./showcase.css?v=636">
+  <link rel="stylesheet" href="./showcase.css?v=641">
   <link rel="stylesheet" href="./reference-pages.css?v=603">
-  <link rel="stylesheet" href="./qa-actions.css?v=635">
-  <link rel="stylesheet" href="./bookshelf.css?v=636">
+  <link rel="stylesheet" href="./qa-actions.css?v=641">
+  <link rel="stylesheet" href="./bookshelf.css?v=641">
   <link rel="stylesheet" href="./archive-home.css?v=635">
-  <link rel="stylesheet" href="./characters.css?v=636">
+  <link rel="stylesheet" href="./characters.css?v=641">
+  <link rel="stylesheet" href="./formats.css?v=641">
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
         <rect pathLength="100" />
@@ -324,15 +326,14 @@
       </div>
     </section>
 
+    <section id="formatHub" aria-label="対応環境" hidden></section>
+
     <section id="supervisorShowcase" aria-labelledby="showcase-title" aria-roledescription="カルーセル" hidden>
       <div class="showcase-head">
         <h2 id="showcase-title"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>監修協力者</h2>
         <div class="showcase-environments" role="group" aria-label="監修環境"></div>
         <div class="showcase-actions">
           <button type="button" class="tier-toggle" aria-pressed="false" aria-controls="showcase-tiers">Tier表</button>
-          <button type="button" class="showcase-play" aria-label="自動スライドを一時停止">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="play-icon" d="M6 4v16l14-8Z"/></svg>
-          </button>
         </div>
       </div>
       <div id="showcase-tiers" class="showcase-tiers" hidden></div>
@@ -341,7 +342,10 @@
       </div>
       <div class="showcase-controls">
         <button type="button" class="showcase-prev" aria-label="前のデッキ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <button type="button" class="showcase-open"><strong></strong><span>詳細を見る</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" class="showcase-open"><span class="showcase-name"><strong></strong><span></span></span></button>
+          <button type="button" class="showcase-play" aria-label="自動スライドを一時停止">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="play-icon" d="M6 4v16l14-8Z"/></svg>
+          </button>
         <button type="button" class="showcase-next" aria-label="次のデッキ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
     </section>
@@ -582,9 +586,9 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=610"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=640"></script>
-  <script src="./menu-content.js?v=636"></script>
-  <script src="./recent-updates.js?v=639"></script>
+  <script src="./site-release.js?v=641"></script>
+  <script src="./menu-content.js?v=641"></script>
+  <script src="./recent-updates.js?v=641"></script>
   <script src="./management-ids.js?v=461"></script>
   <script src="./contributors.js?v=636"></script>
   <script src="./card-margins.js?v=638"></script>
@@ -597,9 +601,9 @@
   <script src="./rulings-infernity-general-20261207.js?v=356"></script>
   <script src="./damage-step-guide-corrections.js?v=340"></script>
   <script src="./navigation.js?v=635"></script>
-  <script src="./gallery.js?v=636"></script>
+  <script src="./gallery.js?v=641"></script>
   <script src="./category-titles.js?v=629"></script>
-  <script src="./favorites.js?v=623"></script>
+  <script src="./favorites.js?v=641"></script>
   <script src="./rulings-end-phase-residual-effects.js?v=461"></script>
   <script src="./card-records.js?v=594"></script>
   <script src="./card-effect-rows.js?v=639"></script>
@@ -726,16 +730,19 @@
   <meta data-offline-optional="./simulator-engine.js?v=636" data-feature="simulator">
   <meta data-offline-optional="./simulator.js?v=636" data-feature="simulator">
   <script src="./data-settings.js?v=623"></script>
-  <meta id="searchReadings" data-offline-core="./search-readings.json?v=640">
+  <meta id="searchReadings" data-offline-core="./search-readings.json?v=641">
+  <script src="./format-1103.js?v=641"></script>
+  <script src="./format-lists.js?v=641"></script>
+  <script src="./formats.js?v=641"></script>
   <script src="./archive-pages.js?v=635"></script>
-  <script src="./tier-intro.js?v=636"></script>
-  <script src="./showcase.js?v=636"></script>
-  <script src="./app.js?v=640"></script>
-  <script src="./bookshelf.js?v=636"></script>
+  <script src="./tier-intro.js?v=641"></script>
+  <script src="./showcase.js?v=641"></script>
+  <script src="./app.js?v=641"></script>
+  <script src="./bookshelf.js?v=641"></script>
   <script src="./decision-flow.js?v=623"></script>
 
 <script src="./reference-library.js?v=635"></script>
-<script src="./menu-guide.js?v=636"></script>
+<script src="./menu-guide.js?v=641"></script>
 <dialog id="noticeDialog" aria-labelledby="noticeTitle"><h2 id="noticeTitle">ご利用にあたって</h2><p>本サイトはファンメイドの非公式サイトです。掲載する遊戯王関連の画像・名称等の権利は各権利者に帰属します。掲載した裁定は参考資料です。イベントでは当日の運営・ジャッジの指示に従ってください。</p><button type="button" id="noticeClose">閉じて戻る</button></dialog>
 <script src="./menu-update.js?v=636"></script>
 

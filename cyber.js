@@ -77,7 +77,5 @@
     title.classList.add('circular');
   }
   reveal();
-  window.addEventListener('pageshow', event => {
-    if (event.persisted && !location.hash && window.scrollY < title.getBoundingClientRect().height) reveal();
-  });
+  // 履歴から戻ったときは表示中のタイトルをそのまま残す。
 })();

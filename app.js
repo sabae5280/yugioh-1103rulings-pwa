@@ -804,15 +804,18 @@ function linkedQaText(value, currentCardName = null) {
   return linkedText(cleanQaText(value), currentCardName);
 }
 
-function qaActions() {
+function qaActions(item, entry) {
+  const parts = displayedAnswers(entry, item);
+  const key = parts.length === 1 ? qaAnswerKey(parts[0], item, entry.answers || [entry]) : "";
+  const url = qaShareUrl(item.name, entry.managementId, key);
   return `<div class="qa-bottom">
     <button type="button" class="qa-action qa-copy copy-icon">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
       <span aria-live="polite">Q&A全文をコピー</span>
     </button>
-    <button type="button" class="qa-action qa-share-site">
+    <button type="button" class="qa-action qa-share-ruling" data-qa-url="${escapeHtml(url)}" data-qa-source="${escapeHtml(item.name)}">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg>
-      <span>このサイトを共有</span>
+      <span>Q&amp;Aを共有</span>
     </button>
     <span class="qa-site-status" role="status"></span>
   </div>`;
@@ -1068,13 +1071,13 @@ function qaPanel(item, entries = visibleQaEntries(item)) {
                   <div class="answer"><span>A</span><div class="answer-body">${renderAnswer(answerEntry.answer, null, answerEntry.qaReference, answerEntry.answerLinks)}${answerEntry.displayRulingDate ? `<small>(${escapeHtml(answerEntry.displayRulingDate)})</small>` : ""}</div></div>
                   ${entry.sharedAnswerNote && answerIndex === visibleAnswers.length - 1 ? `<div class="answer answer--shared-note"><div class="answer-body">${renderAnswer(entry.answer)}</div></div>` : ""}
                   <div class="qa-answer-footer">${entry.humor ? "" : `<p class="qa-environment">対応：${escapeHtml(environmentLabel(qaEnvironments(answerEntry, item)))}</p>`}
-                    <a class="qa-share" href="${escapeHtml(url)}">${entry.humor ? "このQ&Aを共有" : "この裁定を共有"}</a>
-                    <span class="qa-share-status" role="status"></span></div>
+                    ${visibleAnswers.length > 1 ? `<a class="qa-share" href="${escapeHtml(url)}">この回答を共有</a>
+                    <span class="qa-share-status" role="status"></span>` : ""}</div>
                 </div>`;
               }).join("")}
               ${kaiserBoardLink(item, entry.managementId, qaEnvironments(entry, item))}
               ${qaImagesPanel(entry, item)}
-              ${qaActions()}
+              ${qaActions(item, entry)}
             </details>${window.RulingFavorites?.rulingStar(item, entry) || ''}</div>`;
           }).join("")}
         </div>
@@ -1158,7 +1161,7 @@ function relatedPanel(item) {
             <details class="related-ruling">
               <summary><span class="qa-marker">Q</span><span class="qa-question">${linkedQaText(ruling.question, item.name)}</span></summary>
               <div class="answer"><span>A</span><div class="answer-body">${relatedAnswer(ruling.entry, card, item.name)}</div></div>
-              ${qaActions()}
+              ${qaActions(card, ruling.entry)}
             </details>` : `
             <details class="related-ruling related-ruling--overview">
               <summary>${escapeHtml(ruling.label)}内の関連記述</summary>
@@ -1782,7 +1785,7 @@ async function goBackToCard() {
     }
     if (previous.favoriteOrigin) {
       openMenu('favorites', previous.favoriteOrigin.card);
-      const links = menuPageBody.querySelectorAll('[data-favorite-open]');
+      const links = menuPageBody.querySelectorAll('[data-favorite-open], #favoriteRulings a.card-reference');
       const origin = [...links].find(link => link.getAttribute('href') === previous.favoriteOrigin.href && link.className === previous.favoriteOrigin.className);
       origin?.focus({preventScroll: true});
       siteMenu.querySelector('.site-menu__drawer').scrollTop = previous.favoriteOrigin.scrollTop;
@@ -2191,9 +2194,10 @@ document.querySelector(".result-section").addEventListener("click", async (event
       <span role="status"></span></section>`);
     return;
   }
-  const siteShare = event.target.closest(".qa-share-site");
-  if (siteShare) {
-    await shareSite(siteShare.nextElementSibling);
+  const rulingShare = event.target.closest(".qa-share-ruling");
+  if (rulingShare) {
+    const {qaUrl, qaSource} = rulingShare.dataset;
+    await shareLink({title: referenceLabel(qaSource) + "のQ&A", url: qaUrl}, rulingShare.nextElementSibling);
     return;
   }
   const share = event.target.closest('.qa-share');
@@ -2429,12 +2433,9 @@ function navigateToCard(name, sourceCardName = "", shared = null, destinationOri
   });
 }
 
-async function shareSite(status, includePage = false) {
-  const siteUrl = new URL(location.href);
-  siteUrl.search = "";
-  if (!includePage || siteMenu.hidden) siteUrl.hash = "";
-  const url = siteUrl.toString();
-  const shareData = { title: document.title, text: "遊戯王 GB 裁定アーカイブ", url };
+async function shareSite(status) {
+  const url = new URL("./", location.href).href;
+  const shareData = { title: "遊戯王 GB 裁定アーカイブ", text: "遊戯王 GB 裁定アーカイブ", url };
   return shareLink(shareData, status);
 }
 
@@ -2604,7 +2605,7 @@ document.querySelector(".search-panel").addEventListener("change", (event) => {
   render();
 });
 
-shareButton.addEventListener("click", () => shareSite(shareStatus, true));
+shareButton.addEventListener("click", () => shareSite(shareStatus));
 homeButton.addEventListener("click", goHome);
 backToTopButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 backToCardButton?.addEventListener("click", goBackToCard);
@@ -2643,16 +2644,16 @@ siteMenu.addEventListener("click", (event) => {
     history.replaceState(null, '', url);
     return;
   }
-  const favorite = event.target.closest('[data-favorite-open]');
+  const favorite = event.target.closest('[data-favorite-open], #favoriteRulings a.card-reference[href*=\"#card=\"]');
   if (favorite && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
     event.preventDefault();
     const url = new URL(favorite.href);
     const target = new URLSearchParams(url.hash.slice(1));
     const oldHash = location.hash;
-    const origin = {mode: environmentMode, card: target.get('card'), href: favorite.getAttribute('href'), className: favorite.className, scrollTop: siteMenu.querySelector('.site-menu__drawer').scrollTop};
+    const origin = {mode: environmentMode, card: favorite.closest('.favorite-card')?.querySelector('[data-favorite-card]')?.dataset.favoriteCard || target.get('card'), href: favorite.getAttribute('href'), className: favorite.className, scrollTop: siteMenu.querySelector('.site-menu__drawer').scrollTop};
     closeMenu();
-    setEnvironmentMode(target.get('env'));
-    navigateToCard(target.get('card'), '', target);
+    setEnvironmentMode(target.get('env') || 'all');
+    navigateToCard(target.get('card'), '', target.has('qa') ? target : null, null, target.get('member'));
     Object.assign(cardNavigationStack.at(-1), {favoriteOrigin: origin, linkedHash: oldHash});
     history.replaceState(null, '', url);
     return;

@@ -100,34 +100,32 @@
   // Keep the caption perfectly centered, regardless of the silhouette of the figure.
   const prev = find('.showcase-prev');
   const next = find('.showcase-next');
-  open.innerHTML = `<span class="showcase-figure" aria-hidden="true"></span>
-    <span class="showcase-name"><strong></strong><span></span></span>
-    <span class="showcase-tap" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8.5 12.5V5a1.6 1.6 0 0 1 3.2 0v6.2l1.3-.8a1.6 1.6 0 0 1 1.9.2l.8-.3a1.7 1.7 0 0 1 1.8.6l.6-.1a1.9 1.9 0 0 1 2.1 1.8v3.1c0 2.4-1 4.2-2.4 5.5h-6.7l-5.5-7.1a1.5 1.5 0 0 1 2.1-2.1l1.5 1.4"/><path d="M5.6 6.1a4.7 4.7 0 0 1 6.7-4.4"/>
-      </svg>詳細を見る</span>`;
-  const figure = find('.showcase-figure');
+  const figure = document.createElement('span');
+  figure.className = 'showcase-figure';
+  figure.setAttribute('aria-hidden', 'true');
+  open.before(figure);
   const title = find('.showcase-name strong');
   const speaker = find('.showcase-name span');
   const portraits = {
-    '1103': ['./images/tier/rabbit.webp', './images/tier/small-angel.webp'],
-    '1209': ['./images/tier/small-batel.webp'],
-    '1402': ['./images/tier/small-aura.webp']
+    '1103': './images/tier/rabbit.webp',
+    '1209': './images/tier/small-batel.webp',
+    '1402': './images/tier/small-aura.webp'
   };
-  let currentEra, items, selected, portrait, art;
+  let currentEra, items, selected, art;
   let onScreen = false, captionOnScreen = false;
-  let playing = !reduce.matches, timer = 0, frame = 0;
+  let playing = !reduce.matches, timer = 0, frame = 0, autoFrame = 0;
   let position = 0, destination = 0, drag, suppressClick = false;
+  let phase = 0;
   const cells = new Map();
   const active = () => onScreen && tiers.hidden && !document.hidden;
 
   function refreshFigure() {
-    if (document.hidden || !captionOnScreen || !tiers.hidden || !portrait) {
+    if (document.hidden || !captionOnScreen || !tiers.hidden || !portraits[currentEra]) {
       figure.replaceChildren();
       return;
     }
     // Detach animated images off screen. Keep the same pose when returning from a profile.
-    art ??= window.ArchiveCharacter(portrait, '');
+    art ??= window.ArchiveCharacter(portraits[currentEra], '');
     if (!art.parentNode) figure.replaceChildren(art);
   }
 
@@ -135,7 +133,11 @@
     const el = document.createElement('div');
     el.className = 'showcase-card';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<span class="showcase-art"><img alt="" decoding="async" draggable="false"></span>';
+    el.innerHTML = `<span class="showcase-art"><img alt="" decoding="async" draggable="false"></span>
+      <span class="showcase-tap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.5 12.5V5a1.6 1.6 0 0 1 3.2 0v6.2l1.3-.8a1.6 1.6 0 0 1 1.9.2l.8-.3a1.7 1.7 0 0 1 1.8.6l.6-.1a1.9 1.9 0 0 1 2.1 1.8v3.1c0 2.4-1 4.2-2.4 5.5h-6.7l-5.5-7.1a1.5 1.5 0 0 1 2.1-2.1l1.5 1.4"/><path d="M5.6 6.1a4.7 4.7 0 0 1 6.7-4.4"/>
+        </svg>TAP</span>`;
     const cell = { el, image: el.querySelector('img') };
     el.onclick = () => {
       if (Math.round(position) === cell.slot) open.click();
@@ -178,10 +180,12 @@
       }
       if (prefetch) continue;
       const d = slot - position, depth = Math.abs(d);
-      const x = radius === 1 ? 31 * d : 24 * d / (1 + .15 * depth);
+      // Separate the two leading cards before swapping the front layer.
+      const x = 25 * Math.tanh(2.3 * d) + 8 * d;
+      const y = reduce.matches ? 0 : 2.4 * Math.sin(phase);
       const scale = 1 / (1 + .24 * depth);
       const turn = -Math.atan(.82 * d) * 180 / Math.PI;
-      el.style.transform = 'translate(-50%,-50%) translateX(' + x + 'cqw) scale(' + scale + ') rotateY(' + turn + 'deg)';
+      el.style.transform = 'translate(-50%,-50%) translate(' + x + 'cqw,' + y + 'px) scale(' + scale + ') rotateY(' + turn + 'deg)';
       el.style.opacity = Math.max(0, Math.min(1, (radius + .5 - depth) * 2));
       el.style.zIndex = String(100 - Math.round(depth * 25));
       el.classList.toggle('front', i === 0);
@@ -199,28 +203,57 @@
     }
   }
 
+  function pauseAuto() {
+    clearTimeout(timer);
+    cancelAnimationFrame(autoFrame);
+    timer = autoFrame = 0;
+  }
+
   function stop() {
-    clearTimeout(timer);
+    pauseAuto();
     cancelAnimationFrame(frame);
-    timer = frame = 0;
+    frame = 0;
   }
 
-  // No ongoing RAF loop: the next move is scheduled once per resting slide.
-  function schedule(delay = 5000) {
-    clearTimeout(timer);
-    if (!active() || !playing || frame || drag || items?.length < 2) return;
-    timer = setTimeout(() => settle(Math.round(position) + 1, true), delay);
+  // Manual selection rests for five seconds. Autoplay draws only while visible,
+  // outside pinch zoom, at most 30 frames/s on high-refresh displays.
+  const canPlay = () => active() && playing && !frame && !drag && items?.length > 1 &&
+    (window.visualViewport?.scale ?? 1) <= 1.01;
+
+  function schedule(delay = 0) {
+    pauseAuto();
+    if (!canPlay()) return;
+    if (reduce.matches) {
+      timer = setTimeout(() => settle(Math.round(position) + 1), 5000);
+      return;
+    }
+    let last;
+    function move(now) {
+      if (!canPlay()) { autoFrame = 0; return; }
+      last ??= now;
+      if (now - last >= 32) {
+        const dt = Math.min(now - last, 80);
+        last = now;
+        position = wrap(position + dt / 6800, items.length);
+        destination = Math.round(position);
+        phase = (phase + 2 * Math.PI * dt / 5100) % (2 * Math.PI);
+        draw();
+      }
+      autoFrame = requestAnimationFrame(move);
+    }
+    if (delay) timer = setTimeout(() => schedule(), delay);
+    else autoFrame = requestAnimationFrame(move);
   }
 
-  function settle(to, automatic = false) {
+  function settle(to) {
     stop();
     destination = to;
     const start = performance.now();
     const from = position;
-    const duration = automatic ? 560 : 235 + Math.min(2, Math.abs(to - from)) * 68;
+    const duration = 235 + Math.min(2, Math.abs(to - from)) * 68;
     function animate(now) {
       const t = reduce.matches ? 1 : Math.min(1, Math.max(0, now - start) / duration);
-      const progress = automatic ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 3;
+      const progress = 1 - (1 - t) ** 3;
       position = from + (to - from) * progress;
       draw();
       if (t < 1) frame = requestAnimationFrame(animate);
@@ -228,7 +261,7 @@
         frame = 0;
         position = destination = wrap(to, items.length);
         draw();
-        schedule();
+        schedule(5000);
       }
     }
     if (active()) animate(from === to ? start + duration : start);
@@ -272,8 +305,7 @@
     for (const button of find('.showcase-environments').children) {
       button.setAttribute('aria-pressed', String(era === button.dataset.showcaseEnv));
     }
-    const choices = portraits[era];
-    portrait = choices[Math.floor(Math.random() * choices.length)];
+    phase = 0;
     art = null;
     selected = null;
     cells.clear();
@@ -302,7 +334,7 @@
     event.preventDefault();
   });
   root.addEventListener('focusin', event => {
-    if (event.target !== play && event.target.matches(':focus-visible')) schedule();
+    if (event.target !== play && event.target.matches(':focus-visible')) schedule(5000);
   });
   reduce.addEventListener('change', () => setPlaying(!reduce.matches));
 
@@ -319,9 +351,9 @@
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (!drag.horizontal) {
       if (Math.hypot(dx,dy) < 6) return;
-      if (Math.abs(dy) > Math.abs(dx)) { stopDrag(); settle(Math.round(position)); return; }
-      drag.horizontal = true;
       suppressClick = true;
+      if (Math.abs(dy) > Math.abs(dx)) { stopDrag(); schedule(); return; }
+      drag.horizontal = true;
       stage.setPointerCapture(event.pointerId);
       stage.classList.add('dragging');
     }
@@ -330,8 +362,14 @@
   };
   function release(event) {
     if (event.pointerId !== drag?.id) return;
+    if (!drag.horizontal) {
+      // Keep a stopped banner in place on a tap or when the browser takes over scrolling.
+      stopDrag();
+      schedule();
+      return;
+    }
     let to = Math.round(position);
-    if (drag.horizontal && event.type === 'pointerup' && to === Math.round(drag.from) &&
+    if (event.type === 'pointerup' && to === Math.round(drag.from) &&
         Math.abs(event.clientX - drag.x) >= 26) to += Math.sign(drag.x - event.clientX);
     stopDrag();
     settle(to);
@@ -349,7 +387,7 @@
     button.textContent = button.dataset.showcaseEnv = era;
     button.onclick = () => {
       if (era !== currentEra) selectEra(era);
-      else schedule();
+      else schedule(5000);
     };
     find('.showcase-environments').append(button);
   });
@@ -357,10 +395,10 @@
     if (!active()) {
       stop();
       stopDrag();
-      position = destination = Math.round(position);
+      destination = Math.round(position);
     } else {
       draw();
-      schedule();
+      if (!timer && !autoFrame) schedule();
     }
     refreshFigure();
   }
@@ -378,4 +416,8 @@
   observer.observe(stage);
   observer.observe(controls);
   document.addEventListener('visibilitychange', visibility);
+  window.visualViewport?.addEventListener('resize', () => {
+    if (window.visualViewport.scale > 1.01) pauseAuto();
+    else if (!timer && !autoFrame) schedule();
+  });
 })();

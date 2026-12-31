@@ -80,8 +80,8 @@ window.buildTierIntro = era => {
     '<div class="tier-art">'+(era === '1402' ? '<span class="knight-silence" aria-label="剣士は無言">・・・・・・。</span>' : '')+'</div>'+
     '<div class="tier-lines"><div class="tier-bubble" aria-label="'+(era==='1402'?'炎の竜':who.label)+'のセリフ">'+
     '<div>'+phrase(who.start)+'</div>'+
-    '<div class="tier-formula"><span><b>カードパワー × 使用者数</b></span> <span><b>× 入賞数</b> '+phrase(who.end)+'</span></div>'+
-    '<div>'+phrase(who.closing)+'</div></div>'+
+    '<div class="tier-formula"><b>カードパワー × 使用者数</b> <span><b>× 入賞数</b> '+phrase(who.end)+'</span>'+
+    '<span class="tier-closing">'+phrase(who.closing)+'</span></div></div>'+
     '<div class="tier-byline">'+signer+'</div></div>';
   intro.querySelector('.tier-art').prepend(window.ArchiveCharacter(who.art,who.label));
   return intro;

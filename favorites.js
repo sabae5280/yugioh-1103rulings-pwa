@@ -10,7 +10,11 @@
   let selectedCard = null;
   window.SITE_MENU_PAGES.favorites = {
     title: 'お気に入りカード',
-    html: '<p class="favorites-note">質問の横の☆を押すと、その裁定がお気に入りに入ります。カードを選ぶと、保存した裁定を一覧で確認できます。★を押すとお気に入りから外せます。</p><p class="favorites-device">お気に入りはこのブラウザに保存されます。</p><div id="favoriteRulings"></div>'
+    html: `<section class="favorite-help" aria-label="お気に入りの使い方">
+      <p>使っているカードの裁定や、難解な裁定、よく聞かれる質問は、質問の横の☆を押して保存できます。</p>
+      <p>カードを選ぶと、保存した質問と回答をまとめて読めます。対戦相手と裁定を確認するときにも使えます。</p>
+      <p>★を押すと登録を解除できます。保存先はこのブラウザです。</p>
+    </section><div id="favoriteRulings"></div>`
   };
 
   function currentLocation(record) {
@@ -69,7 +73,17 @@
       let question = `<span>掲載終了の裁定（${escapeHtml(id)}）</span>`;
       if (entry) {
         const href = qaShareUrl(name, id, '', record.mode || 'all');
-        question = `<a class="favorite-question" href="${escapeHtml(href)}" data-favorite-open="${escapeHtml(id)}">${escapeHtml(cleanQaText(entry.question).replaceAll('**', ''))}</a>`;
+        const answers = entry.answers?.length ? entry.answers : [entry];
+        const body = answers.map(part => {
+          const label = entry.humor ? '' : environmentLabel(qaEnvironments(part, item));
+          return `<div class="favorite-answer"><b>A</b><div class="answer-body">${renderAnswer(part.answer, null, part.qaReference, part.answerLinks)}
+            ${part.displayRulingDate ? `<small>（${escapeHtml(part.displayRulingDate)}）</small>` : ''}
+            ${label ? `<small class="favorite-format">対応：${escapeHtml(label)}</small>` : ''}</div></div>`;
+        }).join('');
+        const note = entry.sharedAnswerNote && entry.answers?.length ? renderAnswer(entry.answer) : '';
+        question = `<div class="favorite-qa"><a class="favorite-question" href="${escapeHtml(href)}" data-favorite-open="${escapeHtml(id)}"><b>Q</b><span>${isDifficultQa(entry) ? '【難解】' : ''}${escapeHtml(cleanQaText(entry.question).replaceAll('**', ''))}</span></a>
+          ${body}${note}${qaImagesPanel(entry, item)}
+          <a class="favorite-source" href="${escapeHtml(href)}" data-favorite-open="${escapeHtml(id)}">元のQ&amp;Aを開く ›</a></div>`;
       }
       return `<li>${question}${starButton(name, id, true)}</li>`;
     });
@@ -79,9 +93,11 @@
   function renderSaved() {
     const host = document.getElementById('favoriteRulings');
     if (!host) return;
+    const help = host.previousElementSibling;
     const names = [...new Set(saved.map(record => record.card))];
     const pageCount = Math.ceil(names.length / pageSize);
     const selectedIndex = names.indexOf(selectedCard);
+    if (help) help.hidden = selectedIndex >= 0;
     if (selectedIndex >= 0) {
       pageIndex = Math.floor(selectedIndex / pageSize);
       host.innerHTML = savedQuestions(selectedCard, saved.filter(record => record.card === selectedCard));

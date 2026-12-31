@@ -80,3 +80,13 @@ html[data-theme="light"] .ruling-card :is(.qa-item, .related-ruling) .answer > s
 
 /* Activation summaries can include separate paragraphs before the printed effect. */
 .gbp .gbp-card-activation .gbp-line p { white-space: pre-line; }
+
+.ruling-card .qa-bottom { margin: 10px auto 14px; }
+.ruling-card .qa-bottom .qa-action {
+  justify-content:center; text-align:center; text-decoration:none;
+  color:#fff; background:#126190; border-color:#1c78a6;
+}
+.ruling-card .qa-bottom .qa-share-ruling { background:#08695f; border-color:#19877e; }
+.ruling-card .qa-bottom .qa-action:hover { filter:brightness(1.13); }
+.ruling-card .qa-bottom .qa-copy.is-copied { background:#265b3d; }
+.ruling-card .qa-site-status { text-align:center; }

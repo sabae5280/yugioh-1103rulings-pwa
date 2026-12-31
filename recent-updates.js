@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v641","implementer":"Codex","card":"1103環境","menuPage":"format-1103-kanpa","referenceOnly":true,"change":"寒波亭の禁止制限リストを追加","summary":"禁止・制限・準制限の全135種をイラストで一覧にしました。「詳細表示」でカード名を確認できます。ホームの「対応環境」から、ほかの環境の解説も開けます。"},
   {"date":"2026-12-31","batch":"2026-12-31-v639","implementer":"Codex","card":"デス・ラクーダ","change":"効果タグ修正","summary":"両版で反転召喚時の「ダメステ発動不可」を削除し、旧版の裏側守備表示にする効果に「回数制限」を追加。"},
   {"date":"2026-12-31","batch":"2026-12-31-v639","implementer":"Codex","card":"【ジェムナイト】","menuPage":"credits","credit":"1103-gem-knight","change":"監修デッキ更新","summary":"1103環境のメインとサイドを変更。《奈落の落とし穴》２枚をメインに移し、サイドに《エフェクト・ヴェーラー》を追加。"},
   {"date":"2026-12-31","batch":"2026-12-31-v639","implementer":"Codex","card":"【ヴォルカニックダーク】","menuPage":"credits","credit":"1103-volcanic-dark","change":"監修デッキ更新","summary":"1103環境のメイン４３枚、エクストラ１５枚、サイド１５枚を更新。サイドに《ジュラック・グアイバ》３枚と《エヴォルカイザー・ラギア》１枚を採用。"},

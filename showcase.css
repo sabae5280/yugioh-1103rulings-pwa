@@ -42,7 +42,7 @@ html[data-theme="light"] #supervisorShowcase {
 .showcase-head { flex-wrap: wrap; border-bottom: 1px solid var(--edge); }
 .showcase-head h2 { margin: 0; font-size: clamp(1.05rem, 2.3vw, 1.38rem); letter-spacing: .08em; }
 .showcase-actions { display:flex; align-items:center; gap:8px; }
-#supervisorShowcase .showcase-actions .showcase-play, #supervisorShowcase :is(.showcase-prev,.showcase-next) {
+#supervisorShowcase :is(.showcase-prev,.showcase-next,.showcase-play) {
   display: grid;
   place-items: center;
   color: var(--accent-frame);
@@ -93,7 +93,7 @@ html[data-theme="light"] #supervisorShowcase {
 .credit-view-switch .credit-tabs button { min-width:0; padding-inline:0; }
 @media(max-width:790px) {
   #supervisorShowcase .showcase-head { padding:10px; gap:8px 4px; }
-  #supervisorShowcase .showcase-head h2 { letter-spacing:0; font-size:15px; }
+  #supervisorShowcase .showcase-head h2 { letter-spacing:.03em; }
   .showcase-environments { width:100%; order:1; }
   :is(#supervisorShowcase, #contributorDirectory) .deck-mode button { padding-inline:8px; font-size:13px; }
 }
@@ -104,8 +104,7 @@ html[data-theme="light"] #supervisorShowcase {
   .credit-view-switch .deck-mode button { flex:1; }
 }
 @media(max-width:385px) {
-  #supervisorShowcase .showcase-head h2 { font-size:14px; }
-  #supervisorShowcase h2 .section-symbol { display:none; }
+  #supervisorShowcase .showcase-head h2 { letter-spacing:0; }
   .showcase-actions { gap:4px; }
   #supervisorShowcase .deck-mode button { padding-inline:6px; font-size:12px; }
 }
@@ -113,20 +112,20 @@ html[data-theme="light"] #supervisorShowcase {
   #supervisorShowcase .showcase-head { padding-inline:6px; }
 }
 
-/* Only the slide transition writes transforms. Sizes follow the responsive stage. */
+/* Keep the grid faint behind the floating banners. */
 .showcase-stage {
   position:relative; isolation:isolate; overflow:hidden; cursor:grab;
   touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
   width:100%; aspect-ratio: 100 / 45; min-height:140px; max-height:332px;
   background:
-    radial-gradient(ellipse at 50% 98%,#3c616c90,transparent 62%),
-    linear-gradient(#09131d 3%,#1a323e 79%,#192e3a 79%,#0b1720);
+    radial-gradient(ellipse at 50% 96%,#446d7878,transparent 64%),
+    linear-gradient(#09131d 3%,#19313d 74%,#0b1720);
 }
 .showcase-stage::before {
   content:""; position:absolute; pointer-events:none; inset:79% -25% -65%;
   transform-origin:center top; transform:perspective(150px) rotateX(65deg);
-  background-image:linear-gradient(#bcf1fb24 1px, transparent 1px),
-    linear-gradient(90deg,#bcf1fb24 1px, transparent 1px);
+  background-image:linear-gradient(#bcf1fb12 1px, transparent 1px),
+    linear-gradient(90deg,#bcf1fb12 1px, transparent 1px);
   background-size:8.33% 30%; mask-image:linear-gradient(#000,transparent 72%);
 }
 .showcase-stage.dragging, .showcase-stage.dragging .showcase-card { cursor:grabbing; }
@@ -137,12 +136,12 @@ html[data-theme="light"] #supervisorShowcase {
 .showcase-card {
   position:absolute; top:49%; left:50%; width:min(59%,465px);
   cursor:pointer; border:1px solid #c8e9f680; border-radius:clamp(8px,1.5cqw,13px);
-  background:#102132; box-shadow:0 5px 12px #060e196e;
+  background:#102132; box-shadow:0 5px 12px #060e1942;
   /* Keep slide order stable on mobile Safari when setting rotateY. */
   backface-visibility:hidden; -webkit-backface-visibility:hidden;
 }
 .showcase-card:not(.front)::after { content:""; position:absolute; inset:0; background:#020e1d42; border-radius:inherit; pointer-events:none; }
-.showcase-card.front { border-color:#a7ecf1; box-shadow:0 3px 17px #010a15b0,0 0 0 2px #e8ffff29; }
+.showcase-card.front { border-color:#a7ecf1; box-shadow:0 4px 13px #010a1566,0 0 0 2px #e8ffff29; }
 .showcase-art {
   display:block; width:100%; position:relative; aspect-ratio:16/9; border-radius:inherit;
   overflow:hidden;
@@ -153,18 +152,27 @@ html[data-theme="light"] #supervisorShowcase {
   color:#fff; background:#020e1db3; font:750 clamp(10px,9cqi,34px)/1.4 system-ui,sans-serif;
   text-shadow:0 2px 5px #000; letter-spacing:.04em; white-space:nowrap;
 }
-.showcase-controls button svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.showcase-controls :is(.showcase-prev,.showcase-next) svg {
+  fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+}
 .showcase-controls {
-  border-top:1px solid var(--edge); background:var(--navy);
+  --side:clamp(44px,14vw,84px);
+  border-top:1px solid var(--edge); background:var(--navy); padding:0 8px;
   display:grid; align-items:center; justify-content:center;
-  grid-template-columns:44px minmax(0,520px) 44px; padding:0 8px;
+  grid-template-columns:44px var(--side) minmax(0,350px) var(--side) 44px;
+  min-height:clamp(72px,19vw,95px);
 }
-#supervisorShowcase .showcase-open {
-  margin:auto; width:100%; display:grid; align-items:center; justify-items:center;
-  grid-template-columns:24% minmax(0,1fr) 24%; padding:4px 0; line-height:1.4; text-align:center;
+#supervisorShowcase .showcase-play { justify-self:center; background:var(--surface); }
+#supervisorShowcase .showcase-open { width:100%; padding:6px 0; line-height:1.4; text-align:center; }
+.showcase-figure {
+  display:grid; place-items:center; position:relative; align-self:stretch;
+  pointer-events:none; user-select:none;
 }
-.showcase-figure { width:100%; height:clamp(74px,20vw,96px); }
-.showcase-figure .character-portrait { height:100%; display:grid; place-items:center; }
+.showcase-figure .character-portrait { height:clamp(64px,18vw,88px); }
+#supervisorShowcase[data-era="1103"] .showcase-figure .character-portrait {
+  width:clamp(109px,32vw,152px); height:auto; aspect-ratio:1;
+  position:absolute; bottom:-5px; left:50%; transform:translateX(-50%);
+}
 #supervisorShowcase .showcase-figure :is(img,canvas) {
   height:100%; min-height:0; width:100%; object-fit:contain; filter:none;
 }
@@ -172,23 +180,17 @@ html[data-theme="light"] #supervisorShowcase {
 .showcase-name strong { font-size:clamp(14px,4.15vw,21px); }
 .showcase-name span { color:var(--muted); font-size:clamp(12px,3.5vw,16px); }
 .showcase-tap {
-  color:var(--accent-frame); display:flex; flex-direction:column; align-items:center; gap:5px;
-  font-size:clamp(10px,2.85vw,13px); font-weight:650; white-space:nowrap;
+  display:none; position:absolute; right:5px; bottom:5px; pointer-events:none;
+  align-items:center; gap:3px; padding:3px 6px; border:1px solid #b6d7da;
+  border-radius:12px; background:#0b1825e6; color:#e3f5f5;
+  font:700 10px/1.25 system-ui,sans-serif; letter-spacing:.1em;
 }
+.showcase-stage:not(.dragging) .showcase-card.front .showcase-tap { display:inline-flex; }
+#supervisorShowcase .showcase-tap svg { width:15px; height:15px; }
 @media(max-width:365px) {
   .showcase-controls { padding-inline:3px; }
-  .showcase-figure { height:66px; }
-  .showcase-tap { white-space:nowrap; font-size:10px; letter-spacing:-.03em; }
   .showcase-name strong { font-size:13px; }
   .showcase-name span { font-size:11px; }
-}
-@media(prefers-reduced-motion:no-preference) {
-  .showcase-open:has(.character-portrait) .showcase-tap svg { animation:showcase-hint 4.8s ease-in-out infinite; }
-  @keyframes showcase-hint {
-    0%,78%,100% { transform:none; }
-    86% { transform:translateY(-3px) rotate(-9deg) scale(1.05); }
-    92% { transform:translateY(1px) scale(.92); }
-  }
 }
 @media print { #supervisorShowcase { display:none!important; } }
 

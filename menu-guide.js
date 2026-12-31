@@ -46,7 +46,7 @@
   actor.onclick = pager.lastElementChild.onclick = () => say(position+1);
   function sync() {
     const page = menu.dataset.page;
-    if (menu.hidden || menu.dataset.profile || page==='tools' || !page) {
+    if (menu.hidden || menu.dataset.profile || !page || page==='tools' || page==='favorites' || page.startsWith('format-')) {
       host.remove();
       actor.replaceChildren();
       return;
