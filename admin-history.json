@@ -1,6 +1,36 @@
 {
-  "sourceCommit": "20db84a4b87ddc3f6e6ba44ac9822b841f1e7303",
+  "sourceCommit": "9f67fb6b5722f946c8155e42b8cfa92b81c38748",
   "entries": [
+    {
+      "sha": "9f67fb6b5722f946c8155e42b8cfa92b81c38748",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-31T21:23:05+09:00",
+      "date": "2026-12-31T21:23:05+09:00",
+      "message": "v638 X－セイバー関連５枚とアマゾネスの賢者を追加\n\n実装担当：Codex\n変更内容：セイバー・スラッシュ、セイバー・ホール、フォルトロール、ソウザ、レイジグラ、アマゾネスの賢者の画像と概要、Q&A計８件、効果・テーマタグ、英語版と検索索引を登録。",
+      "files": [
+        "admin-history.json",
+        "card-abpf-jp073.webp",
+        "card-anpr-jp035.webp",
+        "card-anpr-jp036.webp",
+        "card-anpr-jp058.webp",
+        "card-drev-jp030.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-english-traps.js",
+        "card-margins.js",
+        "card-ve04-jp005.webp",
+        "damage-step.html",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-update-v638.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "20db84a4b87ddc3f6e6ba44ac9822b841f1e7303",
       "author": "igaiundine",

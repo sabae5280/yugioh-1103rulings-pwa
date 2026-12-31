@@ -1,4 +1,7 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-31","batch":"2026-12-31-v639","implementer":"Codex","card":"デス・ラクーダ","change":"効果タグ修正","summary":"両版で反転召喚時の「ダメステ発動不可」を削除し、旧版の裏側守備表示にする効果に「回数制限」を追加。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v639","implementer":"Codex","card":"【ジェムナイト】","menuPage":"credits","credit":"1103-gem-knight","change":"監修デッキ更新","summary":"1103環境のメインとサイドを変更。《奈落の落とし穴》２枚をメインに移し、サイドに《エフェクト・ヴェーラー》を追加。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v639","implementer":"Codex","card":"【ヴォルカニックダーク】","menuPage":"credits","credit":"1103-volcanic-dark","change":"監修デッキ更新","summary":"1103環境のメイン４３枚、エクストラ１５枚、サイド１５枚を更新。サイドに《ジュラック・グアイバ》３枚と《エヴォルカイザー・ラギア》１枚を採用。"},
   {"date":"2026-12-31","batch":"2026-12-31-v638","implementer":"Codex","card":"セイバー・スラッシュ","change":"カード追加","summary":"破壊する枚数を決める時点と、相手の表側表示のカードが少ない場合を掲載。","qaIds":["R-SS638Q01","R-SS638Q02","R-SS638Q03"]},
   {"date":"2026-12-31","batch":"2026-12-31-v638","implementer":"Codex","card":"セイバー・ホール","change":"カード追加","summary":"召喚を無効にできる範囲と《昇天の角笛》へのリンクを掲載。"},
   {"date":"2026-12-31","batch":"2026-12-31-v638","implementer":"Codex","card":"XX－セイバー フォルトロール","change":"カード追加","summary":"自身の特殊召喚の手順と墓地から特殊召喚する効果を掲載。"},
