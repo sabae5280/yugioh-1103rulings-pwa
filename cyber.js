@@ -49,34 +49,35 @@
   document.addEventListener('visibilitychange', scheduleTrace);
   quiet.addEventListener('change', scheduleTrace);
 
+  // First load and cached visits share the same reveal. A slide change never restarts it.
   const loader = document.getElementById('archive-loader');
   const title = document.querySelector('.hero .archive-title');
-  if (!loader?.open || !title || quiet.matches || location.hash || navigator.connection?.saveData) return;
-  const movie = document.createElement('video');
-  movie.muted = true;
-  movie.playsInline = true;
-  movie.setAttribute('aria-hidden', 'true');
-  movie.preload = 'auto';
-  title.classList.add('waiting');
-  const done = () => {
-    movie.remove();
-    title.classList.remove('waiting');
-  };
-  function fallback() {
-    done();
-    if (!quiet.matches && !document.hidden) title.classList.add('circular');
+  const html = document.documentElement;
+  if (!title) return;
+  const layers = [...title.querySelectorAll('image')];
+  const ready = Promise.all(layers.map(layer => {
+    const image = new Image();
+    image.src = layer.getAttribute('href');
+    return image.decode?.();
+  })).catch(() => {
+    title.classList.add('no-art');
+    title.querySelector('.archive-title-fallback').hidden = false;
+  });
+  let run = 0;
+  async function reveal() {
+    const token = ++run;
+    title.classList.remove('circular');
+    if (loader?.open) await new Promise(done => loader.addEventListener('close', done, {once:true}));
+    await ready;
+    if (document.hidden) await new Promise(done => document.addEventListener('visibilitychange',done,{once:true}));
+    if (token !== run) return;
+    html.classList.remove('title-entry');
+    if (quiet.matches || location.hash || title.classList.contains('no-art')) return;
+    void title.offsetWidth;
+    title.classList.add('circular');
   }
-  if (movie.canPlayType('video/mp4; codecs="avc1.42E01E"')) {
-    movie.src = './images/showcase/q-navy-cyan.mp4';
-  }
-  loader.addEventListener('close', () => {
-    if (document.hidden || location.hash || quiet.matches) return done();
-    if (!movie.src || movie.error) return fallback();
-    title.append(movie);
-    const timeout = setTimeout(fallback, 1200);
-    movie.onplaying = () => clearTimeout(timeout);
-    movie.onended = done;
-    movie.onerror = () => { clearTimeout(timeout); fallback(); };
-    movie.play().catch(() => { clearTimeout(timeout); fallback(); });
-  }, { once: true });
+  reveal();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && !location.hash && window.scrollY < title.getBoundingClientRect().height) reveal();
+  });
 })();

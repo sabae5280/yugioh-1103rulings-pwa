@@ -50,23 +50,27 @@ body > .archive-field::after {
   72% { opacity: .72; transform: translateY(-2.5%); }
   83% { opacity: .3; transform: translateY(-1%); }
 }
-/* Keep the artwork at its final size during the reveal. */
+/* The title sits directly on the slide. The SVG keyline follows each letter. */
 .hero .home-button { display:block; padding:0; border:0; background:none; }
 .hero .archive-title {
-  position:relative; display:block; width:clamp(190px, 49vw, 340px); max-width:100%;
-  aspect-ratio:8/3; overflow:hidden; border-radius:clamp(12px, 2vw, 21px);
-  background:#fff; box-shadow:0 3px 20px #06152c42; isolation:isolate;
+  position:relative; display:block; width:clamp(220px,60vw,356px); max-width:100%;
+  aspect-ratio:8/3; text-shadow:none;
 }
-.hero .archive-title :is(img,video) { display:block; width:100%; height:100%; object-fit:contain; }
-.hero .archive-title video { position:absolute; inset:0; }
-.hero .archive-title.waiting img { visibility:hidden; }
-.hero .hero-subtitle { margin-top:6px; }
-@media (prefers-reduced-motion:no-preference) {
-  .archive-title.circular img { animation:q-reveal 4s both; }
+.hero .archive-wordmark { display:block; width:100%; height:100%; filter:drop-shadow(0 1px 3px #07102088); }
+.hero .archive-title-fallback:not([hidden]) {
+  position:absolute; inset:0; display:flex; align-items:center; white-space:normal; text-align:left;
+  color:white; font-size:clamp(15px,4.2vw,24px); line-height:1.3; text-shadow:0 1px 4px #04112b,0 0 8px #04112b;
+}
+.hero .archive-title.no-art svg { display:none; }
+.hero .hero-subtitle { margin-top:2px; }
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .title-entry .archive-title { animation:title-safety 0s 6s backwards; }
+  .archive-title.circular { animation:q-reveal 4s both; }
+  @keyframes title-safety { from { opacity:0; } to { opacity:1; } }
   @keyframes q-reveal {
-    0% { clip-path:circle(1% at 18.5% 45%); }
-    26% { clip-path:circle(17% at 18.5% 45%); }
-    82.5%,100% { clip-path:circle(120% at 18.5% 45%); }
+    0% { clip-path:circle(0% at 18.5% 42.5%); animation-timing-function:ease-out; }
+    25% { clip-path:circle(18% at 18.5% 42.5%); animation-timing-function:cubic-bezier(.43,.04,.24,1); }
+    82.5%,100% { clip-path:circle(104% at 18.5% 42.5%); }
   }
 }
 @media (prefers-reduced-motion: reduce) {

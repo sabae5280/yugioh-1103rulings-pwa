@@ -1,6 +1,26 @@
 {
-  "sourceCommit": "ec54df4a783147e10c47f10ed6b595813136cd1b",
+  "sourceCommit": "bd5220bbd4626fe2c3c488bedd8021a432915041",
   "entries": [
+    {
+      "sha": "bd5220bbd4626fe2c3c488bedd8021a432915041",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2026-12-31T07:46:52Z",
+      "date": "2026-12-31T07:46:52Z",
+      "message": "v633 ホームの監修者ギャラリーを3D回廊に変更し、球体表示を廃止\n\n実装担当：Codex\n変更内容：1103・1209・1402の「デッキと監修者」をスワイプできる回廊に変更。全画面表示、自動再生、絵柄の再抽選、一覧検索に対応し、選んだ絵柄からレシピと監修者情報を開けるようにしました。登録カードの横スライドと既存のTier表は維持しています。",
+      "files": [
+        "admin-history.json",
+        "contributors.js",
+        "credit-cards.js",
+        "index.html",
+        "media-list.json",
+        "search-readings.json",
+        "showcase.css",
+        "showcase.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "ec54df4a783147e10c47f10ed6b595813136cd1b",
       "author": "sabae5280",
