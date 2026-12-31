@@ -10,6 +10,7 @@ globalThis.ShrinkEngine = (() => {
   const effects = {
     shrink: {name:"収縮", hint:"元々の攻撃力を半分に", spell:true, turn:true},
     gale: {name:"ＢＦ－疾風のゲイル", short:"ゲイル", hint:"現在の攻守を半分に固定", fieldMonster:true},
+    mirror: {name:"銀幕の鏡壁", hint:"攻撃したモンスターの攻撃力を最後に半減", spell:true, aura:true, input:"attacker"},
     chalice: {name:"禁じられた聖杯", short:"聖杯", hint:"攻＋400・効果無効", spell:true, turn:true, delta:400},
     lance: {name:"禁じられた聖槍", short:"聖槍", hint:"攻−800・他の魔法・罠を受けない", spell:true, turn:true, delta:-800},
     mega: {name:"巨大化", hint:"ライフポイントに応じて元々の攻撃力の倍・半分", equip:true, input:"lp"},
@@ -108,6 +109,19 @@ globalThis.ShrinkEngine = (() => {
         n += p.amount;
         if (p.amount) expr += ` ${p.amount < 0 ? "−" : "＋"} ${Math.abs(p.amount)}`;
       }
+      // 《銀幕の鏡壁》は攻撃宣言した１体に、適用中の別々の鏡壁１枚につき
+      // １回だけ、固定値や装備などの増減を含めて最後に適用する（R-PLGWM1LR）。
+      const walls=attack ? valid.filter(p=>p.key==="mirror") : [];
+      if (walls.length) {
+        if (n<0) expr=`（${expr} → 0）`;
+        else if (expr.includes("＋") || expr.includes("−")) expr=`（${expr}）`;
+        n=floorZero(n);
+        for (const wall of walls) {
+          used.push(wall.id);
+          expr+=` ÷ 2${n%2 ? "（四捨五入）" : ""}`;
+          n=half(n);
+        }
+      }
       return {value:floorZero(n), raw:n, expr, used, anchor:anchor?.id};
     }
     const a=stat("atk"), d=stat("def");
@@ -169,7 +183,8 @@ globalThis.ShrinkEngine = (() => {
         } else {
           old.ended=key==="break"?"破壊":"適用終了";
           label+=key==="break"?"を破壊":"の適用終了";
-          note="固定された数値は、その前の増減が外れても変わりません。";
+          note=old.key==="mirror" ? "この１枚による半減を終了し、残っている効果で再計算します。"
+            : "固定された数値は、その前の増減が外れても変わりません。";
         }
       } else if (template) {
         const p={...template,...e,id,scope:e.scope || (template.both?"both":"atk")};
@@ -194,7 +209,10 @@ globalThis.ShrinkEngine = (() => {
         } else {
           p.amount=p.per ? p.per*p.value : p.delta;
           if (["plus","minus","honest","junk"].includes(key)) p.amount=key==="minus"?-p.value:p.value;
-          if (key==="shrink") {
+          if (key==="mirror") {
+            note=before.lance ? "《禁じられた聖槍》の適用中は半減しません。"
+              : "攻撃終了後も半減は続きます。再び攻撃しても、同じ１枚でさらに半減することはありません。";
+          } else if (key==="shrink") {
             p.originalAtk=before.base.atk;
             for (const prior of parts) {
               if (prior.fixed) delete prior.fixed.atk;
@@ -219,6 +237,9 @@ globalThis.ShrinkEngine = (() => {
         }
       }
       current=read();
+      if (current.a.anchor===id && parts.some(p=>p.key==="mirror" && applies(p))) {
+        note+=" 《銀幕の鏡壁》でさらに半減します。";
+      }
       rows.push({id,key,label,note,link,before,after:current,skipped,destroyed});
     });
     return {initial,current,parts,rows,destroyed};

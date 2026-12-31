@@ -13,15 +13,15 @@
   const profiles = {
     Wy098: { name:'寒波', role:'運営', x:'https://x.com/na_lark1103', color:'#19698a', social:'https://x.com/kanpatei1103', note:'https://note.com/kanpatei1103',
       location:'神奈川県横浜市・川崎市', format:'個人戦・３人チーム戦' },
-    MW8fT: { portrait:'./images/books/tanbobobobo.jpg', color:'#ad4d16', location:'大阪府大阪市浪速区ほか', social:'https://x.com/tcglegacy' },
+    MW8fT: { icon:'./images/books/tcglegacy.webp', portrait:'./images/books/tanbobobobo.jpg', color:'#ad4d16', location:'大阪府大阪市浪速区ほか', social:'https://x.com/tcglegacy' },
     wrXCz: { portrait:'./images/books/takayanagi_hame.jpg', color:'#313139', location:'東京都新宿区', role:'運営',
       other:{role:'第１回群馬亭Open 主催', name:'どん', x:'https://x.com/donden00'}, social:'https://x.com/gunma201103' },
     jw3Rz: { portrait:'./images/books/kanamenakana.jpg', color:'#44617d', location:'兵庫県神戸市',
       venue:'御影公会堂（開催実績）', format:'チーム戦（開催例）', reports:'https://note.com/menakanamenaka/n/n98c6189f5a61',
       results:'https://x.com/menaka1103ygo/status/2083378540595257551', social:'https://x.com/menaka1103ygo' },
-    PGKbY: { portrait:'./images/books/PZFace.jpg', color:'#627421', title:'カンブリア紀CS',
+    PGKbY: { banner:'./images/books/PGKbY.webp', portrait:'./images/books/PZFace.jpg', color:'#627421', title:'カンブリア紀CS',
       location:'東京都渋谷区', results:'https://x.com/PZFace/status/2103820758862675970', rules:'2011年選考会形式（開催例）', related:'https://tonamel.com/competition/DAgsP' },
-    '0Q3Oo': { name:'TakeChinpan', role:'運営', x:'https://x.com/Tk_Pricone7', color:'#182451', location:'青森県弘前市・五所川原市' },
+    '0Q3Oo': { banner:'./images/books/0Q3Oo.webp', name:'TakeChinpan', role:'運営', x:'https://x.com/Tk_Pricone7', color:'#182451', location:'青森県弘前市・五所川原市' },
     '9W04L': { portrait:'./images/books/T_Morikawa_F.jpg', color:'#654567' },
     TGuqD: { portrait:'./images/books/ayumirrorforce.jpg', color:'#915335', results:'https://x.com/ayumirrorforce/status/2109515924688846939' },
     MFVsa: { name:'ハモン', role:'運営', x:'https://x.com/hamon_1209', color:'#514376', location:'東京都墨田区' },
@@ -36,7 +36,7 @@
     tanken: { portrait:'./images/books/andal_po.jpg', color:'#27634b', kind:'ブログ', name:'あんだるぽ' },
     'foru-events': { portrait:'./images/books/T_Morikawa_F.jpg', color:'#155a8a', kind:'大会情報', name:'ふぉる' }
   };
-  const groups = ['1103環境', '1209・その他の環境', '参考サイト・個人ブログ'];
+  const groups = ['1103環境', '1209・その他の環境', '参考サイト・個人ブログ', '展示スペース'];
   const tpl = document.createElement('template');
   tpl.innerHTML = source;
   const catalogue = [];
@@ -80,7 +80,7 @@
     const src = person ? b.portrait : b.icon || (b.kind && b.portrait);
     const char = person ? b.name?.[0] : b.emblem || b.title[0];
     return '<span class="bs-seal" aria-hidden="true">'+escape(char || b.title[0])+
-      (src ? '<img alt="" loading="lazy" src="'+escape(src)+'">' : '')+'</span>';
+      (src ? '<img alt="" decoding="async" loading="lazy" src="'+escape(src)+'">' : '')+'</span>';
   };
   function spine(b) {
     const by = b.kind ? '著者' : '運営';
@@ -111,7 +111,7 @@
     <div class="bs-case">${groups.map((name, i) => `<div class="bs-bay" role="group" aria-label="${name}">
       <div class="bs-row"><div class="bs-collection"></div>
       ${i === 1 ? '<button type="button" aria-label="本棚の照明" title="本棚の照明" aria-pressed="true" class="bs-lamp"><span></span></button>' : ''}
-      ${i === 2 ? '<span class="bs-astrolabe" aria-hidden="true">'+linework+'</span>' : ''}</div>
+      ${i === 3 ? '<button type="button" class="bs-astrolabe" aria-label="魔法陣を広げる" title="魔法陣を広げる">'+linework+'</button>' : ''}</div>
       <div class="bs-plank"><span>${name}</span></div></div>`).join('')}</div>`;
   shelf.append(stage);
   const cabinet = shelf.querySelector('.bs-case');
@@ -123,6 +123,44 @@
     lamp.setAttribute('aria-pressed', String(!off));
   };
 
+  // Generate only on demand. Each layer is one flat SVG animated with transform/opacity.
+  const astrolabe = shelf.querySelector('.bs-astrolabe');
+  const display = astrolabe.closest('.bs-row');
+  let spell;
+  function cast() {
+    if (reduced.matches) {
+      astrolabe.classList.add('bs-shine');
+      setTimeout(() => astrolabe.classList.remove('bs-shine'), 850);
+      return;
+    }
+    if (spell) return;
+    spell = document.createElement('span');
+    spell.className = 'bs-spell';
+    spell.setAttribute('aria-hidden','true');
+    const ring = (n, part) => Array.from({length:n},(_,i)=>
+      '<g transform="rotate('+i*360/n+' 100 100)">'+part+'</g>').join('');
+    const path = d => '<path d="'+d+'"/>';
+    const circle = r => '<circle cx="100" cy="100" r="'+r+'"/>';
+    const svg = content => '<svg viewBox="0 0 200 200" stroke="currentColor" stroke-width=".9" fill="none">'+content+'</svg>';
+    spell.innerHTML =
+      svg(circle(98)+circle(96)+circle(85)+circle(81)+
+        ring(12, path('M100 5 104 10 100 14 96 10Z M106 11l7 1 M107 9l7 1 M116 6l2 2 -2 7 -2 -2Z M119 14l8 2 M120 12l8 2')+
+          path('M100 18 102 23 100 28 98 23Z')))+
+      svg(circle(71)+circle(69)+circle(42)+circle(37)+
+        ring(3,path('M100 31 169 100 100 169 31 100Z'))+
+        ring(6,path('M100 63l5 22 9 8 -14 -4 -14 4 9 -8Z'))+circle(14))+
+      svg(ring(8,'<path d="M100 1l1.7 7 6 1 -6 1.5 -1.7 7 -1.7 -7 -6 -1.5 6 -1Z M74 34l2 2 -2 2 -2 -2Z" fill="currentColor"/>'));
+    display.append(spell);
+    const [outer,inner,stars]=spell.children;
+    const play = (el,frames) => animate(el,frames,2450,{easing:'linear'});
+    play(outer,[{transform:'scale(.45) rotate(-40deg)'},{transform:'scale(1) rotate(25deg)',offset:.38},{transform:'rotate(100deg)'}]);
+    play(inner,[{transform:'rotate(0deg)'},{transform:'rotate(-180deg)'}]);
+    play(stars,[{transform:'scale(.45)',opacity:0},{transform:'scale(1)',opacity:1,offset:.26},{transform:'scale(1.65) rotate(16deg)',opacity:0}]);
+    play(spell,[{transform:'scale(.35)',opacity:0},{transform:'scale(.65)',opacity:1,offset:.15},
+      {transform:'scale(.98)',opacity:1,offset:.42},{transform:'scale(1)',opacity:1,offset:.74},
+      {transform:'scale(1.05)',opacity:0}]).then(() => { spell.remove(); spell=null; });
+  }
+  astrolabe.onclick = cast;
   // Leather colors above are individually matched to the banner artwork.
   for (const b of catalogue) {
     const button = document.createElement('button');
@@ -134,7 +172,8 @@
     button.dataset.book = b.id;
     button.setAttribute('aria-haspopup','dialog');
     button.setAttribute('aria-label',b.title + (b.name ? '　'+(b.kind?'著者':'運営')+'：'+b.name+'氏' : '')+'を開く');
-    button.innerHTML = spine(b)+cover(b);
+    // Only these volumes can display a front cover alongside the spine.
+    button.innerHTML = spine(b)+(b.row===1 || ['Wy098','wiki','official'].includes(b.id) ? cover(b) : '');
     button.onclick = () => take(b);
     shelves[b.row].append(button);
   }
@@ -170,7 +209,7 @@
     const firstLink = link(b.kind ? 'サイトを開く' : 'Tonamelで大会を見る',b.url,true);
     const few = !b.venue && !b.frequency && !b.since && !b.capacity && !b.variants && !b.beginners && !b.rental && !b.features;
     const first = `<span class="bs-chapter">${escape(b.kind || b.group)}</span>`+
-      (b.banner ? `<img class="bs-banner" src="${escape(b.banner)}" alt="${escape(b.title)}">` : '<div class="bs-vignette">'+linework+'</div>')+
+      (b.banner ? `<img class="bs-banner" decoding="async" src="${escape(b.banner)}" alt="${escape(b.title)}">` : '<div class="bs-vignette">'+linework+'</div>')+
       head(b.title)+facts([['開催地の例',b.location],['対応環境',b.row < 2 && b.env!=='その他' ? b.env : ''],['開催形式',few && b.format],['採用ルール',few && b.rules]])+para(b.intro);
     const who = p => p.role || (p.kind ? '著者' : '主催');
     const identify = p => p.name ? `<div class="bs-author">${badge(p,true)}<span><small>${who(p)}</small><strong>${escape(p.name)}氏</strong></span></div>`
@@ -214,16 +253,25 @@
     return `translate(${dx}px,${dy}px) scale(${a.height/z.height})`;
   }
   function fly(back=false) {
+    if (reduced.matches) return;
+    const duration = back ? 225 : 365;
     const pivot = preview.querySelector('.bs-pivot');
     const dir = back ? 'reverse' : 'normal';
     const angleFrom = current.button.offsetWidth > current.button.offsetHeight*.5 ? 24 : 89;
     const path = [position(), 'translate(0,0) scale(1)'];
-    animate(preview.querySelector('.bs-info'),[{ opacity:0 },{ opacity:0, offset:.44 },{opacity:1}],640,{direction:dir});
-    animate(model,[{transform:'rotateY('+angleFrom+'deg)'},{transform:'rotateX(-4deg) rotateY('+angle+'deg)'}],640,{direction:dir});
-    return animate(pivot,path.map(transform=>({transform})),640,{direction:dir});
+    animate(preview.querySelector('.bs-info'),[{ opacity:0 },{ opacity:0, offset:.44 },{opacity:1}],duration,{direction:dir});
+    animate(model,[{transform:'rotateY('+angleFrom+'deg)'},{transform:'rotateX(-4deg) rotateY('+angle+'deg)'}],duration,{direction:dir});
+    return animate(pivot,path.map(transform=>({transform})),duration,{direction:dir});
   }
   async function take(b) {
     if (stage.open) return;
+    // Begin loading just this book's banner while the cover flies off the shelf.
+    if (b.banner && !b.preload) {
+      b.preload = new Image();
+      b.preload.decoding='async';
+      b.preload.src=b.banner;
+      b.preload.onload = b.preload.onerror = () => { b.preload=null; };
+    }
     current = b;
     part = 'entering';
     stage.style.setProperty('--binding',b.color);
@@ -249,7 +297,6 @@
     const [prev,next] = reading.querySelectorAll('button');
     prev.onclick = () => turn(-1);
     next.onclick = () => turn(1);
-    spreads = pages(b);
     setAngle(22);
     stage.showModal();
     document.documentElement.classList.add('bs-reading-open');
@@ -281,6 +328,12 @@
     }
     if (part !== 'reading' || page+step<0 || page+step>=limit) return;
     part = 'turning';
+    if (reduced.matches) {
+      page += step;
+      draw();
+      part='reading';
+      return;
+    }
     const leaf = paper.children[step>0 && !paper.classList.contains('bs-single') ? 1 : 0].cloneNode(true);
     const single = paper.classList.contains('bs-single');
     page += step;
@@ -290,20 +343,22 @@
     leaf.setAttribute('aria-hidden','true');
     leaf.style.cssText = `width:${single?'100%':'50%'};${step>0?'right':'left'}:0;transform-origin:${step>0?'left':'right'} center`;
     paper.append(leaf);
-    await animate(leaf, [{transform:'rotateY(0deg)'}, {transform:`rotateY(${-92*step}deg)`, filter:'brightness(.72)'}, {transform:`rotateY(${-179*step}deg)`,opacity:0}], 495);
+    await animate(leaf, [{transform:'rotateY(0deg)'}, {transform:`rotateY(${-92*step}deg)`}, {transform:`rotateY(${-179*step}deg)`,opacity:0}], 310);
     leaf.remove();
     if (part==='turning') part = 'reading';
   }
   function openCover(shut=false) {
+    if (reduced.matches) return;
+    const duration = shut ? 225 : 350;
     const lid = document.createElement('div');
     lid.className = 'bs-lid';
     lid.innerHTML = cover(current);
     lid.setAttribute('aria-hidden','true');
     paper.append(lid);
     const direction = shut ? 'reverse' : 'normal';
-    animate(paper,[{transform:narrow.matches?'scale(.84)':'translateX(-25%) scale(.85)'},{transform:'none'}],560,{direction});
-    animate(paper.children[0],[{opacity:0},{opacity:1}],460,{direction});
-    return animate(lid,[{transform:'rotateY(0deg)'},{transform:'rotateY(-100deg)',offset:.62},{transform:'rotateY(-179deg)',opacity:0}],590,{direction}).then(()=>lid.remove());
+    animate(paper,[{transform:narrow.matches?'scale(.84)':'translateX(-25%) scale(.85)'},{transform:'none'}],duration,{direction});
+    animate(paper.children[0],[{opacity:0},{opacity:1}],duration*.8,{direction});
+    return animate(lid,[{transform:'rotateY(0deg)'},{transform:'rotateY(-100deg)',offset:.62},{transform:'rotateY(-179deg)',opacity:0}],duration,{direction}).then(()=>lid.remove());
   }
   async function open() {
     if (part==='entering') {
@@ -312,9 +367,10 @@
     part='opening';
     const old = model.style.transform;
     setAngle(0);
-    await animate(model,[{transform:old},{transform:'rotateY(0deg)'}],195);
+    await animate(model,[{transform:old},{transform:'rotateY(0deg)'}],95);
     if (part!=='opening') return;
     page = 0;
+    spreads = pages(current);
     preview.hidden = true;
     reading.hidden = false;
     draw();
@@ -353,6 +409,7 @@
     document.documentElement.classList.remove('bs-reading-open');
     stage.close();
     stage.replaceChildren();
+    preview = model = reading = paper = status = spreads = null;
     part = 'closed';
   }
   stage.addEventListener('cancel', e => { e.preventDefault(); close(); });

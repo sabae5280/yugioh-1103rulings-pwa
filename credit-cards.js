@@ -105,6 +105,32 @@ const gearRecipe = {
 
 // 種類・採用枚数・レベル／ランクが同じ場合は元画像の登録順を保つ。
 const recipes = {
+  "1209-sfx": {
+    Main: [
+      ["シンクロ・フュージョニスト",3], ["ジャンク・シンクロン",3], ["サイコ・コマンダー",1],
+      ["クレボンス",1], ["太陽風帆船",1], ["先史遺産ゴールデン・シャトル",1],
+      ["召喚僧サモンプリースト",2], ["終末の騎士",2], ["ダーク・アームド・ドラゴン",1],
+      ["カオス・ソルジャー －開闢の使者－",1], ["エフェクト・ヴェーラー",2], ["おろかな埋葬",1],
+      ["調律",3], ["増援",1], ["緊急テレポート",3],
+      ["闇の誘惑",1], ["簡易融合",3], ["ミラクルシンクロフュージョン",2],
+      ["死者蘇生",1], ["我が身を盾に",1], ["禁じられた聖槍",1],
+      ["サイクロン",2], ["大嵐",1], ["安全地帯",1],
+      ["デモンズ・チェーン",1], ["強制脱出装置",1],
+    ],
+    Side: [
+      ["サイコ・コマンダー",1], ["Ａ・ジェネクス・ドゥルダーク",1], ["非公開",1],
+      ["ブラック・ホール",1], ["非公開",2], ["禁じられた聖槍",2],
+      ["ナイト・ショット",2], ["サイクロン",1], ["妖精の風",2],
+      ["神の警告",1], ["昇天の黒角笛",1],
+    ],
+    Extra: [
+      ["マジカル・アンドロイド",2], ["ＴＧハイパー・ライブラリアン",1], ["アーカナイト・マジシャン",1],
+      ["カオス・ウィザード",1], ["音楽家の帝王",2], ["覇魔導士アーカナイト・マジシャン",1],
+      ["アルティメットサイキッカー",1], ["ヴェルズ・ナイトメア",1], ["ジェムナイト・パール",1],
+      ["セイクリッド・プレアデス",1], ["セイクリッド・トレミスM７",1], ["No.61 ヴォルカザウルス",1],
+      ["迅雷の騎士ガイアドラグーン",1],
+    ],
+  },
   "1103-gem-knight": {
     Main: [
       ["ジェムナイト・ガネット",3], ["ジェムナイト・アンバー",2], ["ジェムナイト・ルマリン",1],
@@ -1223,6 +1249,9 @@ const recipes = {
 
 // 未掲載のカードは公式DBの見本画像と詳細ページを使う。サイトに登録されたらそちらを優先。
 const recipeOnly = {
+  "太陽風帆船": {"cid":10233,"en":"Solar Wind Jammer","kind":"効果","stats":"光　機械族　レベル5"},
+  "カオス・ウィザード": {"cid":4121,"en":"Kamionwizard","kind":"融合","stats":"闇　魔法使い族　レベル4"},
+  "音楽家の帝王": {"cid":4501,"en":"Musician King","kind":"融合","stats":"光　魔法使い族　レベル5"},
   "フュージョニスト": {"cid":4195,"en":"Fusionist","kind":"融合","stats":"地　獣族　レベル3"},
   "ジェムナイト・ルマリン": {"cid":8895,"en":"Gem-Knight Tourmaline","kind":"通常","stats":"地　雷族　レベル4"},
   "ジェムナイト・アレキサンド": {"cid":8896,"en":"Gem-Knight Alexandrite","kind":"効果","stats":"地　岩石族　レベル4"},
@@ -1387,6 +1416,10 @@ const tap = `<span class="cue" aria-hidden="true">
 </span>`;
 
 const styles = `
+#ruling[hidden]{display:none!important}
+.showcase .face.concealed.missing{background:linear-gradient(135deg,#12171d,#080b0f);color:#e3dcca;border:1px solid #645941}
+.showcase .face.concealed b{writing-mode:vertical-rl;letter-spacing:.1em}
+
 :host{display:block;--ink:#171e23;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP",sans-serif;color:#fff;text-align:left}
 :host([hidden]),[hidden]{display:none!important}
 *{box-sizing:border-box}
@@ -1574,6 +1607,7 @@ const symbols = `
 const icon = id => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 function cardData(name) {
+  if (name === "非公開") return {name, concealed:true, kind:"非公開", en:"", stats:"サイドデッキの非公開枠"};
   // 共通の裁定ページにまとめたカードも、レシピでは個別の名前と画像を表示する。
   const shared = /^(グリーン|レッド|イエロー)・ガジェット$/.test(name) ? "《ガジェット》共通効果"
     : /^おジャマ・(イエロー|グリーン|ブラック)$/.test(name) ? "《おジャマ》通常モンスター" : null;
@@ -1617,6 +1651,7 @@ function recipeCards(entries) {
 
 // Show the card name for missing scans. Reserve full-resolution requests for the zoomed card.
 function showFace(face, card, full = false, retried = false) {
+  face.classList.toggle("concealed", !!card.concealed);
   const preview = window.CARD_IMAGE_PREVIEWS?.[card.img];
   const fallback = () => {
     const label = document.createElement("b");
@@ -1831,6 +1866,8 @@ window.mountCreditCards = function(host, person, onOpen) {
   let main = recipe && recipeCards(recipe.Main);
   function sectionData(key) {
     if (!recipe) return (galleries[person.gallery] || []).map(cardData);
+    // Preserve the submitted order, including the three concealed side slots.
+    if (variantKey === "1209-sfx") return recipe[key].flatMap(([name, n]) => Array(n).fill(cardData(name)));
     if (key === "Extra" && ["1103-ojama", "1103-illusion-meklord"].includes(variantKey)) {
       return recipe.Extra.flatMap(([name, copies]) => Array(copies).fill(cardData(name)));
     }
@@ -1917,7 +1954,9 @@ window.mountCreditCards = function(host, person, onOpen) {
     const lines = [caption, person.recruiting ? person.speaker : "監修　"+person.speaker];
     for (const [key, rows] of Object.entries(recipe)) {
       const count = rows.reduce((sum, [,n]) => sum+n, 0);
-      lines.push("", labels[key]+"デッキ（"+count+"枚）", ...rows.map(([name,n])=>name+" ×"+n));
+      lines.push("", labels[key]+"デッキ（"+count+"枚）", ...rows.filter(([name])=>name!=="非公開").map(([name,n])=>name+" ×"+n));
+      const masked = rows.reduce((n,[name,num])=>n+(name==="非公開"?num:0),0);
+      if (masked) lines.push("非公開 ×"+masked);
     }
     return lines.join("\n");
   };
@@ -1940,7 +1979,8 @@ window.mountCreditCards = function(host, person, onOpen) {
       node.className = "card";
       node.dataset.i = i;
       node.title = card.name;
-      node.setAttribute("aria-label",card.name+"を拡大");
+      node.setAttribute("aria-label",card.concealed ? "非公開のカード" : card.name+"を拡大");
+      if (card.concealed) node.disabled = true;
       node.innerHTML = '<span class="face"></span>';
       showFace(node.firstChild,card);
       node.onclick = () => inspect(i);
@@ -2062,7 +2102,9 @@ window.mountCreditCards = function(host, person, onOpen) {
     $("#en").textContent = card.en;
     $("#stats").textContent = card.stats;
     const link = $("#ruling");
-    link.href = card.url || "#card="+encodeURIComponent(card.target);
+    link.hidden = !!card.concealed;
+    if (card.concealed) link.removeAttribute("href");
+    else link.href = card.url || "#card="+encodeURIComponent(card.target);
     link.target = card.url ? "_blank" : "_self";
     link.rel = card.url ? "noopener noreferrer" : "";
     link.querySelector("span").textContent = card.url ? "公式カードDBを見る"

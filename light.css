@@ -1,21 +1,21 @@
 /* Light surfaces only. The default charcoal palette, artwork and geometry stay intact. */
 html[data-theme="light"] {
   color-scheme: light;
-  --paper: #eef3f6;
-  --card: #fff;
-  --ink: #172631;
-  --muted: #506475;
-  --line: #d5dfe6;
-  --navy: #f4f7f9;
-  --surface-raised: #f1f5f8;
+  --paper: #dfe5eb;
+  --card: #f0f3f6;
+  --ink: #192b3a;
+  --muted: #506273;
+  --line: #becad4;
+  --navy: #f7f9fb;
+  --surface-raised: #eaf0f5;
   --accent-link: #11618d;
-  --accent-frame: #006873;
+  --accent-frame: #176d80;
   --selected: #d8f1f3;
   --control-line: #788d9a;
   --favorite: #905700;
 }
 html[data-theme="light"] body {
-  background: radial-gradient(ellipse at 50% 6rem, #fff, transparent 68rem), var(--paper);
+  background: radial-gradient(ellipse at 50% 6rem, #e5ebf1, transparent 68rem), var(--paper);
 }
 html[data-theme="light"] body > footer { color: var(--muted); }
 
@@ -265,7 +265,7 @@ html[data-theme="light"] .gbp-tip.term-tooltip {
   background: var(--card);
   color: var(--ink);
   border-color: #6a8598;
-  box-shadow: 0 8px 26px #17263130;
+  box-shadow: 0 8px 26px #192b3a30;
 }
 html[data-theme="light"] .gbp-tip::before { border-color: #6a8598; }
 html[data-theme="light"] .gbp-tip :is(strong, button, a:not([hidden])) { color: var(--accent-link); }

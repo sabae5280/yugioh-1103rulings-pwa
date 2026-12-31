@@ -21,6 +21,12 @@
   const powagucho = { deck: "インフェルニティ", name: "ぽわぐちょ", banners: ["powagucho-1", "powagucho-2", "powagucho-3", "powagucho-4"], links: {
       X: "https://x.com/utopia0225_sin?s=11", note: "https://note.com/utopia0225",
       Discord: "https://discord.com/invite/AuehuyDdSR" } };
+  const axlLinks = { X:"https://x.com/axl_yugioh?s=11", note:"https://note.com/axl_yugioh" };
+  const yonfuLinks = { X:"https://x.com/4betkm?s=11", note:"https://note.com/lovely_minnow640" };
+  // Use existing representative scans, and keep each era's route distinct.
+  const recruit = (deck, anchor, scan) => ({
+    deck, anchor, name:"監修協力者募集中", recruiting:true, links:{}, preview:"./"+scan, detail:"./"+scan
+  });
   const profiles = [
     { deck: "代行天使", name: "きょろろ", gallery: "1103-agents", banners: ["kyororo-agents-02", "kyororo-agents-03", "kyororo-agents-05", "kyororo-agents-06", "kyororo-agents-09", "kyororo-agents-11", "kyororo-agents-12", "kyororo-agents-13"], links: {
       X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
@@ -93,8 +99,10 @@
     { deck: "エーリアン", name: "へびいちご",
       banners: ["hebiichigo-alien", "hebiichigo-alien-2", "hebiichigo-alien-3", "hebiichigo-alien-4", "hebiichigo-alien-5"],
       links: hebiichigoLinks },
-    { deck: "ジェムナイト", name: "いっとー", gallery: "1103-gem-knight", accent: "#83e1f3",
+    { deck: "ジェムナイト", name: "いっとー", gallery: "1103-gem-knight", banners:["itto-gem-1","itto-gem-2","itto-gem-3","itto-gem-4","itto-gem-5"], accent: "#83e1f3",
       links: { X: "https://x.com/nadekoperopero?s=11" } },
+    { deck:"B・D・P", name:"AXL", anchor:"1103-bdp", links:axlLinks, accent:"#ffca65" },
+    recruit("Xセイバー","1103-x-saber","thumb376-474.webp"),
   ];
   // 1103の末尾５枠は固定。新しいデッキは上の profiles に追加する。
   const fixedTail1103 = [
@@ -139,7 +147,7 @@
       banners: ["mirror-wind-up-1", "mirror-wind-up-2", "mirror-wind-up-3", "mirror-wind-up-4", "mirror-wind-up-5"],
       links: { X: "https://x.com/mi_norden?s=11" }
     }, {
-      deck: "炎星", name: "有識者募集中", recruiting: true, gallery: "1209-fire-fist",
+      deck: "炎星", name: "監修協力者募集中", recruiting: true, gallery: "1209-fire-fist",
       banners: ["fire-fist-1", "fire-fist-2", "fire-fist-3", "fire-fist-4", "fire-fist-5", "fire-fist-6", "fire-fist-7"],
       links: {}
     }, {
@@ -148,8 +156,18 @@
       links: { X: "https://x.com/fabled634?s=11" }
     }, {
       deck: "S・F・X", name: "AXL", accent: "#ffca65",
-      links: { X: "https://x.com/axl_yugioh?s=11", note: "https://note.com/axl_yugioh" }
-    }, powagucho],
+      gallery:"1209-sfx", banners:["axl-sfx-1","axl-sfx-2","axl-sfx-3","axl-sfx-4"], links:axlLinks
+    }, powagucho,
+      { deck:"カオスドラゴン", name:"よんふ", anchor:"1209-chaos-dragon", links:yonfuLinks, accent:"#bfaffc" },
+      recruit("暗黒界","1209-darkworld","thumb376-035.webp"),
+      recruit("アライブHERO","1209-alive-hero","thumb376-126.webp"),
+      recruit("ガジェット","1209-gadget","preview-card-0fb33461fa.webp"),
+      recruit("聖刻","1209-hieratic","thumb376-431.webp"),
+      recruit("ガイドラビット","1209-guide-rabbit","thumb376-778.webp"),
+      recruit("チェーンビート","1209-chain-beat","thumb376-098.webp"),
+      recruit("サンダー","1209-thunder","card-vjmp-jp070.jpeg"),
+      recruit("炎王","1209-fire-king","thumb376-140.webp")
+    ],
     "1402": [{
       deck: "マドルチェ", name: "ohkami", gallery: "1402-madolche", accent: "#ff9ec7",
       banners: ["ohkami-madolche-1", "ohkami-madolche-2", "ohkami-madolche-3", "ohkami-madolche-4", "ohkami-madolche-5", "ohkami-madolche-6", "ohkami-madolche-7", "ohkami-madolche-8", "ohkami-madolche-9"],
@@ -160,7 +178,7 @@
       }
     }, {
       deck: "征竜", name: "よんふ", accent: "#ffb864",
-      links: { X: "https://x.com/4betkm?s=11", note: "https://note.com/lovely_minnow640" }
+      links:yonfuLinks
     }, {
       deck: "ギアギア", name: "41", gallery: "1402-geargia",
       banners: ["41-geargia-1", "41-geargia-2", "41-geargia-3", "41-geargia-4", "41-geargia-5"],
@@ -262,11 +280,14 @@
     root.innerHTML = `
       <div class="credit-view-switch">
         <div class="credit-tabs" role="tablist" aria-label="監修環境"></div>
-        <button type="button" class="tier-toggle" aria-controls="creditTiers" aria-pressed="false">Tier表</button>
+        <div class="deck-mode" role="group" aria-label="表示方法">
+          <button type="button" class="deck-list-toggle" aria-controls="creditGrid" aria-pressed="true">デッキ一覧</button>
+          <button type="button" class="tier-toggle" aria-controls="creditTiers" aria-pressed="false">Tier表</button>
+        </div>
       </div>
       <section id="creditPanel" role="tabpanel">
         <div id="creditTiers" class="showcase-tiers" hidden></div>
-        <div class="credit-grid"></div>
+        <div id="creditGrid" class="credit-grid"></div>
         <p class="credit-empty" hidden>後日追加予定です。</p>
       </section>
       <dialog class="credit-dialog" aria-labelledby="creditSpeaker creditDeck">
@@ -405,7 +426,7 @@
     }
 
     function showTiers(active) {
-      tierButton.textContent = active ? "デッキ一覧" : "Tier表";
+      toolbar.querySelector(".deck-list-toggle").setAttribute("aria-pressed",String(!active));
       tierButton.setAttribute("aria-pressed", String(active));
       tierPanel.hidden = !active;
       grid.hidden = active;
@@ -413,7 +434,8 @@
       tierPanel.replaceChildren();
       if (active) window.renderArchiveTiers(tierPanel, environment, current);
     }
-    tierButton.addEventListener("click", () => showTiers(tierPanel.hidden));
+    tierButton.addEventListener("click", () => { if (tierPanel.hidden) showTiers(true); });
+    toolbar.querySelector(".deck-list-toggle").addEventListener("click", () => { if (!tierPanel.hidden) showTiers(false); });
 
     function selectEnvironment(era) {
       environment = era;

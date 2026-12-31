@@ -1,13 +1,19 @@
-// The home carousel and deck directory share one set of rankings and profile routes.
+// Home and the deck directory use the same rankings and profile routes.
 (() => {
   'use strict';
   const root = document.getElementById('supervisorShowcase');
   const find = selector => root.querySelector(selector);
   const stage = find('.showcase-stage');
+  const track = find('.showcase-ring');
   const tiers = find('#showcase-tiers');
   const tierButton = find('.tier-toggle');
   const controls = find('.showcase-controls');
-  // A null group collects everything not named in another row.
+  const play = find('.showcase-play');
+  const open = find('.showcase-open');
+  const directory = window.ArchiveContributors;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const wrap = (i, n) => ((i % n) + n) % n;
+  // null collects the remaining decks in 1103. The order within a tier is for display only.
   const ranks = {
     '1103': {
       S: ['代行天使', 'ラギア'], A: ['HERO'],
@@ -15,69 +21,20 @@
       C: ['水シンクロ', 'BF', 'インフェルニティ', '墓守', 'マシンガジェ'],
       D: null, Z: ['特殊ギミック・難解系', 'サイドデッキパーツ']
     },
-    '1209': { S: ['ヴェルズ'], A: ['水精鱗', 'セイクリッド'], B: ['炎星', '魔導', '甲虫装機'], C: null }
-  };
-  let currentEra;
-  const ring = find('.showcase-ring');
-  const play = find('.showcase-play');
-  const open = find('.showcase-open');
-  const directory = window.ArchiveContributors;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const wrap = (i, n) => ((i % n) + n) % n;
-  const config = Object.freeze({ slots:11, radius:105, gap:12, speed:.75, tilt:0, perspective:11 });
-  const resumeDelay = 5000;
-  let items, cells = [], position = 0, pitch, radius, angle, width = 0;
-  let inside = false, playing = !reduce.matches, frame = 0, last = 0, resumeTimer = 0;
-  let glide, drag, shown, ignoreClick = false;
-
-  // A manual pause or reduced motion overrides the five-second inactivity timer.
-  function hold() {
-    clearTimeout(resumeTimer);
-    last = 0;
-    resumeTimer = setTimeout(() => {
-      resumeTimer = 0;
-      last = 0;
-      schedule();
-    }, resumeDelay);
-  }
-
-  function setPlaying(on) {
-    playing = on;
-    play.classList.toggle('paused', !on);
-    play.title = on ? '自動回転を一時停止' : '自動回転を再生';
-    play.setAttribute('aria-label', play.title);
-    open.setAttribute('aria-live', on ? 'off' : 'polite');
-    clearTimeout(resumeTimer);
-    resumeTimer = last = 0;
-    schedule();
-  }
-
-  function selectEra(era) {
-    cancelDrag();
-    currentEra = root.dataset.era = era;
-    position = 0;
-    shown = glide = null;
-    last = 0;
-    items = directory.entries(era).filter(item => item.key);
-    for (const button of find('.showcase-environments').children) {
-      button.setAttribute('aria-pressed', String(era === button.dataset.showcaseEnv));
+    '1209': {
+      S: ['ヴェルズ'], A: ['水精鱗', '炎星', 'セイクリッド'],
+      B: ['魔導', 'アライブHERO', 'インフェルニティ', 'ゼンマイ', '暗黒界', '甲虫装機', 'ガジェット'],
+      C: ['S・F・X', 'カオスドラゴン', '聖刻', 'ガイドラビット', 'チェーンビート', 'サンダー', '炎王']
     }
-    for (const cell of cells) cell.index = null;
-    showTiers(!tiers.hidden);
-  }
+  };
 
-  function showTiers(active) {
-    stage.hidden = controls.hidden = play.hidden = active;
-    tierButton.setAttribute('aria-pressed', String(active));
-    tierButton.textContent = active ? 'サークル' : 'Tier表';
-    tiers.hidden = !active;
-    tiers.replaceChildren();
-    if (!active) { last = 0; layout(); schedule(); return; }
-    cancelDrag();
-    cancelAnimationFrame(frame);
-    frame = 0;
-    glide = null;
-    window.renderArchiveTiers(tiers, currentEra, items);
+  function setPreview(image, person) {
+    image.hidden = false;
+    image.onerror = () => {
+      if (image.getAttribute('src') !== person.detail) image.src = person.detail;
+      else image.hidden = true;
+    };
+    image.src = person.preview;
   }
 
   window.renderArchiveTiers = (target, era, candidates) => {
@@ -109,12 +66,16 @@
         const image = new Image();
         image.alt = '';
         image.loading = 'lazy';
+        image.decoding = 'async';
         setPreview(image, person);
         const name = document.createElement('strong');
-        name.textContent = person.title;
-        button.setAttribute('aria-label', person.title + '　' + person.speaker);
-        if (person.recruiting) button.classList.add('seeking');
-        button.append(image, name);
+        name.textContent = person.deck === 'アライブHERO' ? 'HERO' : person.title;
+        button.setAttribute('aria-label', name.textContent + '　' + person.speaker);
+        const art = document.createElement('span');
+        art.className = 'showcase-art';
+        if (person.recruiting) art.classList.add('credit-recruiting');
+        art.append(image);
+        button.append(art, name);
         button.onclick = () => directory.open(person);
         grid.append(button);
       }
@@ -122,199 +83,264 @@
       target.append(row);
     }
   };
-  tierButton.onclick = () => {
-    if (!items) selectEra(directory.environments[0]);
-    hold();
-    showTiers(tiers.hidden);
-  };
 
-  function setPreview(image, person) {
-    image.hidden = false;
-    image.onerror = () => {
-      if (image.getAttribute('src') !== person.detail) image.src = person.detail;
-      else image.hidden = true;
-    };
-    image.src = person.preview;
+  const mode = document.createElement('div');
+  mode.className = 'deck-mode';
+  mode.setAttribute('role', 'group');
+  mode.setAttribute('aria-label', '監修協力者の表示');
+  const listButton = document.createElement('button');
+  listButton.type = 'button';
+  listButton.textContent = 'デッキ一覧';
+  listButton.className = 'deck-list-toggle';
+  listButton.setAttribute('aria-pressed', 'true');
+  stage.id = 'showcase-decks';
+  listButton.setAttribute('aria-controls', stage.id);
+  tierButton.before(mode);
+  mode.append(listButton, tierButton);
+  // Keep the caption perfectly centered, regardless of the silhouette of the figure.
+  const prev = find('.showcase-prev');
+  const next = find('.showcase-next');
+  open.innerHTML = `<span class="showcase-figure" aria-hidden="true"></span>
+    <span class="showcase-name"><strong></strong><span></span></span>
+    <span class="showcase-tap" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 12.5V5a1.6 1.6 0 0 1 3.2 0v6.2l1.3-.8a1.6 1.6 0 0 1 1.9.2l.8-.3a1.7 1.7 0 0 1 1.8.6l.6-.1a1.9 1.9 0 0 1 2.1 1.8v3.1c0 2.4-1 4.2-2.4 5.5h-6.7l-5.5-7.1a1.5 1.5 0 0 1 2.1-2.1l1.5 1.4"/><path d="M5.6 6.1a4.7 4.7 0 0 1 6.7-4.4"/>
+      </svg>詳細を見る</span>`;
+  const figure = find('.showcase-figure');
+  const title = find('.showcase-name strong');
+  const speaker = find('.showcase-name span');
+  const portraits = {
+    '1103': ['./images/tier/rabbit.webp', './images/tier/small-angel.webp'],
+    '1209': ['./images/tier/small-batel.webp'],
+    '1402': ['./images/tier/small-aura.webp']
+  };
+  let currentEra, items, selected, portrait, art;
+  let onScreen = false, captionOnScreen = false;
+  let playing = !reduce.matches, timer = 0, frame = 0;
+  let position = 0, destination = 0, drag, suppressClick = false;
+  const cells = new Map();
+  const active = () => onScreen && tiers.hidden && !document.hidden;
+
+  function refreshFigure() {
+    if (document.hidden || !captionOnScreen || !tiers.hidden || !portrait) {
+      figure.replaceChildren();
+      return;
+    }
+    // Detach animated images off screen. Keep the same pose when returning from a profile.
+    art ??= window.ArchiveCharacter(portrait, '');
+    if (!art.parentNode) figure.replaceChildren(art);
   }
 
   function makeCell() {
     const el = document.createElement('div');
     el.className = 'showcase-card';
-    el.setAttribute('aria-hidden', 'true'); // One keyboard stop for the whole orbit.
-    el.innerHTML = `<span class="showcase-face">
-      <span class="showcase-art"><img alt="" decoding="async" fetchpriority="low" draggable="false"></span>
-      <span class="showcase-caption"><strong></strong></span>
-    </span>`;
-    const image = el.querySelector('img');
-    const cell = { el, image, caption: el.querySelector('strong') };
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<span class="showcase-art"><img alt="" decoding="async" draggable="false"></span>';
+    const cell = { el, image: el.querySelector('img') };
     el.onclick = () => {
-      // Follow the shorter route even when the same deck appears on both sides.
-      const steps = cell.slot - position;
-      const choice = steps - Math.sign(steps) * Math.ceil(Math.abs(steps) / items.length - .5) * items.length;
-      if (Math.abs(steps) <= .5) open.click();
-      else settle(Math.round(position + choice));
+      if (Math.round(position) === cell.slot) open.click();
+      else settle(cell.slot);
     };
     return cell;
   }
 
-  function fill(cell, index) {
-    const item = items[index];
-    cell.index = index;
-    cell.el.dataset.key = item.key;
-    cell.caption.textContent = item.title;
-    cell.caption.classList.toggle('long', item.title.length > 8);
-    cell.image.parentElement.classList.toggle('credit-recruiting', Boolean(item.recruiting));
-    cell.preview = item.preview;
-    setPreview(cell.image, item);
-  }
-
-  function layout() {
-    if (!width || !items?.length) return;
-    const n = Math.min(items.length, config.slots);
-    angle = 2 * Math.PI / n;
-    const w = Math.min(195, width * (width < 540 ? .335 : .25)) * (1.05 - config.gap / 200) * Math.min(1, Math.sqrt((width < 540 ? 6 : 8) / n));
-    pitch = .94 * w;
-    radius = (width / 2 - w * .43) * config.radius / 100;
-    stage.style.setProperty('--panel-width', w + 'px');
-    if (cells.length !== n) {
-      cells = Array.from({length:n}, makeCell);
-      ring.replaceChildren(...cells.map(cell => cell.el));
-    }
-    draw();
-  }
-
   function draw() {
-    if (!cells.length || stage.hidden) return;
-    const n = cells.length;
-    const nearest = Math.round(position);
-    const height = stage.clientHeight;
-    if (!height) return;
-    const tilt = config.tilt * Math.PI / 180;
-    cells.forEach((cell, i) => {
-      cell.slot = i + n * Math.round((position - i) / n);
-      const index = wrap(cell.slot, items.length);
-      if (cell.index !== index || cell.preview !== items[index].preview) fill(cell, index);
-      const lon = (cell.slot - position) * angle;
-      const lat = Math.sin(2 * lon) * .075;
-      const x = Math.cos(lat) * Math.sin(lon);
-      const z = Math.cos(lat) * Math.cos(lon);
-      const y = Math.sin(lat);
-      // Use the original ellipse and perspective so the front banner is nearest.
-      const dx = x * radius;
-      const dy = (z * .333 + y * .22) * height;
-      const scale = (.79 + .21 * z) * 6 / (6 + (1 - z) * (6 / config.perspective - 1) * .45);
-      const el = cell.el;
-      el.style.transform = 'translate(-50%,-50%) translate(' +
-        (dx * Math.cos(tilt) - dy * Math.sin(tilt)) + 'px,' +
-        (dy * Math.cos(tilt) + dx * Math.sin(tilt)) + 'px) scale(' + scale + ')';
-      el.style.zIndex = String(100 + Math.round(90 * z));
-      el.style.opacity = String(.78 + .22 * z);
-      el.classList.toggle('front', nearest === cell.slot);
-    });
-    const selected = items[wrap(nearest, items.length)];
-    if (shown !== selected) {
-      shown = selected;
-      open.dataset.key = shown.key;
-      open.querySelector('span').textContent = shown.speaker + '　詳細を見る';
-      open.querySelector('strong').textContent = shown.title;
-      open.setAttribute('aria-label', '【' + shown.title + '】' + shown.speaker + 'の詳細を見る');
+    if (!active() || !items?.length) return;
+    const center = Math.round(position);
+    const count = items.length;
+    const radius = Math.min(2, Math.floor((count - 1) / 2));
+    // Only the center and up to two neighbors per side are rendered. Keep one
+    // additional thumbnail ready at either edge when more decks are available.
+    const extent = Math.min(radius + 1, Math.floor((count - 1) / 2));
+    const keep = new Set();
+    for (let i = -extent; i <= extent; i++) {
+      const slot = center + i;
+      const index = wrap(slot, count);
+      keep.add(index);
+      const person = items[index];
+      let cell = cells.get(index);
+      if (!cell) {
+        cell = makeCell();
+        cells.set(index, cell);
+        track.append(cell.el);
+      }
+      const { el, image } = cell;
+      cell.slot = slot;
+      const prefetch = Math.abs(i) > radius;
+      el.hidden = prefetch;
+      if (cell.preview !== person.preview) {
+        cell.preview = person.preview;
+        el.dataset.key = person.key;
+        image.parentElement.classList.toggle('credit-recruiting', Boolean(person.recruiting));
+        image.fetchPriority = i === 0 ? 'auto' : 'low';
+        image.alt = person.title;
+        setPreview(image, person);
+      }
+      if (prefetch) continue;
+      const d = slot - position, depth = Math.abs(d);
+      const x = radius === 1 ? 31 * d : 24 * d / (1 + .15 * depth);
+      const scale = 1 / (1 + .24 * depth);
+      const turn = -Math.atan(.82 * d) * 180 / Math.PI;
+      el.style.transform = 'translate(-50%,-50%) translateX(' + x + 'cqw) scale(' + scale + ') rotateY(' + turn + 'deg)';
+      el.style.opacity = Math.max(0, Math.min(1, (radius + .5 - depth) * 2));
+      el.style.zIndex = String(100 - Math.round(depth * 25));
+      el.classList.toggle('front', i === 0);
+    }
+    for (const [key, cell] of cells) {
+      if (!keep.has(key)) { cell.el.remove(); cells.delete(key); }
+    }
+    const item = items[wrap(center, count)];
+    if (selected !== item) {
+      selected = item;
+      open.dataset.key = item.key;
+      title.textContent = item.title;
+      speaker.textContent = item.speaker;
+      open.setAttribute('aria-label', '【' + item.title + '】' + item.speaker + 'の詳細を見る');
     }
   }
 
-  function schedule() {
-    if (!tiers.hidden || frame || !inside || document.hidden || !cells.length) return;
-    if (drag ? drag.horizontal : glide || (playing && !resumeTimer)) frame = requestAnimationFrame(tick);
+  function stop() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    timer = frame = 0;
   }
-  function tick(now) {
-    frame = 0;
-    if (!tiers.hidden || !inside || document.hidden) return;
-    if (drag) {
-      if (drag.horizontal) draw();
-      return;
-    }
-    const dt = last ? Math.min(50, now - last) : 0;
-    last = now;
-    if (glide) {
-      const t = Math.min(1, Math.max(0, now - glide.start) / glide.duration);
-      position = glide.to + (glide.from - glide.to) * (1 - t) ** 3;
-      if (t === 1) glide = null;
-    } else if (playing && !resumeTimer) position += dt * config.speed / 6000;
-    draw();
-    schedule();
+
+  // No ongoing RAF loop: the next move is scheduled once per resting slide.
+  function schedule(delay = 5000) {
+    clearTimeout(timer);
+    if (!active() || !playing || frame || drag || items?.length < 2) return;
+    timer = setTimeout(() => settle(Math.round(position) + 1, true), delay);
   }
-  function settle(to) {
-    hold();
-    const distance = Math.abs(to - position);
-    if (reduce.matches || distance < .001) {
-      position = to;
-      glide = null;
+
+  function settle(to, automatic = false) {
+    stop();
+    destination = to;
+    const start = performance.now();
+    const from = position;
+    const duration = automatic ? 560 : 235 + Math.min(2, Math.abs(to - from)) * 68;
+    function animate(now) {
+      const t = reduce.matches ? 1 : Math.min(1, Math.max(0, now - start) / duration);
+      const progress = automatic ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 3;
+      position = from + (to - from) * progress;
       draw();
-      return;
+      if (t < 1) frame = requestAnimationFrame(animate);
+      else {
+        frame = 0;
+        position = destination = wrap(to, items.length);
+        draw();
+        schedule();
+      }
     }
-    const duration = 250 + Math.min(5, distance) * 95;
-    glide = { from:position, to, start:performance.now(), duration };
+    if (active()) animate(from === to ? start + duration : start);
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    play.classList.toggle('paused', !on);
+    play.title = on ? '自動スライドを一時停止' : '自動スライドを再生';
+    play.setAttribute('aria-label', play.title);
+    open.setAttribute('aria-live', on ? 'off' : 'polite');
     schedule();
   }
-  const step = by => settle((glide?.to ?? Math.round(position)) + by);
-  find('.showcase-prev').onclick = () => step(-1);
-  find('.showcase-next').onclick = () => step(1);
+
+  function stopDrag() {
+    drag = null;
+    stage.classList.remove('dragging');
+  }
+
+  function showTiers(activeTier) {
+    stop();
+    stopDrag();
+    stage.hidden = controls.hidden = play.hidden = activeTier;
+    listButton.setAttribute('aria-pressed', String(!activeTier));
+    tierButton.setAttribute('aria-pressed', String(activeTier));
+    tiers.hidden = !activeTier;
+    tiers.replaceChildren();
+    refreshFigure();
+    if (activeTier) window.renderArchiveTiers(tiers, currentEra, items);
+    else {
+      position = destination = Math.round(position);
+      draw();
+      schedule();
+    }
+  }
+
+  function selectEra(era) {
+    currentEra = root.dataset.era = era;
+    position = destination = 0;
+    items = directory.entries(era).filter(item => item.key);
+    for (const button of find('.showcase-environments').children) {
+      button.setAttribute('aria-pressed', String(era === button.dataset.showcaseEnv));
+    }
+    const choices = portraits[era];
+    portrait = choices[Math.floor(Math.random() * choices.length)];
+    art = null;
+    selected = null;
+    cells.clear();
+    track.replaceChildren();
+    showTiers(!tiers.hidden);
+  }
+
+  const step = by => settle(destination + by);
+  prev.onclick = () => step(-1);
+  next.onclick = () => step(1);
   open.onclick = () => {
-    if (!shown) return;
-    hold();
-    directory.open(shown);
+    if (!selected) return;
+    stop();
+    directory.open(selected);
   };
   play.onclick = () => setPlaying(!playing);
+  tierButton.onclick = () => { if (tiers.hidden) showTiers(true); };
+  listButton.onclick = () => { if (!tiers.hidden) showTiers(false); };
   stage.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') step(-1);
     else if (event.key === 'ArrowRight') step(1);
+    else if (event.target !== stage) return;
     else if (event.key === 'Enter') open.click();
     else if (event.key === ' ') play.click();
     else return;
     event.preventDefault();
   });
   root.addEventListener('focusin', event => {
-    if (event.target !== play && event.target.matches(':focus-visible')) hold();
+    if (event.target !== play && event.target.matches(':focus-visible')) schedule();
   });
   reduce.addEventListener('change', () => setPlaying(!reduce.matches));
 
-  // Stop at the exact release position. No inertial spin, no snap after a swipe.
-  function cancelDrag() {
-    if (!drag) return;
-    drag = null;
-    stage.classList.remove('dragging');
-    hold();
-  }
+  // Let vertical swipes scroll the page; capture only a horizontal gesture.
   stage.onpointerdown = event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    ignoreClick = false;
-    glide = null;
-    hold();
-    drag = { id:event.pointerId, x:event.clientX, y:event.clientY, from:position };
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    stop();
+    suppressClick = false;
+    drag = { id:event.pointerId, x:event.clientX, y:event.clientY, from:position,
+      pitch:Math.max(68, stage.clientWidth * .35) };
   };
   stage.onpointermove = event => {
-    if (drag?.id !== event.pointerId || !pitch) return;
+    if (drag?.id !== event.pointerId) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (!drag.horizontal) {
       if (Math.hypot(dx,dy) < 6) return;
-      if (Math.abs(dy) > Math.abs(dx)) { cancelDrag(); return; }
+      if (Math.abs(dy) > Math.abs(dx)) { stopDrag(); settle(Math.round(position)); return; }
       drag.horizontal = true;
-      ignoreClick = true;
+      suppressClick = true;
       stage.setPointerCapture(event.pointerId);
       stage.classList.add('dragging');
     }
-    position = drag.from - dx / pitch;
-    schedule();
+    position = drag.from - dx / drag.pitch;
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(); });
   };
   function release(event) {
     if (event.pointerId !== drag?.id) return;
-    cancelDrag();
-    draw();
+    let to = Math.round(position);
+    if (drag.horizontal && event.type === 'pointerup' && to === Math.round(drag.from) &&
+        Math.abs(event.clientX - drag.x) >= 26) to += Math.sign(drag.x - event.clientX);
+    stopDrag();
+    settle(to);
   }
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
-  stage.onlostpointercapture = event => { if (event.target === stage) release(event); };
+  stage.onlostpointercapture = e => { if (e.target === stage) release(e); };
   stage.addEventListener('click', event => {
-    if (ignoreClick) { event.preventDefault(); event.stopPropagation(); }
+    if (suppressClick && !event.target.closest('button')) { event.preventDefault(); event.stopPropagation(); }
   }, true);
 
   directory.environments.forEach(era => {
@@ -322,42 +348,34 @@
     button.type = 'button';
     button.textContent = button.dataset.showcaseEnv = era;
     button.onclick = () => {
-      hold();
-      if (button.getAttribute('aria-pressed') !== 'true') selectEra(era);
+      if (era !== currentEra) selectEra(era);
+      else schedule();
     };
     find('.showcase-environments').append(button);
   });
   function visibility() {
-    last = 0;
-    if (!inside || document.hidden) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      cancelDrag();
-      return;
-    }
-    if (!items) selectEra(directory.environments[0]);
-    else if (!stage.hidden) draw();
-    else {
-      // Opening a home profile can change its selected banner.
-      for (const button of tiers.querySelectorAll('[data-key]')) {
-        const person = items.find(it => it.key === button.dataset.key);
-        const image = button.querySelector('img');
-        if (person && image && image.getAttribute('src') !== person.preview) setPreview(image, person);
-      }
-    }
-    schedule();
-  }
-  setPlaying(playing);
-  new ResizeObserver(([entry]) => {
-    if (entry.contentRect.width && width !== entry.contentRect.width) {
-      width = entry.contentRect.width;
-      layout();
+    if (!active()) {
+      stop();
+      stopDrag();
+      position = destination = Math.round(position);
+    } else {
+      draw();
       schedule();
     }
-  }).observe(find('.showcase-camera'));
-  new IntersectionObserver(([entry]) => {
-    inside = entry.isIntersecting;
+    refreshFigure();
+  }
+  setPlaying(playing);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => selectEra(directory.environments[0]), {once:true});
+  } else selectEra(directory.environments[0]);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === stage) onScreen = entry.isIntersecting;
+      if (entry.target === controls) captionOnScreen = entry.isIntersecting;
+    }
     visibility();
-  }).observe(root);
+  });
+  observer.observe(stage);
+  observer.observe(controls);
   document.addEventListener('visibilitychange', visibility);
 })();

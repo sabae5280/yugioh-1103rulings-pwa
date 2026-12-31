@@ -277,7 +277,7 @@
     section = document.createElement('section');
     section.className = 'card-museum';
     section.setAttribute('aria-labelledby', 'museum-title');
-    section.innerHTML = `<header class="museum-head"><h2 id="museum-title">カードミュージアム <span class="museum-count">${archiveTotals}</span></h2></header>
+    section.innerHTML = `<header class="museum-head"><h2 id="museum-title">カードリスト <span class="museum-count">${archiveTotals}</span></h2></header>
       <div class="museum-room"><div class="museum-space" aria-hidden="true"><div class="archive-grid"></div></div>
         <div class="museum-stage" role="group" aria-label="展示カード">
           <span class="museum-tap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 12.5V5a1.6 1.6 0 0 1 3.2 0v6.2l1.3-.8a1.6 1.6 0 0 1 1.9.2l.8-.3a1.7 1.7 0 0 1 1.8.6l.6-.1a1.9 1.9 0 0 1 2.1 1.8v3.1c0 2.4-1 4.2-2.4 5.5h-6.7l-5.5-7.1a1.5 1.5 0 0 1 2.1-2.1l1.5 1.4"/><path d="M5.6 6.1a4.7 4.7 0 0 1 6.7-4.4"/></svg>TAP</span>

@@ -39,7 +39,13 @@
     event.preventDefault();
     if(entry.menuPage){
      if(entry.credit) window.ArchivePages.credit(entry.credit);
-     else openMenu(entry.menuPage);
+     else {
+      openMenu(entry.menuPage);
+      if(entry.tier){
+       document.getElementById('creditTab'+entry.tier)?.click();
+       document.querySelector('#contributorDirectory .tier-toggle')?.click();
+      }
+     }
      return;
     }
     closeMenu();

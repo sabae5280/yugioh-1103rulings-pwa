@@ -1,4 +1,13 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-31","batch":"2026-12-31-v636","implementer":"Codex","card":"カイザーコロシアム","change":"効果の補足","summary":"相手が使えるモンスターゾーンの数と、上限内でのモンスターの入れ替えについて補足しました。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v636","implementer":"Codex","card":"【S・F・X】","menuPage":"credits","credit":"1209-sfx","change":"監修デッキ追加","summary":"1209環境にAXL氏の構築を追加しました。サイドデッキのうち3枚は非公開です。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v636","implementer":"Codex","card":"【ジェムナイト】","menuPage":"credits","credit":"1103-gem-knight","change":"監修画像追加","summary":"1103環境にいっとー氏の監修バナーを5枚追加しました。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v636","implementer":"Codex","card":"銀幕の鏡壁","menuPage":"simulator","change":"収縮ちゃん","summary":"攻撃したモンスターに《銀幕の鏡壁》を適用できるようになりました。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v636","implementer":"Codex","card":"【カオスドラゴン】","menuPage":"credits","credit":"1209-chaos-dragon","change":"監修者追加","summary":"1209環境の監修はよんふ氏です。デッキレシピは準備中です。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v636","implementer":"Codex","card":"【B・D・P】","menuPage":"credits","credit":"1103-bdp","change":"監修者追加","summary":"1103環境の監修はAXL氏です。デッキレシピは準備中です。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v636","implementer":"Codex","card":"【Xセイバー】","menuPage":"credits","credit":"1103-x-saber","change":"監修協力者募集","summary":"1103環境に追加しました。監修協力者を募集しています。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v636","implementer":"Codex","card":"1209環境","menuPage":"credits","tier":"1209","change":"Tier表更新","summary":"SからCまでの18デッキに更新しました。監修協力者を募集中のデッキも掲載しています。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v636","implementer":"Codex","card":"イベント・各種リンク集","menuPage":"links","change":"本棚更新","summary":"本棚を4段にし、最下段にタップで光る魔法陣を置きました。"},
   {"date":"2026-12-31","batch":"2026-12-31-v635","implementer":"Codex","card":"カイザーコロシアム","change":"効果の補足","summary":"相手が出せるモンスターの数の上限と、モンスターを入れ替える場合の注意点を追記しました。"},
   {"date":"2026-12-31","batch":"2026-12-31-v632","implementer":"Codex","card":"【甲虫装機】","menuPage":"credits","credit":"1209-inzektor","change":"監修デッキ追加","summary":"1209環境にきたじま氏の構築「終末ゼピュロス」を追加しました。"},
   {"date":"2026-12-31","batch":"2026-12-31-v632","implementer":"Codex","card":"【マドルチェ】","menuPage":"credits","credit":"1402-madolche","change":"監修デッキ追加","summary":"1402環境にohkami氏のサンプルレシピと監修バナーを追加しました。"},

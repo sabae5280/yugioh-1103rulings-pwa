@@ -39,7 +39,7 @@
 @media screen {
   html {
     --dock-inset: calc(12px + env(safe-area-inset-bottom, 0px));
-    --dock-room: calc(80px + var(--dock-inset));
+    --dock-room: calc(72px + var(--dock-inset));
     scroll-padding-bottom: var(--dock-room);
   }
   html:not([data-archive-page]) #archiveHome { padding-bottom: var(--dock-room); margin-bottom: 1rem; }
@@ -67,8 +67,8 @@ html:not(.archive-ready):not([data-archive-page]) #archiveNav { visibility: hidd
   width: min(calc(100% - 24px - 2 * max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))), 28rem, 520px);
   display: grid;
   grid-template-columns: 1fr 1.86fr 1fr 1.32fr 1.08fr;
-  padding: 8px;
-  background-color: #10213080;
+  padding: 6px;
+  background-color: #1021306b;
   color: #f3fbff;
   text-shadow:0 1px 3px #071b30;
   -webkit-backdrop-filter: blur(13px) saturate(150%);
@@ -88,7 +88,7 @@ html:not(.archive-ready):not([data-archive-page]) #archiveNav { visibility: hidd
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 52px;
+  min-height: 48px;
   min-width: 0;
   border: 0;
   padding: 0;
@@ -104,12 +104,12 @@ html:not(.archive-ready):not([data-archive-page]) #archiveNav { visibility: hidd
 }
 #archiveNav span {
   max-height: 1.25em;
-  margin-top: 4px;
+  margin-top: 2px;
   overflow: hidden;
   transition: max-height .2s ease, opacity .16s ease, margin .2s ease;
 }
 #archiveNav a[aria-current], #archiveNav a:active {
-  background: #6ce7f22b;
+  background: #6ce7f21d;
   font-weight: 700;
   color: var(--accent-frame);
 }
@@ -117,11 +117,11 @@ html:not(.archive-ready):not([data-archive-page]) #archiveNav { visibility: hidd
 #archiveNav[data-theme="light"], [data-theme="light"] #archiveNav {
   --accent-frame: #006873;
   --muted: #506475;
-  --selected: #55bdcb36;
+  --selected: #55bdcb28;
 }
 html[data-archive-page] #archiveNav:not([data-theme="light"]) { --accent-frame: #8fe0e4; }
 [data-theme="light"] #archiveNav, #archiveNav[data-theme="light"] {
-  background-color: #f5fcff91;
+  background-color: #e1ebf077;
   color: #233649;
   text-shadow:0 1px 3px white;
   box-shadow: inset 0 0 0 1px #4272903b, 0 4px 20px #142b4526;
@@ -131,7 +131,7 @@ html[data-archive-page] #archiveNav:not([data-theme="light"]) { --accent-frame: 
 .nav-compact #archiveNav:not(:has(:focus-visible)) {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   width: min(calc(100% - 32px), 19rem, 360px);
-  padding: 4px 8px;
+  padding: 2px 7px;
 }
 .nav-compact #archiveNav:not(:has(:focus-visible)) a { min-height: 44px; }
 .nav-compact #archiveNav:not(:has(:focus-visible)) span { margin: 0; max-height: 0; opacity: 0; }

@@ -9,6 +9,7 @@
   color:#f1f6fb;line-height:1.5;font-size:14px;container-type:inline-size;
 }
 #shrinkSimulator [hidden] {display:none!important}
+html[data-theme="light"] #shrinkSimulator {background:transparent}
 #shrinkSimulator :is(button,a,summary,input) {touch-action:manipulation}
 #shrinkSimulator button {
   display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;
@@ -24,6 +25,28 @@
 #shrinkSimulator .ss-bar {margin:2px 0 10px}
 #shrinkSimulator .ss-bar strong {display:flex;align-items:center;gap:6px;font-size:clamp(19px,5.5cqw,24px);letter-spacing:.025em;white-space:nowrap}
 #shrinkSimulator .ss-bar strong svg {width:26px;height:26px;color:var(--ss-ac);stroke-width:2.2}
+#ssStart {
+  margin-top:16px;padding:clamp(12px,3.5cqw,18px);border-radius:15px;
+  border:1px solid var(--ss-edge);background:var(--ss-plate);
+}
+#ssStart label {font-size:15px;font-weight:700;display:block;margin-bottom:9px}
+#ssStart .ss-search {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#ssStart .ss-search>div {position:relative}
+#ssStart .ss-search>div svg {position:absolute;top:50%;left:11px;transform:translateY(-50%);pointer-events:none;color:var(--ss-ac)}
+#ssStart #ssQuery {
+  display:block;width:100%;min-width:0;min-height:48px;padding:8px 9px 8px 34px;
+  border:1px solid var(--ss-edge);border-radius:9px;
+  background:var(--ss-key);color:inherit;font-family:inherit;font-size:16px;
+  font-weight:500;line-height:1.45;
+}
+#ssStart #ssQuery::placeholder {font-size:clamp(13px,3.9cqw,15px);color:var(--muted)}
+#ssStart .ss-search button {color:var(--ss-ac);padding:8px 12px;font-size:14px}
+#ssStart #ssResults:not(:empty) {margin-top:12px;border-top:1px solid var(--ss-edge)}
+#ssStart #ssResults button small {display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.4;font-weight:500}
+#ssResults small span {display:inline-block}
+#ssStart #ssResults button span {min-width:0;overflow-wrap:anywhere}
+#ssStart #ssResults button:last-child {border-bottom:none}
+#ssStart #ssResults [role="status"] {margin:12px 0 0;font-size:13px}
 #shrinkSimulator :is(.ss-segs,.ss-tabs) {display:flex;background:#10171c;border-radius:9px;border:1px solid #35444e;padding:3px;gap:2px}
 #shrinkSimulator :is(.ss-tabs,.ss-segs) button {min-height:32px;background:none;border:0;border-radius:6px;color:#a9bac8;flex:1;padding-inline:10px}
 #shrinkSimulator .ss-segs button {font:700 14px/1.2 ui-monospace,monospace;padding-inline:clamp(6px,2.4cqw,14px)}
@@ -82,6 +105,8 @@
 .ss-effect.ss-spell {--kind:#52c7a6}
 .ss-effect.ss-trap {--kind:#d98bd6}
 .ss-art {display:block;position:relative;background:var(--ss-plate);overflow:hidden;width:100%;aspect-ratio:1.45;border-bottom:2px solid var(--kind)}
+#shrinkSimulator .ss-art:has(svg) {display:grid;place-items:center;color:var(--kind)}
+#shrinkSimulator .ss-art svg {width:32%;height:auto}
 #shrinkSimulator .ss-art img {position:absolute;top:50%;left:50%;width:139%;max-width:none;height:auto;transform:translate(-50%,-45%)}
 .ss-generic {grid-template-columns:1fr 1fr}
 #shrinkSimulator .ss-custom {justify-content:flex-start;gap:8px;padding:9px 6px;font-size:12px}
@@ -128,9 +153,9 @@
 .ss-note,.ss-help {color:#c2d1d9;line-height:1.7;font-size:13px}
 .ss-help h4 {margin:6px 0;color:var(--ink);font-size:15px}
 #shrinkSimulator .ss-help a[data-sim-link] {width:100%;justify-content:space-between;border-top:1px solid var(--ss-edge);padding:9px 0;font-size:13px}
-#ssDialog :is(#ssResults,#ssMatches) button,#ssDialog .ss-example {border-width:0 0 1px;background:none;border-radius:0;text-align:left;justify-content:flex-start;gap:10px;width:100%;padding:9px 2px;font-size:14px}
-#ssDialog #ssResults img {width:34px;flex:none}
-#ssDialog #ssResults svg,#ssDialog .ss-example svg {margin-left:auto}
+#shrinkSimulator :is(#ssResults,#ssMatches) button,#ssDialog .ss-example {border-width:0 0 1px;background:none;border-radius:0;text-align:left;justify-content:flex-start;gap:10px;width:100%;padding:9px 2px;font-size:14px}
+#shrinkSimulator #ssResults img {width:34px;flex:none;aspect-ratio:59/86;object-fit:cover}
+#shrinkSimulator #ssResults svg,#ssDialog .ss-example svg {margin-left:auto}
 #ssDialog button small,.ss-live small {display:block;margin-top:3px;font-size:12px;color:#b9ccd9;font-weight:500;line-height:1.5}
 #ssDialog .ss-art {width:48px;flex:none;aspect-ratio:1;border-radius:5px}
 #ssMatches {margin-top:8px}
@@ -145,6 +170,8 @@
   #shrinkSimulator .ss-current {font-size:14px}
 }
 @container (max-width:335px) {
+  #ssStart .ss-search button {padding-inline:8px;font-size:13px}
+  #ssStart .ss-search button svg {display:none}
   #shrinkSimulator .ss-bar strong svg {display:none}
   #shrinkSimulator .ss-segs button {padding-inline:5px;font-size:13px}
   #shrinkSimulator .ss-board {column-gap:9px;padding-inline:8px}

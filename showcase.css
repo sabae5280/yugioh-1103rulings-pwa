@@ -32,7 +32,7 @@ html[data-theme="light"] #supervisorShowcase {
 }
 #supervisorShowcase :focus-visible { outline: 2px solid var(--accent-frame); outline-offset: -3px; }
 #supervisorShowcase svg { display: block; width: 22px; height: 22px; }
-.showcase-head, .showcase-controls {
+.showcase-head {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -41,8 +41,8 @@ html[data-theme="light"] #supervisorShowcase {
 }
 .showcase-head { flex-wrap: wrap; border-bottom: 1px solid var(--edge); }
 .showcase-head h2 { margin: 0; font-size: clamp(1.05rem, 2.3vw, 1.38rem); letter-spacing: .08em; }
-.showcase-actions { display: flex; gap: 4px; }
-#supervisorShowcase .showcase-actions button, #supervisorShowcase :is(.showcase-prev,.showcase-next) {
+.showcase-actions { display:flex; align-items:center; gap:8px; }
+#supervisorShowcase .showcase-actions .showcase-play, #supervisorShowcase :is(.showcase-prev,.showcase-next) {
   display: grid;
   place-items: center;
   color: var(--accent-frame);
@@ -74,55 +74,124 @@ html[data-theme="light"] #supervisorShowcase {
   background: var(--selected);
   box-shadow: 0 1px 4px #00112220;
 }
-#supervisorShowcase .showcase-actions .tier-toggle {
-  border-radius:24px; padding:0 14px; font-size:14px; font-weight:650;
+
+/* The mode switch is shared with the contributor directory. */
+:is(#supervisorShowcase, #contributorDirectory) .deck-mode {
+  display:flex; align-items:stretch; padding:3px; gap:2px; min-width:0;
+  background:var(--navy); border:1px solid var(--line); border-radius:14px;
 }
-#supervisorShowcase .showcase-actions .tier-toggle[aria-pressed=true] { background:var(--selected); }
+:is(#supervisorShowcase, #contributorDirectory) .deck-mode button {
+  appearance:none; border-radius:10px; padding:0 12px; min-width:0; min-height:38px;
+  background:transparent; color:var(--muted); border:0; cursor:pointer;
+  font:650 14px/1.4 system-ui,sans-serif; white-space:nowrap;
+}
+:is(#supervisorShowcase, #contributorDirectory) .deck-mode [aria-pressed=true] {
+  color:var(--accent-frame); background:var(--selected,#254752); box-shadow:0 1px 4px #00112220;
+}
+.credit-view-switch:not([hidden]) { display:flex; align-items:stretch; gap:10px; margin-bottom:12px; }
+.credit-view-switch .credit-tabs { margin:0; flex:1; min-width:0; }
+.credit-view-switch .credit-tabs button { min-width:0; padding-inline:0; }
+@media(max-width:790px) {
+  #supervisorShowcase .showcase-head { padding:10px; gap:8px 4px; }
+  #supervisorShowcase .showcase-head h2 { letter-spacing:0; font-size:15px; }
+  .showcase-environments { width:100%; order:1; }
+  :is(#supervisorShowcase, #contributorDirectory) .deck-mode button { padding-inline:8px; font-size:13px; }
+}
+@media(max-width:470px) {
+  .credit-view-switch { flex-wrap:wrap; gap:6px; }
+  .credit-view-switch .credit-tabs { flex-basis:100%; }
+  .credit-view-switch .deck-mode { width:100%; }
+  .credit-view-switch .deck-mode button { flex:1; }
+}
+@media(max-width:385px) {
+  #supervisorShowcase .showcase-head h2 { font-size:14px; }
+  #supervisorShowcase h2 .section-symbol { display:none; }
+  .showcase-actions { gap:4px; }
+  #supervisorShowcase .deck-mode button { padding-inline:6px; font-size:12px; }
+}
+@media(max-width:340px) {
+  #supervisorShowcase .showcase-head { padding-inline:6px; }
+}
+
+/* Only the slide transition writes transforms. Sizes follow the responsive stage. */
 .showcase-stage {
   position:relative; isolation:isolate; overflow:hidden; cursor:grab;
-  height:clamp(380px, 60vw, 530px); touch-action:pan-y pinch-zoom; user-select:none;
-  background:radial-gradient(ellipse at 50% 45%, #285071 0%, #10263d 41%, #070e1c 88%);
-}
-#supervisorShowcase[data-era="1209"] .showcase-stage {
-  background:radial-gradient(ellipse at 50% 45%, #4c528a, #182449 46%, #080f1c 88%);
-}
-#supervisorShowcase[data-era="1402"] .showcase-stage {
-  background:radial-gradient(ellipse at 50% 45%, #414b70, #21213d 44%, #100e1b 90%);
-}
-.showcase-stage::before, .showcase-stage::after, .showcase-camera::before {
-  content:''; position:absolute; pointer-events:none;
+  touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
+  width:100%; aspect-ratio: 100 / 45; min-height:140px; max-height:332px;
+  background:
+    radial-gradient(ellipse at 50% 98%,#3c616c90,transparent 62%),
+    linear-gradient(#09131d 3%,#1a323e 79%,#192e3a 79%,#0b1720);
 }
 .showcase-stage::before {
-  inset:0; opacity:.68;
-  background:radial-gradient(circle at 14% 29%,#fff 0 .75px,transparent 1.25px) 0 0/97px 103px,
-    radial-gradient(circle at 77% 81%,#89d8ff 0 1px,transparent 1.6px) 0 0/181px 139px,
-    radial-gradient(circle at 67% 12%,#fff9 0 .6px,transparent 1.2px) 0 0/63px 79px;
+  content:""; position:absolute; pointer-events:none; inset:79% -25% -65%;
+  transform-origin:center top; transform:perspective(150px) rotateX(65deg);
+  background-image:linear-gradient(#bcf1fb24 1px, transparent 1px),
+    linear-gradient(90deg,#bcf1fb24 1px, transparent 1px);
+  background-size:8.33% 30%; mask-image:linear-gradient(#000,transparent 72%);
 }
-.showcase-stage::after, .showcase-camera::before {
-  inset:16% 11%; border:1px solid #a0dbff38; border-radius:50%;
-  box-shadow:inset 0 0 24px #63bcff08, 0 0 24px #63bcff08;
+.showcase-stage.dragging, .showcase-stage.dragging .showcase-card { cursor:grabbing; }
+.showcase-camera {
+  container-type:inline-size; position:absolute; inset:0; max-width:1120px; margin-inline:auto;
 }
-.showcase-camera::before { inset:18% 10%; border-color:#8cc6ff1a; transform:rotate(-8deg); }
-.showcase-stage.dragging { cursor:grabbing; }
-/* Leave a narrow safe edge for cards at the outermost part of the 105% orbit. */
-.showcase-camera { position:absolute; inset:0 3%; }
+.showcase-ring { position:absolute; inset:0; perspective:1050px; }
 .showcase-card {
-  position:absolute; top:50%; left:50%; width:var(--panel-width);
-  cursor:pointer; will-change:transform,opacity;
+  position:absolute; top:49%; left:50%; width:min(59%,465px);
+  cursor:pointer; border:1px solid #c8e9f680; border-radius:clamp(8px,1.5cqw,13px);
+  background:#102132; box-shadow:0 5px 12px #060e196e;
+  /* Keep slide order stable on mobile Safari when setting rotateY. */
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
 }
-.showcase-face {
-  display:block; overflow:hidden; border-radius:14px; border:1px solid #c9e9ff75;
-  background:linear-gradient(140deg,#273c55f5,#091629e8); color:white;
-  box-shadow:0 5px 16px #03071280,inset 0 1px #fff3;
+.showcase-card:not(.front)::after { content:""; position:absolute; inset:0; background:#020e1d42; border-radius:inherit; pointer-events:none; }
+.showcase-card.front { border-color:#a7ecf1; box-shadow:0 3px 17px #010a15b0,0 0 0 2px #e8ffff29; }
+.showcase-art {
+  display:block; width:100%; position:relative; aspect-ratio:16/9; border-radius:inherit;
+  overflow:hidden;
 }
-.front .showcase-face, .showcase-card:hover .showcase-face {
-  border-color:#94f3ff; box-shadow:0 0 0 2px #79e8ff2e,0 5px 24px #49cdff4a;
+.showcase-art img { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.showcase-art.credit-recruiting::after {
+  content:'監修協力者募集中'; position:absolute; inset:0; display:grid; place-items:center;
+  color:#fff; background:#020e1db3; font:750 clamp(10px,9cqi,34px)/1.4 system-ui,sans-serif;
+  text-shadow:0 2px 5px #000; letter-spacing:.04em; white-space:nowrap;
 }
-.showcase-art { display:block; position:relative; aspect-ratio:16/9; }
-.showcase-art img { display:block; width:100%; height:100%; object-fit:contain; }
-.showcase-art.credit-recruiting::after { font-size:clamp(9px, 10cqi, 15px); content:'有識者募集中'; position:absolute; inset:0; display:grid; place-items:center; background:#071320aa; color:white; font-weight:700; }
-.showcase-caption { display:block; text-align:center; padding:5px 3px; font-size:clamp(11px,1.55vw,15px); text-wrap:balance; line-height:1.3; }
-.showcase-caption strong.long { font-size:.86em; }
+.showcase-controls button svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.showcase-controls {
+  border-top:1px solid var(--edge); background:var(--navy);
+  display:grid; align-items:center; justify-content:center;
+  grid-template-columns:44px minmax(0,520px) 44px; padding:0 8px;
+}
+#supervisorShowcase .showcase-open {
+  margin:auto; width:100%; display:grid; align-items:center; justify-items:center;
+  grid-template-columns:24% minmax(0,1fr) 24%; padding:4px 0; line-height:1.4; text-align:center;
+}
+.showcase-figure { width:100%; height:clamp(74px,20vw,96px); }
+.showcase-figure .character-portrait { height:100%; display:grid; place-items:center; }
+#supervisorShowcase .showcase-figure :is(img,canvas) {
+  height:100%; min-height:0; width:100%; object-fit:contain; filter:none;
+}
+.showcase-name { display:grid; gap:3px; width:100%; text-wrap:balance; overflow-wrap:anywhere; }
+.showcase-name strong { font-size:clamp(14px,4.15vw,21px); }
+.showcase-name span { color:var(--muted); font-size:clamp(12px,3.5vw,16px); }
+.showcase-tap {
+  color:var(--accent-frame); display:flex; flex-direction:column; align-items:center; gap:5px;
+  font-size:clamp(10px,2.85vw,13px); font-weight:650; white-space:nowrap;
+}
+@media(max-width:365px) {
+  .showcase-controls { padding-inline:3px; }
+  .showcase-figure { height:66px; }
+  .showcase-tap { white-space:nowrap; font-size:10px; letter-spacing:-.03em; }
+  .showcase-name strong { font-size:13px; }
+  .showcase-name span { font-size:11px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .showcase-open:has(.character-portrait) .showcase-tap svg { animation:showcase-hint 4.8s ease-in-out infinite; }
+  @keyframes showcase-hint {
+    0%,78%,100% { transform:none; }
+    86% { transform:translateY(-3px) rotate(-9deg) scale(1.05); }
+    92% { transform:translateY(1px) scale(.92); }
+  }
+}
+@media print { #supervisorShowcase { display:none!important; } }
+
 .showcase-tiers { padding:8px clamp(6px,1.5vw,18px) 14px; }
 .showcase-tiers [data-rank] { display:grid; grid-template-columns:clamp(30px,5vw,50px) minmax(0,1fr); gap:10px; padding:12px 0; }
 .showcase-tiers [data-rank] + [data-rank] { border-top:1px solid var(--edge); }
@@ -141,73 +210,12 @@ html[data-theme="light"] #supervisorShowcase {
   overflow:hidden; text-align:center; min-width:0; line-height:1.35;
   cursor:pointer; color:var(--ink); border-radius:10px; padding:0; font-family:inherit;
 }
-.showcase-tiers [data-rank] img { width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.showcase-tiers [data-rank] .showcase-art { border-radius:9px 9px 0 0; }
 .showcase-tiers [data-rank] strong { margin:auto; padding:6px 2px; font-size:clamp(.72rem,2.8vw,.85rem); }
-.showcase-tiers [data-rank] .seeking img { opacity:.48; }
-.showcase-tiers [data-rank] .seeking strong::after { content:'　募集中'; font-weight:400; }
+
 :is(#supervisorShowcase,#contributorDirectory) .showcase-tiers [data-rank] button:hover { border-color:var(--accent-frame); }
-@media (max-width:680px) {
-  #supervisorShowcase .showcase-head { padding-inline:10px; column-gap:4px; }
-  #supervisorShowcase .showcase-head h2 { letter-spacing:0; font-size:15px; }
-  #supervisorShowcase .showcase-actions .tier-toggle { padding:0 10px; }
-  .showcase-environments { width:100%; order:1; }
-}
-@media (max-width:372px) {
-  #supervisorShowcase .showcase-head h2 { font-size:14px; }
-  #supervisorShowcase h2 .section-symbol { display:none; }
-  .showcase-actions { gap:2px; }
-}
-.showcase-controls {
-  justify-content: center;
-  border-top: 1px solid var(--edge);
-  gap: clamp(8px, 3vw, 24px);
-  background: var(--navy);
-}
-.showcase-controls svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#supervisorShowcase .showcase-open {
-  display: grid;
-  width: min(100%, 320px);
-  min-width: 0;
-  padding: 8px 12px;
-  align-items: center;
-  grid-template-columns: 1fr auto;
-  gap: 2px 4px;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-  text-align: left;
-  background: var(--selected);
-}
-.showcase-open strong { font-size: clamp(.9rem, 3.7vw, 1.06rem); }
-.showcase-open span { font-size: .78rem; color: var(--accent-frame); }
-#supervisorShowcase .showcase-open svg { width: 16px; height: 16px; grid-area: 1 / 2 / 3; color: var(--accent-frame); }
-@media (max-width: 575px) {
-  .showcase-head { padding-top: 8px; row-gap: 8px; }
-  .showcase-environments { width: 100%; order: 1; }
-  .showcase-controls { padding-inline: 8px; }
-  #supervisorShowcase .showcase-open { padding-inline: 8px; min-height:76px; align-content:center; text-wrap:balance; }
-}
-@media (max-width: 346px) {
-  .showcase-open strong { font-size: .78rem; }
-}
-@media print { #supervisorShowcase { display: none !important; } }
-
-
-/* Common Tier content is embedded within the current environment on both pages. */
-.credit-view-switch { display:flex; gap:8px; align-items:stretch; margin-bottom:12px; }
-.credit-view-switch .credit-tabs { margin:0; flex:1; min-width:0; }
-.credit-view-switch .credit-tabs button { min-width:0; padding-inline:0; }
-.credit-view-switch .tier-toggle {
-  display:flex; align-items:center; justify-content:center;
-  font:700 14px/1.3 system-ui,sans-serif; background:var(--card); color:var(--accent-frame);
-  border:1px solid var(--line); border-radius:12px; padding:0 12px; min-width:72px; cursor:pointer;
-}
-.credit-view-switch .tier-toggle[aria-pressed="true"] { background:var(--selected); }
 #creditTiers { --edge:var(--line); padding-inline:0; }
 .showcase-tiers .tier-pending { color:var(--muted); text-align:center; font-size:14px; text-wrap:balance; }
-@media (max-width:380px) {
-  .credit-view-switch .credit-tabs button { font-size:14px; }
-  .credit-view-switch .tier-toggle { padding-inline:8px; }
-}
 .credit-dialog .credit-variants:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:2px; }
 .credit-dialog .credit-variants button {
   display:grid; place-items:center; width:26px; min-width:0; height:40px; padding:0; background:transparent; border:0;

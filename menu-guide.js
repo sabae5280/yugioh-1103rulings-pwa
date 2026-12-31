@@ -2,8 +2,7 @@
   const menu = document.querySelector('#siteMenu');
   const art = {
     welcome:'./images/guide635/g01.webp', bow:'./images/guide635/g05.webp',
-    think:'./images/guide635/g06.webp', wink:'./images/guide635/g07.webp',
-    mini:'./images/guide635/g08.webp'
+    think:'./images/guide635/g06.webp', wink:'./images/guide635/g07.webp'
   };
   // The original lines are all available on the menu, including those for nested pages.
   // A bar is an optional break at a Japanese phrase boundary; a newline starts a sentence.
@@ -13,12 +12,12 @@
     philosophy:['サイトについて','think','実は元々、|プレイヤー向けではなく|イベントの主催と|ジャッジを|サポートしたい|という思いで|本サイトは|作られたデス。\n勿論、|プレイヤーさんも|たくさん使って|くださいネ。'],
     precautions:['ご利用上の注意','bow','大会ではジャッジの|指示を優先してネ。'],
     credits:['デッキと監修者','bow','様々なテーマに関して、|今後協力者を|追加予定デス！\n各デッキの知見がある|様々なプレイヤーに|協力して|いただきまシタ！'],
-    links:['各種リンク集','mini','こちらから、|各種イベントや|様々な関連サイトに|アクセスできマスよ～。'],
+    links:['各種リンク集','welcome','こちらから、|各種イベントや|様々な関連サイトに|アクセスできマスよ～。'],
     simulator:['収縮ちゃん','think','《収縮》と《ゲイル》、|どっちが先デスか？\n解決する順番に|タップしてみてネ！'],
     decision:['裁定決定の流れ','think','裁定を決めるまでの|流れをご案内しマス！\n気になる項目から|難解な裁定も|読めマスよ。'],
-    dataSettings:['データ管理','mini','裁定は自動で保存！\n画像の保存は|ここで選べマス！'],
-    admin:['更新記録','mini','更新の記録は|こちらで|確認できマス！'],
-    contact:['お問い合わせ','wink','カード名や裁定IDを|DMで教えてネ！']
+    dataSettings:['データ管理','think','裁定は自動で保存！\n画像の保存は|ここで選べマス！'],
+    admin:['更新記録','bow','更新の記録は|こちらで|確認できマス！'],
+    contact:['お問い合わせ','wink','載っていない裁定や|誤りを見つけた場合は、\nカード名や裁定IDを|DMで教えてネ！']
   };
   const keys = Object.keys(topics);
   let position = 0;
@@ -35,9 +34,13 @@
     position = (n + keys.length) % keys.length;
     const [subject, pose, line] = topics[keys[position]];
     bubble.innerHTML = line.split('\n').map(sentence=>'<div>'+window.ArchivePhrases(sentence)+'</div>').join('');
-    actor.replaceChildren(window.ArchiveCharacter(art[pose],'デスガイド'));
+    if (actor.dataset.pose !== pose || !actor.childElementCount)
+      actor.replaceChildren(window.ArchiveCharacter(art[pose],'デスガイド'));
     actor.dataset.pose = pose;
-    pager.querySelector('span').textContent = subject+'　'+(position+1)+' / '+keys.length;
+    const caption = pager.querySelector('span');
+    const count = document.createElement('small');
+    count.textContent = (position+1)+' / '+keys.length;
+    caption.replaceChildren(subject,count);
   }
   pager.firstElementChild.onclick = () => say(position-1);
   actor.onclick = pager.lastElementChild.onclick = () => say(position+1);

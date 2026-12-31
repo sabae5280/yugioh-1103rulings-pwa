@@ -4,7 +4,8 @@ window.ShrinkSimulator = (() => {
   const {effects, rules, special, run} = window.ShrinkEngine;
   const cards=window.ShrinkCards;
   const esc=value=>escapeHtml(String(value));
-  const quick=Object.keys(effects).slice(0,12);
+  const quick=["shrink","gale","mirror","lance","chalice","mega","rush","honest",
+    "kalut","limiter","united","mage","garden","axe","drain","solidarity"];
   const eras=["1103","1209","1402"];
   const icons={
     find:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
@@ -24,7 +25,7 @@ window.ShrinkSimulator = (() => {
     const href=cards.href(name);
     return href ? `<a href="${esc(href)}" data-sim-link>${esc(text||name)}${icon("arrow")}</a>` : "";
   };
-  const image=card=>card?.img ? `<img src="${esc(card.thumb || card.img)}" alt="" decoding="async">` : "";
+  const image=card=>card?.img ? `<img src="${esc(card.thumb || card.img)}" alt="" loading="lazy" decoding="async">` : "";
   const amount=(name,label,value=0,min=0,max=999999)=>`<label class="ss-field">${esc(label)}
     <input name="${name}" type="text" inputmode="numeric" autocomplete="off" required maxlength="7" data-min="${min}" data-max="${max}" value="${value??""}"></label>`;
   const group=(name,label,opts,current)=>`<fieldset><legend>${label}</legend><div class="ss-options">${opts.map(([v,text],i)=>
@@ -39,6 +40,7 @@ window.ShrinkSimulator = (() => {
   };
   const nano={name:"ナノブレイカー",atk:1600,def:1800};
   const examples=[
+    {label:"《銀幕の鏡壁》→《ゲイル》",detail:"《青眼の白龍》の攻撃力を固定してから再び半減",target:"青眼の白龍",steps:[{key:"mirror"},{key:"gale"}]},
     {label:"《巨大化》→《収縮》",detail:"元々の攻撃力1600で、先に倍にする場合",target:nano,steps:[{key:"mega",value:"less"},{key:"shrink"}]},
     {label:"《収縮》→《巨大化》",detail:"元々の攻撃力1600で、先に半分にする場合",target:nano,steps:[{key:"shrink"},{key:"mega",value:"less"}]},
     {label:"《聖杯》→《ゲイル》→《収縮》",detail:"環境を切り替えて結果を比較",target:"青眼の白龍",steps:[{key:"chalice"},{key:"gale"},{key:"shrink"}]},
@@ -47,14 +49,22 @@ window.ShrinkSimulator = (() => {
   ];
   let target,era,events=[],tab="quick",result,host,dialog,drawer,submit;
   const $=q=>host.querySelector(q);
+  // 画像を保存していないオフライン時も、名称と数値で選択できる。
+  function unavailableImage(e) {
+    const img=e.target;
+    if (img.tagName!=="IMG") return;
+    if (img.closest(".ss-art,.ss-face")) img.outerHTML=icon("badge");
+    else img.remove();
+  }
   function show(root) {
     host=root;
     drawer=root.closest(".site-menu__drawer");
-    target??=cards.get("サイバー・ドラゴン");
     era??=environmentMode==="1402-only"?"1402":environmentMode.startsWith("1209")?"1209":"1103";
     host.innerHTML=`<div class="ss-bar">
       <strong>${icon("badge")}収縮ちゃん</strong>
       <div class="ss-segs" role="group" aria-label="裁定の適用環境">${eras.map(v=>`<button data-era="${v}">${v}</button>`).join("")}</div></div>
+      <div id="ssStart"></div>
+      <div id="ssWork" hidden>
       <div class="ss-main">
         <section aria-label="計算対象と現在の攻守"><div id="ssBoard"></div>
           <div class="ss-actions">
@@ -74,6 +84,7 @@ window.ShrinkSimulator = (() => {
       <section id="ssLog" aria-label="計算履歴"></section>
       <div class="ss-assist"><button data-act="examples">${icon("stack")}裁定例を試す</button>
         <button data-act="help">${icon("book")}使い方・計算根拠</button></div>
+      </div>
       <dialog id="ssDialog" aria-labelledby="ssPrompt"></dialog>`;
     dialog=$("#ssDialog");
     dialog.addEventListener("click",e=>{
@@ -84,7 +95,11 @@ window.ShrinkSimulator = (() => {
     dialog.addEventListener("keydown",e=>e.stopPropagation());
     dialog.addEventListener("submit",formSubmit);
     host.addEventListener("click",click);
-    render();
+    host.addEventListener("error",unavailableImage,true);
+    if (!target) {
+      $(".ss-segs").hidden=true;
+      choose(true);
+    } else render();
   }
 
   function padButton(key,wide=false) {
@@ -96,6 +111,8 @@ window.ShrinkSimulator = (() => {
       <span>${esc(wide?p.name:p.short||p.name)}${wide?`<small>${p.hint}</small>`:""}</span></button>`;
   }
   function pad() {
+    if ($("#ssPad").dataset.tabView===tab) return;
+    $("#ssPad").dataset.tabView=tab;
     host.querySelectorAll("[data-tab]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.tab===tab));
     const generic=tab==="generic";
     $("#ssPad").className=generic?"ss-generic":"ss-quick";
@@ -110,6 +127,12 @@ window.ShrinkSimulator = (() => {
       <small>元々 ${c.base[axis]}${!destroyed&&unit.raw<0?`<em>計算上 ${unit.raw}</em>`:""}</small></div>`;
   }
   function render() {
+    if ($("#ssWork").hidden) {
+      $("#ssStart").replaceChildren();
+      $("#ssStart").hidden=true;
+      $("#ssWork").hidden=false;
+      $(".ss-segs").hidden=false;
+    }
     result=run(target,era,events);
     const {current:c,destroyed,parts,rows}=result;
     const last=rows.at(-1);
@@ -124,13 +147,12 @@ window.ShrinkSimulator = (() => {
       </div>`;
     $('[data-act="undo"]').disabled=!last;
     $('[data-act="turn"]').disabled=!last || destroyed || last.key==="end";
-    $('[data-act="reset"]').disabled=!last;
     const states=[destroyed?"エンドフェイズに破壊":null, c.negated?"効果無効":null,c.lance?"魔法・罠を受けない":null,
       !destroyed&&pending()?"エンドフェイズに破壊予定":null].filter(Boolean);
     const live=parts.filter(p=>p.id && !p.ended && (p.aura||p.equip||p.turn||p.generic||p.self));
     $("#ssStatus").innerHTML=`${states.length?`<div class="ss-flags">${states.map(v=>`<span>${v}</span>`).join("")}</div>`:""}
       <div class="ss-current" role="status">${last?`<b>${esc(last.label)}${last.skipped?"（適用なし）":""}</b> ${esc(last.note)}`:
-      "モンスターを選び、効果を解決する順にカードをタップしてください。適用条件はご自身で確認してください。"}</div>
+      "効果を解決する順にカードをタップしてください。適用条件はご自身で確認してください。"}</div>
       ${!destroyed && live.length?`<button class="ss-active" data-act="active">${icon("stack")}効果の変更・解除（${live.length}）${icon("arrow")}</button>`:""}`;
     $(".ss-controls").hidden=destroyed;
     pad();
@@ -202,23 +224,30 @@ window.ShrinkSimulator = (() => {
     submit(data);
   }
   const replacing=()=>events.length?'<div class="ss-warning">計算するモンスターを変更すると、今の計算履歴が消えます。</div>':"";
-  function choose() {
-    panel("モンスターを検索",`<input id="ssQuery" type="search" placeholder="カード名・読み・通称" aria-label="モンスターを検索" autocomplete="off">
-      <button data-act="manual" class="ss-text">${icon("pen")}攻守を手入力する</button>${replacing()}<div id="ssResults"></div>`);
+  function choose(start=false) {
+    const field=`<input id="ssQuery" type="search" placeholder="カード名・読み・通称" aria-label="モンスター検索" aria-controls="ssResults" autocomplete="off" enterkeyhint="search">`;
+    const results='<div id="ssResults"></div>';
+    if (start) {
+      $("#ssStart").innerHTML=`<label for="ssQuery">モンスター検索</label>
+        <div class="ss-search"><div>${icon("find")}${field}</div>
+        <button type="button" data-act="manual" aria-label="攻撃力・守備力を手入力">${icon("pen")}手入力</button></div>${results}`;
+    } else {
+      panel("モンスターを検索",`${field}
+        <button data-act="manual" class="ss-text">${icon("pen")}攻守を手入力する</button>${replacing()}${results}`);
+    }
     const input=$("#ssQuery"), list=$("#ssResults");
     function search() {
-      const choices=input.value.trim()?cards.search(input.value,40):
-        ["サイバー・ドラゴン","青眼の白龍","神聖なる球体","カードガンナー","魔導戦士ブレイカー","トラゴエディア","神獣王バルバロス","冥府の使者カイエントークン","ガチガチガンテツ"].map(n=>cards.get(n)).filter(Boolean);
+      if (!input.value.trim()) { list.replaceChildren(); return; }
+      const choices=cards.search(input.value,40);
       list.innerHTML=choices.map(c=>`<button type="button" data-target="${esc(c.name)}">${image(c)}
-        <span>${esc(c.name)}<small>${esc(c.attribute)}　${esc(c.race)}　攻 ${num(c.atk)} / 守 ${num(c.def)}</small></span>${icon("arrow")}</button>`).join("")
-        || "モンスターが見つかりません。「攻守を手入力する」から数値を入力できます。";
+        <span>${esc(c.name)}<small><span>${esc(c.attribute)}　${esc(c.race)}</span>　<span>攻 ${num(c.atk)} / 守 ${num(c.def)}</span></small></span>${icon("arrow")}</button>`).join("")
+        || '<p role="status">モンスターが見つかりません。攻守を手入力できます。</p>';
     }
     input.oninput=search;
     input.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();list.querySelector("button")?.click();}};
-    search();
   }
   function manual(card) {
-    const c=card||{name:"手入力",atk:result.current.base.atk,def:result.current.base.def};
+    const c=card||{name:"手入力",atk:result?.current.base.atk??null,def:result?.current.base.def??null};
     panel(card?card.name:"攻撃力・守備力を手入力",`<div class="ss-note">${card?"「？」を含むカードです。適用する元々の数値を指定してください。個別の決定方法は自動判定しません。":"効果を適用する前の、元々の数値を入力してください。"}</div>
       <div class="ss-pair">${amount("atk","攻撃力",c.atk)}${amount("def","守備力",c.def)}</div>${replacing()}`,
       data=>replaceTarget({...c,...data}),"この数値で始める");
@@ -267,7 +296,12 @@ window.ShrinkSimulator = (() => {
     if (!type && !warning) return done({});
     let form=warning?`<div class="ss-warning">${warning}現在のカード情報と異なります。条件を満たす場合のみ適用してください。</div>`:"";
     if (!p.generic) form+=`<div class="ss-note">${p.hint}</div>`;
-    if (type==="lp") {
+    if (type==="attacker") {
+      const extra=result.parts.some(p=>p.key==="mirror" && !p.ended);
+      const text=extra ? "同じ１枚なら再攻撃しても半減は１回だけです。別の《銀幕の鏡壁》も適用すると、それぞれ１回ずつ半減します。"
+        : "このモンスターが攻撃を宣言した場合に適用します。攻撃終了後も半減は続きます。鏡壁が場を離れたときや、このモンスターが裏側表示になったときは「効果の変更・解除」で終了してください。";
+      return panel(p.name,`<div class="ss-note">${text}</div>`,()=>done({}),extra?"別の１枚を適用する":"攻撃モンスターに適用する");
+    } else if (type==="lp") {
       form+=group("value","《巨大化》を使う側のライフポイント",
         [["less","相手より少ない（倍）"],["more","相手より多い（半分）"],["equal","同じ（変化なし）"]],prior?.value);
     } else if (inputs[type]) {
@@ -342,8 +376,17 @@ window.ShrinkSimulator = (() => {
           [["destroy","破壊される"],["survive","他の効果で破壊を免れる"]]),
           d=>apply({key:"end",survives:d.survival==="survive"}),"ターンを終了する");
       case "reset":
-        return panel("計算をリセット",'<div class="ss-note">選択中のモンスターと環境を残し、適用履歴を全て消去します。</div>',
-          ()=>replaceTarget(target),"履歴を消去する");
+        return panel("計算をリセット",'<div class="ss-note">計算履歴を消去します。環境はそのまま引き継ぎます。</div>'+
+          '<button data-act="restart" class="ss-text">最初のモンスター検索に戻る</button>',
+          ()=>replaceTarget(target),"このモンスターでやり直す");
+      case "restart":
+        target=result=null;
+        events=[];
+        tab="quick";
+        dialog.close();
+        drawer.scrollTop=0;
+        show(host);
+        return;
       case "examples":
         return panel("裁定例を試す",replacing()+examples.map((item,i)=>`<button class="ss-example" data-example="${i}"><span>${item.label}<small>${item.detail}</small></span>${icon("arrow")}</button>`).join(""));
       case "help":
@@ -354,7 +397,9 @@ window.ShrinkSimulator = (() => {
           <p>環境を切り替えると、同じ履歴で再計算します。その環境で各カードを使えるかどうかは判定しません。</p>
           <h4>効果が外れたとき</h4><p>装備の破壊や効果の適用終了は「効果の変更・解除」で記録します。計算履歴の最後の操作は「１つ戻す」で取り消せます。</p>
           <p>「汎用効果」では、指定した数値や計算方法で攻撃力・守備力を計算します。個別の裁定や盤面の変化は自動で判定しません。半分にしたときの端数は<a href="https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=11530&amp;ope=5&amp;request_locale=ja" target="_blank" rel="noopener noreferrer">公式データベース</a>に従い四捨五入します。</p>
-          <h4>本サイトの関連項目</h4>${[rules.add,rules.fix,rules.self,"収縮","巨大化"].map(n=>link(n)).join("")}</div>`);
+          <h4>《銀幕の鏡壁》の計算</h4>
+          <p>このサイトの３環境の裁定に沿って、装備や固定値を含めて最後に攻撃力を半減します。再攻撃で同じ１枚を追加する必要はありません。維持コストは計算しません。</p>
+          <h4>本サイトの関連項目</h4>${[rules.add,rules.fix,rules.self,"収縮","巨大化","銀幕の鏡壁"].map(n=>link(n)).join("")}</div>`);
     }
   }
   return {show};

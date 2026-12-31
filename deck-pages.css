@@ -43,7 +43,7 @@
   border-radius: 6px;
 }
 .credit-recruiting::after {
-  content: "有識者募集中";
+  content: "監修協力者募集中";
   position: absolute;
   inset: 0;
   display: grid;
@@ -51,10 +51,13 @@
   border-radius: inherit;
   background: rgb(0 0 0 / 55%);
   color: white;
-  font-size: clamp(13px, 10cqi, 54px);
+  font-size: clamp(10px, 9.15cqi, 44px);
   font-weight: 900;
   letter-spacing: .06em;
   text-shadow: 0 1px 4px #000;
   pointer-events: none;
 }
 .credit-dialog :is(.credit-signature, .credit-links)[hidden] { display: none; }
+
+.credit-recruiting img { aspect-ratio:16/9; object-fit:cover; object-position:center 39%; }
+.credit-art.credit-recruiting img { aspect-ratio:16/9; object-fit:cover; object-position:center 39%; }

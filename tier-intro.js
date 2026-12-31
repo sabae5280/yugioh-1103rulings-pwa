@@ -1,6 +1,12 @@
 // Keep the supplied loops intact. With reduced motion, display a single decoded frame.
+if (window.customElements && !customElements.get('gb-portrait')) {
+  customElements.define('gb-portrait', class extends HTMLElement {
+    connectedCallback() { this.observer = this.observePortrait?.(); }
+    disconnectedCallback() { this.observer?.disconnect(); }
+  });
+}
 window.ArchiveCharacter = (src, label) => {
-  const portrait = document.createElement('span');
+  const portrait = document.createElement('gb-portrait');
   portrait.className = 'character-portrait';
   const image = new Image();
   image.alt = label;
@@ -20,8 +26,19 @@ window.ArchiveCharacter = (src, label) => {
     portrait.replaceChildren(still);
   }
   image.onload = display;
-  image.onerror = () => portrait.replaceChildren();
-  image.src = src;
+  image.onerror = () => { if (image.hasAttribute('src')) portrait.replaceChildren(); };
+  // Skip decoding when a long list or the menu is scrolled past the portrait.
+  if ('IntersectionObserver' in window && 'customElements' in window) {
+    portrait.observePortrait = () => {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && portrait.isConnected) {
+          if (!image.hasAttribute('src')) image.src = src;
+        } else if (image.hasAttribute('src')) image.removeAttribute('src');
+      }, {rootMargin:'100px'});
+      observer.observe(portrait);
+      return observer;
+    };
+  } else image.src = src;
   portrait.append(image);
   return portrait;
 };
@@ -38,17 +55,17 @@ window.buildTierIntro = era => {
   const cast = {
     '1103': {
       art:'./images/tier/angel.webp', label:'サイコロの天使',
-      start:'この表は|純粋な強さのみではなく、', end:'の表であり、', closing:'左右差は|ないですよ～😅',
+      start:'この表は|純粋な強さ|のみではなく、', end:'の表であり、', closing:'左右差は|ないですよ～😅',
       credit:'ohkami', handle:'ohkami12'
     },
     '1209': {
       art:'./images/tier/batel.webp', label:'魔法使いの少年',
-      start:'この表は|純粋な強さのみじゃなくて、', end:'の表だ！', closing:'左右差もないよ。',
+      start:'この表は|純粋な強さだけで|決めてるわけじゃないぞ！', end:'の表だ！', closing:'左右差もないよ。',
       credit:'れあ', handle:'hanauta4'
     },
     '1402': {
       art:'./images/tier/aura.webp', label:'ホログラム剣士と炎の竜',
-      start:'この表は|純粋な強さのみではなくて、', end:'だよ！', closing:'パパたち頑張れ～🔥'
+      start:'この表は|純粋な強さだけで|決まるんじゃないんだよ。', end:'だよ！', closing:'パパたち頑張れ～🔥'
     }
   };
   const who = cast[era];
@@ -63,8 +80,8 @@ window.buildTierIntro = era => {
     '<div class="tier-art">'+(era === '1402' ? '<span class="knight-silence" aria-label="剣士は無言">・・・・・・。</span>' : '')+'</div>'+
     '<div class="tier-lines"><div class="tier-bubble" aria-label="'+(era==='1402'?'炎の竜':who.label)+'のセリフ">'+
     '<div>'+phrase(who.start)+'</div>'+
-    '<strong class="tier-formula"><span>デッキ＆カードパワー</span><span> × 使用者数 × 入賞数</span></strong>'+
-    '<div>'+phrase(who.end)+'</div><div>'+phrase(who.closing)+'</div></div>'+
+    '<div class="tier-formula"><span><b>カードパワー × 使用者数</b></span> <span><b>× 入賞数</b> '+phrase(who.end)+'</span></div>'+
+    '<div>'+phrase(who.closing)+'</div></div>'+
     '<div class="tier-byline">'+signer+'</div></div>';
   intro.querySelector('.tier-art').prepend(window.ArchiveCharacter(who.art,who.label));
   return intro;
