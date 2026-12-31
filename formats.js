@@ -6,53 +6,72 @@
   const limits = ['使用不可','１枚まで','２枚まで'];
   const rules = window.FORMAT_1103;
   const byLevel = levels.map(label => rules.filter(c => c.limit === label));
-  const source = era => 'https://www.yugioh-card.com/japan/event/limitregulation/?list=20' + era;
-  const kanpa = 'https://tonamel.com/competition/LnCqX';
-  const pot = 'https://tonamel.com/competition/GeD9o';
-  const synchro = 'https://mbr-movie.hatenablog.com/entry/2021/05/27/200000';
   const icon = path => '<svg viewBox="0 0 24 24" class="section-symbol" aria-hidden="true"><path d="'+path+'"/></svg>';
   const arrow = icon('m9 5 7 7-7 7');
-  const back = icon('m15 5-7 7 7 7');
   const expand = icon('M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6');
   const link = (id, text, cls='') => `<a class="${cls}" href="#format-${id}" data-format-route="format-${id}">${text}</a>`;
-  const external = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
-  const sources = (id, extra='') => `<footer class="fm-sources">${external(source(id),'遊戯王OCG 公式リスト')}${extra}</footer>`;
+  // QR destinations are historical articles. Tournament-specific rules are separate.
+  const histories = {
+    '1103':['seven-11','./images/formats/history-1103.svg'],
+    '1109':['seven-19','./images/formats/history-1109.svg'],
+    '1209':['eight-5','./images/formats/history-1209.svg'],
+    '1303':['eight-17','./images/formats/history-1303.svg'],
+    '1309':['eight-20','./images/formats/history-1309.svg'],
+    '1402':['eight-26','./images/formats/history-1402.svg']
+  };
   const formats = {
-    '1103':['寒波亭',''],
-    '1109':['甲虫','《甲虫装機 ダンセル》と《甲虫装機 ホーネット》の組み合わせで、相手のカードを破壊しながらモンスターを展開する【甲虫装機】が活躍した。'],
-    '1209':['熱波亭 -LIMITED-','【ヴェルズ】の《ヴェルズ・オピオン》が高レベルモンスターの特殊召喚を封じる一方、【水精鱗】や【セイクリッド】も活躍した。'],
+    '1103':['寒波亭','シンクロ召喚とエクシーズ召喚が共存する時期。【代行天使】【ラギア】【HERO】などが活躍した。'],
+    '1109':['甲虫装機','《甲虫装機 ダンセル》と《甲虫装機 ホーネット》の組み合わせで、相手のカードを破壊しながらモンスターを展開する【甲虫装機】が活躍した。'],
+    '1209':['熱波亭-Limited-','【ヴェルズ】の《ヴェルズ・オピオン》が高レベルモンスターの特殊召喚を封じる一方、【水精鱗】や【セイクリッド】も活躍した。'],
     '1303':['征竜魔導','４属性の【征竜】と、《魔導書の神判》で手札を増やす【魔導】が対戦の中心となった。'],
     '1309':['12征竜','小型の征竜４種が禁止となった後も、大型の征竜４種を各３枚採用する【征竜】が活躍した。'],
-    '1402':['2014年２月','《アーティファクト－モラルタ》を使う構築や【マドルチェ】、【ギアギア】、【征竜】などが活躍した。']
+    '1402':['環境解説','《アーティファクト－モラルタ》を使う構築や【マドルチェ】、【ギアギア】、【征竜】などが活躍した。']
   };
+  function summary(id, capture=false) {
+    const [article,qr] = histories[id];
+    const text = '『遊戯王史　初期から遡る遊戯王の歴史』様より';
+    const content = `<img src="${qr}" alt="${id}の制限改訂を解説した記事のQRコード"><small>${text}</small>`;
+    const credit = capture
+      ? `<div class="fm-history">${content}</div>`
+      : `<a class="fm-history" href="https://yugioh-history.com/environment/generation-${article}" target="_blank" rel="noopener noreferrer">${content}</a>`;
+    return `<section class="fm-summary fm-box"><div><b>環境の概要</b>${formats[id][1]}</div>${credit}</section>`;
+  }
+  const strip = (id, capture=false) => `<div class="fm-deck-strip" data-era="${id}">${window.formatDeckStrip?.(id,capture)||''}</div>`;
   const pick = (id, mini=false) => link(id,`<strong>${id}</strong>${mini ? '<span>［'+formats[id][0]+'］</span>' : arrow}`,'fm-pick e'+id);
-  hub.innerHTML = `<header><h2>${icon('M3 4h18v16H3zM8 4v16M3 9h18M3 14h18')}対応環境</h2><span>環境解説・禁止制限リスト</span></header>
+  hub.innerHTML = `<header><h2>${icon('M3 4h18v16H3zM8 4v16M3 9h18M3 14h18')}対応環境</h2>
+    <button type="button" aria-controls="otherFormats" aria-expanded="false" aria-label="環境解説のみの一覧を開閉"><span>環境解説・禁止制限リスト</span>${icon('M5 12h14M12 5v14')}</button></header>
     <nav aria-label="裁定検索に対応する環境">${['1103','1209','1402'].map(id => pick(id)).join('')}</nav>
-    <div class="fm-caption">環境解説・禁止制限リストのみ</div>
-    <nav class="fm-mini" aria-label="環境解説と禁止制限リストのみ">${['1109','1303','1309'].map(id => pick(id,true)).join('')}</nav>`;
+    <div id="otherFormats" hidden><div class="fm-caption">環境解説・禁止制限リストのみ</div>
+    <nav class="fm-mini" aria-label="環境解説と禁止制限リストのみ">${['1109','1303','1309'].map(id => pick(id,true)).join('')}</nav></div>`;
+  const toggle = hub.querySelector('[aria-controls="otherFormats"]');
+  toggle.addEventListener('click', () => {
+    const extra = document.getElementById('otherFormats');
+    extra.hidden = !extra.hidden;
+    toggle.setAttribute('aria-expanded', String(!extra.hidden));
+  });
   function page(id, title, render) {
     window.SITE_MENU_PAGES['format-'+id] = {title, get html(){ return '<div class="fm-page">'+render()+'</div>'; }};
   }
-  const banner = (era,title,logo=false) => `<div class="fm-banner"><strong>${era}</strong>環境<b>${title}</b>${logo ? '<img src="./images/links/Wy098.webp" alt="">' : ''}</div>`;
-  const bar = (id, title, other='') => `<div class="fm-bar">${link(id,back+title)}${other}</div>`;
-  const tabs = counts => `<div class="fm-tabs" role="group" aria-label="規制区分">${levels.map((l,i)=>`<button type="button" data-level="${i}" aria-pressed="${i===0}">${l}　${counts[i]}種</button>`).join('')}</div>`;
+  const banner = (era,title,logo=false) => `<div class="fm-banner e${era}"><strong>${era}</strong>環境<b>${title}</b>${logo ? '<img src="./images/links/Wy098.webp" alt="">' : ''}</div>`;
+  const tabs = (counts,labels=levels) => `<div class="fm-tabs" role="group" aria-label="規制区分">${counts.map((count,i)=>`<button type="button" data-level="${i}" aria-pressed="${i===0}">${labels[i]}　${count}種</button>`).join('')}</div>`;
   const colors = '<div class="fm-colors"><span>モンスター</span><span>魔法</span><span>罠</span></div>';
   const art = c => {
     const [x,y,w] = c.art;
     const type = c.type==='魔法' ? 'spell' : c.type==='罠' ? 'trap' : 'monster';
-    return `<span class="fm-art ${type}"><img alt="" decoding="async" src="${c.image}" style="width:${100/w}%;left:${-100*x/w}%;top:${-100*y/w}%"></span>`;
+    return `<span class="fm-art ${type}" title="${c.name}"><img alt="" decoding="async" src="${c.image}" style="width:${100/w}%;left:${-100*x/w}%;top:${-100*y/w}%"></span>`;
   };
-  const levelCards = i => {
-    const extra = byLevel[i].filter(c=>['シンクロ','融合'].includes(c.type)).length;
-    return `<div class="fm-limit" data-l="${i}"><div class="fm-label"><b>${levels[i]}　${byLevel[i].length}種</b>${extra?'<small>（EX '+extra+'種）</small>':''}<span>${limits[i]}</span></div>
-       <div class="fm-grid" role="img" aria-label="${levels[i]}カード${byLevel[i].length}種">${byLevel[i].map(art).join('')}</div></div>`;
+  const levelCards = (cards,i,label=levels[i],limit=limits[i]) => {
+    const extra = cards.filter(c=>['シンクロ','融合','エクシーズ'].includes(c.type)).length;
+    return `<div class="fm-limit" data-l="${i}"><div class="fm-label"><b>${label}　${cards.length}種</b>${extra?'<small>（EX '+extra+'種）</small>':''}<span>${limit}</span></div>
+       <div class="fm-grid" role="img" aria-label="${label}カード${cards.length}種">${cards.map(art).join('')}</div></div>`;
   };
-  const decks = [['代行天使','s-59.png'],['ラギア','evolzar-laggia.webp'],['HERO','elemental-hero-neos-alius.webp'],['六武衆','s-34.png'],['暗黒界','dark-world-grapha.png'],['カラクリ','karakuri-merchant-1103.jpg']];
+  const baseChart = () => byLevel.map((cards,i)=>levelCards(cards,i)).join('');
+  const desc = (title,txt)=>`<section class="fm-text"><h3>${title}</h3><p>${txt}</p></section>`;
   function overview(capture=false) {
     return `<section class="fm-paper">${banner('1103','寒波亭',true)}
       <div class="fm-columns">
         <div class="fm-box fm-chart"><div class="fm-row"><b>禁止制限リスト</b>${capture?'<span>全135種</span>':link('1103-detail','詳細表示 '+arrow,'fm-detail-btn')}</div>
-          ${[0,1,2].map(levelCards).join('')}${colors}</div>
+          ${baseChart()}${colors}</div>
         <div class="fm-box fm-rules"><b>適用ルール</b>
           <dl><dt>禁止制限の適用日</dt><dd>2011年3月1日</dd>
           <dt>カードプール（国内）</dt><dd>2011年8月31日<br>までに発売・配布</dd>
@@ -62,58 +81,130 @@
           <div class="fm-qr"><img src="./images/formats/archive-qr.svg" alt="本サイトのQRコード">遊戯王GB<br>裁定アーカイブ</div>
         </div>
       </div>
-      <div class="fm-summary fm-box"><b>環境の概要</b>シンクロ召喚とエクシーズ召喚が共存する時期。<br>【代行天使】【ラギア】【HERO】などが活躍した。</div>
-      <div class="fm-decks">${decks.map(([label,img])=>`<div><span>${label}</span><img alt="" src="./${img}"></div>`).join('')}</div>
+      ${summary('1103',capture)}
+      ${strip('1103',capture)}
     </section>`;
   }
   page('1103','1103環境のルール選択',()=>`${banner('1103','ルール選択')}
     <div class="fm-choice">${link('1103-kanpa','<img src="./images/links/Wy098.webp" alt=""><b>寒波亭ルール'+arrow+'</b>','fm-primary')}
     <div class="fm-break">派生ルール</div>
     <div class="fm-others">${link('1103-pot','<b>強謙<br>ハイランダー</b><small>構築ルール</small>')}${link('1103-b','<b>B級</b><small>追加禁止制限</small>')}${link('1103-s','<b>S環境</b><small>独自ルール</small>')}</div></div>`);
-  page('1103-kanpa','1103環境　寒波亭',()=>bar('1103','ルール選択','<button type="button" data-shot>'+expand+'スクショ表示</button>')+overview()+sources('1103',external(kanpa,'寒波亭 大会概要')));
-  function details(i) {
-    return `<section class="fm-detail" data-l="${i}"><div class="fm-label"><b>${levels[i]}カード</b><span>${i?'同名カード'+limits[i]:limits[i]}</span></div>
-      <div class="fm-pics">${byLevel[i].map(c=>`<div>${art(c)}<span>${c.name}</span></div>`).join('')}</div></section>`;
-  }
-  page('1103-detail','寒波亭　禁止制限リスト',()=>bar('1103-kanpa','環境解説に戻る','<b>全135種</b>')+banner('1103','寒波亭',true)+
-    `<div class="fm-inside"><div class="fm-row"><b>禁止制限リスト</b>${colors}</div>${tabs(byLevel.map(g=>g.length))}<div class="fm-body" aria-live="polite">${details(0)}</div></div>`);
-  const textList = (data,i) => `<section class="fm-detail" data-l="${i}"><div class="fm-label"><b>${levels[i]}カード</b><span>${limits[i]}</span></div><ul class="fm-list">${data[levels[i]].map(n=>'<li>'+n+'</li>').join('')}</ul></section>`;
-  const ordinary = data => tabs(levels.map(l=>data[l].length))+'<div class="fm-body" aria-live="polite">'+textList(data,0)+'</div>';
-  const desc = (title,txt)=>`<section class="fm-text"><h3>${title}</h3><p>${txt}</p></section>`;
-  const eraInfo = id => {
-    const [label,summary] = formats[id];
-    const date = '20'+id.slice(0,2)+'年'+Number(id.slice(2))+'月1日';
-    let pool = '';
-    if (id==='1209') pool = desc('使用できるカードと例外','国内で2012年12月21日までに使用可能となったカードが対象。Ｖジャンプエディション８とジャンプフェスタ2013の配布カードを除く。');
-    if (id==='1402') pool = desc('本サイトのカードプール','国内で2014年2月28日までに登場したカードが対象。');
-    return banner(id,id==='1402'?'環境解説':label)+'<div class="fm-inside">'+desc('環境の概要',summary)+pool+
-      '<div class="fm-row"><b>禁止制限リスト</b><span>'+date+' 適用</span></div>'+ordinary(window.FORMAT_LISTS[id])+'</div>'+sources(id);
-  };
-  for (const id of Object.keys(window.FORMAT_LISTS)) page(id,id+'環境の解説',()=>eraInfo(id));
-  page('1103-pot','強謙ハイランダー',()=>bar('1103','ルール選択')+banner('1103','強謙ハイランダー')+
-    '<div class="fm-inside">'+desc('デッキの構築','メインデッキに《強欲で謙虚な壺》を３枚入れる。その他のカードは、メイン・サイド・エクストラデッキを合わせて同名カード１枚まで。禁止カードは使用できない。')+
-    link('1103-kanpa','寒波亭の基本ルールを見る '+arrow,'fm-jump')+'</div>'+sources('1103',external(pot,'群馬亭 強謙ハイランダーCS')));
-  const bClass = window.FORMAT_B;
-  const changes = (data,origin) => Object.entries(data).map(([label,names],i)=>
-    `<section class="fm-detail" data-l="${i}"><div class="fm-label"><b>${label}　${names.length}種</b></div>
-      <table><thead><tr><th>カード名</th><th>${origin}</th><th>${origin==='寒波亭'?'B級':'S環境'}</th></tr></thead>
-      <tbody>${names.map(n=>{
-        const from = origin!=='寒波亭' && n==='血の代償' ? '無制限' : rules.find(c=>c.name===n)?.limit || '無制限';
-        return '<tr><td>'+n+'</td><td>'+from+'</td><td>'+(levels[i]||'無制限')+'</td></tr>';
-      }).join('')}</tbody></table></section>`).join('');
-  const referenceTabs = '<div class="fm-comparison">'+link('1103-kanpa','寒波亭の基本')+'<b>B級の追加規制</b></div>';
-  page('1103-b','1103環境　B級',()=>bar('1103','ルール選択')+banner('1103','B級')+'<div class="fm-inside">'+referenceTabs+
-    desc('B級2026','寒波亭と同じカードプールを使用。下表のとおり、《一時休戦》を含む41種を禁止、７種を制限に追加する。')+changes(bClass,'寒波亭')+'</div>');
-  const sClass = {
+  page('1103-kanpa','1103環境　寒波亭',()=>'<div class="fm-bar"><button type="button" data-shot>'+expand+'スクショ表示</button></div>'+overview());
+
+  // Keep generated lists outside the searchable archive. Only the art is shared.
+  const artByName = new Map([...rules,...window.FORMAT_1103_EXTRA].map(c=>[c.name,c]));
+  const namedArt = name => artByName.get(name);
+  const bGroups = Object.values(window.FORMAT_B).map(names => names.map(namedArt));
+  const sChanges = {
     '禁止':['メカ・ザウルス','神光の宣告者','レベル・スティーラー','六武の門','六武衆の荒行','ハリケーン','血の代償','ダスト・シュート'],
     '制限':['ゴヨウ・ガーディアン','フィッシュボーグ－ガンナー','大嵐'],
     '準制限':['トラゴエディア','月の書'],
     '制限解除':['BF－月影のカルート','ゴッドバードアタック']
   };
-  page('1103-s','1103環境　S環境',()=>bar('1103','ルール選択')+banner('1103','S環境')+'<div class="fm-inside">'+
-    desc('シンクロ連合の独自ルール','マスタールール２で先攻ドローあり。エクシーズモンスターは全て禁止。テキストと裁定は2011年3月を基準とする。')+
+  // 《血の代償》 is a Kanpatei addition, not part of the March 2011 list.
+  const sLimits = new Map(rules.filter(c=>c.name!=='血の代償').map(c=>[c.name,c.limit]));
+  for (const [level,names] of Object.entries(sChanges)) for (const name of names) {
+    if (level==='制限解除') sLimits.delete(name);
+    else sLimits.set(name,level);
+  }
+  const typeOrder = ['モンスター','魔法','罠','融合','シンクロ','エクシーズ'];
+  const sGroups = levels.map(level=>Array.from(sLimits.keys()).filter(n=>sLimits.get(n)===level)
+    .map(namedArt).sort((a,b)=>typeOrder.indexOf(a.type)-typeOrder.indexOf(b.type)));
+  const charts = {
+    base: {groups:byLevel,labels:levels,limits},
+    b: {groups:bGroups,labels:Object.keys(window.FORMAT_B),limits},
+    s: {groups:sGroups,labels:levels,limits},
+    pot: {groups:byLevel,labels:levels,limits:['使用不可','１枚まで','１枚まで']}
+  };
+  function details(key,i) {
+    const chart=charts[key];
+    return `<section class="fm-detail" data-l="${i}"><div class="fm-label"><b>${chart.labels[i]}カード</b><span>${i?'同名カード'+chart.limits[i]:limits[0]}</span></div>
+      <div class="fm-pics">${chart.groups[i].map(c=>`<div>${art(c)}<span>${c.name}</span></div>`).join('')}</div></section>`;
+  }
+  const textList = (data,i) => `<section class="fm-detail" data-l="${i}"><div class="fm-label"><b>${levels[i]}カード</b><span>${limits[i]}</span></div><ul class="fm-list">${data[levels[i]].map(n=>'<li>'+n+'</li>').join('')}</ul></section>`;
+  const listContent = (key,i) => charts[key] ? details(key,i) : textList(window.FORMAT_LISTS[key],i);
+  function sheet(key, open=false) {
+    const chart = charts[key];
+    const counts = chart ? chart.groups.map(g=>g.length) : levels.map(l=>window.FORMAT_LISTS[key][l].length);
+    return `<div class="fm-sheet" data-list="${key}">${tabs(counts,chart?.labels)}<div class="fm-body" aria-live="polite">${open?listContent(key,0):''}</div></div>`;
+  }
+  const magnify = (key,label) => `<details class="fm-enlarge"><summary>${label}${arrow}</summary>${sheet(key)}</details>`;
+  // The extra images load when the user requests the enlarged list.
+  menu.addEventListener('toggle', e=>{
+    if (!e.target.matches?.('.fm-enlarge[open]')) return;
+    const scope=e.target.querySelector('.fm-sheet');
+    if (!scope) return;
+    const body=scope.querySelector('.fm-body');
+    if (!body.childElementCount) body.innerHTML=listContent(scope.dataset.list,0);
+  },true);
+  page('1103-detail','寒波亭　禁止制限リスト',()=>banner('1103','寒波亭',true)+
+    `<div class="fm-inside"><div class="fm-row"><b>禁止制限リスト　全${rules.length}種</b>${colors}</div>${sheet('base',true)}</div>`);
+  page('1103-pot','強謙ハイランダー',()=>banner('1103','強謙ハイランダー')+
+    '<div class="fm-inside">'+
+    '<section class="fm-text fm-build">'+art({name:'強欲で謙虚な壺',type:'魔法',image:'./thumb376-304.webp',art:[.177,.338,.65]})+
+    '<h3>デッキの構築</h3><p>メインデッキに《強欲で謙虚な壺》を３枚入れる。その他の使用できるカードは、メイン・サイド・エクストラデッキを合わせて同名カード１枚まで。</p></section>'+
+    '<div class="fm-box fm-chart fm-large"><div class="fm-row"><b>基本の禁止制限リスト</b></div>'+
+    byLevel.map((cards,i)=>levelCards(cards,i,levels[i],charts.pot.limits[i])).join('')+colors+
+    '</div>'+magnify('pot','カード名とイラストを見る')+'</div>');
+
+  page('1103-b','1103環境　B級',()=>banner('1103','B級')+'<div class="fm-inside">'+
+    desc('B級2026','寒波亭と同じカードプールを使用する。両方に載っているカードは右側の規制を適用する。《一時休戦》も禁止カードに含む。')+
+    '<div class="fm-side-by-side"><section class="fm-box fm-chart"><b>寒波亭　基本135種</b>'+baseChart()+'</section>'+
+    '<section class="fm-box fm-chart"><b>B級　追加48種</b>'+
+    bGroups.map((cards,i)=>levelCards(cards,i,charts.b.labels[i])).join('')+'</section></div>'+
+    colors+magnify('base','寒波亭の基本135種を詳しく見る')+magnify('b','B級の追加48種を詳しく見る')+'</div>');
+
+  page('1103-s','1103環境　S環境',()=>banner('1103','S環境')+'<div class="fm-inside">'+
+    desc('シンクロ連合の独自ルール','マスタールール２で先攻ドローあり。テキストと裁定は2011年3月を基準とする。')+
     desc('使用できるカード','2011年3月末までのカードが対象。基本パックは「EXTREME VICTORY」まで。「EXTRA PACK Volume 4」の収録カードと《E・HERO エスクリダオ》も使用できる。')+
-    desc('禁止制限の変更点','2011年3月1日適用の公式リストから、以下の15種を変更する。')+changes(sClass,'公式')+'</div>'+sources('1103',external(synchro,'S環境の解説')));
+    '<div class="fm-xyz"><strong>エクシーズモンスターは全て禁止</strong>下の一覧及び変更点の枚数には含まない。</div>'+
+    '<div class="fm-box fm-chart fm-large"><div class="fm-row"><b>禁止制限リスト　全'+sLimits.size+'種</b></div>'+
+    sGroups.map((cards,i)=>levelCards(cards,i)).join('')+colors+'</div>'+
+    magnify('s','カード名とイラストを見る')+
+    '<details class="fm-enlarge"><summary>2011年3月の公式リストからの変更15種'+arrow+'</summary>'+
+    Object.entries(sChanges).map(([label,names],i)=>`<section class="fm-detail" data-l="${i}"><div class="fm-label">${label}　${names.length}種</div><ul class="fm-list">${names.map(n=>'<li>'+n+'</li>').join('')}</ul></section>`).join('')+
+    '</details></div>');
+  // 第16回熱波亭-LIMITED- https://tonamel.com/competition/p16Eo
+  // 第１回熱波亭 https://tonamel.com/competition/Bc92I
+  // 第10回グリモCS https://tonamel.com/competition/xh5NR （冒頭の変更告知とカードプール詳細を優先）
+  const vJump = ['熱血指導王ジャイアントレーナー','熱血獣王ベアーマン','熱血獣士ウルフバーク','立炎星－トウケイ','炎王獣 ヤクシャ'];
+  const editions = {
+    limited: {
+      name:'熱波亭-Limited-', event:'第16回熱波亭-Limited-', date:'2012年12月21日', last:'No.106 巨岩掌ジャイアント・ハンド',
+      note:'本サイトの1209環境の裁定検索は、このルールに対応している。テキスト・裁定は2012年12月21日を基準とする。ジャンプフェスタ2013の配布カードは使用できない。'
+    },
+    neppa: {
+      name:'熱波亭', event:'第１回熱波亭', date:'2013年2月4日', last:'No.47 ナイトメア・シャーク',
+      note:'《No.42 スターシップ・ギャラクシー・トマホーク》、ジャンプフェスタ2013の配布カード及び「PREMIUM PACK 15」の収録カードも使用できる。テキスト・裁定は2013年2月4日を基準とする。「LORD OF THE TACHYON GALAXY」以降のカードは対象外。'
+    },
+    grimo: {
+      name:'グリモルール', event:'第10回グリモCS', date:'2013年1月4日', last:'閃珖竜 スターダスト',
+      note:'第９回までのカードプール（2012年12月21日まで）に、《アーマー・カッパー》《獣神ヴァルカン》《フィッシュボーグ－アーチャー》など22種を追加した。'
+    }
+  };
+  const poolInfo = variant => {
+    const item = editions[variant];
+    return desc(item.event+'のカードプール','<strong>'+item.date+'まで</strong>（《'+item.last+'》まで）。'+item.note)
+      +'<details class="fm-enlarge fm-vjump"><summary>Ｖジャンプエディション８　５種'+(variant==='neppa'?'使用可':'使用不可')+arrow+'</summary>'+
+      '<ul class="fm-list">'+vJump.map(n=>'<li>'+n+'</li>').join('')+'</ul></details>';
+  };
+  page('1209','1209環境のルール選択',()=>banner('1209','ルール選択')+
+    '<div class="fm-choice fm-choice-1209">'+
+    link('1209-limited','<small>本サイトの裁定検索に対応</small><b>熱波亭-Limited-'+arrow+'</b><span>2012年12月21日まで</span>','fm-primary')+
+    '<div class="fm-break">派生ルール</div><div class="fm-others">'+
+    ['neppa','grimo'].map(key=>link('1209-'+key,'<b>'+editions[key].name+'</b><small>'+editions[key].date+'まで</small>')).join('')+
+    '</div>'+desc('共通ルール','2012年9月1日適用の禁止制限リストを使用。マスタールール２で先攻ドローあり。')+'</div>');
+  const eraInfo = (id,variant) => {
+    const date = '20'+id.slice(0,2)+'年'+Number(id.slice(2))+'月1日';
+    let pool = '';
+    if (id==='1209') pool = poolInfo(variant);
+    if (id==='1402') pool = desc('本サイトのカードプール','国内で2014年2月28日までに登場したカードが対象。');
+    return banner(id,editions[variant]?.name||formats[id][0])+'<div class="fm-inside">'+summary(id)+pool+
+      '<div class="fm-row"><b>禁止制限リスト</b><span>'+date+' 適用</span></div>'+sheet(id,true)+'</div>'+
+      (id==='1402'||variant==='limited'?strip(id):'');
+  };
+  for (const id of Object.keys(window.FORMAT_LISTS)) if (id!=='1209') page(id,id+'環境の解説',()=>eraInfo(id));
+  for (const [variant,item] of Object.entries(editions)) page('1209-'+variant,'1209環境　'+item.name,()=>eraInfo('1209',variant));
   function screenshot() {
     const frame=document.createElement('dialog');
     frame.className='fm-capture';
@@ -141,15 +232,13 @@
     if (!node || (!hub.contains(node) && !node.closest('.fm-page')) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if(node.dataset.formatRoute){
       event.preventDefault();
-      if (node.closest('.fm-bar') && history.state?.archiveFrom===node.dataset.formatRoute) window.ArchivePages.back();
-      else window.ArchivePages.open(node.dataset.formatRoute);
+      window.ArchivePages.open(node.dataset.formatRoute);
       return;
     }
     if(node.hasAttribute('data-shot')) { screenshot(); return; }
     const i=Number(node.dataset.level);
-    const scope=node.closest('.fm-inside');
+    const scope=node.closest('.fm-sheet');
     for(const t of scope.querySelectorAll('[data-level]')) t.setAttribute('aria-pressed', String(t===node));
-    const id=menu.dataset.page.slice('format-'.length);
-    scope.querySelector('.fm-body').innerHTML=id==='1103-detail'?details(i):textList(window.FORMAT_LISTS[id],i);
+    scope.querySelector('.fm-body').innerHTML=listContent(scope.dataset.list,i);
   });
 })();

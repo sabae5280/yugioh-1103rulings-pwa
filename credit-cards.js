@@ -1944,25 +1944,11 @@ window.mountCreditCards = function(host, person, onOpen) {
     events.abort();
     cancelDeal?.();
     delete host.restoreView;
-    delete host.recipeText;
     root.replaceChildren();
     host.hidden = true;
     host.classList.remove("expanded");
   };
   if (!data.length) return cleanup;
-
-  // Read the current variant at copy time (e.g. pure or Genex Mermail).
-  if (recipe) host.recipeText = () => {
-    const labels = {Main:"メイン", Side:"サイド", Extra:"エクストラ"};
-    const variant = variants.find(item => item.key === variantKey)?.label;
-    const caption = "【"+deckName+"】"+(variant || "")+"（"+era+"環境）";
-    const lines = [caption, person.recruiting ? person.speaker : "監修　"+person.speaker];
-    for (const [key, rows] of Object.entries(recipe)) {
-      const count = rows.reduce((sum, [,n]) => sum+n, 0);
-      lines.push("", labels[key]+"デッキ（"+count+"枚）", ...recipeRows(rows,key).map(({card,copies})=>card.name+" ×"+copies));
-    }
-    return lines.join("\n");
-  };
 
   const trial = recipe && window.mountCreditDraw({
     box, getMain: () => main, showFace, icon, reduced, signal

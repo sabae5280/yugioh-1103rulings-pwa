@@ -76,6 +76,28 @@
     void title.offsetWidth;
     title.classList.add('circular');
   }
-  reveal();
-  // 履歴から戻ったときは表示中のタイトルをそのまま残す。
+  // Hidden banners lose their CSS animations. Commit the docked state before
+  // leaving home so reopening it never starts another reveal.
+  const hero = title.closest('h1');
+  const stop = () => {
+    ++run;
+    html.classList.remove('title-entry');
+    title.classList.remove('circular');
+    hero.removeEventListener('animationend', ended);
+    hero.removeEventListener('animationcancel', ended);
+    document.removeEventListener('gb-leave-home', stop);
+    window.removeEventListener('pagehide', stop);
+  };
+  function ended(event) {
+    if (event.animationName === 'archive-dock') stop();
+  }
+  if (location.hash || quiet.matches || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+    stop();
+  } else {
+    hero.addEventListener('animationend', ended);
+    hero.addEventListener('animationcancel', ended);
+    document.addEventListener('gb-leave-home', stop);
+    window.addEventListener('pagehide', stop);
+    reveal();
+  }
 })();

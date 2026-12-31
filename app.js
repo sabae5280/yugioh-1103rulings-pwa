@@ -20,7 +20,6 @@ const menuPageBody = document.querySelector("#menuPageBody");
 const homeButton = document.querySelector("#homeButton");
 const backToTopButton = document.querySelector("#backToTop");
 const rowNavigation = document.querySelector("#rowNavigation");
-const shareButton = document.querySelector("#shareButton");
 const shareStatus = document.querySelector("#shareStatus");
 
 let submittedQuery = "";
@@ -1590,6 +1589,7 @@ const cardSearchForm = document.querySelector('#cardSearchForm');
 let searchIsComposing = cardSearchForm.dataset.composing === '1';
 let deferMuseum = window.ArchivePages.isPage(location.hash.slice(1));
 function syncSearchGallery() {
+  syncBackToCardButton();
   if (deferMuseum) return;
   window.syncCardMuseum?.(!submittedQuery && !referencedCardName &&
     currentFilter === 'all' && environmentMode === 'all' && advancedPanel.hidden &&
@@ -1691,8 +1691,6 @@ const sourceGuide = new URLSearchParams(location.search).get('from');
 const guideCard = new URLSearchParams(location.hash.slice(1)).get('card') || '';
 let fromGuide = sourceGuide === 'damage-step' || Object.hasOwn(window.MR2Guides || {}, sourceGuide);
 const guideBackLabel = sourceGuide === 'damage-step' ? 'ダメステ表に戻る' : '早見表に戻る';
-const backToDamage = document.querySelector('#backToDamage');
-if (backToDamage && fromGuide) backToDamage.textContent = '‹ ' + guideBackLabel;
 function returnToGuide() {
   const damage = sourceGuide === 'damage-step';
   const page = damage ? './damage-step.html' : './mr2-guide.html';
@@ -1702,15 +1700,21 @@ function returnToGuide() {
     location.replace(damage ? page + '?v=636&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
   }
 }
-backToDamage?.addEventListener('click', returnToGuide);
 function syncBackToCardButton() {
-  if (backToDamage) backToDamage.hidden = !fromGuide || !cardNavigationStack.length;
-  if (!backToCardButton) return;
-  backToCardButton.hidden = cardNavigationStack.length === 0 || (fromGuide && cardNavigationStack.length === 1);
-  const last = cardNavigationStack.at(-1);
-  const label = last?.destinationOrigin ? '早見表に戻る' : last?.simOrigin ? '収縮ちゃんに戻る' : last?.flowOrigin ? 'フローチャートに戻る' : '前のカードに戻る';
+  const inSection = !siteMenu.hidden;
+  const filtered = submittedQuery || referencedCardName || currentFilter !== 'all' ||
+    environmentMode !== 'all' || !advancedPanel.hidden || [...advancedSelections.values()].some(group => group.size);
+  backToCardButton.hidden = !inSection && !filtered && !cardNavigationStack.length && !location.hash.startsWith('#row-');
+  const label = !inSection && fromGuide && cardNavigationStack.length === 1 ? guideBackLabel : '前のページに戻る';
   backToCardButton.title = label;
   backToCardButton.setAttribute('aria-label', label);
+}
+
+function backOneView() {
+  if (!siteMenu.hidden) return window.ArchivePages.back();
+  if (cardNavigationStack.length) return goBackToCard();
+  if (!advancedPanel.hidden) return advancedToggle.click();
+  goHome();
 }
 
 function clearCardNavigation() {
@@ -1764,7 +1768,7 @@ async function goBackToCard() {
       body.hidden = false;
       body.querySelectorAll('details').forEach((detail, index) => { detail.open = saved.details.includes(index); });
     }
-    window.scrollTo({ top: previous.scrollY, behavior: "auto" });
+    window.scrollTo({ top: previous.scrollY, behavior: "instant" });
     if (previous.destinationOrigin) window.DestinationGuide.restore(previous.destinationOrigin);
     if (previous.creditOrigin) {
       const view = previous.creditOrigin;
@@ -2372,6 +2376,7 @@ function focusProfileMember(root, member, scroll = false) {
   return true;
 }
 function navigateToCard(name, sourceCardName = "", shared = null, destinationOrigin = null, member = null) {
+  document.dispatchEvent(new Event("gb-leave-home"));
   if (profileMembers.has(normalize(name))) member = name;
   if (!profileMembers.has(normalize(member)) || findCard(name) !== findCard(member)) member = null;
   const moved = shared && window.findRelocatedQa(name, shared.get("qa"));
@@ -2528,6 +2533,7 @@ function submitCardSearch() {
   advancedToggle.setAttribute('aria-expanded', 'false');
   advancedPanel.hidden = true;
   submittedQuery = searchInput.value.trim();
+  if (submittedQuery) document.dispatchEvent(new Event("gb-leave-home"));
   if (submittedQuery) {
     searchButton.dataset.feedback = 'sent';
     searchButton.textContent = '検索済';
@@ -2605,10 +2611,12 @@ document.querySelector(".search-panel").addEventListener("change", (event) => {
   render();
 });
 
-shareButton.addEventListener("click", () => shareSite(shareStatus));
 homeButton.addEventListener("click", goHome);
-backToTopButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-backToCardButton?.addEventListener("click", goBackToCard);
+backToTopButton.addEventListener("click", () => {
+  const target = siteMenu.hidden ? window : siteMenu.querySelector(".site-menu__drawer");
+  target.scrollTo({top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+});
+backToCardButton.addEventListener("click", backOneView);
 siteMenu.addEventListener("click", (event) => {
   const simLink = event.target.closest("[data-sim-link]");
   if (simLink && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
@@ -3005,8 +3013,6 @@ if (cardSearchForm.dataset.pending) {
   if (deferMuseum || document.activeElement !== searchInput) openLinkedLocation();
 }
 
-// Keep sharing available in browsers and installed PWAs alike.
-shareButton.hidden = false;
 document.querySelector('#formatPicker').addEventListener('click', event => {
   if (event.target.matches('input[name="environmentMode"]')) {
     document.querySelector('#formatPicker').open = false;

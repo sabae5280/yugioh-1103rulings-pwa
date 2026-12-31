@@ -1,5 +1,5 @@
 /* The archive and the section pages are mutually exclusive main landmarks. */
-body.menu-open > :is(.site-notice, .hero, #archiveHome, footer, .back-to-top, .back-to-card),
+body.menu-open > :is(.site-notice, .hero, #archiveHome, footer),
 #siteMenu[hidden], #siteMenu [hidden]:is(#toolsHome, #menuLabel, #menuPageTitle, #menuReturn),
 #siteMenu[data-profile] :is(.site-menu__header, .menu-guide, .credits-notice),
 #siteMenu[data-page="tools"] .menu-guide { display: none !important; }
@@ -16,10 +16,10 @@ body.menu-open > :is(.site-notice, .hero, #archiveHome, footer, .back-to-top, .b
   width: min(100%, 56rem);
   height: 100vh;
   height: 100dvh;
-  padding: 0 max(16px,env(safe-area-inset-right)) calc(var(--dock-room) + 16px) max(16px,env(safe-area-inset-left));
+  padding: 0 max(16px,env(safe-area-inset-right)) calc(var(--dock-room) + 62px) max(16px,env(safe-area-inset-left));
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: calc(72px + env(safe-area-inset-top)) var(--dock-room);
+  scroll-padding-block: calc(72px + env(safe-area-inset-top)) calc(var(--dock-room) + 54px);
   background: transparent;
   box-shadow: none;
 }
@@ -120,3 +120,14 @@ body.menu-open > :is(.site-notice, .hero, #archiveHome, footer, .back-to-top, .b
   #siteMenu .site-menu__header { position: static; }
   #siteMenu :is(.menu-header-actions,#menuReturn,.menu-guide) { display: none; }
 }
+
+#siteMenu[data-page^="format-"] .site-menu__header,
+#siteMenu[data-page="links"] .site-menu__header,
+#siteMenu [data-favorite-back], .reference-notice [data-reference-back] { display:none; }
+#siteMenu:is([data-page^="format-"], [data-page="links"]) .site-menu__drawer {
+  padding-top:env(safe-area-inset-top, 0px);
+}
+
+/* Subpages with their own heading no longer have controls in the header. */
+#siteMenu .site-menu__header:has(#menuLabel[hidden]) { display:none; }
+#siteMenu:not([data-profile]) .site-menu__drawer:has(#menuLabel[hidden]) { padding-top:env(safe-area-inset-top, 0px); }

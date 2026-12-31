@@ -1,4 +1,8 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v642","implementer":"Codex","card":"1209環境","menuPage":"format-1209","referenceOnly":true,"change":"３種類のルールを掲載","summary":"熱波亭-Limited-、熱波亭、グリモルールに分け、使えるカードの範囲と禁止・制限を確認できるようにしました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v642","implementer":"Codex","card":"1103環境","menuPage":"format-1103","referenceOnly":true,"change":"派生ルールの禁止制限リストを更新","summary":"強謙ハイランダー、B級、S環境のリストにイラストを追加しました。B級では寒波亭の基本リストと追加規制を左右に並べています。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v642","implementer":"Codex","card":"デッキと監修者","menuPage":"credits","referenceOnly":true,"change":"監修者の紹介とデッキ一覧を更新","summary":"1103・1209・1402の環境解説に、監修者のページを開ける代表カードを掲載しました。1402のデッキ一覧に14テーマを追加しました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v642","implementer":"Codex","card":"イベント・リンク集","menuPage":"links","referenceOnly":true,"change":"本棚と参考サイトを更新","summary":"本棚のタブレットで大会を切り替え、画面をタップして大会ページを開けます。下段には参考サイトと個人ブログをまとめました。"},
   {"date":"2027-01-01","batch":"2027-01-01-v641","implementer":"Codex","card":"1103環境","menuPage":"format-1103-kanpa","referenceOnly":true,"change":"寒波亭の禁止制限リストを追加","summary":"禁止・制限・準制限の全135種をイラストで一覧にしました。「詳細表示」でカード名を確認できます。ホームの「対応環境」から、ほかの環境の解説も開けます。"},
   {"date":"2026-12-31","batch":"2026-12-31-v639","implementer":"Codex","card":"デス・ラクーダ","change":"効果タグ修正","summary":"両版で反転召喚時の「ダメステ発動不可」を削除し、旧版の裏側守備表示にする効果に「回数制限」を追加。"},
   {"date":"2026-12-31","batch":"2026-12-31-v639","implementer":"Codex","card":"【ジェムナイト】","menuPage":"credits","credit":"1103-gem-knight","change":"監修デッキ更新","summary":"1103環境のメインとサイドを変更。《奈落の落とし穴》２枚をメインに移し、サイドに《エフェクト・ヴェーラー》を追加。"},

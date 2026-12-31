@@ -6,7 +6,6 @@ window.ArchivePages = (() => {
   const body = document.getElementById('menuPageBody');
   const heading = document.getElementById('menuPageTitle');
   const label = document.getElementById('menuLabel');
-  const backButton = document.getElementById('menuReturn');
   const menu = document.getElementById('menuHome');
   const tools = document.getElementById('toolsHome');
   const siteTitle = document.title;
@@ -36,6 +35,7 @@ window.ArchivePages = (() => {
     if (!current) homeScroll = window.scrollY;
     window.AdminMode?.leave();
     if (!imageLightbox.hidden) closeLightbox();
+    document.dispatchEvent(new Event('gb-leave-home'));
     current = route;
     document.body.classList.add('menu-open');
     document.getElementById('archiveHome').hidden = true;
@@ -45,6 +45,7 @@ window.ArchivePages = (() => {
     else delete host.dataset.profile;
     if (fromProfile && !profile) window.hideArchiveCredit?.();
     window.ArchiveNav.activate(tab);
+    syncBackToCardButton();
     menu.hidden = page !== 'menu';
     tools.hidden = page !== 'tools';
     heading.parentElement.hidden = !menu.hidden || !tools.hidden;
@@ -55,7 +56,6 @@ window.ArchivePages = (() => {
     heading.tabIndex = -1;
     label.hidden = !heading.hidden;
     label.textContent = sections[tab];
-    backButton.hidden = page === tab && !history.state?.archiveFrom;
     host.setAttribute('aria-labelledby', profile ? 'creditDeck' : heading.hidden ? 'menuLabel' : 'menuPageTitle');
     host.querySelectorAll('[data-menu-page]').forEach(link =>
       link.classList.toggle('is-active', link.dataset.menuPage === page));
@@ -81,6 +81,10 @@ window.ArchivePages = (() => {
       return;
     }
     document.title = (profile ? body.querySelector('#creditDeck').textContent : title) + '｜' + siteTitle;
+    if (history.state?.formatLevel != null) {
+      body.querySelector('[data-level="' + history.state.formatLevel + '"]')?.click();
+    }
+    window.observeFormatDecks?.(body);
     if (!profile && !(keepDirectory && fromProfile)) {
       scroller.scrollTop = scroll;
       (heading.hidden ? label : heading).focus({preventScroll:true});
@@ -101,6 +105,7 @@ window.ArchivePages = (() => {
     document.body.classList.remove('menu-open');
     document.title = siteTitle;
     window.ArchiveNav.activate('home');
+    syncBackToCardButton();
     if (deferMuseum) {
       deferMuseum = false;
       syncSearchGallery();
@@ -121,7 +126,10 @@ window.ArchivePages = (() => {
     if (location.hash !== '#' + route) {
       if (replace) history.replaceState(history.state, '', '#' + route);
       else {
-        if (current) history.replaceState({...history.state, scroll:scroller.scrollTop}, '', location.href);
+        if (current) {
+          const formatLevel = body.querySelector('[data-level][aria-pressed=true]')?.dataset.level;
+          history.replaceState({...history.state, scroll:scroller.scrollTop, formatLevel}, '', location.href);
+        }
         history.pushState({archiveFrom: current || 'home'}, '', '#' + route);
       }
     }
@@ -133,12 +141,17 @@ window.ArchivePages = (() => {
   }
 
   function back(fallback) {
+    const favoriteBack = body.querySelector('[data-favorite-back]');
+    if (favoriteBack) { favoriteBack.click(); return; }
     if (history.state?.archiveFrom && history.length > 1) {
       history.back();
       return;
     }
     const page = host.dataset.page;
-    const parent = fallback || (host.dataset.profile ? 'credits' :
+    const formatParent = current === 'format-1103-detail' ? 'format-1103-kanpa' :
+      /^format-(1103|1209)-/.test(current) ? current.slice(0,11) :
+      current.startsWith('format-') ? 'home' : '';
+    const parent = fallback || formatParent || (host.dataset.profile ? 'credits' :
       current.startsWith('reference=') || page === 'destinations' ? 'library' :
       Object.hasOwn(sections, page) ? 'home' : toolPages.includes(page) ? 'tools' : 'menu');
     if (parent === 'home') {
@@ -173,7 +186,6 @@ window.ArchivePages = (() => {
     }
     return false;
   }
-  backButton.addEventListener('click', () => back());
   return { isPage, open, back, follow, closeForCard,
     credit: (key, replace) => open('credit=' + key, replace) };
 })();

@@ -86,7 +86,8 @@ body > .archive-field::after {
 .hero .hero__inner { position:relative; }
 .hero .hero-copy { position:absolute; inset:0; pointer-events:none; }
 .hero .hero-copy h1 {
-  margin:0; position:absolute; bottom:3%; left:0; width:clamp(176px,52vw,320px);
+  --logo-edge:clamp(-10px,-2vw,-6px);
+  margin:0; position:absolute; bottom:3%; left:var(--logo-edge); width:clamp(96px,27vw,224px);
   max-width:100%; line-height:1; pointer-events:auto;
 }
 .hero .hero-copy #homeButton, .hero .hero-copy .archive-title { width:100%; }
@@ -98,6 +99,6 @@ body > .archive-field::after {
   }
   @keyframes archive-dock {
     from { left:50%; bottom:50%; transform:translate(-50%,50%); width:min(83vw,570px); }
-    to { left:0; bottom:3%; transform:translate(0,0); width:clamp(176px,52vw,320px); }
+    to { left:var(--logo-edge); bottom:3%; transform:translate(0,0); width:clamp(96px,27vw,224px); }
   }
 }

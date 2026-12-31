@@ -1,0 +1,28 @@
+.fm-deck-strip {
+  position:relative; isolation:isolate; width:100%; aspect-ratio:390/144;
+  background:#041327 center/cover no-repeat; overflow:hidden;
+}
+.fm-deck-strip[data-era="1103"] { background-image:url("./images/format-decks/1103.webp"); }
+.fm-deck-strip[data-era="1209"] { background-image:url("./images/format-decks/1209.webp"); }
+.fm-deck-strip[data-era="1402"] { background-image:url("./images/format-decks/1402.webp"); }
+.fm-deck-strip .fm-portrait {
+  position:absolute; display:block; width:18.46154%; height:68.05556%;
+  padding:0; margin:0; border:none; background:transparent;
+  clip-path:polygon(50.82% 1.02%,98.12% 1.02%,52.87% 98.98%,1.41% 98.98%);
+  -webkit-tap-highlight-color:transparent;
+}
+.fm-deck-strip .fm-portrait img { display:block; width:100%; height:100%; pointer-events:none; }
+.fm-deck-strip a.fm-portrait:focus-visible::after {
+  content:""; position:absolute; inset:0; background:#d3fbff; opacity:.5;
+}
+.fm-deck-strip a.fm-portrait:active img { filter:brightness(1.25); }
+@media screen and (prefers-reduced-motion:no-preference) {
+  #siteMenu .fm-deck-strip .fm-portrait {
+    animation:format-float var(--period) var(--phase) ease-in-out infinite paused;
+  }
+  #siteMenu .fm-deck-strip.is-visible .fm-portrait:not(:active,:focus-visible) { animation-play-state:running; }
+  @keyframes format-float {
+    0%, 100% { transform:translateY(calc(-1 * var(--dy))); }
+    50% { transform:translateY(var(--dy)); }
+  }
+}

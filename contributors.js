@@ -186,7 +186,23 @@
         X: ["https://x.com/sagif41?s=11", "https://x.com/mio_cs_osaka?s=11", "https://x.com/xcg2015?s=11"],
         note: "https://note.com/41y"
       }
-    }]
+    },
+      // The directory can list these decks before a supervisor or ranking is assigned.
+      recruit("AFOP", "1402-af-op", "thumb376-170.webp"),
+      recruit("ラヴァル", "1402-laval", "thumb376-757.webp"),
+      recruit("ライロ征竜", "1402-lightsworn-ruler", "thumb376-747.webp"),
+      recruit("水精鱗", "1402-mermail", "thumb376-673.webp"),
+      recruit("武神", "1402-bujin", "thumb376-620.webp"),
+      recruit("森羅", "1402-sylvan", "thumb376-381.webp"),
+      recruit("紋章獣", "1402-heraldic", "thumb376-737.webp"),
+      recruit("BK", "1402-bk", "thumb376-561.webp"),
+      recruit("ギャラクシー", "1402-galaxy", "preview-card-4ddf7e92a9.webp"),
+      recruit("征竜ドラグニティ", "1402-dragunity-ruler", "preview-card-25f7428803.webp"),
+      recruit("アーティファクト", "1402-artifact", "thumb376-001.webp"),
+      recruit("サイバーOP", "1402-cyber-op", "thumb376-318.webp"),
+      recruit("マドルチェOP", "1402-madolche-op", "preview-card-e1ea4dff31.webp"),
+      recruit("炎王", "1402-fire-king", "thumb376-139.webp")
+    ]
   };
 
   // Use the same responsive banner in the directory and the detail page.
@@ -229,6 +245,62 @@
     主催: '<path d="M7 4h10v4.5c0 3.7-2.3 6.1-5 6.1s-5-2.4-5-6.1ZM7 6H3v2c0 2.8 1.8 4.3 4.9 4.4M17 6h4v2c0 2.8-1.8 4.3-4.9 4.4M12 15v4M8.5 20h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
     YouTube: '<path fill="currentColor" fill-rule="evenodd" d="M2.2 6.7c.3-1.5 1.3-2.1 2.8-2.3a56 56 0 0 1 14 0c1.5.2 2.5.8 2.8 2.3a27 27 0 0 1 0 10.6c-.3 1.5-1.3 2.1-2.8 2.3a56 56 0 0 1-14 0c-1.5-.2-2.5-.8-2.8-2.3a27 27 0 0 1 0-10.6ZM10 8.4v7.2l6-3.6Z"/>'
   };
+
+  // Match the first (personal) X profile, never the organizer's secondary account.
+  const portraits = new Map([
+    ["4betkm", "./images/credit-icons/4betkm.jpg"],
+    ["pzface", "./images/credit-icons/PZFace.jpg"],
+    ["t_morikawa_f", "./images/credit-icons/T_Morikawa_F.jpg"],
+    ["adsoji3", "./images/credit-icons/adsoji3.jpg"],
+    ["andal_po", "./images/credit-icons/andal_po.jpg"],
+    ["axl_yugioh", "./images/credit-icons/axl_yugioh.jpg"],
+    ["ayumirrorforce", "./images/credit-icons/ayumirrorforce.jpg"],
+    ["chiiyama111", "./images/credit-icons/chiiyama111.jpg"],
+    ["doromoco", "./images/credit-icons/doromoco.jpg"],
+    ["gemknight_poke", "./images/credit-icons/gemknight_poke.jpg"],
+    ["hanauta4", "./images/credit-icons/hanauta4.jpg"],
+    ["hebiichigossb", "./images/credit-icons/hebiichigossb.jpg"],
+    ["hifumi_justine", "./images/credit-icons/hifumi_justine.jpg"],
+    ["hiragi_dcg", "./images/credit-icons/hiragi_dcg.jpg"],
+    ["igaiundine", "./images/credit-icons/igaiundine.jpg"],
+    ["ikkinisemeotosu", "./images/credit-icons/ikkinisemeotosu.jpg"],
+    ["jinnseiowatta2", "./images/credit-icons/jinnseiowatta2.jpg"],
+    ["kanamenakana", "./images/credit-icons/kanamenakana.jpg"],
+    ["leveleater_yp", "./images/credit-icons/leveleater_yp.jpg"],
+    ["meihu_arrows_xx", "./images/credit-icons/meihu_arrows_xx.jpg"],
+    ["mi_norden", "./images/credit-icons/mi_norden.jpg"],
+    ["minmaya_", "./images/credit-icons/minmaya_.jpg"],
+    ["mirror_lilith", "./images/credit-icons/mirror_lilith.jpg"],
+    ["mobukyara2008", "./images/credit-icons/mobukyara2008.jpg"],
+    ["nadekoperopero", "./images/credit-icons/nadekoperopero.jpg"],
+    ["nanaki14", "./images/credit-icons/nanaki14.jpg"],
+    ["ohkami12", "./images/credit-icons/ohkami12.jpg"],
+    ["sabae5280", "./images/credit-icons/sabae5280.jpg"],
+    ["sagif41", "./images/credit-icons/sagif41.jpg"],
+    ["starlink5", "./images/credit-icons/starlink5.jpg"],
+    ["sumiyaki_yugioh", "./images/credit-icons/sumiyaki_yugioh.jpg"],
+    ["takayanagi_hame", "./images/credit-icons/takayanagi_hame.jpg"],
+    ["tanbobobobo", "./images/credit-icons/tanbobobobo.jpg"],
+    ["utopia0225_sin", "./images/credit-icons/utopia0225_sin.png"],
+    ["wildman248", "./images/credit-icons/wildman248.jpg"],
+    ["xmas8787", "./images/credit-icons/xmas8787.jpg"],
+    ["yugiohkyomu", "./images/credit-icons/yugiohkyomu.jpg"],
+    ["zigzag8225", "./images/credit-icons/zigzag8225.jpg"]
+  ]);
+  function showPortrait(container, person) {
+    container.querySelector(".credit-avatar")?.remove();
+    const account = person.links?.X;
+    const url = Array.isArray(account) ? account[0] : account;
+    const image = url && portraits.get(new URL(url).pathname.split("/")[1].toLowerCase());
+    if (!image) return;
+    const portrait = new Image(88, 88);
+    portrait.className = "credit-avatar";
+    portrait.alt = "";
+    portrait.decoding = "async";
+    portrait.onerror = () => portrait.remove();
+    portrait.src = image;
+    container.append(portrait);
+  }
 
   function linkButtons(person) {
     const entries = Object.entries(person.links).flatMap(([service, value]) => {
@@ -296,14 +368,16 @@
             <span class="credit-era" id="creditSpeaker"></span>
             <strong id="creditDeck" tabindex="-1"></strong>
           </div>
-          <button type="button" class="credit-close">‹ 戻る</button>
+        </div>
+        <div class="credit-art"><img alt=""></div>
+        <div class="credit-variants" role="group" aria-label="バナーの絵柄" hidden></div>
+        <div class="credit-contact">
+          <div class="credit-signature" aria-live="polite" aria-atomic="true">
+            <strong id="creditName"></strong> <span id="creditHonorific">氏</span>
+          </div>
+          <div class="credit-links"></div>
         </div>
         <div class="credit-gallery" hidden></div>
-        <div class="credit-art"><img alt=""></div>
-        <div class="credit-signature" aria-live="polite" aria-atomic="true">
-          <strong id="creditName"></strong> <span id="creditHonorific">氏</span>
-        </div>
-        <div class="credit-links"></div>
         <div class="credit-paging">
           <button type="button" class="credit-prev">前の方</button>
           <button type="button" class="credit-next">次の方</button>
@@ -323,38 +397,8 @@
     const drawer = root.closest(".site-menu__drawer");
     const gallery = dialog.querySelector(".credit-gallery");
     const art = dialog.querySelector(".credit-art img");
-    // Keep normal directory pages recipe-first. The carousel opens on the selected artwork.
-    const fromCarousel = Boolean(featured);
-    const variants = document.createElement("div");
-    variants.className = "credit-variants";
-    const copyRecipe = document.createElement("button");
-    copyRecipe.type = "button";
-    copyRecipe.className = "credit-copy-recipe";
-    if (fromCarousel) {
-      art.parentElement.after(variants);
-      dialog.querySelector(".credit-links").after(copyRecipe, gallery);
-    }
-    let copiedTimer;
-    copyRecipe.onclick = async () => {
-      const text = gallery.recipeText?.();
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        copyRecipe.textContent = "コピーしました";
-        clearTimeout(copiedTimer);
-        copiedTimer = setTimeout(() => { copyRecipe.textContent = "レシピをコピー"; },1800);
-      } catch {
-        const area = document.createElement("textarea");
-        area.value = text;
-        area.readOnly = true;
-        area.setAttribute("aria-label","レシピを選択してコピー");
-        area.style.cssText = "display:block;width:100%;height:10em;font-size:16px";
-        copyRecipe.after(area);
-        area.focus();
-        area.select();
-        area.onblur = () => area.remove();
-      }
-    };
+    const variants = dialog.querySelector(".credit-variants");
+    const contact = dialog.querySelector(".credit-contact");
     let unmount;
     let gridScroll = 0;
 
@@ -375,39 +419,34 @@
         if (back) back.textContent = view.section ? "サンプルレシピに戻る" : "監修カードに戻る";
       });
       const banner = art;
-      if (fromCarousel) {
-        clearTimeout(copiedTimer);
-        copyRecipe.textContent = "レシピをコピー";
-        copyRecipe.hidden = !gallery.recipeText;
-        variants.replaceChildren();
-        variants.hidden = !(person.banners?.length > 1);
-        if (!variants.hidden) person.banners.forEach((name, k) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          const files = bannerFiles(name);
-          button.setAttribute("aria-label","絵柄 "+(k+1)+" / "+person.banners.length);
-          button.setAttribute("aria-pressed",String(files.detail === person.detail));
-          button.onclick = () => {
-            Object.assign(person,files);
-            banner.style.backgroundImage = 'url("'+files.preview+'")';
-            banner.onerror = () => { banner.onerror = null; banner.src = files.preview; };
-            banner.src = files.detail;
-            grid.children[index].querySelector("img").src = files.preview;
-            for (const dot of variants.children) dot.setAttribute("aria-pressed",String(dot===button));
-          };
-          variants.append(button);
-        });
-      }
+      variants.replaceChildren();
+      variants.hidden = !(person.banners?.length > 1);
+      if (!variants.hidden) person.banners.forEach((name, k) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        const files = bannerFiles(name);
+        button.setAttribute("aria-label","絵柄 "+(k+1)+" / "+person.banners.length);
+        button.setAttribute("aria-pressed",String(files.detail === person.detail));
+        button.onclick = () => {
+          Object.assign(person,files);
+          banner.style.backgroundImage = 'url("'+files.preview+'")';
+          banner.onerror = () => { banner.onerror = null; banner.src = files.preview; };
+          banner.src = files.detail;
+          grid.children[index].querySelector("img").src = files.preview;
+          for (const dot of variants.children) dot.setAttribute("aria-pressed",String(dot===button));
+        };
+        variants.append(button);
+      });
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
       banner.src = person.detail;
       banner.alt = person.deck + "　" + speaker + (person.recruiting ? "" : "の監修バナー") + (person.detail.startsWith("data:") ? "（画像準備中です）" : "");
       banner.parentElement.classList.toggle("credit-recruiting", Boolean(person.recruiting));
-      dialog.querySelector(".credit-signature").hidden = Boolean(person.recruiting);
+      contact.hidden = Boolean(person.recruiting);
+      showPortrait(contact, person);
       dialog.querySelector("#creditName").textContent = person.name;
       dialog.querySelector("#creditHonorific").hidden = Boolean(person.members);
       const links = dialog.querySelector(".credit-links");
-      links.hidden = Boolean(person.recruiting);
       if (person.members) {
         links.replaceChildren(...person.members.map(member => {
           const group = document.createElement("section");
@@ -417,6 +456,7 @@
           const buttons = document.createElement("div");
           buttons.append(...linkButtons(member));
           group.append(heading, buttons);
+          showPortrait(group, member);
           return group;
         }));
       } else {
@@ -532,7 +572,6 @@
     const returnToGrid = () => window.ArchivePages.back("credits");
     dialog.querySelector(".credit-prev").onclick = () => switchProfile(-1);
     dialog.querySelector(".credit-next").onclick = () => switchProfile(1);
-    dialog.querySelector(".credit-close").onclick = returnToGrid;
     root.addEventListener("keydown", event => {
       if (event.key !== "Escape" || !dialog.open) return;
       event.stopPropagation();

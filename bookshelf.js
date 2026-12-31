@@ -21,7 +21,7 @@
       results:'https://x.com/menaka1103ygo/status/2083378540595257551', social:'https://x.com/menaka1103ygo' },
     PGKbY: { banner:'./images/books/PGKbY.webp', portrait:'./images/books/PZFace.jpg', color:'#627421', title:'カンブリア紀CS',
       location:'東京都渋谷区', results:'https://x.com/PZFace/status/2103820758862675970', rules:'2011年選考会形式（開催例）', related:'https://tonamel.com/competition/DAgsP' },
-    '0Q3Oo': { banner:'./images/books/0Q3Oo.webp', name:'TakeChinpan', role:'運営', x:'https://x.com/Tk_Pricone7', color:'#182451', location:'青森県弘前市・五所川原市' },
+    '0Q3Oo': { banner:'./images/books/0Q3Oo.webp', name:'TakeChinpan', role:'運営', x:'https://x.com/Tk_Pricone7', color:'#182451', social:'https://x.com/AomoriGBCS', location:'青森県弘前市・五所川原市' },
     '9W04L': { portrait:'./images/books/T_Morikawa_F.jpg', color:'#654567' },
     TGuqD: { portrait:'./images/books/ayumirrorforce.jpg', color:'#915335', results:'https://x.com/ayumirrorforce/status/2109515924688846939' },
     MFVsa: { name:'ハモン', role:'運営', x:'https://x.com/hamon_1209', color:'#514376', location:'東京都墨田区' },
@@ -31,12 +31,38 @@
       venue:'渋谷区本町コミュニティセンター（開催実績）', related:'https://tonamel.com/competition/CJgnT' },
     PqgkD: { env:'2015 XCG', group:'2015 XCG', intro:'OCG × TCG', color:'#3b527d', social:'https://x.com/xcg2015',
       portrait:'./images/books/sagif41.jpg', name:'41', role:'運営', location:'東京・大阪', related:'https://note.com/41y/n/n6245931c8a5c' },
-    wiki: { color:'#436794', kind:'Wiki', emblem:'W', intro:'カードの解説や過去の裁定記録を調べられます。' },
-    official: { color:'#123f64', kind:'公式', emblem:'遊', intro:'遊戯王OCGの公式カードデータベースです。カードテキストや公式Q&Aを検索できます。' },
-    tanken: { portrait:'./images/books/andal_po.jpg', color:'#27634b', kind:'ブログ', name:'あんだるぽ' },
-    'foru-events': { portrait:'./images/books/T_Morikawa_F.jpg', color:'#155a8a', kind:'大会情報', name:'ふぉる' }
+    'history': { spine:'遊戯王史', color:'#8d3425', kind:'歴史', emblem:'史', name:'遊史',
+      intro:'第１期からの環境の移り変わりや、制限改訂とデッキの関係をたどれます。' },
+    'vault': { spine:'遊戯王歴史保管庫', color:'#226666', kind:'記録', emblem:'庫',
+      intro:'過去のデッキや収録パック、リアルアラサー杯の大会結果を調べられます。' },
+    'ocg': { spine:'遊戯王ＯＣＧ公式', color:'#462969', kind:'公式', emblem:'遊',
+      intro:'遊び方や商品情報、リミットレギュレーションを確認できます。' },
+    'official': { spine:'遊戯王公式ＤＢ', color:'#123f64', kind:'公式', emblem:'遊',
+      intro:'日本語のカードテキストや、カードごとの公式Q&Aを検索できます。' },
+    'wiki': { spine:'遊戯王カードWiki', color:'#436794', kind:'Wiki', emblem:'W',
+      intro:'カードの解説や過去の裁定記録を調べられます。' },
+    'ocgcard': { spine:'ＯＣＧカードのページ', color:'#726031', kind:'収録', emblem:'収',
+      intro:'カードリストや収録商品、禁止・制限を調べられます。' },
+    'synchro': { spine:'シンクロ連合', color:'#186559', kind:'解説', emblem:'Ｓ',
+      intro:'S環境のルールやデッキの組み方、対戦の考え方を紹介しています。' },
+    'rrbell': { spine:'＠ルル', color:'#8d4b1f', kind:'note', emblem:'ル', name:'＠ルル',
+      intro:'マスターデュエルで過去の環境を遊ぶためのデッキ例を掲載しています。' },
+    'tanken': { spine:'たんけんのこころえ その１', color:'#27634b', kind:'ブログ', emblem:'た', name:'あんだるぽ', portrait:'./images/books/andal_po.jpg',
+      intro:'カードの組み合わせや個別の処理を取り上げるブログです。' },
+    'arashi': { spine:'oo-arashi’s blog', color:'#394476', kind:'ブログ', emblem:'嵐', name:'大嵐',
+      intro:'1103のデッキ構築やプレイ、当時のルールに関する考察を読めます。' },
+    'yonfu': { spine:'よんふ', color:'#83424b', kind:'note', emblem:'よ', name:'よんふ',
+      intro:'過去の環境や個別のカードの処理についての記事を掲載しています。' },
+    'foru-events': { spine:'ガチまとめ', color:'#155a8a', kind:'大会', emblem:'ガ', more:'https://gachi-matome.com/author/foru/',
+      intro:'トレーディングカードの情報サイトです。ふぉる氏の著者ページから遊戯王ゲートボールの大会日程を探せます。' },
+    'tonamel': { spine:'Tonamel', color:'#2f5075', kind:'大会', emblem:'Ｔ',
+      intro:'大会の募集要項や対戦結果を確認できます。1209環境の熱波亭-Limited-、熱波亭、グリモCSのルールも各大会の概要に掲載されています。' },
+    'us': { spine:'遊戯王ＴＣＧ公式', color:'#762c27', kind:'英語', emblem:'Ｔ',
+      intro:'英語版のルールブック、商品情報、大会情報を確認できます。' },
+    'fandom': { spine:'Yu-Gi-Oh! Wiki', color:'#664471', kind:'Wiki', emblem:'Ｗ',
+      intro:'英語のカード解説、収録履歴や関連情報を調べられます。' }
   };
-  const groups = ['1103環境', '1209・その他の環境', '大会チャンネル', '参考サイト・個人ブログ'];
+  const groups = ['1103環境', '1209・その他の環境', '大会の案内', '参考サイト・個人ブログ'];
   const tpl = document.createElement('template');
   tpl.innerHTML = source;
   const catalogue = [];
@@ -47,9 +73,9 @@
     section.querySelectorAll('a.link-tile').forEach(link => {
       const title = link.querySelector('span').textContent.trim().replace(/\s*様$/, '');
       const src = link.querySelector('img')?.getAttribute('src') || '';
-      const id = row === 2 ? src.split('/').pop().split('.')[0] : new URL(link.href).pathname.split('/').pop();
+      const id = row === 2 ? link.dataset.book : new URL(link.href).pathname.split('/').pop();
       catalogue.push({id, title, row, env, group, url:link.href, banner:src.includes('placeholder') ? '' : src,
-        color:'#38515b', order:catalogue.length, ...profiles[id]});
+        color:'#38515b', section:Number(link.dataset.section || 0), order:catalogue.length, ...profiles[id]});
     });
   });
   if (!catalogue.length) return;
@@ -85,7 +111,7 @@
   function spine(b) {
     const by = b.kind ? '著者' : '運営';
     return `<span class="bs-spine"><span class="bs-stamp">${escape(b.kind || b.env.slice(0,4))}</span>
-      <span class="bs-inscription"><strong>${serif(b.title)}</strong>${b.name ? '<span>'+by+'：'+serif(b.name)+'氏</span>' : ''}</span>
+      <span class="bs-inscription"><strong>${serif(b.spine || b.title)}</strong>${b.name ? '<span>'+by+'：'+serif(b.name)+'氏</span>' : ''}</span>
       ${badge(b)}</span>`;
   }
   const linework = `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
@@ -93,9 +119,8 @@
     <path d="M50 1 99 50 50 99 1 50Z M17 17 83 17 83 83 17 83Z M50 1V99M1 50H99"/>
     <path d="M50 10 59 41 90 50 59 59 50 90 41 59 10 50 41 41Z" fill="currentColor"/>
   </svg>`;
-  const jacket = b => ({
-    j8XR5:'リアル<br>アラサー杯', PqgkD:'XCG<br>（クロス）CS',
-    wiki:'遊戯王<br>カードWiki', official:'遊戯王<br>公式サイト'
+  const jacket = b => b.spine ? escape(b.spine) : ({
+    j8XR5:'リアル<br>アラサー杯', PqgkD:'XCG<br>（クロス）CS'
   })[b.id] || escape(b.title);
   const cover = b => `<span class="bs-cover"><span class="bs-corners"></span><small>${escape(b.kind || b.group)}</small>
     <span class="bs-ornament">${linework}${badge(b)}</span><strong>${jacket(b)}</strong>
@@ -104,15 +129,34 @@
   stage.className = 'bs-stage';
   stage.setAttribute('aria-labelledby','bs-title');
   shelf.setAttribute('aria-labelledby','bs-heading');
+  const thirdRow = `<div class="bs-devices">
+    <div class="bs-tablet">
+      <div class="bs-stand"></div>
+      <div class="bs-glass">
+        <a class="bs-screen" draggable="false" target="_blank" rel="noopener noreferrer">
+          <span class="bs-broadcast"></span>
+          <svg class="bs-tap-hint" viewBox="0 0 34 37" aria-hidden="true"><g stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="13" cy="9" r="7" stroke-dasharray="28 16" transform="rotate(126 13 9)" fill="none"/><path d="M11 19V9a2 2 0 0 1 4 0v8-2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v1a2 2 0 0 1 4 1v5c0 4-3 6-3 8H13c-1-3-6-7-8-11a2.2 2.2 0 0 1 3-3l3 3z" fill="#14232aaa"/></g></svg>
+        </a>
+        <button class="bs-play" type="button"></button>
+        <button class="bs-next" type="button" aria-label="次の大会に切り替える">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+    <img class="bs-vase" src="./images/books/vase.svg" alt="" loading="lazy" width="116" height="202">
+  </div>`;
+  const topics = ['カード・環境史','ブログ・大会','海外・資料'];
+  const tabs = '<div class="bs-topics" role="group" aria-label="参考サイトの分類">'+
+    topics.map(title => '<button type="button">'+title+'</button>').join('')+'</div>';
   shelf.innerHTML = `<div class="bs-heading"><h2 id="bs-heading">協力・サポート関係にあるイベント<wbr>／各種リンク集</h2>
     <button class="bs-sort" type="button" aria-pressed="false" aria-label="本を色順に並べ替え">
       <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h4v16H3zM10 4h3v16h-3zM15 6l3-1 4 14-3 1z"/></svg>
       <span>色順</span></button></div>
     <div class="bs-case">${groups.map((name, i) => `<div class="bs-bay" role="group" aria-label="${name}">
-      <div class="bs-row">${i === 2 ? '<div class="bs-television"></div>' : '<div class="bs-collection"></div>'}
+      <div class="bs-row">${i === 2 ? thirdRow : '<div class="bs-collection"></div>'}
       ${i === 1 ? '<button type="button" aria-label="本棚の照明" title="本棚の照明" aria-pressed="true" class="bs-lamp"><span></span></button>' : ''}
       ${i === 3 ? '<button type="button" class="bs-astrolabe" aria-label="魔法陣を広げる" title="魔法陣を広げる">'+linework+'</button>' : ''}</div>
-      <div class="bs-plank"><span>${name}</span></div></div>`).join('')}</div>`;
+      <div class="bs-plank">${i === 2 ? '' : i === 3 ? tabs : '<span>'+name+'</span>'}</div></div>`).join('')}</div>`;
   shelf.append(stage);
   const cabinet = shelf.querySelector('.bs-case');
   const lamp = shelf.querySelector('.bs-lamp');
@@ -123,57 +167,88 @@
     lamp.setAttribute('aria-pressed', String(!off));
   };
 
-  // Only the live tournament links are channels. Never open the book dialog here.
-  const television = cabinet.querySelector('.bs-television');
+  // The tablet uses each event's public organization page, even when no artwork is available.
+  const tablet = cabinet.querySelector('.bs-tablet');
   const channels = catalogue.filter(b => b.row < 2 && new URL(b.url).hostname === 'tonamel.com');
-  const handheld = (type, name) => `<button type="button" class="bs-console bs-${type}" aria-label="${name}の電源" title="${name}の電源" aria-pressed="false">
-      ${type === 'ds' ? '<span class="bs-lid-screen"><span class="bs-lcd"></span></span>' : ''}
-      <span class="bs-controls"><span class="bs-lcd"></span></span></button>`;
-  television.innerHTML = `<div class="bs-crt">
-      <a class="bs-screen" target="_blank" rel="noopener noreferrer">
-        <span class="bs-broadcast"></span>
-        <span class="bs-station" aria-live="polite" aria-atomic="true"></span>
-      </a>
-      <button type="button" class="bs-channel" aria-label="次の大会に切り替える" title="チャンネルを切り替える">
-        <span aria-hidden="true">CH ▸</span></button>
-    </div>
-    ${handheld('gba','ゲームボーイアドバンス')}${handheld('ds','ニンテンドーDS')}`;
-  const screen = television.querySelector('.bs-screen');
-  const dial = television.querySelector('.bs-channel');
-  const broadcast = television.querySelector('.bs-broadcast');
-  const station = television.querySelector('.bs-station');
-  let channel = Math.floor(Math.random()*channels.length);
-  function tune() {
-    const event = channels[channel];
-    screen.href = event.url;
-    screen.setAttribute('aria-label', event.title+'のTonamelを開く（新しいタブ）');
-    station.textContent = event.banner ? event.title : event.group;
-    broadcast.style.setProperty('--binding',event.color);
-    // A title card also works for CS events without artwork and while offline.
-    broadcast.innerHTML = linework+'<strong>'+escape(event.title)+'</strong>';
-    if (event.banner) {
-      const image = new Image();
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.alt = '';
-      image.src = event.banner;
-      broadcast.append(image);
+  function installScreen() {
+    const screen = tablet.querySelector('.bs-screen');
+    const dial = tablet.querySelector('.bs-next');
+    const broadcast = tablet.querySelector('.bs-broadcast');
+    const play = tablet.querySelector('.bs-play');
+    let channel = Math.floor(Math.random() * channels.length);
+    let paused = reduced.matches, onscreen = false, timer, drag, swiped = false;
+    function schedule() {
+      clearTimeout(timer);
+      if (onscreen && !document.hidden && !stage.open && !paused && !drag && channels.length > 1 &&
+          !screen.matches(':focus-visible')) timer = setTimeout(() => tune(1), 6200);
     }
+    function tune(step) {
+      channel = (channel + step + channels.length) % channels.length;
+      const event = channels[channel];
+      screen.href = event.url;
+      screen.setAttribute('aria-label', event.title+'のTonamelを開く（新しいタブ）');
+      broadcast.style.setProperty('--binding',event.color);
+      broadcast.innerHTML = linework+'<strong>'+escape(event.title)+'</strong>';
+      if (event.banner) {
+        const image = new Image();
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.alt = '';
+        image.draggable = false;
+        image.src = event.banner;
+        broadcast.append(image);
+      }
+      if (step) animate(broadcast,[{opacity:.36,transform:'translateX('+step*8+'%)'},{opacity:1,transform:'none'}],290);
+      schedule();
+    }
+    function setPaused(value) {
+      paused = value;
+      play.setAttribute('aria-label', paused ? '大会バナーの自動再生' : '大会バナーを一時停止');
+      play.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="'+
+        (paused ? 'M6 3L21 12L6 21Z' : 'M5 4h5v16H5zM14 4h5v16h-5z')+'"/></svg>';
+      schedule();
+    }
+    play.onclick = () => setPaused(!paused);
+    dial.onclick = () => tune(1);
+    tablet.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      tune(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    screen.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      drag = {x:e.clientX, y:e.clientY, id:e.pointerId};
+      swiped = false;
+      screen.setPointerCapture(e.pointerId);
+      clearTimeout(timer);
+    });
+    screen.addEventListener('pointerup', e => {
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag = null;
+      swiped = Math.abs(dx) > 10 || Math.abs(dy) > 10;
+      if (Math.abs(dx) > Math.max(31, Math.abs(dy) * 1.25)) tune(dx < 0 ? 1 : -1);
+      else schedule();
+    });
+    screen.addEventListener('lostpointercapture', () => { drag = null; schedule(); });
+    screen.addEventListener('click', e => {
+      if (swiped && e.detail) e.preventDefault();
+      swiped = false;
+    });
+    screen.addEventListener('focus', schedule);
+    screen.addEventListener('blur', schedule);
+    reduced.addEventListener('change', () => { if (reduced.matches) setPaused(true); });
+    document.addEventListener('visibilitychange', schedule);
+    stage.addEventListener('close', schedule);
+    new IntersectionObserver(([entry]) => {
+      onscreen = entry.isIntersecting;
+      schedule();
+    }).observe(screen);
+    setPaused(paused);
+    tune(0);
   }
-  if (channels.length) {
-    tune();
-    dial.disabled = channels.length < 2;
-    dial.onclick = () => {
-      channel = (channel + 1) % channels.length;
-      tune();
-      animate(broadcast,[{opacity:.15,transform:'scaleY(.1)'},{opacity:1,transform:'none'}],180);
-    };
-  } else {
-    television.querySelector('.bs-crt').remove();
-  }
-  for (const power of television.querySelectorAll('.bs-console')) {
-    power.onclick = () => power.setAttribute('aria-pressed',String(power.getAttribute('aria-pressed') !== 'true'));
-  }
+  if (channels.length) installScreen();
+  else tablet.remove();
 
   // Generate only on demand. Each layer is one flat SVG animated with transform/opacity.
   const astrolabe = shelf.querySelector('.bs-astrolabe');
@@ -225,10 +300,26 @@
     button.setAttribute('aria-haspopup','dialog');
     button.setAttribute('aria-label',b.title + (b.name ? '　'+(b.kind?'著者':'運営')+'：'+b.name+'氏' : '')+'を開く');
     // Only these volumes can display a front cover alongside the spine.
-    button.innerHTML = spine(b)+(b.row===1 || ['Wy098','wiki','official'].includes(b.id) ? cover(b) : '');
+    if (b.spine?.length >= 12) button.classList.add('bs-long');
+    button.innerHTML = '<i class="bs-pages" aria-hidden="true"></i>'+spine(b)+(b.row===1 || ['Wy098','wiki','official'].includes(b.id) ? cover(b) : '');
     button.onclick = () => take(b);
     shelves[b.row].append(button);
   }
+  // Perspective varies by position; hidden sections do not affect the vanishing point.
+  function alignBooks() {
+    for (const row of shelves) {
+      const visible = Array.from(row.children).filter(b => !b.hidden);
+      visible.forEach((button,i) => button.style.setProperty('--axis',(i-(visible.length-1)/2)*.057+'rad'));
+    }
+  }
+  const options = Array.from(shelf.querySelectorAll('.bs-topics button'));
+  function showTopic(i) {
+    options.forEach((btn,j) => btn.setAttribute('aria-pressed',String(i===j)));
+    for (const b of catalogue) if (b.row === 2) b.button.hidden = b.section !== i;
+    alignBooks();
+  }
+  options.forEach((btn,i) => btn.onclick = () => showTopic(i));
+  showTopic(0);
   const dye = b => {
     const [r,g,blue] = b.color.slice(1).match(/../g).map(v => parseInt(v,16));
     return (Math.atan2(Math.sqrt(3)*(g-blue),2*r-g-blue)*180/Math.PI+360)%360;
@@ -238,8 +329,10 @@
     sort.setAttribute('aria-pressed',String(sorted));
     const before = catalogue.map(b => b.button.getBoundingClientRect());
     [...catalogue].sort((a,b) => sorted ? dye(a)-dye(b) : a.order-b.order).forEach(b => shelves[b.row].append(b.button));
+    alignBooks();
     const after = catalogue.map(b => b.button.getBoundingClientRect());
     catalogue.forEach((b,i) => {
+      if (b.button.hidden) return;
       const dx = before[i].left-after[i].left;
       const dy = before[i].bottom-after[i].bottom;
       const lift = 22+(i*17)%45;
@@ -267,8 +360,8 @@
     const identify = p => p.name ? `<div class="bs-author">${badge(p,true)}<span><small>${who(p)}</small><strong>${escape(p.name)}氏</strong></span></div>`
       : '<div class="bs-author">'+badge(p)+'<strong>'+escape(p.kind ? p.title : '大会情報')+'</strong></div>';
     const contact = p => link((p.role ? p.name+'氏' : p.kind ? '著者' : '主催者')+'のX',p.x)+link('イベント公式X',p.social)+
-      link('ブログ',p.blog!==p.url && p.blog)+link('note',p.note)+link('YouTube',p.YouTube);
-    const links = contact(b);
+      link('ブログ',p.blog!==p.url && p.blog)+link('note',p.note!==p.url && p.note)+link('YouTube',p.YouTube);
+    const links = contact(b)+link('ふぉる氏の著者ページ',b.more);
     const mobileLink = firstLink.replace('bs-primary','bs-primary bs-direct');
     const spreads = [[first+mobileLink, identify(b)+links+firstLink]];
     const info = facts([['開催形式',!few && b.format],['開催頻度',b.frequency],['参加規模',b.capacity],['初開催',b.since],['主な会場',b.venue]]);
@@ -360,7 +453,7 @@
   function draw() {
     const book = narrow.matches ? spreads.flat().map(x => [x]) : spreads;
     // A direct URL without a contact person needs just the page containing its link.
-    if (narrow.matches && !current.name && !current.social && !current.note && book.length===2) book.pop();
+    if (narrow.matches && !current.name && !current.social && !current.note && !current.more && book.length===2) book.pop();
     limit = book.length;
     page = Math.max(0,Math.min(page,limit-1));
     const sides = book[page];
@@ -372,6 +465,8 @@
     status.previousElementSibling.disabled = page===0;
     status.nextElementSibling.disabled = page===limit-1;
     status.parentElement.style.visibility = limit > 1 ? '' : 'hidden';
+    // A disabled paging button can send focus outside this dialog.
+    if (stage.open && !stage.contains(document.activeElement)) stage.querySelector('.bs-return').focus({preventScroll:true});
   }
   async function turn(step) {
     if (part==='opening' && stage.querySelector('.bs-lid')) {

@@ -106,11 +106,6 @@
   open.before(figure);
   const title = find('.showcase-name strong');
   const speaker = find('.showcase-name span');
-  const portraits = {
-    '1103': './images/tier/rabbit.webp',
-    '1209': './images/tier/small-batel.webp',
-    '1402': './images/tier/small-aura.webp'
-  };
   let currentEra, items, selected, art;
   let onScreen = false, captionOnScreen = false;
   let playing = !reduce.matches, timer = 0, frame = 0, autoFrame = 0;
@@ -120,12 +115,12 @@
   const active = () => onScreen && tiers.hidden && !document.hidden;
 
   function refreshFigure() {
-    if (document.hidden || !captionOnScreen || !tiers.hidden || !portraits[currentEra]) {
+    if (document.hidden || !captionOnScreen || !tiers.hidden || currentEra !== '1103') {
       figure.replaceChildren();
       return;
     }
     // Detach animated images off screen. Keep the same pose when returning from a profile.
-    art ??= window.ArchiveCharacter(portraits[currentEra], '');
+    art ??= window.ArchiveCharacter('./images/tier/rabbit-480.webp', '');
     if (!art.parentNode) figure.replaceChildren(art);
   }
 
@@ -182,7 +177,7 @@
       const d = slot - position, depth = Math.abs(d);
       // Separate the two leading cards before swapping the front layer.
       const x = 25 * Math.tanh(2.3 * d) + 8 * d;
-      const y = reduce.matches ? 0 : 2.4 * Math.sin(phase);
+      const y = reduce.matches ? 0 : 3.5 * Math.sin(phase + d * .86);
       const scale = 1 / (1 + .24 * depth);
       const turn = -Math.atan(.82 * d) * 180 / Math.PI;
       el.style.transform = 'translate(-50%,-50%) translate(' + x + 'cqw,' + y + 'px) scale(' + scale + ') rotateY(' + turn + 'deg)';

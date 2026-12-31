@@ -48,6 +48,49 @@
     nav.append(link);
   }
 
+  if (standalone) {
+    for (const [id, arrow, text, title] of [
+      ['backToCard', '←', 'BACK', '前のページに戻る'],
+      ['backToTop', '↑', 'TOP', 'ページの先頭へ戻る']
+    ]) {
+      const btn = document.createElement('button');
+      btn.id = id;
+      btn.type = 'button';
+      btn.className = 'archive-float';
+      btn.setAttribute('aria-label', title);
+      btn.innerHTML = '<span aria-hidden="true">' + arrow + '</span><small>' + text + '</small>';
+      document.body.append(btn);
+    }
+    const back = document.getElementById('backToCard');
+    const old = document.querySelector('header > a.back, header > a#back');
+    if (old) old.hidden = true;
+    back.onclick = () => {
+      const parent = new URL('./', location.href);
+      if (history.length > 1 && document.referrer.startsWith(parent.href)) history.back();
+      else location.href = old?.href || './#tools';
+    };
+    document.getElementById('backToTop').onclick = () => {
+      const view = scroller || document.scrollingElement;
+      view.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    };
+  }
+  // Measure the home key in both dock sizes, including dynamic type and safe areas.
+  const home = nav.querySelector('[data-tab="home"]');
+  function placeControls() {
+    const box = home.getBoundingClientRect();
+    if (!box.width) return;
+    const dock = nav.getBoundingClientRect();
+    root.style.setProperty('--back-x', (box.left + box.width / 2) + 'px');
+    root.style.setProperty('--button-inset', (innerHeight - dock.top + 9) + 'px');
+  }
+  if ('ResizeObserver' in window) {
+    const sizes = new ResizeObserver(placeControls);
+    sizes.observe(nav);
+    sizes.observe(home);
+  }
+  window.addEventListener('resize',placeControls,{passive:true});
+  placeControls();
+
   // Each page has its own scroll position. The reference sheets also pan horizontally.
   let scroller, anchor = 0;
   function activate(tab) {
