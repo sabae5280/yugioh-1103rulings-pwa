@@ -22,7 +22,7 @@
       X: "https://x.com/utopia0225_sin?s=11", note: "https://note.com/utopia0225",
       Discord: "https://discord.com/invite/AuehuyDdSR" } };
   const profiles = [
-    { deck: "代行天使", name: "きょろろ", gallery: "1103-agents", preview: "./images/credits/kyororo-533-sm.webp", detail: "./images/credits/kyororo-533.webp", links: {
+    { deck: "代行天使", name: "きょろろ", gallery: "1103-agents", banners: ["kyororo-agents-02", "kyororo-agents-03", "kyororo-agents-05", "kyororo-agents-06", "kyororo-agents-09", "kyororo-agents-11", "kyororo-agents-12", "kyororo-agents-13"], links: {
       X: "https://x.com/tanbobobobo?s=11", YouTube: "https://www.youtube.com/channel/UCR6kAgjKMHiDMZYUwDh2bpw",
       主催: organizer("MW8fT") } },
     { deck: "ラギア", name: "すたーみー", gallery: "1103-laggia", preview: "./preview-credit-30d996af91.webp", detail: "./preview-credit-full-23c837d71d.webp", links: {
@@ -143,11 +143,16 @@
       banners: ["fire-fist-1", "fire-fist-2", "fire-fist-3", "fire-fist-4", "fire-fist-5", "fire-fist-6", "fire-fist-7"],
       links: {}
     }, {
+      deck: "甲虫装機", name: "きたじま", gallery: "1209-inzektor", accent: "#e56b97",
+      banners: ["kitajima-inzektor-1", "kitajima-inzektor-2", "kitajima-inzektor-3", "kitajima-inzektor-4", "kitajima-inzektor-5", "kitajima-inzektor-6"],
+      links: { X: "https://x.com/fabled634?s=11" }
+    }, {
       deck: "S・F・X", name: "AXL", accent: "#ffca65",
       links: { X: "https://x.com/axl_yugioh?s=11", note: "https://note.com/axl_yugioh" }
     }, powagucho],
     "1402": [{
-      deck: "マドルチェ", name: "ohkami", accent: "#ff9ec7",
+      deck: "マドルチェ", name: "ohkami", gallery: "1402-madolche", accent: "#ff9ec7",
+      banners: ["ohkami-madolche-1", "ohkami-madolche-2", "ohkami-madolche-3", "ohkami-madolche-4", "ohkami-madolche-5", "ohkami-madolche-6", "ohkami-madolche-7", "ohkami-madolche-8", "ohkami-madolche-9"],
       links: {
         X: ["https://x.com/ohkami12?s=11", "https://x.com/sekki_0103?s=11"],
         note: "https://note.com/ohkami12", blog: "https://okami-no.hatenablog.com/",
@@ -313,7 +318,7 @@
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
       banner.src = person.detail;
-      banner.alt = person.deck + "　" + speaker + (person.recruiting ? "" : "の監修バナー") + (person.accent ? "（画像準備中です）" : "");
+      banner.alt = person.deck + "　" + speaker + (person.recruiting ? "" : "の監修バナー") + (person.detail.startsWith("data:") ? "（画像準備中です）" : "");
       banner.parentElement.classList.toggle("credit-recruiting", Boolean(person.recruiting));
       dialog.querySelector(".credit-signature").hidden = Boolean(person.recruiting);
       dialog.querySelector("#creditName").textContent = person.name;

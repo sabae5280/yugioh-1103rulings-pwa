@@ -50,24 +50,23 @@ body > .archive-field::after {
   72% { opacity: .72; transform: translateY(-2.5%); }
   83% { opacity: .3; transform: translateY(-1%); }
 }
-/* A single pearl/mint highlight travels across the existing glyphs. */
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .hero .archive-title-reveal {
-      animation: archive-title-light .95s cubic-bezier(.22,.65,.35,1) 1;
-    }
-    @keyframes archive-title-light {
-      0%, 99.9% {
-        color: transparent;
-        text-shadow: none;
-        background-image: linear-gradient(100deg, #fff 0% 39%, #aff5e6 45%, #fff 48%, #8bc8e4 50%, transparent 58% 100%);
-        background-size: 280% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-      }
-      from { background-position: 100% 0; }
-      to { background-position: 0% 0; }
-    }
+/* Keep the artwork at its final size during the reveal. */
+.hero .home-button { display:block; padding:0; border:0; background:none; }
+.hero .archive-title {
+  position:relative; display:block; width:clamp(190px, 49vw, 340px); max-width:100%;
+  aspect-ratio:8/3; overflow:hidden; border-radius:clamp(12px, 2vw, 21px);
+  background:#fff; box-shadow:0 3px 20px #06152c42; isolation:isolate;
+}
+.hero .archive-title :is(img,video) { display:block; width:100%; height:100%; object-fit:contain; }
+.hero .archive-title video { position:absolute; inset:0; }
+.hero .archive-title.waiting img { visibility:hidden; }
+.hero .hero-subtitle { margin-top:6px; }
+@media (prefers-reduced-motion:no-preference) {
+  .archive-title.circular img { animation:q-reveal 4s both; }
+  @keyframes q-reveal {
+    0% { clip-path:circle(1% at 18.5% 45%); }
+    26% { clip-path:circle(17% at 18.5% 45%); }
+    82.5%,100% { clip-path:circle(120% at 18.5% 45%); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -76,5 +75,4 @@ body > .archive-field::after {
 }
 @media print, (forced-colors: active) {
   .archive-grid, body > .archive-field::after { display: none; }
-  .hero .archive-title-reveal { animation: none; }
 }

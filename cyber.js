@@ -51,19 +51,32 @@
 
   const loader = document.getElementById('archive-loader');
   const title = document.querySelector('.hero .archive-title');
-  if (!loader?.open || !title) return;
-
+  if (!loader?.open || !title || quiet.matches || location.hash || navigator.connection?.saveData) return;
+  const movie = document.createElement('video');
+  movie.muted = true;
+  movie.playsInline = true;
+  movie.setAttribute('aria-hidden', 'true');
+  movie.preload = 'auto';
+  title.classList.add('waiting');
+  const done = () => {
+    movie.remove();
+    title.classList.remove('waiting');
+  };
+  function fallback() {
+    done();
+    if (!quiet.matches && !document.hidden) title.classList.add('circular');
+  }
+  if (movie.canPlayType('video/mp4; codecs="avc1.42E01E"')) {
+    movie.src = './images/showcase/q-navy-cyan.mp4';
+  }
   loader.addEventListener('close', () => {
-    if (document.hidden || location.hash || navigator.connection?.saveData ||
-        window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return;
-
-    const cleanup = () => {
-      title.classList.remove('archive-title-reveal');
-      title.removeEventListener('animationend', cleanup);
-      title.removeEventListener('animationcancel', cleanup);
-    };
-    title.addEventListener('animationend', cleanup);
-    title.addEventListener('animationcancel', cleanup);
-    title.classList.add('archive-title-reveal');
+    if (document.hidden || location.hash || quiet.matches) return done();
+    if (!movie.src || movie.error) return fallback();
+    title.append(movie);
+    const timeout = setTimeout(fallback, 1200);
+    movie.onplaying = () => clearTimeout(timeout);
+    movie.onended = done;
+    movie.onerror = () => { clearTimeout(timeout); fallback(); };
+    movie.play().catch(() => { clearTimeout(timeout); fallback(); });
   }, { once: true });
 })();

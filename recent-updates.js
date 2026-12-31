@@ -1,4 +1,7 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-31","batch":"2026-12-31-v632","implementer":"Codex","card":"【甲虫装機】","menuPage":"credits","credit":"1209-inzektor","change":"監修デッキ追加","summary":"1209環境にきたじま氏の構築「終末ゼピュロス」を追加しました。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v632","implementer":"Codex","card":"【マドルチェ】","menuPage":"credits","credit":"1402-madolche","change":"監修デッキ追加","summary":"1402環境にohkami氏のサンプルレシピと監修バナーを追加しました。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v632","implementer":"Codex","card":"【代行天使】","menuPage":"credits","credit":"1103-agents","change":"監修画像更新","summary":"きょろろ氏の監修バナーを8種類に差し替えました。"},
   {"date":"2026-12-31","batch":"2026-12-31-v631","implementer":"Codex","card":"ジェムナイト・セラフィ","change":"概要・Q&A整理","summary":"融合素材と召喚権の追加について整理し、【ジェム】タグを追加しました。","qaIds":["R-10000Q02","R-10000Q01"]},
   {"date":"2026-12-31","batch":"2026-12-31-v631","implementer":"Codex","card":"ジェムナイトマスター・ダイヤ","change":"概要・Q&A整理","summary":"融合召喚の条件とカード名・効果を得る処理を整理し、【ジェム】タグを追加しました。","qaIds":["R-10001Q01"]},
   {"date":"2026-12-31","batch":"2026-12-31-v631","implementer":"Codex","card":"シャイニート・マジシャン","change":"概要・Q&A整理","summary":"戦闘破壊耐性と発動を無効にする効果を整理し、ダメージステップ早見表を追加しました。","qaIds":["R-10412Q01","R-10412Q03","R-10412Q02","R-10412Q05","R-10412Q04"]},

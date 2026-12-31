@@ -45,6 +45,8 @@ window.ArchivePages = (() => {
     heading.parentElement.hidden = !menu.hidden || !tools.hidden;
     heading.hidden = page === tab;
     heading.textContent = title;
+    const symbol = menu.querySelector('[data-menu-page="'+page+'"] .section-symbol');
+    if (symbol) heading.prepend(symbol.cloneNode(true));
     heading.tabIndex = -1;
     label.hidden = !heading.hidden;
     label.textContent = sections[tab];

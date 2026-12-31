@@ -1,6 +1,49 @@
 {
-  "sourceCommit": "9a770c7d18f2d6bde6b7e18519fef30e1bd72a22",
+  "sourceCommit": "00060bcc42b6d9d08bbe3d4b6cdd6fa69dd83251",
   "entries": [
+    {
+      "sha": "00060bcc42b6d9d08bbe3d4b6cdd6fa69dd83251",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-30T22:38:50Z",
+      "date": "2026-12-30T22:38:50Z",
+      "message": "v631 セラフィほか5枚の概要・Q&A・効果タグを整理し、シャイニートの早見表を表示",
+      "files": [
+        "card-effect-rows.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v630.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
+    {
+      "sha": "ee5a957a9f12e4f2b5fa7da3ffabf9083c3ea26c",
+      "author": "YNF45450721",
+      "committer": "YNF45450721",
+      "authoredAt": "2026-12-30T16:29:57Z",
+      "date": "2026-12-30T16:29:57Z",
+      "message": "v630 ジェムナイト・セラフィほか5枚の画像と裁定25件を追加",
+      "files": [
+        "admin-history.json",
+        "card-cblz-jp053.jpeg",
+        "card-dt14-jp032.jpeg",
+        "card-dtc3-jp111.jpeg",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-margins.js",
+        "card-pp15-jp006.jpeg",
+        "card-shsp-jp051.jpeg",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-update-v630.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9a770c7d18f2d6bde6b7e18519fef30e1bd72a22",
       "author": "igaiundine",

@@ -17,6 +17,7 @@
   </script>
   <meta name="description" content="1103・1209・1402環境の裁定を検索・確認できる非公式アーカイブ">
   <title>遊戯王 GB 裁定アーカイブ</title>
+  <meta data-offline-core="./images/showcase/q-navy-cyan.webp">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <style>
@@ -71,7 +72,7 @@
       .archive-load-track::before { animation: none; }
     }
   </style>
-  <script defer src="./cyber.js?v=548"></script>
+  <script defer src="./cyber.js?v=632"></script>
   <link rel="stylesheet" href="./card-profile.css?v=588">
 <script defer src="./image-guard.js?v=376"></script>
 </head>
@@ -123,7 +124,7 @@
   <link rel="stylesheet" href="./menu-update.css?v=536">
   <link rel="stylesheet" href="./charcoal.css?v=604">
 <link rel="stylesheet" href="./admin-mode.css?v=319">
-  <link rel="stylesheet" href="./cyber.css?v=548">
+  <link rel="stylesheet" href="./cyber.css?v=632">
   <link rel="stylesheet" href="./favorites.css?v=604">
   <link rel="stylesheet" href="./gallery.css?v=496">
   <link rel="stylesheet" href="./decision-flow.css?v=569">
@@ -142,33 +143,12 @@
 .manual-position-link[data-guide="valley"],.reference-tools a[data-guide="valley"] {background:#372d25;border-color:#b08b58}
 :is(.manual-position-link,.manual-link):is(:focus-visible,:hover) {outline:2px solid var(--accent-frame);outline-offset:1px}
 #referenceContent h3 {margin:.35em 0 .65em;color:var(--muted);font-size:14px}
-.menu-header-actions .format-switch {
-  display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:6px 10px;
-  color:#b1f0ee;background:#17323a;border:1px solid #47747b;border-radius:22px;
-  font:650 13px/1.25 system-ui,sans-serif;white-space:nowrap;text-decoration:none
-}
-.format-switch:is(:focus-visible,:hover){background:#24464d;border-color:#94e0e5}
-.format-switch:active{transform:translateY(1px)}
-.site-menu:not([data-page="menu"]) .format-switch{display:none}
-@media(max-width:480px){
-  .site-menu .menu-header-actions{gap:5px}
-  .site-menu .site-menu__drawer{padding-inline:12px}
-  .site-menu .site-menu__header{gap:4px}
-  .site-menu .menu-header-actions .format-switch{padding-inline:8px;font-size:12px}
-  .site-menu #menuLabel{font-size:15px;white-space:nowrap}
-}
-@media(max-width:385px){
-  .site-menu .menu-header-actions #shareButton{min-width:40px;width:40px;justify-content:center;padding:0}
-  .menu-header-actions #shareButton span{display:none}
-}
-@media(max-width:345px){
-  .site-menu .site-menu__drawer{padding-inline:8px}
-  .site-menu .menu-header-actions{gap:3px}
-  .site-menu #menuLabel{font-size:13px}
-  .site-menu .menu-header-actions .format-switch{padding-inline:6px;gap:3px;font-size:11px}
-}
-    /* Avoid rebuilding the museum between visits to profiles. */
-    :is(html.credit-entry, body:has(#siteMenu:not([hidden]) #contributorDirectory))
+@media (max-width: 440px) {
+    .site-menu .menu-header-actions {gap:6px}
+    #siteMenu .menu-header-actions #shareButton {min-width:40px;width:40px;justify-content:center;padding:0}
+    .menu-header-actions #shareButton span {display:none}
+  }
+      :is(html.credit-entry, body:has(#siteMenu:not([hidden]) #contributorDirectory))
       :is(.hero-slides, .archive-field, .notice-track, .museum-piece, .museum-space) {
       display: none !important;
     }
@@ -177,10 +157,10 @@
     }
   </style>
   <link rel="stylesheet" href="./light.css?v=619">
-  <link rel="stylesheet" href="./navigation.css?v=603">
+  <link rel="stylesheet" href="./navigation.css?v=632">
   <link rel="stylesheet" href="./archive-pages.css?v=603">
   <link rel="stylesheet" href="./deck-pages.css?v=625">
-  <link rel="stylesheet" href="./showcase.css?v=605">
+  <link rel="stylesheet" href="./showcase.css?v=632">
   <link rel="stylesheet" href="./reference-pages.css?v=603">
     <div class="site-notice">
       <svg class="notice-frame" aria-hidden="true" focusable="false">
@@ -193,16 +173,13 @@
     <div class="hero__inner">
       <div class="hero-copy">
         <h1>
-          <button id="homeButton" class="home-button" type="button" aria-label="遊戯王 GB 裁定アーカイブのホームに戻る"><span class="archive-title">遊戯王 GB 裁定アーカイブ</span></button>
+          <button id="homeButton" class="home-button" type="button" aria-label="遊戯王 GB 裁定アーカイブのホームに戻る"><span class="archive-title"><img width="960" height="360" src="./images/showcase/q-navy-cyan.webp" alt="遊戯王 GB 裁定アーカイブ" fetchpriority="high"></span></button>
         </h1>
         <p class="hero-subtitle">Master Rule 2 《1103・1209・1402》</p>
       </div>
       <div class="hero-actions">
         <button id="installButton" class="install-button" type="button" hidden>ホーム画面に追加</button>
-        <button id="themeToggle" type="button" aria-label="ライトモードに切り替える">
-          <svg aria-hidden="true" class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
-          <svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
-        </button>
+
       </div>
     </div>
   </header>
@@ -311,9 +288,10 @@
 
     <section id="supervisorShowcase" aria-labelledby="showcase-title" aria-roledescription="カルーセル" hidden>
       <div class="showcase-head">
-        <h2 id="showcase-title">監修協力者</h2>
+        <h2 id="showcase-title"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>デッキと監修者</h2>
         <div class="showcase-environments" role="group" aria-label="監修環境"></div>
         <div class="showcase-actions">
+          <button type="button" class="tier-toggle" aria-pressed="false" aria-controls="showcase-tiers">Tier表</button>
           <button type="button" class="showcase-play" aria-label="自動回転を一時停止">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="play-icon" d="M6 4v16l14-8Z"/></svg>
           </button>
@@ -325,8 +303,9 @@
         </div>
       </div>
       <div id="showcase-settings" hidden></div>
+      <div id="showcase-tiers" hidden></div>
       <div class="showcase-stage" role="group" aria-label="監修バナー。左右の矢印キーで選択" tabindex="0">
-        <div class="showcase-camera"><div class="showcase-ring"></div></div>
+        <div class="showcase-camera"><div class="showcase-cast"></div><div class="showcase-ring"></div></div>
       </div>
       <div class="showcase-controls">
         <button type="button" class="showcase-prev" aria-label="前のデッキ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -380,11 +359,12 @@
         <button id="menuReturn" type="button" aria-label="前のページに戻る" hidden>‹ 戻る</button>
         <h1 id="menuLabel" tabindex="-1">メニュー</h1>
         <div class="menu-header-actions">
-      <a class="format-switch" href="https://sabae5280.github.io/goatformat-rulings-ja/" aria-label="GoatFormatに切り替える">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>
-          <span>GoatFormat</span>
-        </a>
-      <button id="shareButton" class="menu-share-button" type="button" aria-label="本サイトを共有">
+
+          <div id="themePicker" role="group" aria-label="外観">
+            <button type="button" data-palette="light" aria-label="ライトモード" title="ライトモード"><svg aria-hidden="true" class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span>ライト</span></button>
+            <button type="button" data-palette="dark" aria-label="ダークモード" title="ダークモード"><svg aria-hidden="true" class="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg><span>ダーク</span></button>
+          </div>
+          <button id="shareButton" class="menu-share-button" type="button" aria-label="本サイトを共有">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.83-4H15a3 3 0 0 0 .16 1l-7.1 4.14a3.5 3.5 0 1 0 0 5.72l7.1 4.14A3 3 0 1 0 16 17.2l-7.1-4.14a3.5 3.5 0 0 0 0-2.12L16 6.8A3 3 0 0 0 18 8Z"/></svg>
         <span>共有</span>
       </button>
@@ -392,24 +372,16 @@
       </div>
       <div id="menuHome">
         <section class="recent-updates" aria-labelledby="updatesTitle">
-          <h2 id="updatesTitle">最近の更新</h2>
+          <h2 id="updatesTitle"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/></svg>最近の更新</h2>
           <ol id="recentUpdates" aria-label="最近の更新一覧"></ol>
           <button id="toggleUpdates" type="button" aria-expanded="false" aria-controls="recentUpdates" hidden>最近の更新を見る</button>
         </section>
         <nav class="site-menu__nav" aria-label="サイトメニュー">
-          <details class="menu-group"><summary>使い方・注意事項</summary>
-            <button type="button" data-menu-page="guide">使用方法</button>
-            <button type="button" data-menu-page="precautions">使用上の注意</button>
-          </details>
-          <details class="menu-group"><summary>本サイトについて</summary>
-            <button type="button" data-menu-page="about">本サイトについて</button>
-            <button type="button" data-menu-page="philosophy">本サイトの理念・方針</button>
-          </details>
-          <button type="button" data-menu-page="links">各種リンク集</button>
-          <button type="button" data-menu-page="tiers">Tierリスト</button>
-          <button type="button" data-menu-page="dataSettings">データ管理・通信設定</button>
-          <button type="button" data-menu-page="contact">お問い合わせ</button>
-          <button type="button" data-menu-page="admin">管理者・主催モード</button>
+          <button type="button" data-menu-page="guide"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14q5-2 10 0 5-2 10 0V5q-6-2-10 1v13"/></svg>使い方</button>
+          <button type="button" data-menu-page="precautions"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 6v5m0 3v.1"/></svg>ご利用上の注意</button>
+          <button type="button" data-menu-page="about"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.2"/></svg>本サイトについて</button>
+          <button type="button" data-menu-page="links"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>各種リンク集</button>
+          <button type="button" data-menu-page="contact"><svg class="section-symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4ZM4 5l8 7 8-7"/></svg>お問い合わせ</button>
         </nav>
       </div>
       <nav id="toolsHome" aria-label="ツール一覧" hidden>
@@ -589,11 +561,11 @@
   <script src="./qa-environments-20261104.js?v=319"></script>
   <script src="./rulings-psychicker-rulings-20261123.js?v=610"></script>
   <script src="./rulings-rabbit-card-guard-and-four-20261124.js"></script>
-  <script src="./site-release.js?v=631"></script>
-  <script src="./menu-content.js?v=623"></script>
-  <script src="./recent-updates.js?v=631"></script>
+  <script src="./site-release.js?v=632"></script>
+  <script src="./menu-content.js?v=632"></script>
+  <script src="./recent-updates.js?v=632"></script>
   <script src="./management-ids.js?v=461"></script>
-  <script src="./contributors.js?v=627"></script>
+  <script src="./contributors.js?v=632"></script>
   <script src="./card-margins.js?v=630"></script>
   <script src="./card-image-previews.js?v=400"></script>
   <script src="./rulings-drill-to-heralds-20261205.js?v=329"></script>
@@ -603,7 +575,7 @@
   <script src="./rulings-virus-to-one-for-one-20261206.js?v=340"></script>
   <script src="./rulings-infernity-general-20261207.js?v=356"></script>
   <script src="./damage-step-guide-corrections.js?v=340"></script>
-  <script src="./navigation.js?v=603"></script>
+  <script src="./navigation.js?v=632"></script>
   <script src="./gallery.js?v=605"></script>
   <script src="./category-titles.js?v=629"></script>
   <script src="./favorites.js?v=623"></script>
@@ -722,7 +694,7 @@
   <script src="./rulings-update-v629.js?v=629"></script>
   <script src="./rulings-update-v630.js?v=631"></script>
   <script src="./credit-draw.js?v=609"></script>
-  <script src="./credit-cards.js?v=628"></script>
+  <script src="./credit-cards.js?v=632"></script>
   <script src="./destination-guide.js?v=629"></script>
   <script src="./guide-cards.js?v=623"></script>
   <script src="./humor-qa.js?v=556"></script>
@@ -731,14 +703,14 @@
   <meta data-offline-optional="./simulator-engine.js?v=596" data-feature="simulator">
   <meta data-offline-optional="./simulator.js?v=623" data-feature="simulator">
   <script src="./data-settings.js?v=623"></script>
-  <meta id="searchReadings" data-offline-core="./search-readings.json?v=631">
-  <script src="./archive-pages.js?v=605"></script>
-  <script src="./showcase.js?v=625"></script>
+  <meta id="searchReadings" data-offline-core="./search-readings.json?v=632">
+  <script src="./archive-pages.js?v=632"></script>
+  <script src="./showcase.js?v=632"></script>
   <script src="./app.js?v=629"></script>
   <script src="./decision-flow.js?v=623"></script>
 
 <script src="./reference-library.js?v=603"></script>
-<script src="./menu-guide.js?v=604"></script>
+<script src="./menu-guide.js?v=632"></script>
 <dialog id="noticeDialog" aria-labelledby="noticeTitle"><h2 id="noticeTitle">ご利用にあたって</h2><p>本サイトはファンメイドの非公式サイトです。掲載する遊戯王関連の画像・名称等の権利は各権利者に帰属します。掲載した裁定は参考資料です。イベントでは当日の運営・ジャッジの指示に従ってください。</p><button type="button" id="noticeClose">閉じて戻る</button></dialog>
 <script src="./menu-update.js?v=603"></script>
 

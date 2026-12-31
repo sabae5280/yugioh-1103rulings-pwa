@@ -1,18 +1,21 @@
 (() => {
   const root = document.documentElement;
   const standalone = root.dataset.archivePage;
-  const toggle = document.getElementById('themeToggle');
+  const picker = document.getElementById('themePicker');
   const meta = document.querySelector('meta[name="theme-color"]');
   function syncTheme() {
     const light = root.dataset.theme === 'light';
-    toggle.title = light ? 'ダークモードに切り替える' : 'ライトモードに切り替える';
-    toggle.setAttribute('aria-label', toggle.title);
+    for (const button of picker.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.palette === (light ? 'light' : 'dark')));
+    }
     meta.content = light ? '#eef3f6' : '#101316';
   }
-  if (toggle) {
+  if (picker) {
     syncTheme();
-    toggle.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    picker.addEventListener('click', event => {
+      const choice = event.target.closest('[data-palette]');
+      if (!choice) return;
+      root.dataset.theme = choice.dataset.palette;
       syncTheme();
       try { localStorage.setItem('gb-rulings:theme', root.dataset.theme); }
       catch { /* This tab still works if storage is disabled. */ }

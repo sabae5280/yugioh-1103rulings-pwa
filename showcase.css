@@ -22,7 +22,7 @@ html[data-theme="light"] #supervisorShowcase {
   --light: #ffffff;
   --floor: #5994a637;
 }
-#supervisorShowcase [hidden], #supervisorShowcase[hidden] { display: none; }
+#supervisorShowcase [hidden], #supervisorShowcase[hidden] { display: none !important; }
 #supervisorShowcase button {
   appearance: none;
   font: inherit;
@@ -94,113 +94,96 @@ html[data-theme="light"] #supervisorShowcase {
 #showcase-settings span { color: var(--muted); text-align: right; }
 #showcase-settings input { margin: 0; width: 100%; min-width: 0; height: 44px; accent-color: var(--accent-frame); }
 #showcase-settings button { grid-column: 1 / -1; justify-self: center; padding: 0 16px; color: var(--accent-frame); }
-.showcase-stage {
-  position: relative;
-  overflow: hidden;
-  height: calc(var(--panel-height, clamp(160px, 48vw, 298px)) + 2 * var(--lift, 10px) + 48px);
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-  background: radial-gradient(ellipse 60% 84% at 50% 65%,var(--light),transparent),var(--sky);
+#supervisorShowcase .showcase-actions .tier-toggle {
+  border-radius:24px; padding:0 14px; font-size:14px; font-weight:650;
 }
-.showcase-stage::before, .showcase-stage::after {
-  position: absolute;
-  content: "";
-  left: 50%;
-  transform: translateX(-50%);
-  pointer-events: none;
-  border-radius: 50%;
+#supervisorShowcase .showcase-actions .tier-toggle[aria-pressed=true] { background:var(--selected); }
+.showcase-stage {
+  position:relative; isolation:isolate; overflow:hidden; cursor:grab;
+  height:clamp(380px, 57vw, 530px); touch-action:pan-y pinch-zoom; user-select:none;
+  background:radial-gradient(ellipse at 50% 45%, #285071 0%, #10263d 41%, #070e1c 88%);
+}
+#supervisorShowcase[data-era="1209"] .showcase-stage {
+  background:radial-gradient(ellipse at 50% 45%, #4c528a, #182449 46%, #080f1c 88%);
+}
+#supervisorShowcase[data-era="1402"] .showcase-stage {
+  background:radial-gradient(ellipse at 50% 45%, #414b70, #21213d 44%, #100e1b 90%);
+}
+.showcase-stage::before, .showcase-stage::after, .showcase-camera::before {
+  content:''; position:absolute; pointer-events:none;
 }
 .showcase-stage::before {
-  width: 115%;
-  height: 48%;
-  bottom: -13%;
-  background: radial-gradient(ellipse closest-side,var(--floor),transparent);
+  inset:0; opacity:.68;
+  background:radial-gradient(circle at 14% 29%,#fff 0 .75px,transparent 1.25px) 0 0/97px 103px,
+    radial-gradient(circle at 77% 81%,#89d8ff 0 1px,transparent 1.6px) 0 0/181px 139px,
+    radial-gradient(circle at 67% 12%,#fff9 0 .6px,transparent 1.2px) 0 0/63px 79px;
 }
-.showcase-stage::after {
-  width: calc(1.6 * var(--panel-width));
-  height: 28px;
-  bottom: calc(6px + var(--lift));
-  background: radial-gradient(ellipse closest-side,#0007144a,transparent);
+.showcase-stage::after, .showcase-camera::before {
+  inset:16% 11%; border:1px solid #a0dbff38; border-radius:50%;
+  box-shadow:inset 0 0 24px #63bcff08, 0 0 24px #63bcff08;
 }
-.showcase-camera { position: absolute; inset: 0; z-index: 1; }
-.showcase-ring {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: var(--panel-width);
-  height: var(--panel-height);
-  transform-style: preserve-3d;
+.showcase-camera::before { inset:18% 10%; border-color:#8cc6ff1a; transform:rotate(-8deg); }
+.showcase-stage.dragging { cursor:grabbing; }
+.showcase-camera { position:absolute; inset:0; }
+.showcase-cast {
+  display:flex; position:absolute; z-index:100; left:50%; top:48%;
+  height:37%; width:46%; transform:translate(-50%,-50%);
+  justify-content:center; align-items:center; gap:0; pointer-events:none;
+  filter:drop-shadow(0 8px 11px #060b19bb) drop-shadow(0 0 16px #58c9ff38);
 }
-#supervisorShowcase .showcase-card {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  cursor: pointer;
-  color: #f8fbff;
-  text-align: left;
+.showcase-cast img { min-width:0; max-width:100%; height:100%; object-fit:contain; }
+.showcase-cast img+img { height:82%; transform:translateY(-6%); }
+.showcase-card {
+  position:absolute; top:50%; left:50%; width:var(--panel-width);
+  cursor:pointer; will-change:transform,opacity;
 }
-.showcase-stage.dragging, #supervisorShowcase .dragging .showcase-card { cursor: grabbing; }
-.showcase-card > span {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: clamp(9px, var(--panel-width) * .075, 18px);
-  background: linear-gradient(145deg,#314862 0%,#132437 40%,#0b1422 100%);
-  box-shadow: 0 12px 18px -8px #00081599, 0 2px 5px #040c1b3d;
-  pointer-events: none;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+.showcase-face {
+  display:block; overflow:hidden; border-radius:14px; border:1px solid #c9e9ff75;
+  background:linear-gradient(140deg,#273c55f5,#091629e8); color:white;
+  box-shadow:0 5px 16px #03071280,inset 0 1px #fff3;
 }
-.showcase-card .showcase-back {
-  transform: rotateY(180deg);
-  opacity: .68;
-  background: linear-gradient(#11202f38,#0c172871),var(--museum-card-back);
+.front .showcase-face, .showcase-card:hover .showcase-face {
+  border-color:#94f3ff; box-shadow:0 0 0 2px #79e8ff2e,0 5px 24px #49cdff4a;
 }
-.showcase-face::after, .showcase-back::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px #cdefff52, inset 0 1px 1px #ffffff40;
-  background: rgb(3 12 22 / var(--shade, 0));
+.showcase-caption span { display:none; }
+.showcase-art { display:block; position:relative; aspect-ratio:16/9; }
+.showcase-art img { display:block; width:100%; height:100%; object-fit:contain; }
+.showcase-art.credit-recruiting::after { content:'有識者募集中'; position:absolute; inset:0; display:grid; place-items:center; background:#071320aa; color:white; font-weight:700; }
+.showcase-caption { display:block; text-align:center; padding:5px 3px; font-size:clamp(12px,1.5vw,15px); line-height:1.3; }
+.showcase-caption strong.long { font-size:.82em; }
+#showcase-tiers { padding:8px clamp(6px,1.5vw,18px) 14px; }
+#showcase-tiers section { display:grid; grid-template-columns:clamp(30px,5vw,50px) 1fr; gap:10px; padding:12px 0; }
+#showcase-tiers section + section { border-top:1px solid var(--edge); }
+#showcase-tiers h3 {
+  display:grid; place-items:center; margin:0; height:100%; min-height:48px;
+  font:750 clamp(20px,3vw,28px) system-ui; border-radius:10px; background:var(--rank,#c4d0df); color:#111c2c;
 }
-.showcase-number {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 7%;
-  color: #ccdae7;
-  font-size: clamp(9px, var(--panel-width) * .067, 14px);
-  letter-spacing: .05em;
-  height: 17%;
+#showcase-tiers [data-rank=S] { --rank:#ff959b; }
+#showcase-tiers [data-rank=A] { --rank:#ffc284; }
+#showcase-tiers [data-rank=B] { --rank:#f8df88; }
+#showcase-tiers [data-rank=C] { --rank:#99e4cc; }
+#showcase-tiers [data-rank=Z] { --rank:#c9b7fe; margin-top:8px; }
+#showcase-tiers section > div { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(42%,138px),1fr)); gap:10px; }
+#supervisorShowcase #showcase-tiers button {
+  display:flex; flex-direction:column; border:1px solid var(--edge); background:var(--navy);
+  overflow:hidden; text-align:center; min-width:0; line-height:1.35;
 }
-.showcase-number b { color: #a7f1f1; font-weight: 750; letter-spacing: .11em; }
-.showcase-art {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: linear-gradient(125deg,#233c52,#3c596f 50%,#1c364c);
+#showcase-tiers img { width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+#showcase-tiers strong { margin:auto; padding:6px 2px; font-size:clamp(.72rem,2.8vw,.85rem); }
+#showcase-tiers .seeking img { opacity:.48; }
+#showcase-tiers .seeking strong::after { content:'　募集中'; font-weight:400; }
+#supervisorShowcase #showcase-tiers button:hover { border-color:var(--accent-frame); }
+@media (max-width:680px) {
+  #supervisorShowcase .showcase-head { padding-inline:10px; column-gap:4px; }
+  #supervisorShowcase .showcase-head h2 { letter-spacing:0; font-size:15px; }
+  #supervisorShowcase .showcase-actions .tier-toggle { padding:0 10px; }
+  .showcase-environments { width:100%; order:1; }
 }
-.showcase-art img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.showcase-caption {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex: 1;
-  padding: 0 7%;
-  gap: 4px;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-  font-size: clamp(11px, var(--panel-width) * .11, 24px);
+@media (max-width:372px) {
+  #supervisorShowcase .showcase-head h2 { font-size:14px; }
+  #supervisorShowcase h2 .section-symbol { display:none; }
+  .showcase-actions { gap:2px; }
 }
-.showcase-caption strong { letter-spacing: .015em; }
-.showcase-caption strong.long { font-size: .82em; }
-.showcase-caption span { font-size: max(10px, .76em); color: #bdd4e4; }
 .showcase-controls {
   justify-content: center;
   border-top: 1px solid var(--edge);

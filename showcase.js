@@ -1,9 +1,28 @@
-// One lightweight, reusable cylinder. Logical positions continue across full turns.
+// Project the rotating banners onto the stage. The central figures stay upright.
 (() => {
   const root = document.getElementById('supervisorShowcase');
   const find = selector => root.querySelector(selector);
   const stage = find('.showcase-stage');
-  const camera = find('.showcase-camera');
+  const cast = find('.showcase-cast');
+  const tiers = find('#showcase-tiers');
+  const tierButton = find('.tier-toggle');
+  const controls = find('.showcase-controls');
+  const figures = {
+    '1103': [['images/showcase/rabbit.webp', '救助ウサギ'], ['images/showcase/angel.webp', 'サイコロ天使']],
+    '1209': [['images/showcase/batel.webp', '魔法使いの男の子']],
+    '1402': [['images/showcase/aura.webp', 'ホログラム剣士とチビ炎ドラゴン']]
+  };
+  // A null group collects everything not named in another row.
+  const ranks = {
+    '1103': {
+      S: ['代行天使', 'ラギア'], A: ['HERO'],
+      B: ['六武衆', 'クイック', '暗黒界', 'カラクリ', 'TGガジェット', 'デブリ・ジャンド'],
+      C: ['水シンクロ', 'BF', 'インフェルニティ', '墓守', 'マシンガジェ'],
+      D: null, Z: ['特殊ギミック・難解系', 'サイドデッキパーツ']
+    },
+    '1209': { S: ['ヴェルズ'], A: ['水精鱗', 'セイクリッド'], B: ['炎星', '魔導', '甲虫装機'], C: null }
+  };
+  let currentEra;
   const ring = find('.showcase-ring');
   const play = find('.showcase-play');
   const open = find('.showcase-open');
@@ -14,11 +33,11 @@
   const wrap = (i, n) => ((i % n) + n) % n;
   const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
   const options = {
-    slots: ['表示枚数', matchMedia('(min-width: 700px)').matches ? 10 : 7, 5, 11, 1, '枚'],
-    radius: ['半径', 100, 100, 140, 5, '%'],
-    gap: ['間隔', 16, 0, 30, 1, '%'],
+    slots: ['表示枚数', matchMedia('(min-width: 700px)').matches ? 8 : 6, 5, 11, 1, '枚'],
+    radius: ['半径', 100, 80, 105, 5, '%'],
+    gap: ['間隔', 10, 0, 30, 1, '%'],
     speed: ['回転速度', 1, .25, 2, .25, '倍'],
-    tilt: ['カメラ角度', 0, -15, 15, 1, '°'],
+    tilt: ['傾き', 0, -12, 12, 1, '°'],
     perspective: ['遠近感', 6, 3, 12, .5, '倍']
   };
   const config = {};
@@ -37,6 +56,15 @@
 
   function selectEra(era) {
     cancelDrag();
+    currentEra = era;
+    cast.replaceChildren(...figures[era].map(([src, label]) => {
+      const image = new Image();
+      image.alt = label;
+      image.draggable = false;
+      image.src = src;
+      return image;
+    }));
+    root.dataset.era = era;
     position = 0;
     shown = glide = null;
     last = 0;
@@ -45,29 +73,76 @@
       button.setAttribute('aria-pressed', String(era === button.dataset.showcaseEnv));
     }
     for (const cell of cells) cell.index = null;
-    layout();
-    schedule();
+    tierButton.hidden = !ranks[era];
+    showTiers(!tiers.hidden && !tierButton.hidden);
   }
+
+  function showTiers(active) {
+    stage.hidden = controls.hidden = play.hidden = adjust.hidden = active;
+    if (active) {
+      settings.hidden = true;
+      adjust.setAttribute('aria-expanded', 'false');
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+    tierButton.setAttribute('aria-pressed', String(active));
+    tierButton.textContent = active ? '立体表示' : 'Tier表';
+    tiers.hidden = !active;
+    tiers.replaceChildren();
+    if (!active) { last = 0; layout(); schedule(); return; }
+    const groups = ranks[currentEra];
+    const named = new Set(Object.values(groups).flat());
+    for (const [rank, names] of Object.entries(groups)) {
+      const row = document.createElement('section');
+      row.dataset.rank = rank;
+      const title = document.createElement('h3');
+      title.textContent = rank;
+      title.setAttribute('aria-label', 'Tier ' + rank);
+      const grid = document.createElement('div');
+      const members = names ? names.map(name => items.find(p => p.deck === name)).filter(Boolean)
+        : items.filter(p => !named.has(p.deck));
+      for (const person of members) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.key = person.key;
+        const image = new Image();
+        image.alt = '';
+        image.loading = 'lazy';
+        image.src = person.preview;
+        const name = document.createElement('strong');
+        name.textContent = person.title;
+        button.setAttribute('aria-label', person.title + '　' + person.speaker);
+        if (person.recruiting) button.classList.add('seeking');
+        button.append(image, name);
+        button.onclick = () => directory.open(person);
+        grid.append(button);
+      }
+      row.append(title, grid);
+      tiers.append(row);
+    }
+  }
+  tierButton.onclick = () => {
+    if (!items) selectEra(directory.environments[0]);
+    showTiers(tiers.hidden);
+  };
 
   function makeCell() {
     const el = document.createElement('div');
     el.className = 'showcase-card';
-    el.setAttribute('aria-hidden', 'true'); // One keyboard stop for the whole cylinder.
+    el.setAttribute('aria-hidden', 'true'); // One keyboard stop for the whole orbit.
     el.innerHTML = `<span class="showcase-face">
-      <span class="showcase-number"><b></b><span></span></span>
       <span class="showcase-art"><img alt="" decoding="async" fetchpriority="low" draggable="false"></span>
       <span class="showcase-caption"><strong></strong><span></span></span>
-    </span><span class="showcase-back"></span>`;
+    </span>`;
     const image = el.querySelector('img');
     image.onerror = () => { image.hidden = true; };
     const cell = { el, image, face: el.querySelector('.showcase-face'),
-      caption: el.querySelector('strong'), speaker: el.querySelector('.showcase-caption span'),
-      number: el.querySelector('.showcase-number span'), era: el.querySelector('b') };
+      caption: el.querySelector('strong'), speaker: el.querySelector('.showcase-caption span') };
     el.onclick = () => {
       // Follow the shorter route even when the same deck appears on both sides.
       const steps = cell.slot - position;
       const choice = steps - Math.sign(steps) * Math.ceil(Math.abs(steps) / items.length - .5) * items.length;
-      if (!playing && !glide && Math.abs(steps) < .01) open.click();
+      if (Math.abs(steps) <= .5) open.click();
       else settle(Math.round(position + choice));
     };
     return cell;
@@ -77,8 +152,6 @@
     const item = items[index];
     cell.index = index;
     cell.el.dataset.key = item.key;
-    cell.era.textContent = item.key.split('-')[0];
-    cell.number.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
     cell.caption.textContent = item.title;
     cell.caption.classList.toggle('long', item.title.length > 8);
     cell.speaker.textContent = item.speaker;
@@ -89,62 +162,70 @@
 
   function layout() {
     if (!width || !items?.length) return;
-    const n = config.slots;
-    angle = 360 / n;
-    // Inradius of an n-sided polygon in card widths. Fit the projected outer
-    // vertices inside the stage, even at the midpoint of a turn.
-    const ratio = (1 + config.gap / 100) * config.radius / 200 / Math.tan(Math.PI / n);
-    const p = config.perspective;
-    const outer = Math.hypot(ratio, .5);
-    const span = 2 * p * outer / Math.sqrt((p + ratio) ** 2 - outer ** 2);
-    const w = Math.min(240, width * .94 / span);
-    const h = Math.max(160, w * 1.24);
-    pitch = w * (1 + config.gap / 100) * config.radius / 100;
-    radius = w * ratio;
+    const n = Math.min(items.length, config.slots);
+    const count = settings.querySelector('input');
+    count.disabled = items.length <= 5;
+    count.max = Math.max(5, Math.min(options.slots[3], items.length));
+    count.value = n;
+    count.setAttribute('aria-valuetext', n+'枚');
+    count.nextElementSibling.textContent = n+'枚';
+    angle = 2 * Math.PI / n;
+    const w = Math.min(195, width * (width < 540 ? .335 : .25)) * (1.05 - config.gap / 200) * Math.min(1, Math.sqrt((width < 540 ? 6 : 8) / n));
+    pitch = .94 * w;
+    radius = (width / 2 - w * .43) * config.radius / 100;
     stage.style.setProperty('--panel-width', w + 'px');
-    stage.style.setProperty('--panel-height', h + 'px');
-    stage.style.setProperty('--lift', Math.sin(Math.abs(config.tilt) * Math.PI / 180) * radius + 'px');
-    camera.style.perspective = (p * w) + 'px';
     if (cells.length !== n) {
       cells = Array.from({length:n}, makeCell);
       ring.replaceChildren(...cells.map(cell => cell.el));
     }
-    cells.forEach((cell, i) => {
-      cell.el.style.transform = `rotateY(${angle * i}deg) translateZ(${radius}px)`;
-    });
     draw();
   }
 
   function draw() {
-    if (!cells.length) return;
+    if (!cells.length || stage.hidden) return;
     const n = cells.length;
     const nearest = Math.round(position);
-    ring.style.transform = `translateZ(${-radius}px) rotateX(${config.tilt}deg) rotateY(${-position * angle}deg)`;
+    const height = stage.clientHeight;
+    if (!height) return;
+    const tilt = config.tilt * Math.PI / 180;
     cells.forEach((cell, i) => {
-      // Only swap images at the back, where the reverse side is facing out.
       cell.slot = i + n * Math.round((position - i) / n);
       const index = wrap(cell.slot, items.length);
       if (cell.index !== index) fill(cell, index);
-      const depth = (1 - Math.cos((cell.slot - position) * 2 * Math.PI / n)) / 2;
-      cell.face.style.opacity = String(1 - depth * .56);
-      cell.face.style.setProperty('--shade', String(depth * .7));
+      const lon = (cell.slot - position) * angle;
+      const lat = Math.sin(2 * lon) * .075;
+      const x = Math.cos(lat) * Math.sin(lon);
+      const z = Math.cos(lat) * Math.cos(lon);
+      const y = Math.sin(lat);
+      // Incline the orbit so the front banner sits below the faces, then project depth.
+      const dx = x * radius;
+      const dy = (z * .333 + y * .22) * height;
+      const scale = (.79 + .21 * z) * 6 / (6 + (1 - z) * (6 / config.perspective - 1) * .45);
+      const el = cell.el;
+      el.style.transform = 'translate(-50%,-50%) translate(' +
+        (dx * Math.cos(tilt) - dy * Math.sin(tilt)) + 'px,' +
+        (dy * Math.cos(tilt) + dx * Math.sin(tilt)) + 'px) scale(' + scale + ')';
+      el.style.zIndex = String(100 + Math.round(90 * z));
+      el.style.opacity = String(.78 + .22 * z);
+      el.classList.toggle('front', nearest === cell.slot);
     });
     const selected = items[wrap(nearest, items.length)];
     if (shown !== selected) {
       shown = selected;
       open.dataset.key = shown.key;
+      open.querySelector('span').textContent = shown.speaker + '　詳細を見る';
       open.querySelector('strong').textContent = shown.title;
       open.setAttribute('aria-label', '【' + shown.title + '】' + shown.speaker + 'の詳細を見る');
     }
   }
 
   function schedule() {
-    if (frame || !inside || document.hidden || !cells.length) return;
+    if (!tiers.hidden || frame || !inside || document.hidden || !cells.length) return;
     if (playing || glide || drag?.horizontal) frame = requestAnimationFrame(tick);
   }
   function tick(now) {
     frame = 0;
-    if (!inside || document.hidden) return;
+    if (!tiers.hidden || !inside || document.hidden) return;
     if (drag) {
       if (drag.horizontal) draw();
       return;
@@ -273,7 +354,7 @@
       input.setAttribute('aria-valuetext', input.value + unit);
     };
     update();
-    defaults.push(() => { input.value = input.defaultValue; update(); });
+    defaults.push(() => { input.max = max; input.value = input.defaultValue; update(); });
     input.oninput = () => { update(); layout(); };
     settings.append(row);
   }
@@ -296,6 +377,7 @@
       return;
     }
     if (!items) selectEra(directory.environments[0]);
+    else if (!stage.hidden) draw();
     schedule();
   }
   setPlaying(playing);
