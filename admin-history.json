@@ -1,6 +1,34 @@
 {
-  "sourceCommit": "34794b0f3b238538e8336332d66f228ddda6c8a2",
+  "sourceCommit": "20db84a4b87ddc3f6e6ba44ac9822b841f1e7303",
   "entries": [
+    {
+      "sha": "20db84a4b87ddc3f6e6ba44ac9822b841f1e7303",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-31T20:26:45+09:00",
+      "date": "2026-12-31T20:26:45+09:00",
+      "message": "v637 X－セイバー３枚と攻守の重ね掛け解説を追加、Q&Aと名称ターン1を更新\n\n実装担当：Codex\n変更内容：ヒュンレイ、ガルセム、ガラハドを追加。攻守の詳細解説と早見表を76件の概要から参照可能にし、冥王竜ヴァンダルギオンとジュラック・グアイバの裁定、ハーピィ関連３枚のタグを更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "card-abpf-jp026.webp",
+        "card-abpf-jp044.webp",
+        "card-dt02-jp024.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-margins.js",
+        "card-profile.js",
+        "damage-step.html",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-update-v637.js",
+        "search-readings.json",
+        "site-release.js",
+        "stat-overlap.webp",
+        "sw.js"
+      ]
+    },
     {
       "sha": "34794b0f3b238538e8336332d66f228ddda6c8a2",
       "author": "sabae5280",

@@ -1,4 +1,10 @@
 window.RECENT_UPDATES = [
+  {"date":"2026-12-31","batch":"2026-12-31-v638","implementer":"Codex","card":"セイバー・スラッシュ","change":"カード追加","summary":"破壊する枚数を決める時点と、相手の表側表示のカードが少ない場合を掲載。","qaIds":["R-SS638Q01","R-SS638Q02","R-SS638Q03"]},
+  {"date":"2026-12-31","batch":"2026-12-31-v638","implementer":"Codex","card":"セイバー・ホール","change":"カード追加","summary":"召喚を無効にできる範囲と《昇天の角笛》へのリンクを掲載。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v638","implementer":"Codex","card":"XX－セイバー フォルトロール","change":"カード追加","summary":"自身の特殊召喚の手順と墓地から特殊召喚する効果を掲載。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v638","implementer":"Codex","card":"X－セイバー ソウザ","change":"カード追加","summary":"得られる２つの効果と《N・グラン・モール》との戦闘時の処理を掲載。","qaIds":["R-XS638Q01","R-XS638Q02","R-XS638Q03"]},
+  {"date":"2026-12-31","batch":"2026-12-31-v638","implementer":"Codex","card":"XX－セイバー レイジグラ","change":"カード追加","summary":"墓地から手札に加える効果の対象と発動タイミングを掲載。"},
+  {"date":"2026-12-31","batch":"2026-12-31-v638","implementer":"Codex","card":"アマゾネスの賢者","change":"カード追加","summary":"攻撃後に魔法・罠カードを破壊する効果と発動条件を掲載。","qaIds":["R-AS638Q01","R-AS638Q02"]},
   {"date":"2026-12-31","batch":"2026-12-31-v637","implementer":"Codex","card":"XX－セイバー ヒュンレイ","change":"カード追加","summary":"シンクロ召喚時の破壊効果と《スターライト・ロード》の発動条件を掲載。","qaIds":["R-HY6S8X23"]},
   {"date":"2026-12-31","batch":"2026-12-31-v637","implementer":"Codex","card":"XX－セイバー ガルセム","change":"カード追加","summary":"効果で破壊された場合の手札補充と自身の攻撃力の上昇を掲載。"},
   {"date":"2026-12-31","batch":"2026-12-31-v637","implementer":"Codex","card":"X－セイバー ガラハド","change":"カード追加","summary":"戦闘時の攻撃力の変動と攻撃を無効にする効果を掲載。","qaIds":["R-GL4X7C01","R-GL4X7C02"]},
