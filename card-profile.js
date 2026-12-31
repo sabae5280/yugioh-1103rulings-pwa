@@ -273,6 +273,7 @@ window.GBProfile = (() => {
       const detail = unclassifiedNotes[term.slice(unclassifiedPrefix.length)];
       if (detail) return detail + '（本サイトの細分類）';
     }
+    if (term.endsWith('で適用')) return term.slice(0, -3) + 'で継続して適用する効果です。チェーンブロックを作りません。';
     if (term === '手札または墓地で発動') return '発動する時に、このカードが手札か墓地にある必要があります。';
     if (term === '墓地または除外状態で発動') return '墓地へ送られた場合は墓地で、表側で除外された場合は除外状態で発動します。';
     if (term === '手札・墓地・除外状態で発動') return 'フィールドを離れたこのカードが手札に戻った場合は手札で、墓地へ送られた場合は墓地で、表側で除外された場合は除外状態で発動します。';
@@ -384,7 +385,7 @@ window.GBProfile = (() => {
     const tags = row.hideActivationLabel && row.type === 'カードの発動' ? [] : [badge(row.type, row.tone || 'active', row.icon)];
     if (row.lingering && row.type !== '残存効果') tags.push(badge('残存効果', 'residual', 'layers'));
     if (row.delayed && row.type !== '残存効果による処理') tags.push(badge('残存効果による処理', 'residual', 'layers'));
-    if (row.location) tags.push(badge(row.location + 'で発動', 'place', row.location === 'フィールド' ? 'board' : 'zone'));
+    if (row.location) tags.push(badge(row.location + (row.type === '永続効果' ? 'で適用' : 'で発動'), 'place', row.location === 'フィールド' ? 'board' : 'zone'));
     if (row.targets != null) {
       const equip = row.equips || (d.stats.kind === '装備魔法' && (row.type === 'カードの発動' || row.activation));
       let label = targetLabels[row.targets] || (row.targets ? '対象を取る' : '対象を取らない');
@@ -397,6 +398,7 @@ window.GBProfile = (() => {
     // The summoned monster can differ from the activation target, or be summoned by a later non-chain process.
     if (row.afterSummonTarget) tags.push(badge('特殊召喚後も対象に取り続ける', 'target', 'target', undefined, row.afterSummonTarget));
     if (row.chain != null) tags.push(badge(row.chain ? 'チェーンブロックを作る' : 'チェーンブロックを作らない', 'rule', 'chain'));
+    if (row.applyFromStep) tags.push(badge('ダメステ適用開始：' + damageSteps[row.applyFromStep][0], 'ds', 'damage', row.applyFromStep));
     if (row.damageStep) {
       const step = damageSteps[row.damageStep] ? row.damageStep : '';
       const label = 'ダメステ発動可' + (step ? '：' + damageSteps[step][0] : '');
@@ -448,7 +450,7 @@ window.GBProfile = (() => {
     return overview.split(/^【(?!基本情報)/m, 1)[0]
       .replace(/\[\[(?:補足:.*?|表)\]\][\s\S]*?\[\[\/(?:補足|表)\]\]/g, '')
       .split(/\r?\n/).map(line => line.trim())
-      .filter(line => line && line !== '▷ステータスの変動と効果の無効化については、【自身の効果によるステータスの変動と効果の無効化】を参照。' && line !== '▷破壊耐性と身代わり効果の適用順については、【破壊耐性と身代わり効果】を参照。' && !/^(?:【|[─━—–－ｰー_=]{3}|－区切り線－)/.test(line))
+      .filter(line => line && line !== '▷攻撃力・守備力を一定の数値にする効果が重ねて適用された場合の処理については、【攻守を指定した数値に変える効果の重ね掛け】を参照。' && line !== '▷ステータスの変動と効果の無効化については、【自身の効果によるステータスの変動と効果の無効化】を参照。' && line !== '▷破壊耐性と身代わり効果の適用順については、【破壊耐性と身代わり効果】を参照。' && !/^(?:【|[─━—–－ｰー_=]{3}|－区切り線－)/.test(line))
       .map(line => line.replace(/^[■▶▷・\uFE0E\uFE0F\s]+/, '').trim());
   }
 
