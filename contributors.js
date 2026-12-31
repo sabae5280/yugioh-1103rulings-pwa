@@ -246,7 +246,7 @@
     });
   }
   window.ArchiveContributors = {
-    environments, entries,
+    environments, entries, bannerFiles,
     open(person) {
       featured = person;
       try { window.ArchivePages.credit(person.key); }
@@ -295,6 +295,38 @@
     const drawer = root.closest(".site-menu__drawer");
     const gallery = dialog.querySelector(".credit-gallery");
     const art = dialog.querySelector(".credit-art img");
+    // Keep normal directory pages recipe-first. The corridor opens on the selected artwork.
+    const fromHall = Boolean(featured);
+    const variants = document.createElement("div");
+    variants.className = "credit-variants";
+    const copyRecipe = document.createElement("button");
+    copyRecipe.type = "button";
+    copyRecipe.className = "credit-copy-recipe";
+    if (fromHall) {
+      art.parentElement.after(variants);
+      dialog.querySelector(".credit-links").after(copyRecipe, gallery);
+    }
+    let copiedTimer;
+    copyRecipe.onclick = async () => {
+      const text = gallery.recipeText?.();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyRecipe.textContent = "コピーしました";
+        clearTimeout(copiedTimer);
+        copiedTimer = setTimeout(() => { copyRecipe.textContent = "レシピをコピー"; },1800);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.readOnly = true;
+        area.setAttribute("aria-label","レシピを選択してコピー");
+        area.style.cssText = "display:block;width:100%;height:10em;font-size:16px";
+        copyRecipe.after(area);
+        area.focus();
+        area.select();
+        area.onblur = () => area.remove();
+      }
+    };
     let unmount;
     let gridScroll = 0;
 
@@ -315,6 +347,29 @@
         if (back) back.textContent = view.section ? "サンプルレシピに戻る" : "監修カードに戻る";
       });
       const banner = art;
+      if (fromHall) {
+        clearTimeout(copiedTimer);
+        copyRecipe.textContent = "レシピをコピー";
+        copyRecipe.hidden = !gallery.recipeText;
+        variants.replaceChildren();
+        variants.hidden = !(person.banners?.length > 1);
+        if (!variants.hidden) person.banners.forEach((name, k) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          const files = bannerFiles(name);
+          button.setAttribute("aria-label","絵柄 "+(k+1)+" / "+person.banners.length);
+          button.setAttribute("aria-pressed",String(files.detail === person.detail));
+          button.onclick = () => {
+            Object.assign(person,files);
+            banner.style.backgroundImage = 'url("'+files.preview+'")';
+            banner.onerror = () => { banner.onerror = null; banner.src = files.preview; };
+            banner.src = files.detail;
+            grid.children[index].querySelector("img").src = files.preview;
+            for (const dot of variants.children) dot.setAttribute("aria-pressed",String(dot===button));
+          };
+          variants.append(button);
+        });
+      }
       banner.style.backgroundImage = `url("${person.preview}")`;
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
       banner.src = person.detail;

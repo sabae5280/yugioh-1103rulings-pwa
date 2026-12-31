@@ -1742,7 +1742,7 @@ const recipes1103 = new Map([
 const deckTitle = name => name === "D" ? "ディフォーマー" : name;
 const active1103 = root => root.querySelector("#creditTab1103")?.getAttribute("aria-selected") === "true";
 
-// The home carousel and directory must resolve the same URL, including pending recipes.
+// The home gallery and directory must resolve the same URL, including pending recipes.
 window.archiveCreditInfo = (era, person) => {
   const galleryKey = person.gallery || (era === "1103" && recipes1103.get(person.deck));
   return {
@@ -1902,11 +1902,25 @@ window.mountCreditCards = function(host, person, onOpen) {
     events.abort();
     cancelDeal?.();
     delete host.restoreView;
+    delete host.recipeText;
     root.replaceChildren();
     host.hidden = true;
     host.classList.remove("expanded");
   };
   if (!data.length) return cleanup;
+
+  // Read the current variant at copy time (e.g. pure or Genex Mermail).
+  if (recipe) host.recipeText = () => {
+    const labels = {Main:"メイン", Side:"サイド", Extra:"エクストラ"};
+    const variant = variants.find(item => item.key === variantKey)?.label;
+    const caption = "【"+deckName+"】"+(variant || "")+"（"+era+"環境）";
+    const lines = [caption, person.recruiting ? person.speaker : "監修　"+person.speaker];
+    for (const [key, rows] of Object.entries(recipe)) {
+      const count = rows.reduce((sum, [,n]) => sum+n, 0);
+      lines.push("", labels[key]+"デッキ（"+count+"枚）", ...rows.map(([name,n])=>name+" ×"+n));
+    }
+    return lines.join("\n");
+  };
 
   const trial = recipe && window.mountCreditDraw({
     box, getMain: () => main, showFace, icon, reduced, signal
