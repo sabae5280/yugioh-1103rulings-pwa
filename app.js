@@ -540,6 +540,37 @@ window.applyDisclosureUpdates615(allRulings);
 window.applyCopyEdits623(allRulings);
 window.applyUpdates628(allRulings);
 window.linkStatOverlap(allRulings);
+
+// 分類はカード自身の種別から取得する。共通ページでは収録カード全体を対象にする。
+const monsterClasses = filterGroups.find(group => group.id === 'monsterTags').options;
+const classNames = { 通常: '通常モンスター', トークン: '通常モンスター', 効果: '効果モンスター', リバース: 'リバース効果' };
+function syncSearchClasses(item) {
+  const records = window.GBCardRecords?.[item.name];
+  if (!records?.length) return;
+  const kind = records[0].stats.kind;
+  if (item.type === 'spell') {
+    item.spellType = kind;
+    return;
+  }
+  if (item.type === 'trap') {
+    item.trapType = kind;
+    delete item.spellType;
+    return;
+  }
+  const tags = new Set();
+  for (const record of records) {
+    for (const part of record.stats.kind.split(/[／・]/)) {
+      tags.add(classNames[part] || part);
+    }
+    // 旧テキストでのみリバース効果と分かるカードも含める。
+    if (Object.values(record.texts || {}).some(text => /リバース[：:]/.test(text))) tags.add('リバース効果');
+  }
+  const extra = (item.monsterTags || []).filter(tag =>
+    !monsterClasses.includes(tag) && !['リバース', 'エクシーズ・効果モンスター'].includes(tag));
+  item.monsterTags = [...monsterClasses.filter(tag => tags.has(tag)), ...extra];
+}
+allRulings.forEach(syncSearchClasses);
+
 const merrowCard = allRulings.find(item => item.name === "イビリチュア・メロウガイスト");
 
 const relatedCardsByName = new Map(allRulings.map((item) => [normalize(item.name), new Map()]));
@@ -1764,7 +1795,8 @@ function advancedFilterMatches(item) {
   for (const group of filterGroups) {
     const selected = advancedSelections.get(group.id);
     if (!selected?.size) continue;
-    const values = ['rulingTerms', 'monsterTags', 'otherTags'].includes(group.id) ? filterTagsFor(item) : [item[group.id]].filter(Boolean);
+    const values = group.id === 'monsterTags' ? (item.monsterTags || [])
+      : ['rulingTerms', 'otherTags'].includes(group.id) ? filterTagsFor(item) : [item[group.id]].filter(Boolean);
     if (!values.some(value => selected.has(value))) return false;
   }
   return true;

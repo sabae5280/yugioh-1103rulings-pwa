@@ -1,6 +1,25 @@
 {
-  "sourceCommit": "9f67fb6b5722f946c8155e42b8cfa92b81c38748",
+  "sourceCommit": "edc8b21e750865c9cae492bcdefdce1a6e428d43",
   "entries": [
+    {
+      "sha": "edc8b21e750865c9cae492bcdefdce1a6e428d43",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2026-12-31T22:05:16+09:00",
+      "date": "2026-12-31T22:05:16+09:00",
+      "message": "v639 監修デッキ２件とデス・ラクーダの効果タグを更新\n\n実装担当：Codex\n変更内容：1103環境のジェムナイトとヴォルカニックダークのレシピを変更。デス・ラクーダの両版のタグを統一し、反転召喚時の効果にダメステ発動不可を付けないルールを追記。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "card-effect-rows.js",
+        "credit-cards.js",
+        "index.html",
+        "recent-updates.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9f67fb6b5722f946c8155e42b8cfa92b81c38748",
       "author": "igaiundine",

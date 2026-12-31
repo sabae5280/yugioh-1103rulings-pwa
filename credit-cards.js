@@ -1635,20 +1635,28 @@ function cardData(name) {
     en:record?.en || "", kind:s.kind || "", stats, qa:rulingEntries(card).length, img };
 }
 
-// メイン・サイド・EXごとに、種類 → 採用枚数の多い順 → レベル・ランクの高い順で表示。
+// メイン・サイド・EXごとに、種類 → 採用枚数の多い順 → レベル・ランクの高い順で表示。EXの種類は融合 → シンクロ → エクシーズ。
 const recipeTypeOrder = { monster: 0, spell: 1, trap: 2 };
-function recipeCards(entries) {
+const extraTypes = ["融合", "シンクロ", "エクシーズ"];
+function recipeGroup(card, key) {
+  if (key !== "Extra") return recipeTypeOrder[card.type] ?? 3;
+  const index = extraTypes.findIndex(type => card.kind.includes(type));
+  return index < 0 ? extraTypes.length : index;
+}
+function recipeRows(entries, key) {
   const counts = new Map();
   for (const [name, copies] of entries) {
     counts.set(name, (counts.get(name) || 0) + copies);
   }
   return Array.from(counts, ([name, copies]) => ({ card: cardData(name), copies }))
     .sort((a, b) =>
-      recipeTypeOrder[a.card.type] - recipeTypeOrder[b.card.type] ||
+      recipeGroup(a.card, key) - recipeGroup(b.card, key) ||
       b.copies - a.copies ||
       b.card.levelOrRank - a.card.levelOrRank
-    )
-    .flatMap(({ card, copies }) => Array(copies).fill(card));
+    );
+}
+function recipeCards(entries, key = "Main") {
+  return recipeRows(entries, key).flatMap(({ card, copies }) => Array(copies).fill(card));
 }
 
 // Show the card name for missing scans. Reserve full-resolution requests for the zoomed card.
@@ -1868,12 +1876,7 @@ window.mountCreditCards = function(host, person, onOpen) {
   let main = recipe && recipeCards(recipe.Main);
   function sectionData(key) {
     if (!recipe) return (galleries[person.gallery] || []).map(cardData);
-    // Preserve the submitted order, including the three concealed side slots.
-    if (variantKey === "1209-sfx") return recipe[key].flatMap(([name, n]) => Array(n).fill(cardData(name)));
-    if (key === "Extra" && ["1103-ojama", "1103-illusion-meklord"].includes(variantKey)) {
-      return recipe.Extra.flatMap(([name, copies]) => Array(copies).fill(cardData(name)));
-    }
-    return key === "Main" ? main : recipeCards(recipe[key]);
+    return key === "Main" ? main : recipeCards(recipe[key], key);
   }
   let data = sectionData(section);
   const variantPicker = variants.length ? `<div id="variants" role="group" aria-label="構築の切り替え">
@@ -1956,9 +1959,7 @@ window.mountCreditCards = function(host, person, onOpen) {
     const lines = [caption, person.recruiting ? person.speaker : "監修　"+person.speaker];
     for (const [key, rows] of Object.entries(recipe)) {
       const count = rows.reduce((sum, [,n]) => sum+n, 0);
-      lines.push("", labels[key]+"デッキ（"+count+"枚）", ...rows.filter(([name])=>name!=="非公開").map(([name,n])=>name+" ×"+n));
-      const masked = rows.reduce((n,[name,num])=>n+(name==="非公開"?num:0),0);
-      if (masked) lines.push("非公開 ×"+masked);
+      lines.push("", labels[key]+"デッキ（"+count+"枚）", ...recipeRows(rows,key).map(({card,copies})=>card.name+" ×"+copies));
     }
     return lines.join("\n");
   };
