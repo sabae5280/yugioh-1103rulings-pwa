@@ -1,4 +1,10 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v649","implementer":"Codex","card":"デステニー・ドロー","change":"カード追加","summary":"手札コストとデッキの残り枚数による発動条件を掲載。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v649","implementer":"Codex","card":"太陽風帆船","change":"カード追加","summary":"自身の効果による特殊召喚と攻守の半減、レベル上昇、同名カードの枚数制限を掲載。《スキルドレイン》適用時のQ&Aを追加。","qaIds":["R-SW649Q01"]},
+  {"date":"2027-01-01","batch":"2027-01-01-v649","implementer":"Codex","card":"カオス・ウィザード","change":"カード追加","summary":"融合素材と効果を持たない融合モンスターの分類を掲載。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v649","implementer":"Codex","card":"音楽家の帝王","change":"カード追加","summary":"融合素材と効果を持たない融合モンスターの分類を掲載。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v649","implementer":"Codex","card":"フュージョニスト","change":"カード追加","summary":"融合素材と効果を持たない融合モンスターの分類を掲載。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v649","implementer":"Codex","card":"血の代償","change":"概要・Q&A追加","summary":"モンスターゾーンの空きが１か所の場合の複数回発動と、通常召喚できない場合の手札確認を概要とQ&Aに追加。","qaIds":["R-UO649Q01"]},
   {"date":"2027-01-01","batch":"2027-01-01-v648","implementer":"Codex","card":"裁定資料・早見表","menuPage":"library","referenceOnly":true,"change":"カードページの資料をリンク表示に変更","summary":"資料名を押すと原本が開きます。概要欄やQ&Aでは縮小画像を読み込みません。"},
   {"date":"2027-01-01","batch":"2027-01-01-v648","implementer":"Codex","card":"本サイトについて","menuPage":"about","referenceOnly":true,"change":"プライバシーポリシーを掲載","summary":"端末内のデータ保存、アクセス情報、XのDMで受け取った情報の取り扱いについて記載しました。"},
   {"date":"2027-01-01","batch":"2027-01-01-v648","implementer":"Codex","card":"本サイトの画像","menuPage":"favorites","referenceOnly":true,"change":"キャラクターと背景の画像を軽量化","summary":"お気に入りの星やTier表のキャラクターなどの動きを保ち、ホームの背景と合わせて通信量を減らしました。"},

@@ -89,7 +89,7 @@ window.FORMAT_1103 = [
   {"name":"精神操作","limit":"制限","type":"魔法","image":"./thumb376-434.webp","art":[0.172,0.339,0.659],"id":"精神操作"},
   {"name":"増援","limit":"制限","type":"魔法","image":"./reinforcement-of-the-army-dl5-026.webp","art":[0.17525,0.32925,0.6425],"id":"増援"},
   {"name":"月の書","limit":"制限","type":"魔法","image":"./preview-card-8427afabbe.webp","art":[0.1655,0.3095,0.675],"id":"月の書"},
-  {"name":"デステニー・ドロー","limit":"制限","type":"魔法","image":"./images/formats/1103/list-only.webp","art":[0.336996,0.336996,0.326007],"id":null},
+  {"name":"デステニー・ドロー","limit":"制限","type":"魔法","image":"./images/formats/1103/list-only.webp","art":[0.336996,0.336996,0.326007],"id":"デステニー・ドロー"},
   {"name":"手札抹殺","limit":"制限","type":"魔法","image":"./card-sd15-jp028.webp","art":[0.1725,0.3395,0.66],"id":"手札抹殺"},
   {"name":"ハリケーン","limit":"制限","type":"魔法","image":"./giant-trunade-be1-jp032.webp","art":[0.17525,0.35175,0.6435],"id":"ハリケーン"},
   {"name":"光の援軍","limit":"制限","type":"魔法","image":"./thumb376-589.webp","art":[0.1735,0.3385,0.657],"id":"光の援軍"},
