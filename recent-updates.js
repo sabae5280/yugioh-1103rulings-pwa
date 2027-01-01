@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v651","implementer":"Codex","card":"ジェネレーション・チェンジ","change":"裁定修正","summary":"対象のコントロールが移った場合の判断根拠を補足。英語版と類似裁定を比較し、TF6の検証結果は参考情報として掲載。","qaIds":["R-BE5QO1I1"]},
   {"date":"2027-01-01","batch":"2027-01-01-v650","implementer":"Codex","card":"D-HERO ディアボリックガイ","change":"カード追加","summary":"墓地から除外するコストと同名カードの特殊召喚。"},
   {"date":"2027-01-01","batch":"2027-01-01-v650","implementer":"Codex","card":"オーバーロード・フュージョン","change":"カード追加","summary":"墓地から除外できない場合の融合召喚。","qaIds":["R-V65002Q1"]},
   {"date":"2027-01-01","batch":"2027-01-01-v650","implementer":"Codex","card":"連鎖爆撃","change":"カード追加","summary":"発動条件とチェーン数に応じたダメージ。","qaIds":["R-V65003Q1"]},
