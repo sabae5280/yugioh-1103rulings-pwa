@@ -1,6 +1,24 @@
 {
-  "sourceCommit": "4e57e141e2eee31e86892d41b8765c00e4dbb659",
+  "sourceCommit": "b34ebf52ff8edcc49e69e1abf364b0e66a42513e",
   "entries": [
+    {
+      "sha": "b34ebf52ff8edcc49e69e1abf364b0e66a42513e",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2027-01-01T13:42:55Z",
+      "date": "2027-01-01T13:42:55Z",
+      "message": "v651 《ジェネレーション・チェンジ》の難解裁定の根拠を補足\n\n実装担当：Codex\n変更内容：英語版と海外公式解説、マスターデュエルの表記と類似裁定を比較。《本陣強襲》も不発となるTF6の検証は参考情報として掲載。裁定の結論と難解区分は維持。",
+      "files": [
+        "admin-history.json",
+        "decision-flow.js",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v614.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4e57e141e2eee31e86892d41b8765c00e4dbb659",
       "author": "igaiundine",

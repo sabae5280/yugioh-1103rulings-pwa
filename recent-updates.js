@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v652","implementer":"Codex","card":"ジェネレーション・チェンジ","change":"裁定修正","summary":"《即神仏》《本陣強襲》と比較する理由を補足し、英語版の処理の違いを抜粋して掲載。","qaIds":["R-BE5QO1I1"]},
   {"date":"2027-01-01","batch":"2027-01-01-v651","implementer":"Codex","card":"ジェネレーション・チェンジ","change":"裁定修正","summary":"対象のコントロールが移った場合の判断根拠を補足。英語版と類似裁定を比較し、TF6の検証結果は参考情報として掲載。","qaIds":["R-BE5QO1I1"]},
   {"date":"2027-01-01","batch":"2027-01-01-v650","implementer":"Codex","card":"D-HERO ディアボリックガイ","change":"カード追加","summary":"墓地から除外するコストと同名カードの特殊召喚。"},
   {"date":"2027-01-01","batch":"2027-01-01-v650","implementer":"Codex","card":"オーバーロード・フュージョン","change":"カード追加","summary":"墓地から除外できない場合の融合召喚。","qaIds":["R-V65002Q1"]},
