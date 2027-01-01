@@ -113,6 +113,32 @@ window.prepareEditorialStyle = function (items) {
       (block,body)=>/裁定が変更|裁定変更|回答が変更|裁定が変わ|回答が変わ/.test(body) ? block.replace('裁定の経緯','裁定変更の経緯') : /本サイトで/.test(body) ? block.replace('裁定の経緯','本サイトで採用する裁定の根拠') : block)
       .replace(/\[\[補足:([^\]\n]+)\]\]/g,(all,title)=>headings.has(title)?'[[補足:'+headings.get(title)+']]':all);
   }
+  // 裁定記録に限定する。収録日・公開日・本文の引用や管理IDには触れない。
+  const preserveDays = new Set(['ブラック・ガーデン','サモンリミッター','ライトパルサー・ドラゴン','マドルチェ・プディンセス']);
+  function rulingMonth(text, name) {
+    if (typeof text !== 'string') return text;
+    return text.replace(/((?:19|20)\d{2}年[0-9０-９]{1,2}月)[0-9０-９]{1,2}日/g, (full, ym) => {
+      const month = ym.normalize('NFKC');
+      if (month === '2014年3月') return full;
+      if (preserveDays.has(name) && ['2011年9月','2012年3月','2012年4月'].includes(month)) return full;
+      return month;
+    });
+  }
+  function standardizeRulingDates(card) {
+    if (card.name.includes('禁止令')) return;
+    for (const field of ['overview','summary']) {
+      if (card[field] && !card[field].includes('禁止令')) card[field]=rulingMonth(card[field],card.name);
+    }
+    for (const q of card.qa || []) {
+      if (q.humor || JSON.stringify(q).includes('禁止令')) continue;
+      for (const part of [q,...(q.answers || [])]) {
+        for (const key of ['question','answer','sharedAnswerNote']) {
+          if (part[key]) part[key]=rulingMonth(part[key],card.name);
+        }
+      }
+    }
+  }
+  window.standardizeRulingDates = standardizeRulingDates;
   function applyCardStyle(c) {
       for (const key of ['overview','summary']) if (c[key]) c[key]=style(c[key]);
       if (c.details) c.details=c.details.map(style);

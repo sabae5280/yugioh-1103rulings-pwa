@@ -1,6 +1,36 @@
 {
-  "sourceCommit": "112964f879068dc59ebf956b7fda74aa32d20a24",
+  "sourceCommit": "66c3eeb571f2206bd0659251a282cdc2ac4880ac",
   "entries": [
+    {
+      "sha": "66c3eeb571f2206bd0659251a282cdc2ac4880ac",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2027-01-01T11:28:09Z",
+      "date": "2027-01-01T11:28:09Z",
+      "message": "v649 デステニー・ドロー、太陽風帆船、融合モンスター３枚と血の代償の裁定を追加\n\n実装担当：Codex\n変更内容：新規５枚の画像・基本情報・英語版・効果タグを登録。太陽風帆船の攻守とスキルドレイン、血の代償の複数回発動と手札確認のQ&Aを追加。",
+      "files": [
+        "admin-history.json",
+        "card-abyr-jp011.webp",
+        "card-dl4-036.webp",
+        "card-dp05-jp020.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-margins.js",
+        "card-tp03-jp009.webp",
+        "card-tp15-jp008.webp",
+        "format-1103.js",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-t-row.js",
+        "rulings-update-v543.js",
+        "rulings-update-v649.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "112964f879068dc59ebf956b7fda74aa32d20a24",
       "author": "sabae5280",

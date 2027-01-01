@@ -539,6 +539,7 @@ window.applyDisclosureUpdates615(allRulings);
 window.applyCopyEdits623(allRulings);
 window.applyUpdates628(allRulings);
 window.linkStatOverlap(allRulings);
+allRulings.forEach(window.standardizeRulingDates);
 
 // 分類はカード自身の種別から取得する。共通ページでは収録カード全体を対象にする。
 const monsterClasses = filterGroups.find(group => group.id === 'monsterTags').options;
