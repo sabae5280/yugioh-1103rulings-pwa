@@ -46,11 +46,11 @@
       row.append(actor,bubble);
       help.append(row);
     };
-    guide('favorite-ruby','./images/guide/RubyStar.webp','赤い星のタコモンスター',[
+    guide('favorite-ruby','./images/guide/RubyStar.webp?v=648','赤い星のタコモンスター',[
       '自分が使う|カードの裁定や、|対戦相手から|よく聞かれる質問は、|お気に入り登録して|おくと便利だよ♪',
       '★を押すと登録、|もう一度押すと|解除できるよ〜'
     ]);
-    guide('favorite-ribbon','./images/guide/RibbonStar.webp','黄色い星のモンスター',[
+    guide('favorite-ribbon','./images/guide/RibbonStar.webp?v=648','黄色い星のモンスター',[
       'カードを選ぶと、|保存した質問と回答を|まとめて読めるぜ。',
       '対戦中に相手と|素早く裁定を|確認できるな！'
     ]);

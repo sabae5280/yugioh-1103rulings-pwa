@@ -15,7 +15,7 @@
     links:['各種リンク集','welcome','こちらから、|各種イベントや|様々な関連サイトに|アクセスできマスよ～。'],
     simulator:['収縮ちゃん','think','《収縮》と《ゲイル》、|どっちが先デスか？\n解決する順番に|タップしてみてネ！'],
     decision:['裁定決定の流れ','think','裁定を決めるまでの|流れをご案内しマス！\n気になる項目から|難解な裁定も|読めマスよ。'],
-    dataSettings:['データ管理','think','裁定は自動で保存！\n画像の保存は|ここで選べマス！'],
+    dataSettings:['データ管理','think','裁定は自動で保存！\n保存した画像は|ここで消せマス！'],
     admin:['更新記録','bow','更新の記録は|こちらで|確認できマス！'],
     contact:['お問い合わせ','wink','載っていない裁定や|誤りを見つけた場合は、\nカード名や裁定IDを|DMで教えてネ！']
   };
@@ -44,7 +44,7 @@
       ? [saintTips[position][0], 'saint', saintTips[position][1]]
       : topics[keys[position]];
     const name = saint ? '聖女' : 'デスガイド';
-    const src = saint ? (reduced.matches ? './images/guide635/saint-ix-still.webp' : './images/guide635/saint-ix.webp') : art[pose];
+    const src = saint ? (reduced.matches ? './images/guide635/saint-ix-still.webp' : './images/guide635/saint-ix.webp?v=648') : art[pose];
     host.setAttribute('aria-label',name+'の案内');
     actor.setAttribute('aria-label',name+'をタップして次のセリフへ');
     bubble.innerHTML = line.split('\n').map(sentence=>'<div>'+window.ArchivePhrases(sentence)+'</div>').join('');

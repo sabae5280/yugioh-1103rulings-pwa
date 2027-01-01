@@ -6,7 +6,7 @@ window.ArchiveStorage = (() => {
     !/^icons\/icon-(?:192|512)\.png$/.test(url.href.slice(scope.length).split("?")[0]);
   const count = n => n.toLocaleString("ja-JP");
   const size = n => n < 1e6 ? count(Math.ceil(n / 1000)) + " KB" : (n / 1e6).toFixed(1) + " MB";
-  let view, catalog, saved, busy, transfer;
+  let view, catalog, saved, busy;
   const item = name => view.querySelector("[data-" + name + "]");
 
   function open(root) {
@@ -23,19 +23,6 @@ window.ArchiveStorage = (() => {
         <div role="status" data-version></div>
       </section>
       <section>
-        <h3>画像の一括保存</h3>
-        <p>裁定データは自動で保存されます。画像は表示したときに保存されます。まだ開いていない画像もオフラインで見たい場合は、事前に「全画像を保存」を押してください。</p>
-        <p>カードやデッキ、監修バナー、資料などの画像を保存します。外部サイトの画像とPDFは対象外です。</p>
-        <div class="storage-summary">
-          <strong data-plan>未保存の画像を確認中…</strong>
-          <span>Wi-Fiでの保存をおすすめします。この画面を離れると保存が中断されます。</span>
-          <progress data-progress aria-label="画像の保存状況" hidden></progress>
-          <div role="status" data-result></div>
-        </div>
-        <button type="button" data-save disabled>全画像を保存</button>
-        <button type="button" data-stop hidden>保存を中断</button>
-      </section>
-      <section>
         <h3>端末の空き容量を増やす</h3>
         <p>裁定データとお気に入りは残ります。画像は次の表示時に再び保存します。</p>
         <button type="button" data-clear disabled>保存画像だけを削除</button>
@@ -46,8 +33,6 @@ window.ArchiveStorage = (() => {
     const release = window.SITE_RELEASE;
     item("release").textContent = release.updated.replaceAll("-", "/") + "　" + release.version;
     item("check").onclick = () => run("check");
-    item("save").onclick = () => run("save");
-    item("stop").onclick = () => transfer?.abort();
     item("clear").onclick = () => run("clear");
     navigator.serviceWorker?.addEventListener("controllerchange", refresh, {once: true});
     if (!busy) run("scan");
@@ -115,28 +100,17 @@ window.ArchiveStorage = (() => {
         else partial = true;
       }));
     }
-    const missing = catalog ? [...catalog].filter(([url]) => !urls.has(url)) : [];
-    const remaining = missing.reduce((sum, [, length]) => sum + length, 0);
-    return {core, bytes, partial, images: urls.size, missing, remaining};
+    return {core, bytes, partial, images: urls.size};
   }
 
   function display() {
-    const available = saved && catalog && saved.missing.length;
     if (saved) {
       item("core").textContent = saved.core ? "保存済み" : "保存を確認できません";
       item("images").textContent = count(saved.images) + " 枚";
       item("size").textContent = size(saved.bytes) + (saved.partial ? "（一部を除く）" : "");
-      item("plan").textContent = !catalog ? "画像一覧を読み込めませんでした。「更新を確認」を押してもう一度お試しください。"
-        : !saved.core ? "裁定データの保存が終わると、画像を一括保存できます。「更新を確認」を押してください。"
-        : available ? `未保存 ${count(saved.missing.length)} 枚 ／ 約 ${size(saved.remaining)}`
-        : `全 ${count(catalog.size)} 枚を保存済みです。`;
     } else if (!busy) {
       for (const key of ["core", "images", "size"]) item(key).textContent = "確認できません";
-      item("plan").textContent = "このブラウザでは保存状況を確認できません。";
     }
-    item("save").disabled = !!busy || !available || !saved.core;
-    item("save").hidden = busy === "save";
-    item("stop").hidden = busy !== "save";
     item("check").disabled = !!busy;
     item("clear").disabled = !!busy || !saved?.images;
   }
@@ -171,71 +145,18 @@ window.ArchiveStorage = (() => {
       : `新しいバージョン（${version}）があります。ページを再読み込みしてください。`;
   }
 
-  async function download() {
-    const cache = await caches.open(media);
-    const {missing} = saved;
-    const controller = new AbortController();
-    transfer = controller;
-    let next = 0, done = 0, error = "", lastPaint = 0;
-    const progress = item("progress");
-    progress.max = missing.length;
-    progress.value = 0;
-    progress.hidden = false;
-    const stop = () => controller.abort();
-    async function worker() {
-      while (!controller.signal.aborted && next < missing.length) {
-        if (document.hidden || !view.isConnected || view.closest("[hidden]")) return stop();
-        const [url] = missing[next++];
-        const timer = setTimeout(() => { error = "通信がタイムアウトしました。"; stop(); }, 45000);
-        try {
-          const response = await fetch(url, {signal: controller.signal, redirect: "error",
-            headers: {"X-Archive-Download": "1"}});
-          if (!response.ok || !response.headers.get("content-type")?.startsWith("image/")) throw Error();
-          await cache.put(url, response);
-          done++;
-          if (Date.now() - lastPaint > 200) {
-            lastPaint = Date.now();
-            progress.value = done;
-            item("result").textContent = `保存中　${count(done)} ／ ${count(missing.length)} 枚`;
-          }
-        } catch (e) {
-          if (!controller.signal.aborted) {
-            error = e.name === "QuotaExceededError" ? "端末の空き容量が不足しています。" : "画像を保存できませんでした。通信状況と端末の空き容量をご確認ください。";
-            stop();
-          }
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-    }
-    document.addEventListener("visibilitychange", stop);
-    try {
-      await Promise.all([worker(), worker(), worker()]);
-    } finally {
-      document.removeEventListener("visibilitychange", stop);
-      transfer = null;
-      progress.hidden = true;
-    }
-    return controller.signal.aborted ? (error || "保存を中断しました。") + "次回はまだ保存していない画像から再開できます。"
-      : `${count(done)} 枚を保存しました。`;
-  }
-
   async function run(action) {
     if (busy) return;
-    if (action === "save" && !confirm(`未保存の画像 ${count(saved.missing.length)} 枚（約 ${size(saved.remaining)}）を保存しますか？\nWi-Fiでのご利用をおすすめします。`)) return;
     if (action === "clear" && !confirm("この端末に保存した本サイトの画像を削除しますか？\n裁定データとお気に入りは残ります。")) return;
     busy = action;
     display();
-    const label = {check: "version", clear: "cleared", save: "result"}[action];
+    const label = {check: "version", clear: "cleared"}[action];
     if (label) {
-      for (const key of ["version", "cleared", "result"]) item(key).textContent = "";
-      item(label).textContent = {check: "更新を確認しています…", clear: "画像を削除しています…", save: "保存を開始しています…"}[action];
+      for (const key of ["version", "cleared"]) item(key).textContent = "";
+      item(label).textContent = {check: "更新を確認しています…", clear: "画像を削除しています…"}[action];
     }
     try {
-      if (action === "check" || action === "save") {
-        const message = await (action === "check" ? checkUpdate() : download());
-        item(label).textContent = message;
-      }
+      if (action === "check") item(label).textContent = await checkUpdate();
       if (action === "clear") {
         const images = (await storedFiles()).filter(file => file.image);
         for (let i = 0; i < images.length; i += 12) {

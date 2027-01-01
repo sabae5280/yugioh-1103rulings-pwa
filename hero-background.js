@@ -18,7 +18,7 @@
     return last = bag.shift();
   }
   function load(id) {
-    const url = `./images/heroes-20261012/hero-${String(id).padStart(2,'0')}.webp`;
+    const url = `./images/heroes-20261012/hero-${String(id).padStart(2,'0')}.webp?v=648`;
     return new Promise(resolve => {
       const img = new Image();
       img.onload = async () => { try { await img.decode(); } catch (_) {} resolve({id,url}); };

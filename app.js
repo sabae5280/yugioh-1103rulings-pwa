@@ -946,14 +946,28 @@ function environmentLabel(environments) {
   return !environments || environments.length === 0 ? "全環境" : environments.map((environment) => `${environment}環境`).join("・");
 }
 
+// A card should not fetch its reference sheets, photos or diagrams until requested.
+function materialLink(src, label) {
+  return `<a class="material-link" href="${escapeHtml(src)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5Zm0 0v6h5M8 13h8m-8 4h6"/></svg><span>${escapeHtml(label)}</span><span aria-hidden="true">›</span></a>`;
+}
+
+function materialLinks(sources, item) {
+  const images = sources.map(source => typeof source === "string" ? {src:source} : source);
+  return images.map((image,index) => {
+    const caption = image.caption?.replace(/（タップで拡大）$/, "");
+    const note = caption && caption.length > 48;
+    const title = !note && caption && caption !== "タップして拡大表示" ? caption : image.alt;
+    let label = title || `${item.name}の参考資料${index+1}`;
+    if (note) label = image.src === "./r-righteous-justice-starlight-road-example.jpg" ? "発動できる例の盤面写真" : "参考画像を開く";
+    if (images.some((other,j) => j !== index && other.alt && other.alt === title)) label += " " + (index+1);
+    const link = materialLink(image.src,label);
+    return note ? `<div>${link}<p class="material-caption">${escapeHtml(caption)}</p></div>` : link;
+  }).join("");
+}
+
 function qaImagesPanel(entry, item) {
-  const images = entry.images || [];
-  if (!images.length) return "";
-  return `<div class="qa-supplemental-images">${images.map((source, index) => {
-    const image = typeof source === "string" ? { src: source } : source;
-    const alt = image.alt || `${item.name}のQ&A参考画像${index + 1}`;
-    return `<button class="supplemental-image qa-supplemental-image" type="button" data-image-src="${escapeHtml(image.src)}" data-image-name="${escapeHtml(alt)}" aria-label="${escapeHtml(alt)}を拡大表示"><img src="${escapeHtml(image.src)}" alt="${escapeHtml(alt)}" loading="lazy">${image.caption ? `<span>${escapeHtml(image.caption)}</span>` : ""}</button>`;
-  }).join("")}</div>`;
+  if (!entry.images?.length) return "";
+  return `<div class="qa-supplemental-images">${materialLinks(entry.images,item)}</div>`;
 }
 
 function visibleQaEntries(item) {
@@ -1221,61 +1235,24 @@ function damageStepReferencePanel(item) {
   const showGuide = corrected ?? (item.damageStepGuide && !item.hideDamageStepReference);
   if (!showGuide) return "";
 
-  return `
-    <section class="card-section damage-step-reference">
-      <h3>ダメージステップ早見表</h3>
-      <a class="damage-step-reference__link" href="./damage-step-reference.png" target="_blank" rel="noopener" aria-label="ダメージステップ早見表を拡大表示">
-        <img src="./ds-reference-preview.webp" alt="1103・1209環境 ダメージステップ完全解説マニュアル" loading="lazy">
-        <span>タップして拡大表示</span>
-      </a>
-    </section>`;
+  return materialLink("./damage-step-reference.png","ダメージステップ早見表を開く");
 }
 
 function supplementalImagesPanel(item) {
-  const images = item.supplementalImages || [];
-  if (!images.length) return "";
-
-  return `
-    <section class="card-section supplemental-images">
-      <h3>${escapeHtml(item.supplementalImagesTitle || "参考画像")}</h3>
-      <div class="supplemental-images__grid">
-        ${images.map((entry, index) => {
-          const image = typeof entry === "string" ? { src: entry } : entry;
-          const alt = image.alt || `${item.name}の参考画像${index + 1}`;
-          const caption = image.caption ? `<span>${escapeHtml(image.caption)}</span>` : "";
-          return `
-            <button class="supplemental-image" type="button" data-image-src="${escapeHtml(image.src)}" data-image-name="${escapeHtml(alt)}" aria-label="${escapeHtml(alt)}を拡大表示">
-              <img src="${escapeHtml(image.src)}" alt="${escapeHtml(alt)}" loading="lazy">
-              ${caption}
-            </button>`;
-        }).join("")}
-      </div>
-    </section>`;
+  if (!item.supplementalImages?.length) return "";
+  if (item.supplementalImages.length === 1) {
+    return `<div class="card-section supplemental-images">${materialLinks(item.supplementalImages,item)}</div>`;
+  }
+  const title = item.supplementalImagesTitle;
+  return `<section class="card-section supplemental-images">
+    <h3>${escapeHtml(title || "参考資料")}</h3>
+    <div class="supplemental-images__grid">${materialLinks(item.supplementalImages,item)}</div>
+  </section>`;
 }
 
 function overviewImagesPanel(item) {
-  const images = item.overviewImages || [];
-  if (!images.length) return "";
-
-  return `
-    <div class="overview-images">
-      ${images.map((entry, index) => {
-        const image = typeof entry === "string" ? { src: entry } : entry;
-        const alt = image.alt || `${item.name}の概要参考画像${index + 1}`;
-        if (image.openOriginal) {
-          return `
-            <a class="supplemental-image" href="${escapeHtml(image.src)}" target="_blank" rel="noopener" aria-label="${escapeHtml(alt)}の原寸画像を別タブで開く">
-              <img src="${escapeHtml(image.src)}" alt="${escapeHtml(alt)}" loading="lazy">
-              <span>${escapeHtml(image.caption || alt)}（原寸画像を開く）</span>
-            </a>`;
-        }
-        return `
-          <button class="supplemental-image" type="button" data-image-src="${escapeHtml(image.src)}" data-image-name="${escapeHtml(alt)}" aria-label="${escapeHtml(alt)}を拡大表示">
-            <img src="${escapeHtml(image.src)}" alt="${escapeHtml(alt)}" loading="lazy">
-            ${image.caption ? `<span>${escapeHtml(image.caption)}</span>` : ""}
-          </button>`;
-      }).join("")}
-    </div>`;
+  if (!item.overviewImages?.length) return "";
+  return `<div class="overview-images">${materialLinks(item.overviewImages,item)}</div>`;
 }
 
 function externalArticlesPanel(item) {
@@ -1288,7 +1265,6 @@ function externalArticlesPanel(item) {
       <div class="external-article-list">
         ${articles.map((article) => `
           <a class="external-article-card" href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer">
-            ${article.image ? `<img src="${escapeHtml(article.image)}" alt="" loading="lazy">` : `<span class="external-article-card__placeholder" aria-hidden="true">ARTICLE</span>`}
             <span class="external-article-card__content">
               <strong>${escapeHtml(article.title)}</strong>
               ${article.description ? `<span>${escapeHtml(article.description)}</span>` : ""}
@@ -2285,7 +2261,6 @@ document.querySelector(".result-section").addEventListener("click", async (event
   }
   const imageButton = event.target.closest("[data-image-src]");
   if (imageButton) {
-    if (imageButton.classList.contains('supplemental-image') && window.openChartReference?.(imageButton)) return;
     openLightbox(imageButton.dataset.imageSrc, imageButton.dataset.imageName);
     return;
   }

@@ -1,4 +1,9 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v648","implementer":"Codex","card":"裁定資料・早見表","menuPage":"library","referenceOnly":true,"change":"カードページの資料をリンク表示に変更","summary":"資料名を押すと原本が開きます。概要欄やQ&Aでは縮小画像を読み込みません。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v648","implementer":"Codex","card":"本サイトについて","menuPage":"about","referenceOnly":true,"change":"プライバシーポリシーを掲載","summary":"端末内のデータ保存、アクセス情報、XのDMで受け取った情報の取り扱いについて記載しました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v648","implementer":"Codex","card":"本サイトの画像","menuPage":"favorites","referenceOnly":true,"change":"キャラクターと背景の画像を軽量化","summary":"お気に入りの星やTier表のキャラクターなどの動きを保ち、ホームの背景と合わせて通信量を減らしました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v648","implementer":"Codex","card":"禁止制限リスト","menuPage":"format-1103-kanpa","referenceOnly":true,"change":"一覧画像を軽量化","summary":"1103・1209・1402環境の一覧用画像を共通化しました。詳細表示ではカード名と個別の画像を確認できます。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v648","implementer":"Codex","card":"お問い合わせ","menuPage":"contact","referenceOnly":true,"change":"XのDMでの連絡方法を変更","summary":"裁定や権利に関するお問い合わせは、窓口の３名のうちいずれか１名へお送りください。"},
   {"date":"2027-01-01","batch":"2027-01-01-v647","implementer":"Codex","card":"1209環境　グリモルール","menuPage":"format-1209-grimo","referenceOnly":true,"change":"第10回以降のグリモCSのカードプールを掲載","summary":"参加者アンケートをもとに追加された22種と、Ｖジャンプエディション８の使用できない５種を紹介します。"},
   {"date":"2027-01-01","batch":"2027-01-01-v647","implementer":"Codex","card":"1103環境　寒波亭","menuPage":"format-1103-kanpa","referenceOnly":true,"change":"主要テーマとカードプールの表示を更新","summary":"主要テーマをタイトルの下へ移動しました。《No.30 破滅のアシッド・ゴーレム》までの範囲を画像で確認できます。"},
   {"date":"2027-01-01","batch":"2027-01-01-v647","implementer":"Codex","card":"1209環境　熱波亭-Limited-","menuPage":"format-1209-limited","referenceOnly":true,"change":"使用範囲と対象外の５種を掲載","summary":"《No.106 巨岩掌ジャイアント・ハンド》までの範囲と、Ｖジャンプエディション８の使用できない５種を画像で確認できます。"},

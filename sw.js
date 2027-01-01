@@ -1,4 +1,4 @@
-const CACHE_NAME = "rulings-1103-v647";
+const CACHE_NAME = "rulings-1103-v648";
 const MEDIA_CACHE = "gb-archive-media";
 const VERSION = CACHE_NAME.split("-v").pop();
 const SCOPE = self.registration.scope;
@@ -147,7 +147,7 @@ self.addEventListener("fetch", event => {
     event.respondWith(new Response("AI専用ページは公開を終了しました。通常のサイトをご利用ください。", {status: 410, headers: {"Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store"}}));
     return;
   }
-  if (request.headers.has("Range") || request.headers.has("X-Archive-Download") ||
+  if (request.headers.has("Range") ||
       request.cache === "no-store" || (url.pathname.endsWith("/site-release.js") && url.searchParams.has("check"))) return;
 
   // 同一の版の HTML と日本語データを組み合わせる。更新検知は registration.update() に任せる。

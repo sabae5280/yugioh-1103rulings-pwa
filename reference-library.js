@@ -10,16 +10,22 @@
   // the zoom controls, but do not appear in the list of printable guides.
   const references = new Map(entries.map(entry => [entry.key, entry]));
   const byURL = new Map(entries.map(entry => [new URL(entry.image, location.href).href, entry]));
+  // Index only the archive's own materials. Opening the viewer fetches the original.
+  function register(source, card) {
+    const image = typeof source === 'string' ? {src:source} : source;
+    if (!image?.src) return;
+    const url = new URL(image.src, location.href);
+    const key = url.pathname.match(/\/([a-z0-9-]+)\.(?:png|webp|jpe?g)$/i)?.[1];
+    if (!key || url.origin !== location.origin || byURL.has(url.href) || references.has(key)) return;
+    const name = image.alt || image.caption || card.name + 'の参考資料';
+    const entry = {key, name, image:image.src};
+    references.set(key,entry);
+    byURL.set(url.href,entry);
+  }
   for (const card of allRulings) {
-    for (const image of card.overviewImages || []) {
-      if (!image.openOriginal) continue;
-      const url = new URL(image.src, location.href);
-      const key = url.pathname.match(/\/([a-z0-9-]+)\.(?:png|webp|jpe?g)$/i)?.[1];
-      if (!key || url.origin !== location.origin || byURL.has(url.href) || references.has(key)) continue;
-      const entry = {key, name:image.alt || '参考表', image:image.src};
-      references.set(key, entry);
-      byURL.set(url.href, entry);
-    }
+    for (const image of card.overviewImages || []) register(image,card);
+    for (const image of card.supplementalImages || []) register(image,card);
+    for (const entry of card.qa || []) for (const image of entry.images || []) register(image,card);
   }
 
   function chartLink(entry, detail = false) {
@@ -48,6 +54,13 @@
       + '<div class="reference-image"><img alt=""></div>';
     const frame = content.querySelector('.reference-image');
     const image = frame.querySelector('img');
+    image.addEventListener('error', () => {
+      const message = document.createElement('p');
+      message.setAttribute('role','status');
+      message.textContent = '資料を読み込めませんでした。通信できる環境でもう一度開いてください。';
+      frame.replaceChildren(message);
+      zoom.disabled = true;
+    }, {once:true});
     image.src = entry.image;
     image.alt = entry.name;
     const zoom = content.querySelector('#referenceZoom');
@@ -118,7 +131,7 @@
     return true;
   };
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-reference], a.supplemental-image, a.damage-step-reference__link');
+    const link = event.target.closest('a[data-reference], a.material-link');
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (window.openChartReference(link)) event.preventDefault();
   });

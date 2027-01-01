@@ -1,6 +1,36 @@
 {
-  "sourceCommit": "0892cabd4aaa3f76c02634eea877a02a483d2434",
+  "sourceCommit": "70af2926ce0e0979d8a34c2e7514ba7a5f809e77",
   "entries": [
+    {
+      "sha": "70af2926ce0e0979d8a34c2e7514ba7a5f809e77",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2027-01-01T17:08:55+09:00",
+      "date": "2027-01-01T17:08:55+09:00",
+      "message": "v647 環境解説の主要テーマとカードプール、Tier表の表示を改善\n\n実装担当：Codex\n変更内容：寒波亭・熱波亭-Limited-・1402の主要テーマを見出し直下へ移動。グリモCSの説明を更新し、５ルールの使用範囲とＶジャンプエディション８の扱いを画像で掲載。範囲図の拡大、禁止制限リストへの移動、スクロール中のBACK表示、Tier表の余白を調整。",
+      "files": [
+        "admin-history.json",
+        "format-decks.css",
+        "format-range.js",
+        "formats.css",
+        "formats.js",
+        "images/formats/1103-pool.webp",
+        "images/formats/1209-grimo.webp",
+        "images/formats/1209-limited.webp",
+        "images/formats/1209-neppa.webp",
+        "images/formats/1209-ve8.webp",
+        "images/formats/1402-pool.webp",
+        "index.html",
+        "media-list.json",
+        "navigation.css",
+        "navigation.js",
+        "recent-updates.js",
+        "search-readings.json",
+        "showcase.css",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "0892cabd4aaa3f76c02634eea877a02a483d2434",
       "author": "sabae5280",

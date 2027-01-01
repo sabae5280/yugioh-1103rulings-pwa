@@ -54,17 +54,17 @@ window.ArchivePhrases = words => words.split('|').map(word => {
 window.buildTierIntro = era => {
   const cast = {
     '1103': {
-      art:'./images/tier/angel.webp', label:'サイコロの天使',
+      art:'./images/tier/angel.webp?v=648', label:'サイコロの天使',
       start:'この表は|純粋な強さ|のみではなく、', end:'の表であり、', closing:'左右差は|ないですよ～😅',
       group:'旧石器遊戯王ちゃんねる', credit:'ohkami', handle:'ohkami12'
     },
     '1209': {
-      art:'./images/tier/batel.webp', label:'魔法使いの少年',
+      art:'./images/tier/batel.webp?v=648', label:'魔法使いの少年',
       start:'この表は|純粋な強さだけで|決めてるわけじゃないぞ！', end:'の表だ！', closing:'左右差もないよ。',
       group:'グリモCS運営', credit:'れあ', handle:'hanauta4'
     },
     '1402': {
-      art:'./images/tier/aura.webp', label:'ホログラム剣士と炎の竜',
+      art:'./images/tier/aura.webp?v=648', label:'ホログラム剣士と炎の竜',
       start:'この表は|純粋な強さだけで|決まるんじゃないんだよ。', end:'だよ！', closing:'パパたちがTier Sだ～🔥'
     }
   };

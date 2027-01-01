@@ -133,7 +133,7 @@
       return;
     }
     // Detach animated images off screen. Keep the same pose when returning from a profile.
-    art ??= window.ArchiveCharacter('./images/tier/rabbit-480.webp', '');
+    art ??= window.ArchiveCharacter('./images/tier/rabbit-480.webp?v=648', '');
     if (!art.parentNode) figure.replaceChildren(art);
   }
 

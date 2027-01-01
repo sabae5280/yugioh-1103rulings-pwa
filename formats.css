@@ -387,3 +387,4 @@ dialog.fm-viewer[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8
   font:650 15px/1 system-ui;padding:0 12px;border-radius:23px;cursor:pointer;touch-action:manipulation}
 .fm-zoom-controls button:disabled {opacity:.5}
 .fm-zoom-controls [data-close] {color:#06273a;background:#93ebed}
+.fm-capture > [role=status] {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 12px;color:white;background:#102b40;border-radius:8px;max-width:94vw;width:max-content;font-size:14px;text-align:center}

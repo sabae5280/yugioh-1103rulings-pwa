@@ -72,7 +72,7 @@ def collect():
         name = re.sub(r"^death-guide-|-(?:site|open|closed)$", "", file.stem)
         if f"'{name}'" in read("menu-guide.js"):
             images.add(file.relative_to(ROOT).as_posix())
-    images.update(f"images/heroes-20261012/hero-{i:02}.webp" for i in range(1, 20))
+    images.update(f"images/heroes-20261012/hero-{i:02}.webp?v=648" for i in range(1, 20))
     images.update(value.removeprefix("./") for key, value in previews.items()
                   if key.removeprefix("./") in images)
     images.difference_update({"icons/icon-192.png", "icons/icon-512.png"})

@@ -62,15 +62,24 @@
   const banner = (era,title,logo=false) => `<div class="fm-banner e${era}"><strong>${era}</strong>環境<b>${title}</b>${logo ? '<img src="./images/links/Wy098.webp" alt="">' : ''}</div>`;
   const tabs = (counts,labels=levels) => `<div class="fm-tabs" role="group" aria-label="規制区分">${counts.map((count,i)=>`<button type="button" data-level="${i}" aria-pressed="${i===0}">${labels[i]}　${count}種</button>`).join('')}</div>`;
   const colors = '<div class="fm-colors"><span>モンスター</span><span>魔法</span><span>罠</span></div>';
-  const art = c => {
+  const art = (c, lazy=false) => {
     const [x,y,w] = c.art;
     const type = c.type==='魔法' ? 'spell' : c.type==='罠' ? 'trap' : 'monster';
-    return `<span class="fm-art ${type}" title="${c.name}"><img alt="" decoding="async" src="${c.image}" style="width:${100/w}%;left:${-100*x/w}%;top:${-100*y/w}%"></span>`;
+    return `<span class="fm-art ${type}" title="${c.name}"><img alt=""${lazy?' loading="lazy"':''} decoding="async" src="${c.image}" style="width:${100/w}%;left:${-100*x/w}%;top:${-100*y/w}%"></span>`;
   };
+  // Share one thumbnail sheet across rules. Look up the exact crop, never a list offset.
+  const grid = window.FORMAT_GRID;
+  const positions = new Map(grid?.cells.map((cell,i)=>[JSON.stringify(cell),i]));
+  function chartArt(c) {
+    const i = positions.get(JSON.stringify([c.image,...c.art]));
+    if (i === undefined) return art(c);
+    const n = grid.columns;
+    return art({...c,image:grid.src,art:[(i%n)/n,Math.floor(i/n)/n,1/n]});
+  }
   const levelCards = (cards,i,label=levels[i],limit=limits[i]) => {
     const extra = cards.filter(c=>['シンクロ','融合','エクシーズ'].includes(c.type)).length;
     return `<div class="fm-limit" data-l="${i}"><div class="fm-label"><b>${label}　${cards.length}種</b>${extra?'<small>（EX '+extra+'種）</small>':''}<span>${limit}</span></div>
-       <div class="fm-grid" role="img" aria-label="${label}カード${cards.length}種">${cards.map(art).join('')}</div></div>`;
+       <div class="fm-grid" role="img" aria-label="${label}カード${cards.length}種　${cards.map(c=>c.name).join('、')}">${cards.map(chartArt).join('')}</div></div>`;
   };
   const baseChart = () => byLevel.map((cards,i)=>levelCards(cards,i)).join('');
   const paragraphs = (title,...lines)=>`<h3>${title}</h3>${lines.map(line=>`<p>${line}</p>`).join('')}`;
@@ -171,7 +180,7 @@
   function details(key,i) {
     const chart=charts[key];
     return `<section class="fm-detail" data-l="${i}"><div class="fm-label"><b>${chart.labels[i]}カード</b><span>${i?'同名カード'+chart.limits[i]:limits[0]}</span></div>
-      <div class="fm-pics">${chart.groups[i].map(c=>`<div>${art(c)}<span>${c.name}</span></div>`).join('')}</div></section>`;
+      <div class="fm-pics">${chart.groups[i].map(c=>`<div>${art(c,true)}<span>${c.name}</span></div>`).join('')}</div></section>`;
   }
   const textList = (data,i) => `<section class="fm-detail" data-l="${i}"><div class="fm-label"><b>${levels[i]}カード</b><span>${limits[i]}</span></div><ul class="fm-list">${data[levels[i]].map(n=>'<li>'+n+'</li>').join('')}</ul></section>`;
   const listContent = (key,i) => charts[key] ? details(key,i) : textList(window.FORMAT_LISTS[key],i);
@@ -351,6 +360,7 @@
       definition.append(...copy.querySelector('.fm-policy').children);
       copy.querySelector('.fm-policy').remove();
     }
+    for (const img of copy.querySelectorAll('img')) img.loading = 'eager';
     copy.inert = true;
     frame.append(copy);
     frame.insertAdjacentHTML('beforeend','<button type="button" aria-label="スクショ表示を閉じる">閉じる</button>');
@@ -364,6 +374,19 @@
       }
     },{once:true});
     frame.showModal();
+    // Keep incomplete images out of the share view on a slow connection.
+    const pending = document.createElement('span');
+    pending.setAttribute('role','status');
+    pending.textContent = '画像を読み込んでいます…';
+    frame.append(pending);
+    copy.style.visibility = 'hidden';
+    Promise.allSettled([...copy.querySelectorAll('img')].map(img=>img.decode())).then(()=>{
+      if (!frame.open) return;
+      copy.style.visibility = '';
+      if ([...copy.querySelectorAll('img')].some(img=>!img.naturalWidth)) {
+        pending.textContent = '一部の画像を読み込めませんでした。';
+      } else pending.remove();
+    });
     const sheet=frame.querySelector('.fm-frame');
     const fit=()=> {
       const scale=Math.min(frame.clientWidth/600,Math.max(1,frame.clientHeight-60)/sheet.offsetHeight);
