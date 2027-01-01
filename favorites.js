@@ -10,12 +10,52 @@
   let selectedCard = null;
   window.SITE_MENU_PAGES.favorites = {
     title: 'お気に入りカード',
-    html: `<section class="favorite-help" aria-label="お気に入りの使い方">
-      <p>使っているカードの裁定や、難解な裁定、よく聞かれる質問は、質問の横の☆を押して保存できます。</p>
-      <p>カードを選ぶと、保存した質問と回答をまとめて読めます。対戦相手と裁定を確認するときにも使えます。</p>
-      <p>★を押すと登録を解除できます。保存先はこのブラウザです。</p>
-    </section><div id="favoriteRulings"></div>`
+    html: '<section class="favorite-help" aria-label="お気に入りの使い方"></section><div id="favoriteRulings"></div>'
   };
+
+  function setSpeech(help, expanded) {
+    help.classList.toggle('is-compact', !expanded);
+    for (const button of help.querySelectorAll('.favorite-actor')) {
+      button.setAttribute('aria-expanded', String(expanded));
+      button.setAttribute('aria-label', button.dataset.name + (expanded ? 'のセリフを閉じる' : 'のセリフを表示') + '（2体とも）');
+    }
+  }
+
+  function showGuides(help, hasSaved) {
+    if (!help.childElementCount) addGuides(help);
+    if (help.dataset.saved === String(hasSaved)) return;
+    help.dataset.saved = String(hasSaved);
+    setSpeech(help, !hasSaved);
+  }
+
+  function addGuides(help) {
+    const guide = (kind,src,label,lines) => {
+      const row = document.createElement('div');
+      row.className = 'favorite-guide ' + kind;
+      const bubble = document.createElement('div');
+      bubble.className = 'favorite-bubble';
+      bubble.innerHTML = lines.map(line=>'<p>'+window.ArchivePhrases(line)+'</p>').join('');
+      bubble.id = kind + '-speech';
+      const actor = document.createElement('button');
+      actor.type = 'button';
+      actor.className = 'favorite-actor';
+      actor.dataset.name = label;
+      actor.setAttribute('aria-controls','favorite-ruby-speech favorite-ribbon-speech');
+      actor.append(window.ArchiveCharacter(src,label));
+      actor.addEventListener('click', () => setSpeech(help, help.classList.contains('is-compact')));
+      row.append(actor,bubble);
+      help.append(row);
+    };
+    guide('favorite-ruby','./images/guide/RubyStar.webp','赤い星のタコモンスター',[
+      '自分が使う|カードの裁定や、|対戦相手から|よく聞かれる質問は、|お気に入り登録して|おくと便利だよ♪',
+      '★を押すと登録、|もう一度押すと|解除できるよ〜'
+    ]);
+    guide('favorite-ribbon','./images/guide/RibbonStar.webp','黄色い星のモンスター',[
+      'カードを選ぶと、|保存した質問と回答を|まとめて読めるぜ。',
+      '対戦中に相手と|素早く裁定を|確認できるな！'
+    ]);
+    help.insertAdjacentHTML('beforeend','<small class="favorite-storage">保存先はこのブラウザです。</small>');
+  }
 
   function currentLocation(record) {
     const moved = window.findRelocatedQa?.(record.card, record.id);
@@ -97,7 +137,10 @@
     const names = [...new Set(saved.map(record => record.card))];
     const pageCount = Math.ceil(names.length / pageSize);
     const selectedIndex = names.indexOf(selectedCard);
-    if (help) help.hidden = selectedIndex >= 0;
+    if (help) {
+      help.hidden = selectedIndex >= 0;
+      if (!help.hidden) showGuides(help, names.length > 0);
+    }
     if (selectedIndex >= 0) {
       pageIndex = Math.floor(selectedIndex / pageSize);
       host.innerHTML = savedQuestions(selectedCard, saved.filter(record => record.card === selectedCard));

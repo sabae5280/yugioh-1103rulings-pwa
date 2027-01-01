@@ -312,6 +312,16 @@ html.bs-reading-open,html.bs-reading-open body { overflow:hidden; }
 .bs-case .bs-volume .bs-inscription>span { font-size:clamp(9px,2.75cqw,11px) }
 .bs-case .bs-volume:is([data-book="TGuqD"],[data-book="tanken"],[data-book="ocgcard"],.bs-long) .bs-inscription strong { font-size:clamp(10px,2.95cqw,11.3px); letter-spacing:0 }
 .bs-case .bs-volume[data-book="0Q3Oo"] .bs-inscription strong { font-size:clamp(11px,3.28cqw,13px) }
+/* Keep the seal above the bottom rule, even for long tournament names. */
+.bs-case .bs-bay:nth-child(-n+2) .bs-volume .bs-inscription {
+  min-height:0; -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+.bs-case .bs-volume:is([data-book="PqgkD"],[data-book="TGuqD"]) .bs-inscription strong {
+  font-size:clamp(10px,2.9cqw,10.8px); letter-spacing:0;
+}
+.bs-case .bs-volume:is([data-book="dyetl"],[data-book="j8XR5"]) .bs-inscription strong {
+  font-size:clamp(12px,3.45cqw,14px); letter-spacing:.01em;
+}
 .bs-case .bs-volume .bs-pages { pointer-events:none; display:block; position:absolute; inset:auto 0 calc(100% - 3px); height:var(--depth); background:var(--binding); border:1px solid #150e0766; border-radius:2px 2px 1px 1px; transform-origin:center bottom; transform:skewX(var(--axis)); box-shadow:inset 1px 0 #ffffff4d,inset 0 1px #fff1aa78; filter:brightness(.97) }
 .bs-case .bs-volume .bs-pages::before { content:""; position:absolute; inset:1.2px 2px 1.4px; border-radius:1px 1px 4px 4px; background:linear-gradient(to bottom,#4b351987,transparent 54%,#fffbe794 85%,#a5845f),repeating-linear-gradient(to right,#80644369 0 .38px,transparent .55px 1.55px),linear-gradient(90deg,#c6a880,#fffbe3 14%,#fff5d5 79%,#edcca1); box-shadow:inset 1px 0 2px #46220b9a,inset -1px 0 2px #74553693 }
 .bs-case .bs-volume .bs-pages::after { content:""; position:absolute; left:9%; bottom:8%; width:83%; height:1px; background:#fff8cd80 }

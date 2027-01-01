@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "b3fa8a9f058c34df8a0155cef2b13f1094bb26a1",
+  "sourceCommit": "958d58521ef3c22f675cd702ba15f50c9fef11c9",
   "entries": [
+    {
+      "sha": "958d58521ef3c22f675cd702ba15f50c9fef11c9",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2027-01-01T14:31:35+09:00",
+      "date": "2027-01-01T14:31:35+09:00",
+      "message": "v645 収縮ちゃんのページ下部に聖女を追加\n\n実装担当：Codex\n変更内容：収縮ちゃんの検索と計算の下に、瞬きや呼吸、聖杯を傾ける聖女を表示。タップで３種類の使い方を案内し、動きを減らす設定では静止画に切り替えます。更新履歴とオフライン用の索引を更新。",
+      "files": [
+        "admin-history.json",
+        "characters.css",
+        "images/guide635/saint-ix-still.webp",
+        "images/guide635/saint-ix.webp",
+        "index.html",
+        "media-list.json",
+        "menu-guide.js",
+        "recent-updates.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "b3fa8a9f058c34df8a0155cef2b13f1094bb26a1",
       "author": "sabae5280",
@@ -39,8 +60,8 @@
       "sha": "2bf67e21a10a74e399313639f524d2a0198e5bf2",
       "author": "sabae5280",
       "committer": "sabae5280",
-      "authoredAt": "2027-01-01T02:07:26+00:00",
-      "date": "2027-01-01T02:07:26+00:00",
+      "authoredAt": "2027-01-01T11:07:26+09:00",
+      "date": "2027-01-01T11:07:26+09:00",
       "message": "v643 1402のTier表、禁止制限一覧、甲虫装機のQ&Aと大会本棚を更新\n\n実装担当：Codex\n変更内容：1402のTier表に17デッキを掲載。1103の派生ルールと1209のカードプール、1209・1402の画像付き禁止制限を整備。ダンセルとセンチピードのQ&Aを４件追加。大会23件の本棚、監修者画像、ロゴ、サイト共有、オフライン用の索引を更新。",
       "files": [
         "admin-history.json",
@@ -143,8 +164,8 @@
       "sha": "35ecd5d48f9770dad21a26c5364604eefb12bd76",
       "author": "sabae5280",
       "committer": "sabae5280",
-      "authoredAt": "2026-12-31T23:37:56+00:00",
-      "date": "2026-12-31T23:37:56+00:00",
+      "authoredAt": "2027-01-01T08:37:56+09:00",
+      "date": "2027-01-01T08:37:56+09:00",
       "message": "v642 1209の３ルールと1103派生の禁止制限、監修者・本棚・ナビを更新\n\n実装担当：Codex\n変更内容：熱波亭-Limited-を基準に熱波亭とグリモルールを併記。代表カードから監修者への導線、1402の募集デッキ、革張りの本棚と大会タブレットを追加。ロゴとBACK、オフライン索引を更新。",
       "files": [
         "AGENTS.md",
@@ -513,8 +534,8 @@
       "sha": "7d6c2309c7a796dee546d3fec73265cbce85c68d",
       "author": "sabae5280",
       "committer": "sabae5280",
-      "authoredAt": "2026-12-31T09:42:28Z",
-      "date": "2026-12-31T09:42:28Z",
+      "authoredAt": "2026-12-31T18:42:28+09:00",
+      "date": "2026-12-31T18:42:28+09:00",
       "message": "v635 ホーム・監修者サークル・イベント本棚とTier表を更新\n\n実装担当：Codex\n変更内容：ミュージアムと検索、タイトルの表示、下部ナビ、詳細検索、ツールと裁定決定の導線を整理。新しいデスガイドと環境別のセリフを追加し、協力イベントの3段本棚を設置。Q&Aの色とコピー・共有を調整し、カイザーコロシアムの効果を補足。",
       "files": [
         "AGENTS.md",
@@ -573,8 +594,8 @@
       "sha": "6e9763856c2db995895dfc630bc67b31021a03bf",
       "author": "sabae5280",
       "committer": "sabae5280",
-      "authoredAt": "2026-12-31T08:06:38Z",
-      "date": "2026-12-31T08:06:38Z",
+      "authoredAt": "2026-12-31T17:06:38+09:00",
+      "date": "2026-12-31T17:06:38+09:00",
       "message": "v634 ホームのタイトルを透過し、ラビットのQと表示演出を修正\n\n実装担当：Codex\n変更内容：Qの下の円弧をラビットのお腹の手前でつなぎ、文字に沿う半透明の白い縁に変更。初回と再訪時にQからタイトルが広がり、下線が残るようにしました。監修者ギャラリーとカードの内容は変更していません。",
       "files": [
         "admin-history.json",
@@ -592,8 +613,8 @@
       "sha": "bd5220bbd4626fe2c3c488bedd8021a432915041",
       "author": "sabae5280",
       "committer": "sabae5280",
-      "authoredAt": "2026-12-31T07:46:52Z",
-      "date": "2026-12-31T07:46:52Z",
+      "authoredAt": "2026-12-31T16:46:52+09:00",
+      "date": "2026-12-31T16:46:52+09:00",
       "message": "v633 ホームの監修者ギャラリーを3D回廊に変更し、球体表示を廃止\n\n実装担当：Codex\n変更内容：1103・1209・1402の「デッキと監修者」をスワイプできる回廊に変更。全画面表示、自動再生、絵柄の再抽選、一覧検索に対応し、選んだ絵柄からレシピと監修者情報を開けるようにしました。登録カードの横スライドと既存のTier表は維持しています。",
       "files": [
         "admin-history.json",
@@ -612,8 +633,8 @@
       "sha": "ec54df4a783147e10c47f10ed6b595813136cd1b",
       "author": "sabae5280",
       "committer": "sabae5280",
-      "authoredAt": "2026-12-31T06:30:34Z",
-      "date": "2026-12-31T06:30:34Z",
+      "authoredAt": "2026-12-31T15:30:34+09:00",
+      "date": "2026-12-31T15:30:34+09:00",
       "message": "v632 甲虫装機・マドルチェの監修レシピ、代行天使のバナーと環境別Tier表を公開\n\n実装担当：Codex\n変更内容：きたじま氏とohkami氏のレシピを追加し、きょろろ氏のバナーを差し替え。ホームに環境別の立ち絵と球面表示、1103・1209のTier表、読み込み後のロゴ演出を実装。メニュー、外観切替、下部ナビを整理。",
       "files": [
         "admin-history.json",
@@ -695,8 +716,8 @@
       "sha": "00060bcc42b6d9d08bbe3d4b6cdd6fa69dd83251",
       "author": "igaiundine",
       "committer": "igaiundine",
-      "authoredAt": "2026-12-30T22:38:50Z",
-      "date": "2026-12-30T22:38:50Z",
+      "authoredAt": "2026-12-31T07:38:50+09:00",
+      "date": "2026-12-31T07:38:50+09:00",
       "message": "v631 セラフィほか5枚の概要・Q&A・効果タグを整理し、シャイニートの早見表を表示",
       "files": [
         "card-effect-rows.js",
@@ -710,10 +731,10 @@
     },
     {
       "sha": "ee5a957a9f12e4f2b5fa7da3ffabf9083c3ea26c",
-      "author": "YNF45450721",
-      "committer": "YNF45450721",
-      "authoredAt": "2026-12-30T16:29:57Z",
-      "date": "2026-12-30T16:29:57Z",
+      "author": "よんふ",
+      "committer": "よんふ",
+      "authoredAt": "2026-12-31T01:29:57+09:00",
+      "date": "2026-12-31T01:29:57+09:00",
       "message": "v630 ジェムナイト・セラフィほか5枚の画像と裁定25件を追加",
       "files": [
         "admin-history.json",

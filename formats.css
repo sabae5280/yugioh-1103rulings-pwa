@@ -310,3 +310,24 @@ dialog.fm-capture {box-sizing:border-box;width:100vw;height:100dvh;max-width:non
 .fm-frame .fm-pack { width:56px }
 .fm-frame .fm-domestic .fm-pack { width:10.2cqw }
 .fm-frame .fm-large { padding:1.45cqw }
+.fm-inside .fm-overview-1402 {display:flow-root}
+.fm-inside .fm-overview-1402 .fm-history {float:right;width:23cqw;margin:0 0 1.6cqw 2.6cqw}
+#siteMenu .fm-overview-1402 p,.fm-frame .fm-overview-1402 p {
+  font:inherit; color:inherit; text-wrap:wrap; line-break:strict; margin:0; letter-spacing:normal
+}
+#siteMenu .fm-overview-1402 p+p,.fm-frame .fm-overview-1402 p+p {margin-top:.6em}
+.fm-page .fm-definition p {display:flow-root}
+.fm-definition .fm-range {margin:9px auto 0;max-width:440px;clear:both}
+.fm-definition .fm-range img {display:block;width:100%;height:auto;border-radius:7px}
+.fm-frame .fm-range {float:right; width:29%; margin:0 0 0 14px}
+.fm-frame .fm-definition .fm-pack {width:42px;margin-left:8px}
+.fm-frame .fm-definition h3 {font-size:17px}
+#siteMenu .fm-policy .fm-sentence {display:block;text-wrap:pretty}
+#siteMenu .fm-b-policy ol,.fm-frame .fm-b-policy ol {list-style:none;margin:.3em 0;padding:0}
+.fm-b-policy li p {padding-left:1em;text-indent:-1em}
+.fm-b-policy .speech-unit {text-indent:0}
+.fm-b-policy li+li {margin-top:.18em}
+.fm-page .fm-b-policy .fm-out {display:flex;justify-content:center;margin-right:0;font-size:.88rem}
+.fm-b-policy .fm-out img {flex:none}
+.fm-b-policy .fm-out span {text-align:center}
+.fm-frame .fm-b-policy .fm-out {font-weight:700}

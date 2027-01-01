@@ -1,4 +1,10 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v646","implementer":"Codex","card":"お気に入り","menuPage":"favorites","referenceOnly":true,"change":"星のモンスター２体の案内を追加","summary":"初めて使うときは２体が登録方法と裁定の読み方を案内します。登録済みのカードがあるときは横に並び、タップするたびにセリフを表示したり閉じたりできます。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v646","implementer":"Codex","card":"1402環境","menuPage":"format-1402","referenceOnly":true,"change":"環境解説とカードプールの詳細を更新","summary":"環境の概要と独自規制の方針を更新し、2014年3月20日までに国内で発売されたカードの範囲を画像で示しました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v646","implementer":"Codex","card":"1103環境　B級","menuPage":"format-1103-b","referenceOnly":true,"change":"追加の独自規制と最新情報の案内を更新","summary":"B級の成り立ちと追加規制の対象を整理し、しーな氏のXで最新情報を確認できるようにしました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v646","implementer":"Codex","card":"デッキと監修者","menuPage":"credits","referenceOnly":true,"change":"1209環境のTier表を調整","summary":"作成協力の表記を吹き出しのすぐ下に移動し、Tier表の上の余白を詰めました。","tier":"1209"},
+  {"date":"2027-01-01","batch":"2027-01-01-v646","implementer":"Codex","card":"大会本棚","menuPage":"links","referenceOnly":true,"change":"へろしーえすの大会情報と本のアイコンを更新","summary":"へろしーえすのロゴと大会公式Xを追加し、クロスCSなどのアイコンが背表紙からはみ出さないようにしました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v646","implementer":"Codex","card":"お問い合わせ","menuPage":"contact","referenceOnly":true,"change":"XのDMでのお問い合わせ方法を更新","summary":"裁定共有機能やコピペ機能を使って、３名のうちいずれか１名にDMでお問い合わせください。"},
   {"date":"2027-01-01","batch":"2027-01-01-v645","implementer":"Codex","card":"収縮ちゃん","menuPage":"simulator","referenceOnly":true,"change":"聖女の案内を追加","summary":"ページ下部の聖女をタップすると、効果の順番や手入力、環境の切り替えについての案内を読めます。"},
   {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"1103環境","menuPage":"format-1103-kanpa","referenceOnly":true,"change":"カードプールと説明文の表示を調整","summary":"寒波亭のカードプールに「PHOTON SHOCKWAVE」のパックを掲載し、派生ルールの説明文の改行を整えました。"},
   {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"1209環境","menuPage":"format-1209","referenceOnly":true,"change":"３つのルールにスクショ表示を追加","summary":"各ルールのカードプールに「COSMO BLAZER」を掲載しました。選択画面と熱波亭-Limited-の見出しの《大熱波》も調整しました。"},

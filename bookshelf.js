@@ -18,7 +18,7 @@
     '06TwD': {"name":"わに","role":"主催","portrait":"./images/events/x-ni_wa_yg.webp","x":"https://x.com/ni_wa_yg","color":"#236455","social":"https://x.com/FormulaCS","icon":"./images/events/x-FormulaCS.webp","bio":"運営補助　ゴッツ氏"},
     'dyetl': {"name":"딤프1","role":"主催","portrait":"./images/events/x-dimpgod1.webp","x":"https://x.com/dimpgod1","color":"#238999","social":"https://x.com/rescuecs_ny","icon":"./images/events/x-rescuecs_ny.webp","spine":"韓国レスキューCS"},
     'UfUxO': {"name":"オグ","role":"主催","portrait":"./images/events/x-renogu1.webp","x":"https://x.com/renogu1","color":"#b35321","social":"https://x.com/oguibento","icon":"./images/events/x-oguibento.webp","videos":"https://www.youtube.com/channel/UCxJZBGbqUPFuL281cp9WpHw"},
-    'etHAj': {"name":"へろし","role":"窓口","portrait":"./images/events/x-1220178heroshi.webp","x":"https://x.com/1220178heroshi","color":"#65264c","icon":"./images/events/x-1220178heroshi.webp"},
+    'etHAj': {"name":"へろし","role":"窓口","portrait":"./images/events/x-1220178heroshi.webp","x":"https://x.com/1220178heroshi","color":"#65264c","social":"https://x.com/whitecat1220178","icon":"./images/events/x-whitecat1220178.jpeg"},
     'pZwvY': {"name":"どぐま","role":"主催","portrait":"./images/events/x-DogMq.webp","x":"https://x.com/DogMq","color":"#34557a","social":"https://x.com/Hamamatsu1103","icon":"./images/events/x-Hamamatsu1103.webp"},
     'l0oF7': {"name":"キイロ","role":"主催","portrait":"./images/events/x-kiiro_oka1103.webp","x":"https://x.com/kiiro_oka1103","color":"#987327","icon":"./images/events/x-kiiro_oka1103.webp"},
     '7Q0w1': {"name":"しーな","role":"運営","x":"https://x.com/class_b_1103","color":"#385790","icon":"./images/formats/b-class.webp","square":true},

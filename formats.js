@@ -25,15 +25,22 @@
     '1209':['熱波亭-Limited-','【ヴェルズ】の《ヴェルズ・オピオン》が高レベルモンスターの特殊召喚を封じる一方、【水精鱗】や【セイクリッド】も活躍した。'],
     '1303':['征竜魔導','４属性の【征竜】と、《魔導書の神判》で手札を増やす【魔導】が対戦の中心となった。'],
     '1309':['12征竜','小型の征竜４種が禁止となった後も、大型の征竜４種を各３枚採用する【征竜】が活躍した。'],
-    '1402':['環境解説','《アーティファクト－モラルタ》を使う構築や【マドルチェ】、【ギアギア】、【征竜】などが活躍した。']
+    '1402':['環境解説','【征竜】をトップに、様々なテーマに複合された【AF】や【OP】が活躍した。前環境に比べデフレに舵が切られ、メタゲームがはっきりしている特徴がある。']
   };
   function summary(id, capture=false) {
     const [article,qr] = histories[id];
-    const text = '『遊戯王史　初期から遡る遊戯王の歴史』様より';
+    const text = id==='1402' ? '参考資料『遊戯王史　初期から遡る遊戯王の歴史』様' : '『遊戯王史　初期から遡る遊戯王の歴史』様より';
     const content = `<img src="${qr}" alt="${id}の制限改訂を解説した記事のQRコード"><small>${text}</small>`;
     const credit = capture
       ? `<div class="fm-history">${content}</div>`
       : `<a class="fm-history" href="https://yugioh-history.com/environment/generation-${article}" target="_blank" rel="noopener noreferrer">${content}</a>`;
+    if (id==='1402') {
+      return `<section class="fm-summary fm-box fm-overview-1402">
+        <b>環境の概要</b>${credit}
+        <p>${formats[id][1]}</p>
+        <p>マスタールール2の末期、ルールの移行と新禁止制限発表の狭間であり、【8征竜ミラー】の人気とは裏腹に、実際に遊ばれた期間はとても短い。その環境の続きを、是非遊んでみませんか。</p>
+      </section>`;
+    }
     return `<section class="fm-summary fm-box"><div><b>環境の概要</b>${formats[id][1]}</div>${credit}</section>`;
   }
   const strip = (id, capture=false) => `<div class="fm-deck-strip" data-era="${id}">${window.formatDeckStrip?.(id,capture)||''}</div>`;
@@ -173,10 +180,19 @@
     '</div>'+magnify('pot','カード名とイラストを見る')+'</div>');
 
   page('1103-b','1103環境　B級',()=>shot+banner('1103','B級')+'<div class="fm-inside">'+
-    desc('1103＋独自規制のフォーマット','『寒波亭ルール』に、独自の規制を入れることで、日の目を見るカードやスポットが当たるカードを増やそう、というのがコンセプトのフォーマット。『じろ部』発祥のローカルなルールであったが、近年ひそかにトッププレイヤーの間でも流行を見せている。',
-      '大会結果に応じて、「極度に対戦相手とのやり取りを否定する」カードを規制する方針のもとで運営されています。'+
-      outside('https://x.com/class_b_1103','<img width="34" height="34" src="./images/formats/b-class.webp" alt="B級公式X">詳細はこちらで確認'))+
-    desc('規制の見方','寒波亭と同じカードプールを使用する。両方に載っているカードは右側の規制を適用する。《一時休戦》も禁止カードに含む。')+
+    desc('1103＋独自規制のフォーマット',
+      '『寒波亭ルール』に、独自の規制を入れることで、日の目を見るカードやスポットが当たるカードを増やそう、というのがコンセプトの<span class="speech-unit">フォーマット。</span>',
+      '『じろ部』という身内発祥のローカルなルールであったが、近年ひそかにトッププレイヤーの間でも流行を見せている。')+
+    '<section class="fm-text fm-b-policy">'+
+      paragraphs('追加の独自規制について','寒波亭と同じカードプールを使用し、禁止制限も同様。加えて、')+
+      '<ol role="list">'+
+        '<li><p>①Ａ級(一般環境)の<span class="speech-unit">主要デッキの規制</span></p></li>'+
+        '<li><p>②「極度に対戦相手とのやり取りを否定する」<span class="speech-unit">カードの規制</span></p></li>'+
+      '</ol><p>を適用している。</p>'+
+      '<p>基本的には追加規制の変更はないが、稀にイベント結果に応じて変更する<span class="speech-unit">ことがある。</span></p>'+
+      '<p>アナウンス及び最新情報はこちら</p>'+
+      outside('https://x.com/class_b_1103','<img width="34" height="34" src="./images/formats/b-class.webp" alt=""><span>しーな氏のX<wbr>（@class_b_1103）</span>')+
+    '</section>'+
     '<div class="fm-side-by-side"><section class="fm-box fm-chart"><b>寒波亭　基本135種</b>'+baseChart()+'</section>'+
     '<section class="fm-box fm-chart"><b>B級　追加48種</b>'+
     bGroups.map((cards,i)=>levelCards(cards,i,charts.b.labels[i])).join('')+'</section></div>'+
@@ -262,9 +278,12 @@
     let pool = '';
     if (id==='1209') pool = poolInfo(variant);
     if (id==='1402') {
-      pool = '<section class="fm-text">'+paragraphs('本サイトのカードプール',pack('1402')+
-        '国内で<strong>2014年3月20日まで</strong>に発売されたカードが対象。')+
-        paragraphs('独自規制について','原則として、独自の規制は設けません。試験的に導入する場合も、事前に参加者アンケートを実施します。'+
+      pool = '<section class="fm-text fm-definition">'+
+        paragraphs('本サイトの定義する1402環境',pack('1402')+
+          '2014年2月1日の禁止制限を適用し、国内で<strong>2014年3月20日まで</strong>に発売されたカードが対象。')+
+        '<figure class="fm-range"><img src="./images/formats/1402-pool.webp" alt="赤い矢印が指す《No.39 希望皇ビヨンド・ザ・ホープ》までが使用可能。灰色のカードは範囲外です。" width="996" height="1536"></figure>'+
+        '</section><section class="fm-text fm-policy">'+
+        paragraphs('独自規制について','<span class="fm-sentence">原則として、独自の規制は設けません。</span><span class="fm-sentence">試験的に導入する場合も、事前に参加者アンケートを実施します。</span>'+
         '特定のアーキタイプそのものを奪う規制は、いかなる場合も行いません。')+'</section>';
     }
     return (id==='1209'||id==='1402' ? shot : '')+eraHeading(id,variant)+'<div class="fm-inside">'+summary(id)+pool+
@@ -294,6 +313,13 @@
     }
     copy.querySelectorAll('.fm-bar,.fm-enlarge').forEach(el=>el.remove());
     copy.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
+    const definition=copy.querySelector('.fm-definition');
+    if (definition) {
+      // Use the space beside the text for the full, uncropped card range.
+      definition.prepend(definition.querySelector('.fm-range'));
+      definition.append(...copy.querySelector('.fm-policy').children);
+      copy.querySelector('.fm-policy').remove();
+    }
     copy.inert = true;
     frame.append(copy);
     frame.insertAdjacentHTML('beforeend','<button type="button" aria-label="スクショ表示を閉じる">閉じる</button>');

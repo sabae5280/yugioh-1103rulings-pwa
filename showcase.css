@@ -228,7 +228,19 @@ html[data-theme="light"] #supervisorShowcase {
   margin:2px 0 0;
 }
 .showcase-tiers .tier-intro > .tier-byline a { white-space:nowrap; }
-.showcase-tiers .tier-intro[data-era="1209"] .tier-art { min-height:min(52cqw,232px); }
+/* 1209: keep the credit just below the speech, beside the tall portrait. */
+.showcase-tiers .tier-intro[data-era="1209"] {
+  grid-template-rows:1fr auto auto 1fr;
+}
+.showcase-tiers .tier-intro[data-era="1209"] .tier-art {
+  grid-area:1 / 1 / -1 / 2;
+  min-height:min(52cqw,232px);
+}
+.showcase-tiers .tier-intro[data-era="1209"] .tier-lines { grid-area:2 / 2 }
+.showcase-tiers .tier-intro[data-era="1209"] > .tier-byline {
+  grid-area:3 / 2;
+  white-space:nowrap;
+}
 .showcase-tiers .tier-intro[data-era="1402"] .tier-art { min-height:min(52cqw,236px); }
 .showcase-tiers .tier-intro[data-era="1402"] .tier-lines { margin-left:6px; }
 .showcase-tiers .tier-intro[data-era="1402"] .tier-art .character-portrait { top:56%; left:49%; }
