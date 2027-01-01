@@ -219,28 +219,19 @@ html[data-theme="light"] #supervisorShowcase {
 .credit-variants button[aria-pressed=true]::before { width:20px; background:var(--accent-frame); }
 .credit-dialog .credit-variants[hidden] { display:none!important; }
 
-/* A full-width byline leaves enough space to identify both the group and the author. */
-.showcase-tiers .tier-intro { row-gap:0; }
+/* Keep the credit directly under the speech, independent of portrait height. */
+.showcase-tiers .tier-intro {row-gap:0;grid-template-rows:1fr auto auto 1fr}
+.showcase-tiers .tier-intro .tier-art {grid-area:1 / 1 / -1 / 2}
+.showcase-tiers .tier-intro .tier-lines {grid-area:2 / 2}
 .showcase-tiers .tier-intro > .tier-byline {
-  grid-column:1 / -1;
-  flex-wrap:wrap;
-  gap:0 8px;
-  margin:2px 0 0;
+  grid-area:3 / 2;min-width:0;flex-wrap:wrap;gap:0 8px;margin:2px 0 0;
 }
-.showcase-tiers .tier-intro > .tier-byline a { white-space:nowrap; }
-/* 1209: keep the credit just below the speech, beside the tall portrait. */
-.showcase-tiers .tier-intro[data-era="1209"] {
-  grid-template-rows:1fr auto auto 1fr;
-}
-.showcase-tiers .tier-intro[data-era="1209"] .tier-art {
-  grid-area:1 / 1 / -1 / 2;
-  min-height:min(52cqw,232px);
-}
-.showcase-tiers .tier-intro[data-era="1209"] .tier-lines { grid-area:2 / 2 }
-.showcase-tiers .tier-intro[data-era="1209"] > .tier-byline {
-  grid-area:3 / 2;
-  white-space:nowrap;
-}
+.showcase-tiers .tier-intro > .tier-byline a {white-space:nowrap}
+.showcase-tiers .tier-intro[data-era="1103"] .tier-art {aspect-ratio:5/7}
+.showcase-tiers .tier-intro[data-era="1103"] > .tier-byline {column-gap:5px;font-size:11px}
+.showcase-tiers .tier-intro[data-era="1209"] .tier-art {min-height:min(52cqw,232px)}
+.showcase-tiers .tier-intro[data-era="1209"] > .tier-byline {white-space:nowrap}
+.showcase-tiers .tier-intro[data-era="1402"] > .tier-byline {margin-top:7px}
 .showcase-tiers .tier-intro[data-era="1402"] .tier-art { min-height:min(52cqw,236px); }
 .showcase-tiers .tier-intro[data-era="1402"] .tier-lines { margin-left:6px; }
 .showcase-tiers .tier-intro[data-era="1402"] .tier-art .character-portrait { top:56%; left:49%; }

@@ -26,3 +26,18 @@
     50% { transform:translateY(var(--dy)); }
   }
 }
+
+/* Only portraits linked to a supervisor get the glint. Keep captures clean. */
+.fm-page .fm-deck-strip a.fm-portrait::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 42% 10% at 73% 1%,#faffff 0%,#8ffaffaa 28%,transparent 100%),
+    linear-gradient(117deg,transparent 26%,#b2ffff66 34%,transparent 37%),
+    linear-gradient(#99ffff57,transparent 15%,transparent 84%,#7efaff55);
+}
+.fm-page .fm-deck-strip a.fm-portrait:hover img {filter:brightness(1.14)}
+@media (prefers-reduced-motion:no-preference) {
+  .fm-page .fm-deck-strip.is-visible a.fm-portrait::before {
+    animation:format-glint 3.8s var(--phase) ease-in-out infinite alternate;
+  }
+  @keyframes format-glint {from {opacity:.5} to {opacity:1}}
+}

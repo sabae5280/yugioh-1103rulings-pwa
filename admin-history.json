@@ -1,6 +1,35 @@
 {
-  "sourceCommit": "958d58521ef3c22f675cd702ba15f50c9fef11c9",
+  "sourceCommit": "0892cabd4aaa3f76c02634eea877a02a483d2434",
   "entries": [
+    {
+      "sha": "0892cabd4aaa3f76c02634eea877a02a483d2434",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2027-01-01T15:44:27+09:00",
+      "date": "2027-01-01T15:44:27+09:00",
+      "message": "v646 お気に入りの星２体、1402・B級の解説、大会本棚と案内を更新\n\n実装担当：Codex\n変更内容：お気に入りの登録状況とタップで星２体のセリフを切り替える。1402のカードプール詳細画像と運営方針、B級の説明としーな氏のX、1209のTier表、お問い合わせを更新。へろしーえすの大会ロゴと公式Xを追加し、背表紙のアイコン位置を修正。",
+      "files": [
+        "admin-history.json",
+        "bookshelf.css",
+        "bookshelf.js",
+        "favorites.css",
+        "favorites.js",
+        "formats.css",
+        "formats.js",
+        "images/events/x-whitecat1220178.jpeg",
+        "images/formats/1402-pool.webp",
+        "images/guide/RibbonStar.webp",
+        "images/guide/RubyStar.webp",
+        "index.html",
+        "media-list.json",
+        "menu-content.js",
+        "recent-updates.js",
+        "search-readings.json",
+        "showcase.css",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "958d58521ef3c22f675cd702ba15f50c9fef11c9",
       "author": "sabae5280",

@@ -92,12 +92,15 @@
   placeControls();
 
   // Each page has its own scroll position. The reference sheets also pan horizontally.
-  let scroller, anchor = 0;
+  let scroller, anchor = 0, scrollEnd;
+  function restoreBack() { document.body.classList.remove('nav-scrolling'); }
   function activate(tab) {
     for (const link of nav.children) {
       if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
+    clearTimeout(scrollEnd);
+    restoreBack();
     scroller = null;
     anchor = 0;
     document.body.classList.remove('nav-compact', 'nav-scrolled');
@@ -115,6 +118,9 @@
     const target = event.target === document ? document.scrollingElement : event.target;
     if (target !== document.scrollingElement &&
         !target.matches?.('.site-menu__drawer, #viewport, #supplement, .credit-dialog, .dest-body')) return;
+    document.body.classList.add('nav-scrolling');
+    clearTimeout(scrollEnd);
+    scrollEnd = setTimeout(restoreBack, 240);
     const y = Math.max(0, Math.min(target.scrollTop, target.scrollHeight - target.clientHeight));
     if (scroller !== target) { scroller = target; anchor = 0; }
     if (y > 64 && Math.abs(y - anchor) < 12) return;

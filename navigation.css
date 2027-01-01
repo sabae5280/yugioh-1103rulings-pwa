@@ -169,3 +169,10 @@ body:has(#archiveNav[data-theme="light"]) > button.archive-float {
   color:#112d41; background:rgba(247,253,255,.87); border-color:#31557080;
 }
 @media print {body > button.archive-float {display:none!important}}
+
+/* Reveal the content behind BACK while moving. Its hit area remains available. */
+body.nav-scrolling > #backToCard:not(:focus-visible):not(:active) {opacity:.27}
+@media (prefers-reduced-motion:no-preference) {
+  body > #backToCard {transition:opacity .16s ease}
+  body.nav-scrolling > #backToCard {transition-duration:.07s}
+}

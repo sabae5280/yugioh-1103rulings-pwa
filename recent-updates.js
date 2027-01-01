@@ -1,4 +1,10 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v647","implementer":"Codex","card":"1209環境　グリモルール","menuPage":"format-1209-grimo","referenceOnly":true,"change":"第10回以降のグリモCSのカードプールを掲載","summary":"参加者アンケートをもとに追加された22種と、Ｖジャンプエディション８の使用できない５種を紹介します。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v647","implementer":"Codex","card":"1103環境　寒波亭","menuPage":"format-1103-kanpa","referenceOnly":true,"change":"主要テーマとカードプールの表示を更新","summary":"主要テーマをタイトルの下へ移動しました。《No.30 破滅のアシッド・ゴーレム》までの範囲を画像で確認できます。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v647","implementer":"Codex","card":"1209環境　熱波亭-Limited-","menuPage":"format-1209-limited","referenceOnly":true,"change":"使用範囲と対象外の５種を掲載","summary":"《No.106 巨岩掌ジャイアント・ハンド》までの範囲と、Ｖジャンプエディション８の使用できない５種を画像で確認できます。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v647","implementer":"Codex","card":"1209環境　熱波亭","menuPage":"format-1209-neppa","referenceOnly":true,"change":"カードプールの画像を追加","summary":"《No.47 ナイトメア・シャーク》までの範囲を示す画像を追加しました。タップで拡大できます。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v647","implementer":"Codex","card":"1402環境","menuPage":"format-1402","referenceOnly":true,"change":"主要テーマと使用範囲を見やすく調整","summary":"監修ページを開けるテーマに光を添えました。カードプールの画像を拡大でき、画面上部から禁止制限リストへ移動できます。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v647","implementer":"Codex","card":"デッキと監修者","menuPage":"credits","referenceOnly":true,"change":"1103・1402環境のTier表の余白を調整","summary":"作成協力の表記と暫定版の注記を、それぞれ吹き出しのすぐ下に移動しました。","tier":"1103"},
   {"date":"2027-01-01","batch":"2027-01-01-v646","implementer":"Codex","card":"お気に入り","menuPage":"favorites","referenceOnly":true,"change":"星のモンスター２体の案内を追加","summary":"初めて使うときは２体が登録方法と裁定の読み方を案内します。登録済みのカードがあるときは横に並び、タップするたびにセリフを表示したり閉じたりできます。"},
   {"date":"2027-01-01","batch":"2027-01-01-v646","implementer":"Codex","card":"1402環境","menuPage":"format-1402","referenceOnly":true,"change":"環境解説とカードプールの詳細を更新","summary":"環境の概要と独自規制の方針を更新し、2014年3月20日までに国内で発売されたカードの範囲を画像で示しました。"},
   {"date":"2027-01-01","batch":"2027-01-01-v646","implementer":"Codex","card":"1103環境　B級","menuPage":"format-1103-b","referenceOnly":true,"change":"追加の独自規制と最新情報の案内を更新","summary":"B級の成り立ちと追加規制の対象を整理し、しーな氏のXで最新情報を確認できるようにしました。"},

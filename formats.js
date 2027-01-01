@@ -27,9 +27,9 @@
     '1309':['12征竜','小型の征竜４種が禁止となった後も、大型の征竜４種を各３枚採用する【征竜】が活躍した。'],
     '1402':['環境解説','【征竜】をトップに、様々なテーマに複合された【AF】や【OP】が活躍した。前環境に比べデフレに舵が切られ、メタゲームがはっきりしている特徴がある。']
   };
-  function summary(id, capture=false) {
+  function summary(id, capture=false, overview) {
     const [article,qr] = histories[id];
-    const text = id==='1402' ? '参考資料『遊戯王史　初期から遡る遊戯王の歴史』様' : '『遊戯王史　初期から遡る遊戯王の歴史』様より';
+    const text = (id==='1402' || overview) ? '参考資料『遊戯王史　初期から遡る遊戯王の歴史』様' : '『遊戯王史　初期から遡る遊戯王の歴史』様より';
     const content = `<img src="${qr}" alt="${id}の制限改訂を解説した記事のQRコード"><small>${text}</small>`;
     const credit = capture
       ? `<div class="fm-history">${content}</div>`
@@ -41,7 +41,7 @@
         <p>マスタールール2の末期、ルールの移行と新禁止制限発表の狭間であり、【8征竜ミラー】の人気とは裏腹に、実際に遊ばれた期間はとても短い。その環境の続きを、是非遊んでみませんか。</p>
       </section>`;
     }
-    return `<section class="fm-summary fm-box"><div><b>環境の概要</b>${formats[id][1]}</div>${credit}</section>`;
+    return `<section class="fm-summary fm-box"><div><b>環境の概要</b>${overview || formats[id][1]}</div>${credit}</section>`;
   }
   const strip = (id, capture=false) => `<div class="fm-deck-strip" data-era="${id}">${window.formatDeckStrip?.(id,capture)||''}</div>`;
   const pick = (id, mini=false) => link(id,`<strong>${id}</strong>${mini ? '<span>［'+formats[id][0]+'］</span>' : arrow}`,'fm-pick e'+id);
@@ -85,8 +85,26 @@
     const [name,src] = packs[era];
     return `<span class="fm-pack" data-pack="${era}"><img src="${src}" draggable="false" alt="${name}のパック"></span>`;
   };
+  // The red markers in these originals indicate the last eligible release or the five VE8 exceptions.
+  const rangeImages = {
+    kanpa:['./images/formats/1103-pool.webp',924,'《No.30 破滅のアシッド・ゴーレム》まで使用可能'],
+    limited:['./images/formats/1209-limited.webp',968,'《No.106 巨岩掌ジャイアント・ハンド》まで使用可能'],
+    neppa:['./images/formats/1209-neppa.webp',957,'《No.47 ナイトメア・シャーク》まで使用可能'],
+    grimo:['./images/formats/1209-grimo.webp',964,'《閃珖竜 スターダスト》まで使用可能'],
+    ve8:['./images/formats/1209-ve8.webp',982,'Ｖジャンプエディション８の赤枠の５種は使用不可'],
+    hope:['./images/formats/1402-pool.webp?v=647',996,'《No.39 希望皇ビヨンド・ザ・ホープ》まで使用可能']
+  };
+  function rangeFigure(...keys) {
+    return '<figure class="fm-range">'+keys.map(key=>{
+      const [src,width,alt]=rangeImages[key];
+      return `<button type="button" data-range aria-haspopup="dialog" aria-label="${alt}の画像を拡大">
+        <img src="${src}" width="${width}" height="1536" alt="${alt}" draggable="false">
+        <span aria-hidden="true">${expand}拡大</span></button>`;
+    }).join('')+'</figure>';
+  }
   function overview(capture=false) {
     return `<section class="fm-paper">${banner('1103','寒波亭',true)}
+      ${strip('1103',capture)}
       <div class="fm-columns">
         <div class="fm-box fm-chart"><div class="fm-row"><b>禁止制限リスト</b>${capture?'<span>全135種</span>':link('1103-detail','詳細表示 '+arrow,'fm-detail-btn')}</div>
           ${baseChart()}${colors}</div>
@@ -99,14 +117,16 @@
           <div class="fm-qr"><img src="./images/formats/archive-qr.svg" alt="本サイトのQRコード">遊戯王GB<br>RULINGS ARCHIVE</div>
         </div>
       </div>
-      ${summary('1103',capture)}
-      ${strip('1103',capture)}
+      <div class="fm-kanpa-tail">
+        ${summary('1103',capture)}
+        <section class="fm-box fm-kanpa-range"><b>カードプール</b>${rangeFigure('kanpa')}</section>
+      </div>
     </section>`;
   }
   const tap = '<svg class="fm-tap" viewBox="0 0 34 37" aria-hidden="true"><g stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="13" cy="9" r="7" stroke-dasharray="28 16" transform="rotate(126 13 9)" fill="none"/><path d="M11 19V9a2 2 0 0 1 4 0v8-2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v1a2 2 0 0 1 4 1v5c0 4-3 6-3 8H13c-1-3-6-7-8-11a2.2 2.2 0 0 1 3-3l3 3z" fill="#14232aaa"/></g></svg>';
   const scene = (image, artBox=[0,0,1], kind="") =>
     '<i class="fm-scene '+kind+'" aria-hidden="true">'+art({image, name:'', art:artBox})+'</i>';
-  const shot = '<div class="fm-bar"><button type="button" data-shot>'+expand+'スクショ表示</button></div>';
+  const shot = '<div class="fm-bar"><button type="button" data-jump>禁止制限リストへ '+icon('M12 4v16m-7-7 7 7 7-7')+'</button><button type="button" data-shot>'+expand+'スクショ表示</button></div>';
   const outside = (url, body) => '<a class="fm-out" href="'+url+'" target="_blank" rel="noopener noreferrer">'+body+' ↗</a>';
   page('1103','1103環境のルール選択',()=>banner('1103','ルール選択')+
     '<div class="fm-choice fm-illustrated">'+
@@ -227,8 +247,10 @@
       note:'《No.42 スターシップ・ギャラクシー・トマホーク》、ジャンプフェスタ2013の配布カード及び「PREMIUM PACK 15」の収録カードも使用できる。テキスト・裁定は2013年2月4日を基準とする。「LORD OF THE TACHYON GALAXY」以降のカードは対象外。'
     },
     grimo: {
-      name:'グリモルール', event:'第10回グリモCS', date:'2013年1月4日', last:'閃珖竜 スターダスト',
-      note:'第９回までのカードプール（2012年12月21日まで）に、《アーマー・カッパー》《獣神ヴァルカン》《フィッシュボーグ－アーチャー》など22種を追加した。'
+      name:'グリモルール', event:'第10回以降のグリモCS', date:'2013年1月4日', last:'閃珖竜 スターダスト',
+      overview:'【ヴェルズ】の《ヴェルズ・オピオン》による高いクロック能力が環境の中心。【水精鱗】や【セイクリッド】等の活躍も見られる。',
+      note:'第９回までのカードプール（2012年12月21日まで）に、参加者アンケートの結果を元に、《アーマー・カッパー》《獣神ヴァルカン》《フィッシュボーグ－アーチャー》など22種を追加。',
+      continuation:'※今後はこのルールで継続開催されるとのことです。'
     }
   };
   const heat = './images/formats/heat.webp';
@@ -242,9 +264,15 @@
   const poolInfo = variant => {
     const item = editions[variant];
     const heading = variant==='limited' ? '熱波亭－Limited－ 様のカードプール' : item.event+'のカードプール';
-    const body = desc(heading,pack('1209')+'<strong>'+item.date+'まで</strong>（《'+item.last+'》まで）。'+item.note);
+    const intro = pack('1209')+'<strong>'+item.date+'まで</strong>（《'+item.last+'》まで）。'+item.note;
+    const allowed = variant==='neppa';
+    const figures = allowed ? rangeFigure(variant) : rangeFigure(variant,'ve8');
+    const body = '<section class="fm-text fm-1209-pool"><h3>'+heading+'</h3>'+
+      '<div><p>'+intro+'</p>'+(item.continuation?'<p>'+item.continuation+'</p>':'')+'</div>'+figures+'</section>';
+    const badge = allowed ? '５種使用可' : '５種使用不可';
     return body
-      +'<details class="fm-enlarge fm-vjump"><summary>Ｖジャンプエディション８　５種'+(variant==='neppa'?'使用可':'使用不可')+arrow+'</summary>'+
+      +'<details class="fm-enlarge fm-vjump'+(allowed?'':' fm-excluded')+'"><summary>'+
+      '<span class="fm-ve-label">Ｖジャンプエディション８ <strong>'+badge+'</strong></span>'+arrow+'</summary>'+
       '<ul class="fm-list">'+vJump.map((name,i)=>{
         const tile = veArt[i];
         const label = art({...tile,name})+'<span>'+name+(tile.external?'<small>公式DB</small>':'')+'</span>';
@@ -279,16 +307,16 @@
     if (id==='1209') pool = poolInfo(variant);
     if (id==='1402') {
       pool = '<section class="fm-text fm-definition">'+
-        paragraphs('本サイトの定義する1402環境',pack('1402')+
+        pack('1402')+paragraphs('本サイトの定義する1402環境',
           '2014年2月1日の禁止制限を適用し、国内で<strong>2014年3月20日まで</strong>に発売されたカードが対象。')+
-        '<figure class="fm-range"><img src="./images/formats/1402-pool.webp" alt="赤い矢印が指す《No.39 希望皇ビヨンド・ザ・ホープ》までが使用可能。灰色のカードは範囲外です。" width="996" height="1536"></figure>'+
+        rangeFigure('hope')+
         '</section><section class="fm-text fm-policy">'+
         paragraphs('独自規制について','<span class="fm-sentence">原則として、独自の規制は設けません。</span><span class="fm-sentence">試験的に導入する場合も、事前に参加者アンケートを実施します。</span>'+
         '特定のアーキタイプそのものを奪う規制は、いかなる場合も行いません。')+'</section>';
     }
-    return (id==='1209'||id==='1402' ? shot : '')+eraHeading(id,variant)+'<div class="fm-inside">'+summary(id)+pool+
-      '<div class="fm-row"><b>禁止制限リスト</b><span>'+date+' 適用</span></div>'+eraChart(id)+'</div>'+
-      (id==='1402'||variant==='limited'?strip(id):'');
+    return (id==='1209'||id==='1402' ? shot : '')+eraHeading(id,variant)+
+      (id==='1402'||variant==='limited'?strip(id):'')+'<div class="fm-inside">'+summary(id,false,editions[variant]?.overview)+pool+
+      '<div class="fm-row" data-limits><b>禁止制限リスト</b><span>'+date+' 適用</span></div>'+eraChart(id)+'</div>';
   };
   for (const id of Object.keys(window.FORMAT_LISTS)) if (id!=='1209') page(id,id+'環境の解説',()=>eraInfo(id));
   for (const [variant,item] of Object.entries(editions)) page('1209-'+variant,'1209環境　'+item.name,()=>eraInfo('1209',variant));
@@ -308,15 +336,18 @@
     if (ve) {
       const label = document.createElement('div');
       label.className = 'fm-shot-note';
-      label.textContent = ve.querySelector('summary').textContent;
+      if (ve.classList.contains('fm-excluded')) label.classList.add('fm-excluded');
+      label.append(ve.querySelector('.fm-ve-label'));
       ve.replaceWith(label);
     }
     copy.querySelectorAll('.fm-bar,.fm-enlarge').forEach(el=>el.remove());
     copy.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
+    copy.querySelectorAll('[data-range]').forEach(button=>button.replaceWith(button.querySelector('img')));
     const definition=copy.querySelector('.fm-definition');
     if (definition) {
       // Use the space beside the text for the full, uncropped card range.
       definition.prepend(definition.querySelector('.fm-range'));
+      definition.querySelector('p').prepend(definition.querySelector('.fm-pack'));
       definition.append(...copy.querySelector('.fm-policy').children);
       copy.querySelector('.fm-policy').remove();
     }
@@ -347,11 +378,20 @@
   }
   window.addEventListener('hashchange',()=>document.querySelector('dialog.fm-capture[open]')?.close());
   document.addEventListener('click', event => {
-    const node=event.target.closest('[data-format-route],[data-level],[data-shot]');
+    const node=event.target.closest('[data-format-route],[data-level],[data-shot],[data-jump]');
     if (!node || (!hub.contains(node) && !node.closest('.fm-page')) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if(node.dataset.formatRoute){
       event.preventDefault();
       window.ArchivePages.open(node.dataset.formatRoute);
+      return;
+    }
+    if (node.hasAttribute('data-jump')) {
+      const target = node.closest('.fm-page').querySelector('[data-limits],.fm-side-by-side,.fm-chart');
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
       return;
     }
     if(node.hasAttribute('data-shot')) { screenshot(node); return; }
