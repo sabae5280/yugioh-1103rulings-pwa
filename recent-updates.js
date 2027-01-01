@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v645","implementer":"Codex","card":"収縮ちゃん","menuPage":"simulator","referenceOnly":true,"change":"聖女の案内を追加","summary":"ページ下部の聖女をタップすると、効果の順番や手入力、環境の切り替えについての案内を読めます。"},
   {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"1103環境","menuPage":"format-1103-kanpa","referenceOnly":true,"change":"カードプールと説明文の表示を調整","summary":"寒波亭のカードプールに「PHOTON SHOCKWAVE」のパックを掲載し、派生ルールの説明文の改行を整えました。"},
   {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"1209環境","menuPage":"format-1209","referenceOnly":true,"change":"３つのルールにスクショ表示を追加","summary":"各ルールのカードプールに「COSMO BLAZER」を掲載しました。選択画面と熱波亭-Limited-の見出しの《大熱波》も調整しました。"},
   {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"1402環境","menuPage":"format-1402","referenceOnly":true,"change":"カードプールを訂正し、スクショ表示を追加","summary":"国内で2014年3月20日までに発売されたカードを対象とし、独自規制の方針と「PRIMAL ORIGIN」のパックを掲載しました。"},

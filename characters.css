@@ -148,3 +148,20 @@
   display:block; width:100%; aspect-ratio:7/10; pointer-events:none;
 }
 #siteMenu .guide-actor .character-portrait :is(img,canvas) { width:100%; height:100%; object-fit:contain; }
+
+/* The saint's 1:2 frame includes the lance tip and her shoes. */
+#siteMenu[data-page="simulator"] .menu-guide {
+  max-width:500px;
+  grid-template-columns:minmax(0,1fr) min(44%,186px);
+  gap:clamp(6px,2vw,14px);
+}
+#siteMenu[data-page="simulator"] .guide-actor,
+#siteMenu[data-page="simulator"] .guide-actor .character-portrait { aspect-ratio:1/2; }
+#siteMenu[data-page="simulator"] .guide-actor::before {
+  content:""; position:absolute; inset:5% -3% 2%; pointer-events:none; z-index:-1;
+  background:radial-gradient(ellipse 46% 2.1% at 51% 96.8%,#08070d51,transparent),
+             radial-gradient(ellipse closest-side,#d79a601a,transparent);
+}
+@media(max-width:370px) {
+  #siteMenu[data-page="simulator"] .menu-guide { grid-template-columns:minmax(0,1fr) 41%; }
+}

@@ -1,6 +1,40 @@
 {
-  "sourceCommit": "2bf67e21a10a74e399313639f524d2a0198e5bf2",
+  "sourceCommit": "b3fa8a9f058c34df8a0155cef2b13f1094bb26a1",
   "entries": [
+    {
+      "sha": "b3fa8a9f058c34df8a0155cef2b13f1094bb26a1",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2027-01-01T12:07:05+09:00",
+      "date": "2027-01-01T12:07:05+09:00",
+      "message": "v644 環境解説のスクショ表示、カードプールの写真と監修者ページを更新\n\n実装担当：Codex\n変更内容：1209の３ルールと1402にスクショ表示を追加し、1103を含む３環境にパック写真を掲載。1402のカードプールを2014年3月20日発売分までに訂正し、独自規制の運営方針を明記。ルールの見出しとボタンの絵柄、説明文の改行、デスガイドの位置、監修者のデッキとバナーの順序を調整。サイト名をロゴ表記とそろえ、更新履歴とオフライン用の索引を更新。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "characters.css",
+        "contributors.js",
+        "damage-step.html",
+        "damage-table.js",
+        "formats.css",
+        "formats.js",
+        "guide-cards.js",
+        "guide.js",
+        "images/formats/cosmo-blazer.webp",
+        "images/formats/photon-shockwave.jpeg",
+        "images/formats/primal-origin.webp",
+        "index.html",
+        "kaiser-board.html",
+        "manifest.webmanifest",
+        "media-list.json",
+        "menu-update.css",
+        "mr2-guide.html",
+        "recent-updates.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "2bf67e21a10a74e399313639f524d2a0198e5bf2",
       "author": "sabae5280",

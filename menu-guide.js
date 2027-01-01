@@ -20,26 +20,40 @@
     contact:['お問い合わせ','wink','載っていない裁定や|誤りを見つけた場合は、\nカード名や裁定IDを|DMで教えてネ！']
   };
   const keys = Object.keys(topics);
+  // Keep the menu's full tour separate from the simulator's own help.
+  const saintTips = [
+    ['効果の順番','《収縮》と《ゲイル》、|どちらが先でしょう？\n効果を解決する順に|タップしてくださいね。'],
+    ['手入力','カードが見つからない|ときは、|「手入力」から|攻撃力と守備力を|入力できますよ。'],
+    ['環境の切り替え','環境を切り替えると、|同じ計算履歴で|結果を比べられます。']
+  ];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let position = 0;
   const host = document.createElement('aside');
   host.className = 'menu-guide';
-  host.setAttribute('aria-label','デスガイドの案内');
   host.innerHTML = '<div class="guide-lines"><div class="menu-guide__bubble" aria-live="polite" aria-atomic="true"></div>'+
     '<div class="guide-pager"><button type="button" aria-label="前のセリフ">‹</button><span></span><button type="button" aria-label="次のセリフ">›</button></div></div>'+
-    '<button type="button" class="guide-actor" aria-label="デスガイドをタップして次のセリフへ"></button>';
+    '<button type="button" class="guide-actor"></button>';
   const bubble = host.querySelector('.menu-guide__bubble');
   const actor = host.querySelector('.guide-actor');
   const pager = host.querySelector('.guide-pager');
   function say(n) {
-    position = (n + keys.length) % keys.length;
-    const [subject, pose, line] = topics[keys[position]];
+    const saint = menu.dataset.page === 'simulator';
+    const total = saint ? saintTips.length : keys.length;
+    position = (n + total) % total;
+    const [subject, pose, line] = saint
+      ? [saintTips[position][0], 'saint', saintTips[position][1]]
+      : topics[keys[position]];
+    const name = saint ? '聖女' : 'デスガイド';
+    const src = saint ? (reduced.matches ? './images/guide635/saint-ix-still.webp' : './images/guide635/saint-ix.webp') : art[pose];
+    host.setAttribute('aria-label',name+'の案内');
+    actor.setAttribute('aria-label',name+'をタップして次のセリフへ');
     bubble.innerHTML = line.split('\n').map(sentence=>'<div>'+window.ArchivePhrases(sentence)+'</div>').join('');
-    if (actor.dataset.pose !== pose || !actor.childElementCount)
-      actor.replaceChildren(window.ArchiveCharacter(art[pose],'デスガイド'));
-    actor.dataset.pose = pose;
+    if (actor.dataset.src !== src || !actor.childElementCount)
+      actor.replaceChildren(window.ArchiveCharacter(src,name));
+    actor.dataset.src = src;
     const caption = pager.querySelector('span');
     const count = document.createElement('small');
-    count.textContent = (position+1)+' / '+keys.length;
+    count.textContent = (position+1)+' / '+total;
     caption.replaceChildren(subject,count);
   }
   pager.firstElementChild.onclick = () => say(position-1);
@@ -53,9 +67,9 @@
     }
     if (page==='menu') menu.querySelector('#menuHome').before(host);
     else menu.querySelector('.site-menu__page').after(host);
-    say(Math.max(0, keys.indexOf(page)));
+    say(page==='simulator' ? 0 : Math.max(0, keys.indexOf(page)));
   }
   new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['hidden','data-page','data-profile']});
-  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',sync);
+  reduced.addEventListener('change',sync);
   sync();
 })();
