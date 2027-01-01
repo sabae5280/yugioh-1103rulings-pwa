@@ -21,6 +21,12 @@
       C: ['水シンクロ', 'BF', 'インフェルニティ', '墓守', 'マシンガジェ'],
       D: null, Z: ['特殊ギミック・難解系', 'サイドデッキパーツ']
     },
+    '1402': {
+      S: ['征竜', 'AFOP'],
+      A: ['マドルチェ', 'アーティファクト'],
+      B: ['ライロ征竜', '水精鱗', 'ギアギア', 'ラヴァル', 'マドルチェOP', '森羅'],
+      C: ['武神', '征竜ドラグニティ', 'ギャラクシー', '紋章獣', '炎王', 'BK', 'サイバーOP']
+    },
     '1209': {
       S: ['ヴェルズ'], A: ['水精鱗', '炎星', 'セイクリッド'],
       B: ['魔導', 'アライブHERO', 'インフェルニティ', 'ゼンマイ', '暗黒界', '甲虫装機', 'ガジェット'],
@@ -70,6 +76,7 @@
         setPreview(image, person);
         const name = document.createElement('strong');
         name.textContent = person.deck === 'アライブHERO' ? 'HERO' : person.title;
+        if (era === '1402' && ['紋章獣','炎王','BK','サイバーOP'].includes(person.deck)) name.textContent += '※';
         button.setAttribute('aria-label', name.textContent + '　' + person.speaker);
         const art = document.createElement('span');
         art.className = 'showcase-art';
@@ -81,6 +88,12 @@
       }
       row.append(title, grid);
       target.append(row);
+    }
+    if (era === '1402') {
+      const note = document.createElement('p');
+      note.className = 'tier-source';
+      note.textContent = '2014年２月制限の国内大会結果をもとに作成。同じランク内に左右差はありません。AFはアーティファクト、OPは先史遺産の略です。※の４デッキは当時の入賞記録が少ないため、暫定でCとしています。';
+      target.append(note);
     }
   };
 

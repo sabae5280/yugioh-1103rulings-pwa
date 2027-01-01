@@ -1741,6 +1741,7 @@ async function goBackToCard() {
   if (fromGuide && cardNavigationStack.length === 1) return returnToGuide();
   const previous = cardNavigationStack.pop();
   if (!previous) return;
+  if (previous.poolOrigin) setEnvironmentMode(previous.poolOrigin.mode);
   if (previous.simOrigin) setEnvironmentMode(previous.simOrigin.mode);
   if (previous.flowOrigin) setEnvironmentMode(previous.flowOrigin.mode);
   if (previous.favoriteOrigin) setEnvironmentMode(previous.favoriteOrigin.mode);
@@ -1795,6 +1796,15 @@ async function goBackToCard() {
       siteMenu.querySelector('.site-menu__drawer').scrollTop = previous.favoriteOrigin.scrollTop;
     }
     if (sourcePage && siteMenu.hidden) window.ArchivePages.follow();
+    if (previous.poolOrigin) {
+      const {scrollTop, index} = previous.poolOrigin;
+      const panel = menuPageBody.querySelector('.fm-vjump');
+      if (panel) {
+        panel.open = true;
+        panel.querySelectorAll('[data-pool-card]')[index]?.focus({preventScroll:true});
+        siteMenu.querySelector('.site-menu__drawer').scrollTop = scrollTop;
+      }
+    }
   });
 }
 
@@ -1850,6 +1860,20 @@ function goHome() {
 function openMenu(page = 'menu', favoriteCard = null) {
   window.ArchivePages.open(page, false, favoriteCard);
 }
+siteMenu.addEventListener('click', event => {
+  const link = event.target.closest('[data-pool-card]');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const origin = {
+    mode: environmentMode, scrollTop: siteMenu.querySelector('.site-menu__drawer').scrollTop,
+    index: [...menuPageBody.querySelectorAll('[data-pool-card]')].indexOf(link)
+  };
+  closeMenu();
+  setEnvironmentMode('1402-only');
+  navigateToCard(link.dataset.poolCard);
+  cardNavigationStack.at(-1).poolOrigin = origin;
+});
+
 function closeMenu() {
   window.ArchivePages.closeForCard();
 }
@@ -2438,9 +2462,17 @@ function navigateToCard(name, sourceCardName = "", shared = null, destinationOri
   });
 }
 
+let siteShareTimer;
+document.getElementById('shareButton').addEventListener('click', async () => {
+  const status = document.getElementById('siteShareResult');
+  clearTimeout(siteShareTimer);
+  await shareSite(status);
+  siteShareTimer = setTimeout(() => { status.textContent = ''; }, 3800);
+});
+
 async function shareSite(status) {
   const url = new URL("./", location.href).href;
-  const shareData = { title: "遊戯王 GB 裁定アーカイブ", text: "遊戯王 GB 裁定アーカイブ", url };
+  const shareData = { title: "遊戯王GBルーリングアーカイブ", text: "遊戯王GBルーリングアーカイブ", url };
   return shareLink(shareData, status);
 }
 

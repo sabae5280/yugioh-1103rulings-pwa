@@ -1,4 +1,12 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"甲虫装機 ダンセル","change":"Q&A追加","summary":"複数の装備カードが同時に墓地へ送られる場合と、《甲虫装機 ホーネット》の発動コストと効果処理で別々に送られる場合の発動回数を掲載しました。","qaIds":["R-ID643Q01","R-ID643Q02"]},
+  {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"甲虫装機 センチピード","change":"Q&A追加","summary":"複数の装備カードが同時に墓地へ送られる場合と、《甲虫装機 ホーネット》の発動コストと効果処理で別々に送られる場合の発動回数を掲載しました。","qaIds":["R-IC643Q01","R-IC643Q02"]},
+  {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"1103環境","menuPage":"format-1103","referenceOnly":true,"change":"ルール選択とスクショ表示を更新","summary":"強謙ハイランダー、B級、S環境の解説を補い、各ルールの画面を撮影できるようにしました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"1209環境","menuPage":"format-1209","referenceOnly":true,"change":"カードプールと禁止制限リストを更新","summary":"３つのルールに禁止・制限・準制限のイラスト一覧と、Ｖジャンプエディション８の各カードへのリンクを追加しました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"1402環境","menuPage":"format-1402","referenceOnly":true,"change":"禁止制限リストを更新","summary":"全152種をイラストで一覧にし、詳細表示でカード名を確認できるようにしました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"デッキと監修者","menuPage":"credits","referenceOnly":true,"change":"1402のTier表と監修者画像を追加","summary":"1402の17デッキをTier表に掲載し、1209の【甲虫装機】と【ヴェルズ】に監修者のアイコンを追加しました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"イベント・リンク集","menuPage":"links","referenceOnly":true,"change":"大会情報と画像を更新","summary":"大会を12件追加し、本棚とタブレットから計23大会の案内を開けるようにしました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"メニュー","menuPage":"menu","referenceOnly":true,"change":"サイト名と共有機能を更新","summary":"名称を「遊戯王GBルーリングアーカイブ」に統一し、メニューに「本サイトを共有」を追加しました。"},
   {"date":"2027-01-01","batch":"2027-01-01-v642","implementer":"Codex","card":"1209環境","menuPage":"format-1209","referenceOnly":true,"change":"３種類のルールを掲載","summary":"熱波亭-Limited-、熱波亭、グリモルールに分け、使えるカードの範囲と禁止・制限を確認できるようにしました。"},
   {"date":"2027-01-01","batch":"2027-01-01-v642","implementer":"Codex","card":"1103環境","menuPage":"format-1103","referenceOnly":true,"change":"派生ルールの禁止制限リストを更新","summary":"強謙ハイランダー、B級、S環境のリストにイラストを追加しました。B級では寒波亭の基本リストと追加規制を左右に並べています。"},
   {"date":"2027-01-01","batch":"2027-01-01-v642","implementer":"Codex","card":"デッキと監修者","menuPage":"credits","referenceOnly":true,"change":"監修者の紹介とデッキ一覧を更新","summary":"1103・1209・1402の環境解説に、監修者のページを開ける代表カードを掲載しました。1402のデッキ一覧に14テーマを追加しました。"},

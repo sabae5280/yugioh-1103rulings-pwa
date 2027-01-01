@@ -248,6 +248,8 @@
 
   // Match the first (personal) X profile, never the organizer's secondary account.
   const portraits = new Map([
+    ["momo_4u", "./images/portraits/momo_4u.webp"],
+    ["fabled634", "./images/portraits/fabled634.webp"],
     ["4betkm", "./images/credit-icons/4betkm.jpg"],
     ["pzface", "./images/credit-icons/PZFace.jpg"],
     ["t_morikawa_f", "./images/credit-icons/T_Morikawa_F.jpg"],

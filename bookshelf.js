@@ -11,26 +11,29 @@
   // reports, videos, related. The last five are URLs. Leave unknown values out.
   // Only add a quote once supplied by its author.
   const profiles = {
-    Wy098: { name:'寒波', role:'運営', x:'https://x.com/na_lark1103', color:'#19698a', social:'https://x.com/kanpatei1103', note:'https://note.com/kanpatei1103',
-      location:'神奈川県横浜市・川崎市', format:'個人戦・３人チーム戦' },
-    MW8fT: { icon:'./images/books/tcglegacy.webp', portrait:'./images/books/tanbobobobo.jpg', color:'#ad4d16', location:'大阪府大阪市浪速区ほか', social:'https://x.com/tcglegacy' },
-    wrXCz: { portrait:'./images/books/takayanagi_hame.jpg', color:'#313139', location:'東京都新宿区', role:'運営',
-      other:{role:'第１回群馬亭Open 主催', name:'どん', x:'https://x.com/donden00'}, social:'https://x.com/gunma201103' },
-    jw3Rz: { portrait:'./images/books/kanamenakana.jpg', color:'#44617d', location:'兵庫県神戸市',
-      venue:'御影公会堂（開催実績）', format:'チーム戦（開催例）', reports:'https://note.com/menakanamenaka/n/n98c6189f5a61',
-      results:'https://x.com/menaka1103ygo/status/2083378540595257551', social:'https://x.com/menaka1103ygo' },
-    PGKbY: { banner:'./images/books/PGKbY.webp', portrait:'./images/books/PZFace.jpg', color:'#627421', title:'カンブリア紀CS',
-      location:'東京都渋谷区', results:'https://x.com/PZFace/status/2103820758862675970', rules:'2011年選考会形式（開催例）', related:'https://tonamel.com/competition/DAgsP' },
-    '0Q3Oo': { banner:'./images/books/0Q3Oo.webp', name:'TakeChinpan', role:'運営', x:'https://x.com/Tk_Pricone7', color:'#182451', social:'https://x.com/AomoriGBCS', location:'青森県弘前市・五所川原市' },
-    '9W04L': { portrait:'./images/books/T_Morikawa_F.jpg', color:'#654567' },
-    TGuqD: { portrait:'./images/books/ayumirrorforce.jpg', color:'#915335', results:'https://x.com/ayumirrorforce/status/2109515924688846939' },
-    MFVsa: { name:'ハモン', role:'運営', x:'https://x.com/hamon_1209', color:'#514376', location:'東京都墨田区' },
-    j8XR5: { portrait:'./images/books/wildman248.jpg', color:'#a3282b', name:'わいるどまん', role:'主催（開催例）', location:'東京都渋谷区',
-      other:{role:'ミニ大会 主催', name:'さばえ', portrait:'./images/books/sabae5280.jpg', x:'https://x.com/sabae5280', note:'https://note.com/sabae5280'},
-      bio:'共同主催の実績　おおぬき氏', reports:'https://note.com/sabae5280/n/ne82d700ebea4',
-      venue:'渋谷区本町コミュニティセンター（開催実績）', related:'https://tonamel.com/competition/CJgnT' },
-    PqgkD: { env:'2015 XCG', group:'2015 XCG', intro:'OCG × TCG', color:'#3b527d', social:'https://x.com/xcg2015',
-      portrait:'./images/books/sagif41.jpg', name:'41', role:'運営', location:'東京・大阪', related:'https://note.com/41y/n/n6245931c8a5c' },
+    'gVnfo': {"name":"れあ","role":"主催","portrait":"./images/events/x-hanauta4.webp","x":"https://x.com/hanauta4","color":"#6d3966","social":"https://x.com/grimoire_cs","icon":"./images/events/x-grimoire_cs.webp","eventNote":"https://note.com/grimoire_cs","videos":"https://www.youtube.com/@GrimoCS","eventLinks":"https://lit.link/gurimocs"},
+    'Q8VSz': {"name":"@16gateball","role":"主催","portrait":"./images/events/x-16gateball.webp","x":"https://x.com/16gateball","color":"#872e26","social":"https://x.com/CSygoheisei","icon":"./images/events/x-CSygoheisei.webp","noSuffix":true,"bio":"運営　ひょうはく氏"},
+    '66Azh': {"name":"OVERSEAS","role":"主催店舗","portrait":"./images/events/x-overseas_ueno.webp","x":"https://x.com/overseas_ueno","color":"#31567d","social":"https://x.com/overseas_event","icon":"./images/events/x-overseas_event.webp","noSuffix":true},
+    'BGWyj': {"name":"冥府","role":"主催","portrait":"./images/events/x-meihu_arrows_xx.webp","x":"https://x.com/meihu_arrows_xx","color":"#8d2b31","social":"https://x.com/nanbatei_1103"},
+    '06TwD': {"name":"わに","role":"主催","portrait":"./images/events/x-ni_wa_yg.webp","x":"https://x.com/ni_wa_yg","color":"#236455","social":"https://x.com/FormulaCS","icon":"./images/events/x-FormulaCS.webp","bio":"運営補助　ゴッツ氏"},
+    'dyetl': {"name":"딤프1","role":"主催","portrait":"./images/events/x-dimpgod1.webp","x":"https://x.com/dimpgod1","color":"#238999","social":"https://x.com/rescuecs_ny","icon":"./images/events/x-rescuecs_ny.webp","spine":"韓国レスキューCS"},
+    'UfUxO': {"name":"オグ","role":"主催","portrait":"./images/events/x-renogu1.webp","x":"https://x.com/renogu1","color":"#b35321","social":"https://x.com/oguibento","icon":"./images/events/x-oguibento.webp","videos":"https://www.youtube.com/channel/UCxJZBGbqUPFuL281cp9WpHw"},
+    'etHAj': {"name":"へろし","role":"窓口","portrait":"./images/events/x-1220178heroshi.webp","x":"https://x.com/1220178heroshi","color":"#65264c","icon":"./images/events/x-1220178heroshi.webp"},
+    'pZwvY': {"name":"どぐま","role":"主催","portrait":"./images/events/x-DogMq.webp","x":"https://x.com/DogMq","color":"#34557a","social":"https://x.com/Hamamatsu1103","icon":"./images/events/x-Hamamatsu1103.webp"},
+    'l0oF7': {"name":"キイロ","role":"主催","portrait":"./images/events/x-kiiro_oka1103.webp","x":"https://x.com/kiiro_oka1103","color":"#987327","icon":"./images/events/x-kiiro_oka1103.webp"},
+    '7Q0w1': {"name":"しーな","role":"運営","x":"https://x.com/class_b_1103","color":"#385790","icon":"./images/formats/b-class.webp","square":true},
+    'k9QeA': {"name":"41","role":"主催","portrait":"./images/events/x-sagif41.webp","x":"https://x.com/sagif41","color":"#cd6421","social":"https://x.com/mio_CS_Osaka","icon":"./images/events/x-mio_CS_Osaka.webp"},
+    'Wy098': {"name":"寒波","role":"代表","portrait":"./images/events/x-na_lark1103.webp","x":"https://x.com/na_lark1103","social":"https://x.com/kanpatei1103","icon":"./images/events/x-kanpatei1103.webp"},
+    'MW8fT': {"name":"きょろろ","role":"主催","portrait":"./images/events/x-tanbobobobo.webp","x":"https://x.com/tanbobobobo","social":"https://x.com/tcglegacy","icon":"./images/events/x-tcglegacy.webp"},
+    'wrXCz': {"name":"どん","role":"主催","portrait":"./images/events/x-donden00.webp","x":"https://x.com/donden00","social":"https://x.com/gunma201103","icon":"./images/events/x-gunma201103.webp","other":{"name":"高柳","role":"運営","portrait":"./images/events/x-takayanagi_hame.webp","x":"https://x.com/takayanagi_hame"}},
+    'jw3Rz': {"name":"menaka","role":"主催","portrait":"./images/events/x-kanamenakana.webp","x":"https://x.com/kanamenakana","social":"https://x.com/menaka1103ygo","icon":"./images/events/x-menaka1103ygo.webp"},
+    'PGKbY': {"name":"キャリア","role":"主催","portrait":"./images/events/x-PZFace.webp","x":"https://x.com/PZFace"},
+    '0Q3Oo': {"name":"TakeChinpan","role":"運営","portrait":"./images/events/x-Tk_Pricone7.webp","x":"https://x.com/Tk_Pricone7","social":"https://x.com/AomoriGBCS","icon":"./images/events/x-AomoriGBCS.webp","square":true},
+    '9W04L': {"name":"ふぉる","role":"運営","portrait":"./images/events/x-T_Morikawa_F.webp","x":"https://x.com/T_Morikawa_F","other":{"name":"大会告知の管理人","role":"運営","portrait":"./images/events/x-Yugioh_Gateball.webp","x":"https://x.com/Yugioh_Gateball","noSuffix":true}},
+    'TGuqD': {"name":"みらーふぉーす","role":"窓口","portrait":"./images/events/x-ayumirrorforce.webp","x":"https://x.com/ayumirrorforce"},
+    'MFVsa': {"name":"ハモン","role":"主催","portrait":"./images/events/x-hamon_1209.webp","x":"https://x.com/hamon_1209","icon":"./images/events/x-hamon_1209.webp"},
+    'j8XR5': {"name":"わいるどまん","role":"運営","portrait":"./images/events/x-wildman248.webp","x":"https://x.com/wildman248","other":{"name":"おおぬき","role":"運営","portrait":"./images/events/x-oonk_ch.webp","x":"https://x.com/oonk_ch"},"mini":{"name":"さばえ","role":"ミニ大会 主催","portrait":"./images/events/x-sabae5280.webp","x":"https://x.com/sabae5280","note":"https://note.com/sabae5280"},"bio":""},
+    'PqgkD': {"name":"41","role":"主催","portrait":"./images/events/x-sagif41.webp","x":"https://x.com/sagif41","social":"https://x.com/xcg2015","icon":"./images/events/x-xcg2015.webp"},
     'history': { spine:'遊戯王史', color:'#8d3425', kind:'歴史', emblem:'史', name:'遊史',
       intro:'第１期からの環境の移り変わりや、制限改訂とデッキの関係をたどれます。' },
     'vault': { spine:'遊戯王歴史保管庫', color:'#226666', kind:'記録', emblem:'庫',
@@ -62,6 +65,18 @@
     'fandom': { spine:'Yu-Gi-Oh! Wiki', color:'#664471', kind:'Wiki', emblem:'Ｗ',
       intro:'英語のカード解説、収録履歴や関連情報を調べられます。' }
   };
+  // 掲載回固有の連絡先と開催実績は各団体にひも付ける。
+  const detailsById = {
+    Wy098:{note:'https://note.com/kanpatei1103',location:'神奈川県横浜市・川崎市',format:'個人戦・３人チーム戦'},
+    MW8fT:{location:'大阪府大阪市浪速区ほか'}, wrXCz:{location:'東京都新宿区'},
+    jw3Rz:{location:'兵庫県神戸市',venue:'御影公会堂（開催実績）',format:'チーム戦（開催例）',reports:'https://note.com/menakanamenaka/n/n98c6189f5a61',results:'https://x.com/menaka1103ygo/status/2083378540595257551'},
+    PGKbY:{location:'東京都渋谷区',results:'https://x.com/PZFace/status/2103820758862675970',rules:'2011年選考会形式（開催例）',related:'https://tonamel.com/competition/DAgsP'},
+    '0Q3Oo':{location:'青森県弘前市・五所川原市'},
+    TGuqD:{results:'https://x.com/ayumirrorforce/status/2109515924688846939'},
+    MFVsa:{location:'東京都墨田区'},
+    j8XR5:{location:'東京都渋谷区',reports:'https://note.com/sabae5280/n/ne82d700ebea4',venue:'渋谷区本町コミュニティセンター（開催実績）',related:'https://tonamel.com/competition/CJgnT'},
+    PqgkD:{env:'2015 XCG',group:'2015 XCG',intro:'OCG × TCG',location:'東京・大阪',related:'https://note.com/41y/n/n6245931c8a5c'}
+  };
   const groups = ['1103環境', '1209・その他の環境', '大会の案内', '参考サイト・個人ブログ'];
   const tpl = document.createElement('template');
   tpl.innerHTML = source;
@@ -75,25 +90,30 @@
       const src = link.querySelector('img')?.getAttribute('src') || '';
       const id = row === 2 ? link.dataset.book : new URL(link.href).pathname.split('/').pop();
       catalogue.push({id, title, row, env, group, url:link.href, banner:src.includes('placeholder') ? '' : src,
-        color:'#38515b', section:Number(link.dataset.section || 0), order:catalogue.length, ...profiles[id]});
+        color:'#38515b', section:Number(link.dataset.section || 0), order:catalogue.length, ...profiles[id], ...detailsById[id]});
     });
   });
   if (!catalogue.length) return;
   // Resolve the names, social links and decks from the same directory used by the site.
   if (window.ArchiveContributors && window.archiveCreditInfo) {
-    for (const deck of ['1103','1402'].flatMap(era => window.ArchiveContributors.entries(era))) {
+    for (const deck of ['1103','1209','1402'].flatMap(era => window.ArchiveContributors.entries(era))) {
       for (const person of deck.members || [deck]) {
         const links = person.links || {};
+        const account = link => /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([^/?]+)/i.exec(link)?.[1]?.toLowerCase();
         for (const book of catalogue) {
-          if (links.主催 !== book.url && (!book.name || person.name !== book.name)) continue;
-          book.name = person.name;
-          book.x ??= [].concat(links.X || [])[0];
-          for (const k of ['note','blog','YouTube']) book[k] ??= links[k];
-          if (deck.key && !deck.anchor) (book.decks ||= []).push([deck.title, deck.key]);
+          const managed = [].concat(links.主催 || []).some(url=>url.includes('/organization/'+book.id+'?') || url.endsWith('/organization/'+book.id));
+          const byPerson = [book,book.other,book.mini].filter(Boolean).find(p =>
+            (p.x && [].concat(links.X||[]).some(x=>account(x)===account(p.x))) || (!p.x && p.name===person.name));
+          if (!byPerson && !managed) continue;
+          if (byPerson) {
+            for (const k of ['note','blog','YouTube']) byPerson[k] ??= [].concat(links[k]||[])[0];
+          }
+          if (deck.key && !deck.anchor && !book.decks?.some(([,key])=>key===deck.key)) (book.decks ||= []).push([deck.title, deck.key]);
         }
       }
     }
   }
+  const suffix = p => p.noSuffix ? '' : '氏';
   const escape = str => String(str).replace(/[&<>"']/g, ch =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[ch]);
   const serif = text => escape(text).replace(/CS|XCG|Wiki|[a-z]+/gi, s => '<span class="bs-latin">'+s+'</span>');
@@ -109,9 +129,9 @@
       (src ? '<img alt="" decoding="async" loading="lazy" src="'+escape(src)+'">' : '')+'</span>';
   };
   function spine(b) {
-    const by = b.kind ? '著者' : '運営';
+    const by = b.kind ? '著者' : b.role || '運営';
     return `<span class="bs-spine"><span class="bs-stamp">${escape(b.kind || b.env.slice(0,4))}</span>
-      <span class="bs-inscription"><strong>${serif(b.spine || b.title)}</strong>${b.name ? '<span>'+by+'：'+serif(b.name)+'氏</span>' : ''}</span>
+      <span class="bs-inscription"><strong>${serif(b.spine || b.title)}</strong>${b.name ? '<span>'+by+'：'+serif(b.name)+suffix(b)+'</span>' : ''}</span>
       ${badge(b)}</span>`;
   }
   const linework = `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
@@ -124,7 +144,7 @@
   })[b.id] || escape(b.title);
   const cover = b => `<span class="bs-cover"><span class="bs-corners"></span><small>${escape(b.kind || b.group)}</small>
     <span class="bs-ornament">${linework}${badge(b)}</span><strong>${jacket(b)}</strong>
-    <small>${b.name ? (b.kind ? '著者' : '運営')+'<wbr> <span>'+escape(b.name)+'氏</span>' : '◆'}</small></span>`;
+    <small>${b.name ? (b.kind ? '著者' : b.role || '運営')+'<wbr> <span>'+escape(b.name)+suffix(b)+'</span>' : '◆'}</small></span>`;
   const stage = document.createElement('dialog');
   stage.className = 'bs-stage';
   stage.setAttribute('aria-labelledby','bs-title');
@@ -143,7 +163,6 @@
         </button>
       </div>
     </div>
-    <img class="bs-vase" src="./images/books/vase.svg" alt="" loading="lazy" width="116" height="202">
   </div>`;
   const topics = ['カード・環境史','ブログ・大会','海外・資料'];
   const tabs = '<div class="bs-topics" role="group" aria-label="参考サイトの分類">'+
@@ -175,6 +194,7 @@
     const dial = tablet.querySelector('.bs-next');
     const broadcast = tablet.querySelector('.bs-broadcast');
     const play = tablet.querySelector('.bs-play');
+    let changes = 0;
     let channel = Math.floor(Math.random() * channels.length);
     let paused = reduced.matches, onscreen = false, timer, drag, swiped = false;
     function schedule() {
@@ -195,8 +215,15 @@
         image.decoding = 'async';
         image.alt = '';
         image.draggable = false;
+        image.classList.toggle('bs-square', !!event.square);
         image.src = event.banner;
         broadcast.append(image);
+      }
+      if (step && !paused && !reduced.matches && ++changes % 4 === 0) {
+        const line = document.createElement('i');
+        line.className = 'bs-interference';
+        broadcast.append(line);
+        line.addEventListener('animationend',()=>line.remove(),{once:true});
       }
       if (step) animate(broadcast,[{opacity:.36,transform:'translateX('+step*8+'%)'},{opacity:1,transform:'none'}],290);
       schedule();
@@ -298,7 +325,7 @@
     button.style.setProperty('--cut', [5,12,2,8,1,1,11,0,5,1,2,5,6,1,0][b.order%15]+'%');
     button.dataset.book = b.id;
     button.setAttribute('aria-haspopup','dialog');
-    button.setAttribute('aria-label',b.title + (b.name ? '　'+(b.kind?'著者':'運営')+'：'+b.name+'氏' : '')+'を開く');
+    button.setAttribute('aria-label',b.title + (b.name ? '　'+(b.kind?'著者':b.role || '運営')+'：'+b.name+suffix(b) : '')+'を開く');
     // Only these volumes can display a front cover alongside the spine.
     if (b.spine?.length >= 12) button.classList.add('bs-long');
     button.innerHTML = '<i class="bs-pages" aria-hidden="true"></i>'+spine(b)+(b.row===1 || ['Wy098','wiki','official'].includes(b.id) ? cover(b) : '');
@@ -312,6 +339,22 @@
       visible.forEach((button,i) => button.style.setProperty('--axis',(i-(visible.length-1)/2)*.057+'rad'));
     }
   }
+  // 分冊して、スマホでも背表紙の文字とタップ幅を維持する。
+  const pager = shelf.querySelector('.bs-bay:first-child .bs-plank');
+  pager.innerHTML = '<button type="button" aria-label="1103の前の棚">‹</button><span aria-live="polite"></span><button type="button" aria-label="1103の次の棚">›</button>';
+  let shelfPage = 0;
+  function showFirstShelf(page) {
+    const volumes = [...shelves[0].children];
+    const pages = Math.ceil(volumes.length / 7);
+    const perPage = Math.ceil(volumes.length / pages);
+    shelfPage = (page + pages) % pages;
+    volumes.forEach((button,i)=>button.hidden = Math.floor(i/perPage)!==shelfPage);
+    pager.querySelector('span').textContent = '1103環境　'+(shelfPage+1)+' / '+pages;
+    alignBooks();
+  }
+  pager.firstElementChild.onclick = () => showFirstShelf(shelfPage-1);
+  pager.lastElementChild.onclick = () => showFirstShelf(shelfPage+1);
+  showFirstShelf(0);
   const options = Array.from(shelf.querySelectorAll('.bs-topics button'));
   function showTopic(i) {
     options.forEach((btn,j) => btn.setAttribute('aria-pressed',String(i===j)));
@@ -329,10 +372,10 @@
     sort.setAttribute('aria-pressed',String(sorted));
     const before = catalogue.map(b => b.button.getBoundingClientRect());
     [...catalogue].sort((a,b) => sorted ? dye(a)-dye(b) : a.order-b.order).forEach(b => shelves[b.row].append(b.button));
-    alignBooks();
+    showFirstShelf(shelfPage);
     const after = catalogue.map(b => b.button.getBoundingClientRect());
     catalogue.forEach((b,i) => {
-      if (b.button.hidden) return;
+      if (b.button.hidden || !before[i].width) return;
       const dx = before[i].left-after[i].left;
       const dy = before[i].bottom-after[i].bottom;
       const lift = 22+(i*17)%45;
@@ -354,14 +397,14 @@
     const firstLink = link(b.kind ? 'サイトを開く' : 'Tonamelで大会を見る',b.url,true);
     const few = !b.venue && !b.frequency && !b.since && !b.capacity && !b.variants && !b.beginners && !b.rental && !b.features;
     const first = `<span class="bs-chapter">${escape(b.kind || b.group)}</span>`+
-      (b.banner ? `<img class="bs-banner" decoding="async" src="${escape(b.banner)}" alt="${escape(b.title)}">` : '<div class="bs-vignette">'+linework+'</div>')+
+      (b.banner ? `<img class="bs-banner${b.square ? ' bs-square' : ''}" decoding="async" src="${escape(b.banner)}" alt="${escape(b.title)}">` : '<div class="bs-vignette">'+linework+'</div>')+
       head(b.title)+facts([['開催地の例',b.location],['対応環境',b.row < 2 && b.env!=='その他' ? b.env : ''],['開催形式',few && b.format],['採用ルール',few && b.rules]])+para(b.intro);
     const who = p => p.role || (p.kind ? '著者' : '主催');
-    const identify = p => p.name ? `<div class="bs-author">${badge(p,true)}<span><small>${who(p)}</small><strong>${escape(p.name)}氏</strong></span></div>`
+    const identify = p => p.name ? `<div class="bs-author">${badge(p,true)}<span><small>${who(p)}</small><strong>${escape(p.name)}${suffix(p)}</strong></span></div>`
       : '<div class="bs-author">'+badge(p)+'<strong>'+escape(p.kind ? p.title : '大会情報')+'</strong></div>';
-    const contact = p => link((p.role ? p.name+'氏' : p.kind ? '著者' : '主催者')+'のX',p.x)+link('イベント公式X',p.social)+
+    const contact = p => link((p.role ? p.name+suffix(p) : p.kind ? '著者' : '主催者')+'のX',p.x)+link('イベント公式X',p.social)+
       link('ブログ',p.blog!==p.url && p.blog)+link('note',p.note!==p.url && p.note)+link('YouTube',p.YouTube);
-    const links = contact(b)+link('ふぉる氏の著者ページ',b.more);
+    const links = contact(b)+link('大会のnote',b.eventNote)+link('大会のリンク集',b.eventLinks)+link('ふぉる氏の著者ページ',b.more);
     const mobileLink = firstLink.replace('bs-primary','bs-primary bs-direct');
     const spreads = [[first+mobileLink, identify(b)+links+firstLink]];
     const info = facts([['開催形式',!few && b.format],['開催頻度',b.frequency],['参加規模',b.capacity],['初開催',b.since],['主な会場',b.venue]]);
@@ -371,7 +414,7 @@
     const history = link('過去の大会結果',b.results)+link('入賞デッキレシピ',b.recipes)+link('大会レポート',b.reports)+
       link('配信・対戦動画',b.videos)+link(b.kind || b.related?.startsWith('https://note.com/') ? '関連記事' : '開催例を見る',b.related);
     const decks = b.decks?.map(([title,key]) => `<a href="#credit=${escape(key)}" data-bs-deck="${escape(key)}">${escape(title)}<span aria-hidden="true">›</span></a>`).join('') || '';
-    const background = b.other ? identify(b.other)+contact(b.other) : '';
+    const background = [b.other,b.mini].filter(Boolean).map(p=>identify(p)+contact(p)).join('');
     const tail = [background,profile, history && head(b.kind?'関連記事':'活動記録')+history, decks && head('監修デッキ')+decks].filter(Boolean);
     if (spreads.length===2 && spreads[1].length===1 && tail.length) spreads[1].push(tail.shift());
     if (tail.length && !background && !profile && spreads.length===1 && (links.match(/<a /g)||[]).length+tail.length+(b.decks?.length||0)<=4) {
@@ -425,7 +468,7 @@
         <div class="bs-pivot"><button type="button" class="bs-model" aria-label="表紙を開く。左右にドラッグして本を回転">
           ${cover(b)}${spine(b)}<span class="bs-back">${linework}</span><span class="bs-edge"></span><span class="bs-edge bs-top"></span></button></div>
         <div class="bs-info"><small>${escape(b.kind || b.group)}</small><h2 id="bs-title">${escape(b.title)}</h2>
-          ${b.name ? '<p>'+(b.kind?'著者':'運営')+'　'+escape(b.name)+'氏</p>' : ''}
+          ${b.name ? '<p>'+(b.kind?'著者':b.role || '運営')+'　'+escape(b.name)+suffix(b)+'</p>' : ''}
           <button type="button" class="bs-open">本を開く　›</button>
           <small class="bs-hint">左右にドラッグして回転</small></div>
       </div>

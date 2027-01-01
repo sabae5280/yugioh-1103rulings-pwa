@@ -141,3 +141,5 @@
 
 #siteMenu:not([data-page="menu"]) .menu-guide { margin-block:24px 12px; }
 #siteMenu:not([data-page="menu"]) .guide-actor .character-portrait { width:109%; left:-4%; top:52%; }
+
+#siteMenu[data-page="menu"] .guide-actor .character-portrait { top:calc(50% - 10px); }

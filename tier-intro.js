@@ -65,7 +65,7 @@ window.buildTierIntro = era => {
     },
     '1402': {
       art:'./images/tier/aura.webp', label:'ホログラム剣士と炎の竜',
-      start:'この表は|純粋な強さだけで|決まるんじゃないんだよ。', end:'だよ！', closing:'パパたち頑張れ～🔥'
+      start:'この表は|純粋な強さだけで|決まるんじゃないんだよ。', end:'だよ！', closing:'パパたちがTier Sだ～🔥'
     }
   };
   const who = cast[era];

@@ -236,3 +236,5 @@ html[data-theme="light"] #supervisorShowcase {
   .showcase-tiers .tier-intro > .tier-byline { font-size:11px; column-gap:5px; }
 }
 
+
+.showcase-tiers .tier-source { margin: 8px 3px 0; color:var(--muted); line-height:1.75; text-align:left; font-size:13px; }
