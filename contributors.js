@@ -371,15 +371,15 @@
             <strong id="creditDeck" tabindex="-1"></strong>
           </div>
         </div>
-        <div class="credit-art"><img alt=""></div>
-        <div class="credit-variants" role="group" aria-label="バナーの絵柄" hidden></div>
+        <div class="credit-gallery" hidden></div>
         <div class="credit-contact">
           <div class="credit-signature" aria-live="polite" aria-atomic="true">
             <strong id="creditName"></strong> <span id="creditHonorific">氏</span>
           </div>
           <div class="credit-links"></div>
         </div>
-        <div class="credit-gallery" hidden></div>
+        <div class="credit-art"><img alt=""></div>
+        <div class="credit-variants" role="group" aria-label="バナーの絵柄" hidden></div>
         <div class="credit-paging">
           <button type="button" class="credit-prev">前の方</button>
           <button type="button" class="credit-next">次の方</button>

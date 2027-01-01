@@ -133,13 +133,18 @@
   @keyframes guide-arrive { from { opacity:.2; transform:translateY(3px); } }
 }
 
-#siteMenu .guide-actor .character-portrait { position:absolute; width:116%; left:-7%; top:50%; transform:translateY(-50%); pointer-events:none; }
 #siteMenu .guide-lines { position:relative; z-index:1; }
 #siteMenu .guide-pager span { font-weight:600; font-size:.78rem; line-height:1.3; }
 #siteMenu .guide-pager small { display:block; font-weight:500; font-size:11px; margin-top:2px; font-variant-numeric:tabular-nums; }
 @media(max-width:370px) { #siteMenu .menu-guide__bubble { font-size:12.5px; padding:8px; } }
 
 #siteMenu:not([data-page="menu"]) .menu-guide { margin-block:24px 12px; }
-#siteMenu:not([data-page="menu"]) .guide-actor .character-portrait { width:109%; left:-4%; top:52%; }
 
-#siteMenu[data-page="menu"] .guide-actor .character-portrait { top:calc(50% - 10px); }
+/* Each pose contains the whole float cycle. Keep its 280 × 400 canvas inside
+   the right column, including when a short speech bubble changes the row height. */
+#siteMenu .menu-guide { margin-block:10px 14px; align-items:center; }
+#siteMenu .guide-actor { display:grid; place-items:center; min-width:0; align-self:center; }
+#siteMenu .guide-actor .character-portrait {
+  display:block; width:100%; aspect-ratio:7/10; pointer-events:none;
+}
+#siteMenu .guide-actor .character-portrait :is(img,canvas) { width:100%; height:100%; object-fit:contain; }

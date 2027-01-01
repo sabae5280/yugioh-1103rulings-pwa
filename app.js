@@ -1035,7 +1035,7 @@ function kaiserBoardLink(item, section, environments = item?.environments) {
   const choices = environments?.length ? environments : ["1103", "1209", "1402"];
   const selected = environmentMode.split("-")[0];
   const environment = choices.includes(selected) ? selected : choices[0];
-  return `<p><a class="overview-table-link" href="./kaiser-board.html#${environment}/${target}/1/1">盤面図解を見る →</a></p>`;
+  return `<p><a class="overview-table-link" href="./kaiser-board.html?v=644#${environment}/${target}/1/1">盤面図解を見る →</a></p>`;
 }
 
 function qaCardLink(item) {
@@ -1599,7 +1599,7 @@ function syncSearchGallery() {
 function guidePositionLinks(name) {
   const links = [];
   if (window.DAMAGE_MANUAL_CARDS?.has(name)) {
-    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=636&card=' + encodeURIComponent(name)]);
+    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=644&card=' + encodeURIComponent(name)]);
   }
   for (const [key, guide] of Object.entries(window.MR2Guides || {})) {
     if (guide.names.includes(name)) links.push([key, guide.title, window.mr2GuideURL(key, name)]);
@@ -1697,7 +1697,7 @@ function returnToGuide() {
   if (history.length > 1 && document.referrer.split('?')[0] === new URL(page, location.href).href) {
     history.back();
   } else {
-    location.replace(damage ? page + '?v=636&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
+    location.replace(damage ? page + '?v=644&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
   }
 }
 function syncBackToCardButton() {
@@ -2472,7 +2472,7 @@ document.getElementById('shareButton').addEventListener('click', async () => {
 
 async function shareSite(status) {
   const url = new URL("./", location.href).href;
-  const shareData = { title: "遊戯王GBルーリングアーカイブ", text: "遊戯王GBルーリングアーカイブ", url };
+  const shareData = { title: "遊戯王GB RULINGS ARCHIVE", text: "遊戯王GB RULINGS ARCHIVE", url };
   return shareLink(shareData, status);
 }
 

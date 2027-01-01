@@ -361,21 +361,8 @@ body.menu-open .notice-track{animation-play-state:paused}
 }
 .credit-dialog:has(.credit-gallery.expanded) > :not(.credit-gallery) { display: none !important; }
 
-/* Align the portrait with the update card, regardless of the number of speech lines. */
 #siteMenu:is([data-page="menu"],[data-page="contact"]) .guide-actor::after { content:none; }
-#siteMenu[data-page="menu"] { --guide-heading:24px; --guide-gap:7px; }
-#siteMenu[data-page="menu"] .menu-guide {
-  margin-block:6px calc(-1 * (var(--guide-heading) + var(--guide-gap)));
-}
 #siteMenu[data-page="menu"] #menuHome .recent-updates { margin-top:0; }
-#siteMenu[data-page="menu"] #updatesTitle {
-  line-height:var(--guide-heading); margin-bottom:var(--guide-gap); max-width:58%;
-}
-#siteMenu[data-page="menu"] .guide-lines { padding-block:6px calc(var(--guide-heading) + 16px); }
-#siteMenu[data-page="menu"] .guide-actor { aspect-ratio:7 / 11.6; align-self:end; }
-/* The four 280 × 400 portraits have 9–11 transparent pixels below their shoes. */
-#siteMenu[data-page="menu"] .guide-actor .character-portrait {
-  top:auto; bottom:0; transform:translateY(2.5%);
-}
+#siteMenu[data-page="menu"] #updatesTitle { line-height:24px; margin-bottom:7px; }
 #siteMenu[data-page="contact"] .menu-guide { margin-top:16px; }
 #siteMenu[data-page="contact"] .guide-actor { aspect-ratio:7 / 11; }

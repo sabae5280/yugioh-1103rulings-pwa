@@ -1,4 +1,9 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"1103環境","menuPage":"format-1103-kanpa","referenceOnly":true,"change":"カードプールと説明文の表示を調整","summary":"寒波亭のカードプールに「PHOTON SHOCKWAVE」のパックを掲載し、派生ルールの説明文の改行を整えました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"1209環境","menuPage":"format-1209","referenceOnly":true,"change":"３つのルールにスクショ表示を追加","summary":"各ルールのカードプールに「COSMO BLAZER」を掲載しました。選択画面と熱波亭-Limited-の見出しの《大熱波》も調整しました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"1402環境","menuPage":"format-1402","referenceOnly":true,"change":"カードプールを訂正し、スクショ表示を追加","summary":"国内で2014年3月20日までに発売されたカードを対象とし、独自規制の方針と「PRIMAL ORIGIN」のパックを掲載しました。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"デッキと監修者","menuPage":"credits","referenceOnly":true,"change":"監修者ページの表示順を変更","summary":"サンプルレシピや監修カードを先に、監修バナーを監修者情報の下に表示します。"},
+  {"date":"2027-01-01","batch":"2027-01-01-v644","implementer":"Codex","card":"メニュー","menuPage":"menu","referenceOnly":true,"change":"サイト名とデスガイドの位置を調整","summary":"ページのタイトルと共有時のサイト名をロゴに合わせ、デスガイドを吹き出しの右側に収めました。"},
   {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"甲虫装機 ダンセル","change":"Q&A追加","summary":"複数の装備カードが同時に墓地へ送られる場合と、《甲虫装機 ホーネット》の発動コストと効果処理で別々に送られる場合の発動回数を掲載しました。","qaIds":["R-ID643Q01","R-ID643Q02"]},
   {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"甲虫装機 センチピード","change":"Q&A追加","summary":"複数の装備カードが同時に墓地へ送られる場合と、《甲虫装機 ホーネット》の発動コストと効果処理で別々に送られる場合の発動回数を掲載しました。","qaIds":["R-IC643Q01","R-IC643Q02"]},
   {"date":"2027-01-01","batch":"2027-01-01-v643","implementer":"Codex","card":"1103環境","menuPage":"format-1103","referenceOnly":true,"change":"ルール選択とスクショ表示を更新","summary":"強謙ハイランダー、B級、S環境の解説を補い、各ルールの画面を撮影できるようにしました。"},

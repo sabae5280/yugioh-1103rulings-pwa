@@ -12,7 +12,7 @@
     script.src = './'+path+'.js?v=519'; script.onload=resolve;script.onerror=reject;document.head.append(script);
   });
   document.body.className=mode;
-  document.title=title+'｜遊戯王GB裁定アーカイブ';
+  document.title=title+'｜遊戯王GB RULINGS ARCHIVE';
   document.querySelector('h1').textContent=title;
   document.body.style.setProperty('--atlas','url("./'+mode+'-cards.webp?v=519")');
   document.body.style.setProperty('--height',Math.ceil(names.length/14)*100+'%');

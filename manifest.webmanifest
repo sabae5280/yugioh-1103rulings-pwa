@@ -1,6 +1,6 @@
 {
-  "name": "遊戯王GBルーリングアーカイブ",
-  "short_name": "GBルーリング",
+  "name": "遊戯王GB RULINGS ARCHIVE",
+  "short_name": "GB RULINGS",
   "description": "1103・1209・1402環境の裁定検索アーカイブ",
   "start_url": "./",
   "scope": "./",

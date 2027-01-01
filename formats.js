@@ -66,7 +66,18 @@
        <div class="fm-grid" role="img" aria-label="${label}カード${cards.length}種">${cards.map(art).join('')}</div></div>`;
   };
   const baseChart = () => byLevel.map((cards,i)=>levelCards(cards,i)).join('');
-  const desc = (title,txt)=>`<section class="fm-text"><h3>${title}</h3><p>${txt}</p></section>`;
+  const paragraphs = (title,...lines)=>`<h3>${title}</h3>${lines.map(line=>`<p>${line}</p>`).join('')}`;
+  const desc = (...args)=>`<section class="fm-text">${paragraphs(...args)}</section>`;
+  // Use the original pack photos. Their white margins differ by source.
+  const packs = {
+    '1103': ['PHOTON SHOCKWAVE', './images/formats/photon-shockwave.jpeg'],
+    '1209': ['COSMO BLAZER', './images/formats/cosmo-blazer.webp'],
+    '1402': ['PRIMAL ORIGIN', './images/formats/primal-origin.webp']
+  };
+  const pack = era => {
+    const [name,src] = packs[era];
+    return `<span class="fm-pack" data-pack="${era}"><img src="${src}" draggable="false" alt="${name}のパック"></span>`;
+  };
   function overview(capture=false) {
     return `<section class="fm-paper">${banner('1103','寒波亭',true)}
       <div class="fm-columns">
@@ -74,11 +85,11 @@
           ${baseChart()}${colors}</div>
         <div class="fm-box fm-rules"><b>適用ルール</b>
           <dl><dt>禁止制限の適用日</dt><dd>2011年3月1日</dd>
-          <dt>カードプール（国内）</dt><dd>2011年8月31日<br>までに発売・配布</dd>
+          <dt>カードプール（国内）</dt><dd class="fm-domestic"><span>2011年<br>8月31日<br>までに<br>発売・配布</span>${pack("1103")}</dd>
           <dt>基本ルール</dt><dd>マスタールール２<br>先攻ドローあり</dd>
           <dt>裁定・テキスト</dt><dd>原則 2011年8月31日<br>時点のものを適用</dd></dl>
           <div class="fm-special">寒波亭の独自規制<strong>《血の代償》</strong>準制限（２枚まで）</div>
-          <div class="fm-qr"><img src="./images/formats/archive-qr.svg" alt="本サイトのQRコード">遊戯王GB<br>ルーリングアーカイブ</div>
+          <div class="fm-qr"><img src="./images/formats/archive-qr.svg" alt="本サイトのQRコード">遊戯王GB<br>RULINGS ARCHIVE</div>
         </div>
       </div>
       ${summary('1103',capture)}
@@ -86,18 +97,18 @@
     </section>`;
   }
   const tap = '<svg class="fm-tap" viewBox="0 0 34 37" aria-hidden="true"><g stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="13" cy="9" r="7" stroke-dasharray="28 16" transform="rotate(126 13 9)" fill="none"/><path d="M11 19V9a2 2 0 0 1 4 0v8-2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v1a2 2 0 0 1 4 1v5c0 4-3 6-3 8H13c-1-3-6-7-8-11a2.2 2.2 0 0 1 3-3l3 3z" fill="#14232aaa"/></g></svg>';
-  const scene = (image, artBox=[0,0,1]) =>
-    '<i class="fm-scene" aria-hidden="true">'+art({image, name:'', art:artBox})+'</i>';
+  const scene = (image, artBox=[0,0,1], kind="") =>
+    '<i class="fm-scene '+kind+'" aria-hidden="true">'+art({image, name:'', art:artBox})+'</i>';
   const shot = '<div class="fm-bar"><button type="button" data-shot>'+expand+'スクショ表示</button></div>';
   const outside = (url, body) => '<a class="fm-out" href="'+url+'" target="_blank" rel="noopener noreferrer">'+body+' ↗</a>';
   page('1103','1103環境のルール選択',()=>banner('1103','ルール選択')+
     '<div class="fm-choice fm-illustrated">'+
-    link('1103-kanpa',scene('./images/formats/1103/banned-33.jpg',[.175,.359,.653])+
+    link('1103-kanpa',scene('./images/formats/1103/banned-33.jpg',[.175,.359,.653],'fm-wave')+
       '<small>本サイトの裁定検索に対応</small><b>寒波亭ルール</b>'+tap,'fm-primary')+
     '<div class="fm-break">派生ルール</div><div class="fm-others">'+
-    link('1103-pot',scene('./thumb376-304.webp',[.177,.338,.65])+'<b>強謙ハイランダー</b><small>構築ルール</small>'+tap)+
-    link('1103-b',scene('./thumb376-782.webp',[.1745,.3575,.656])+'<b>B級</b><small>追加禁止制限</small>'+tap)+
-    link('1103-s',scene('./thumb376-416.webp',[.163,.342,.68])+'<b>S環境</b><small>独自ルール</small>'+tap)+
+    link('1103-pot',scene('./thumb376-304.webp',[.177,.338,.65],'fm-pot')+'<b>強謙ハイランダー</b><small>構築ルール</small>'+tap)+
+    link('1103-b',scene('./thumb376-782.webp',[.1745,.3575,.656],'fm-district')+'<b>B級</b><small>追加禁止制限</small>'+tap)+
+    link('1103-s',scene('./thumb376-416.webp',[.163,.342,.68],'fm-stardust')+'<b>S環境</b><small>独自ルール</small>'+tap)+
     '<div class="fm-pending"><b>かもめ亭</b><small>準備中</small></div></div></div>');
   page('1103-kanpa','1103環境　寒波亭',()=>shot+overview());
 
@@ -156,13 +167,14 @@
   page('1103-pot','強謙ハイランダー',()=>shot+banner('1103','強謙ハイランダー')+
     '<div class="fm-inside">'+
     '<section class="fm-text fm-build">'+art({name:'強欲で謙虚な壺',type:'魔法',image:'./thumb376-304.webp',art:[.177,.338,.65]})+
-    '<h3>注意点：デッキの構築</h3><p>メインデッキに《強欲で謙虚な壺》を３枚入れる。その他の使用できるカードは、メイン・サイド・エクストラデッキを合わせて同名カード１枚まで。<br>『シンクロ連合』様発祥のルール。</p></section>'+
+    '<h3>注意点：デッキの構築</h3><p>メインデッキに《強欲で謙虚な壺》を３枚入れる。その他の使用できるカードは、メイン・サイド・エクストラデッキを合わせて同名カード１枚まで。『シンクロ連合』様発祥のルール。</p></section>'+
     '<div class="fm-box fm-chart fm-large"><div class="fm-row"><b>基本の禁止制限リスト</b></div>'+
     byLevel.map((cards,i)=>levelCards(cards,i,levels[i],charts.pot.limits[i])).join('')+colors+
     '</div>'+magnify('pot','カード名とイラストを見る')+'</div>');
 
   page('1103-b','1103環境　B級',()=>shot+banner('1103','B級')+'<div class="fm-inside">'+
-    desc('1103＋独自規制のフォーマット','『寒波亭ルール』に、独自の規制を入れることで、日の目を見るカードやスポットが当たるカードを増やそう、というのがコンセプトのフォーマット。<br>『じろ部』発祥のローカルなルールであったが、近年ひそかにトッププレイヤーの間でも流行を見せている。<br><br>大会結果に応じて、<br>「極度に対戦相手とのやり取りを否定する」カードを規制する方針のもとで運営されています。'+
+    desc('1103＋独自規制のフォーマット','『寒波亭ルール』に、独自の規制を入れることで、日の目を見るカードやスポットが当たるカードを増やそう、というのがコンセプトのフォーマット。『じろ部』発祥のローカルなルールであったが、近年ひそかにトッププレイヤーの間でも流行を見せている。',
+      '大会結果に応じて、「極度に対戦相手とのやり取りを否定する」カードを規制する方針のもとで運営されています。'+
       outside('https://x.com/class_b_1103','<img width="34" height="34" src="./images/formats/b-class.webp" alt="B級公式X">詳細はこちらで確認'))+
     desc('規制の見方','寒波亭と同じカードプールを使用する。両方に載っているカードは右側の規制を適用する。《一時休戦》も禁止カードに含む。')+
     '<div class="fm-side-by-side"><section class="fm-box fm-chart"><b>寒波亭　基本135種</b>'+baseChart()+'</section>'+
@@ -171,7 +183,9 @@
     colors+magnify('base','寒波亭の基本135種を詳しく見る')+magnify('b','B級の追加48種を詳しく見る')+'</div>');
 
   page('1103-s','1103環境　S環境',()=>shot+banner('1103','S環境')+'<div class="fm-inside">'+
-    desc('シンクロ連合','『シンクロ連合』様発祥の独自フォーマット。<br>エクシーズモンスターに馴染みがない方でも1103同様で、本サイト対応のマスタールール２を用いて遊ぶことのできる環境。<br>すでに1103環境では禁止カードである、『ゴヨウ・ガーディアン』なども使用でき、1103環境とは別のベクトルで楽しめるフォーマットとなっている。<br>詳細や対戦動画はこちらから。'+
+    desc('シンクロ連合','『シンクロ連合』様発祥の独自フォーマット。エクシーズモンスターに馴染みがない方でも1103同様で、本サイト対応のマスタールール２を用いて遊ぶことのできる環境。',
+      '既に1103環境では禁止カードである、『ゴヨウ・ガーディアン』なども使用でき、1103環境とは別のベクトルで楽しめるフォーマットとなっている。',
+      '詳細や対戦動画はこちらから。'+
       outside('https://mbr-movie.hatenablog.com/entry/2021/05/27/200000','S環境の概要')+
       outside('https://youtube.com/channel/UCV5c_gNE3wqw7ju-STvDEbA?si=aOfz7bJXOWPqvbVC','シンクロ連合の対戦動画'))+
     desc('基本ルール','マスタールール２で先攻ドローあり。テキストと裁定は2011年3月を基準とする。')+
@@ -212,8 +226,8 @@
   const poolInfo = variant => {
     const item = editions[variant];
     const heading = variant==='limited' ? '熱波亭－Limited－ 様のカードプール' : item.event+'のカードプール';
-    const body = desc(heading,'<strong>'+item.date+'まで</strong>（《'+item.last+'》まで）。'+item.note);
-    return (variant==='limited' ? '<div class="fm-pool">'+body+'</div>' : body)
+    const body = desc(heading,pack('1209')+'<strong>'+item.date+'まで</strong>（《'+item.last+'》まで）。'+item.note);
+    return body
       +'<details class="fm-enlarge fm-vjump"><summary>Ｖジャンプエディション８　５種'+(variant==='neppa'?'使用可':'使用不可')+arrow+'</summary>'+
       '<ul class="fm-list">'+vJump.map((name,i)=>{
         const tile = veArt[i];
@@ -224,9 +238,9 @@
   };
   page('1209','1209環境のルール選択',()=>banner('1209','ルール選択')+
     '<div class="fm-choice fm-choice-1209 fm-illustrated">'+
-    link('1209-limited',scene(heat)+'<small>本サイトの裁定検索に対応</small><b>熱波亭-Limited-</b><span>2012年12月21日まで</span>'+tap,'fm-primary')+
+    link('1209-limited',scene(heat,undefined,'fm-heat')+'<small>本サイトの裁定検索に対応</small><b>熱波亭-Limited-</b><span>2012年12月21日まで</span>'+tap,'fm-primary')+
     '<div class="fm-break">派生ルール</div><div class="fm-others">'+
-    ['neppa','grimo'].map(key=>link('1209-'+key,scene(key==='neppa'?heat:'./images/formats/grimo.webp')+'<b>'+editions[key].name+'</b><small>'+editions[key].date+'まで</small>'+tap)).join('')+
+    ['neppa','grimo'].map(key=>link('1209-'+key,(key==='neppa'?scene(heat,undefined,'fm-heat'):'<i class="fm-scene fm-grimo" aria-hidden="true"></i>')+'<b>'+editions[key].name+'</b><small>'+editions[key].date+'まで</small>'+tap)).join('')+
     '</div>'+desc('共通ルール','2012年9月1日適用の禁止制限リストを使用。マスタールール２で先攻ドローあり。')+'</div>');
   function eraChart(id) {
     if (!charts[id]) return sheet(id,true);
@@ -235,12 +249,25 @@
       groups.map((cards,i)=>levelCards(cards,i)).join('')+colors+'</div>'+
       magnify(id,'詳細表示　カード名とイラストを見る');
   }
+  const eraHeading = (id,variant) => {
+    const title = editions[variant]?.name || formats[id][0];
+    if (variant !== 'limited' && id !== '1402') return banner(id,title);
+    const headerArt = variant === 'limited'
+      ? scene(heat,undefined,'fm-heat')
+      : scene('./thumb376-290.webp',[.119,.266,.76],'fm-dracossack');
+    return `<div class="fm-banner e${id} fm-illustrated-title">${headerArt}<strong>${id}</strong>環境<b>${title}</b></div>`;
+  };
   const eraInfo = (id,variant) => {
     const date = '20'+id.slice(0,2)+'年'+Number(id.slice(2))+'月1日';
     let pool = '';
     if (id==='1209') pool = poolInfo(variant);
-    if (id==='1402') pool = desc('本サイトのカードプール','国内で2014年2月28日までに登場したカードが対象。');
-    return banner(id,editions[variant]?.name||formats[id][0])+'<div class="fm-inside">'+summary(id)+pool+
+    if (id==='1402') {
+      pool = '<section class="fm-text">'+paragraphs('本サイトのカードプール',pack('1402')+
+        '国内で<strong>2014年3月20日まで</strong>に発売されたカードが対象。')+
+        paragraphs('独自規制について','原則として、独自の規制は設けません。試験的に導入する場合も、事前に参加者アンケートを実施します。'+
+        '特定のアーキタイプそのものを奪う規制は、いかなる場合も行いません。')+'</section>';
+    }
+    return (id==='1209'||id==='1402' ? shot : '')+eraHeading(id,variant)+'<div class="fm-inside">'+summary(id)+pool+
       '<div class="fm-row"><b>禁止制限リスト</b><span>'+date+' 適用</span></div>'+eraChart(id)+'</div>'+
       (id==='1402'||variant==='limited'?strip(id):'');
   };
@@ -257,6 +284,14 @@
     const copy = source.cloneNode(true);
     copy.className = 'fm-frame';
     if (copy.querySelector('.fm-paper')) copy.innerHTML = overview(true);
+    // Keep the VE8 rule legible without copying the card links or accordion.
+    const ve = copy.querySelector('.fm-vjump');
+    if (ve) {
+      const label = document.createElement('div');
+      label.className = 'fm-shot-note';
+      label.textContent = ve.querySelector('summary').textContent;
+      ve.replaceWith(label);
+    }
     copy.querySelectorAll('.fm-bar,.fm-enlarge').forEach(el=>el.remove());
     copy.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
     copy.inert = true;
