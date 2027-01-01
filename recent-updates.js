@@ -1,4 +1,11 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-02","batch":"2027-01-02-v653","implementer":"Codex","card":"TG ワーウルフ","change":"Q&A追加","summary":"《BF－精鋭のゼピュロス》または《Ａ・ジェネクス・バードマン》の発動コストとして手札に戻したこのカードを、自身の効果で特殊召喚できますか？","qaIds":["R-V65301Q1"]},
+  {"date":"2027-01-02","batch":"2027-01-02-v653","implementer":"Codex","card":"BF－精鋭のゼピュロス","change":"Q&A追加","summary":"このカードを特殊召喚して４００ダメージを受けた後、手札に戻した《TG ワーウルフ》の効果を発動できますか？","qaIds":["R-V65302Q1"]},
+  {"date":"2027-01-02","batch":"2027-01-02-v653","implementer":"Codex","card":"Ａ・ジェネクス・バードマン","change":"Q&A追加","summary":"このカードの特殊召喚に成功した時、手札に戻した《TG ワーウルフ》の効果を発動できますか？","qaIds":["R-V65303Q1"]},
+  {"date":"2027-01-02","batch":"2027-01-02-v653","implementer":"Codex","card":"【B・D・P】","change":"監修デッキ追加","summary":"1103環境にAXL氏の構築（メイン４３枚、エクストラ１５枚、サイド１５枚）とバナー５枚を追加しました。","menuPage":"credits","credit":"1103-bdp"},
+  {"date":"2027-01-02","batch":"2027-01-02-v653","implementer":"Codex","card":"【HERO】","change":"監修デッキ更新","summary":"1103環境のくりすま氏のページで、ピュアHERO、アライブHERO、元祖HEROビート（ストラウス氏）の３構築を切り替えられます。","menuPage":"credits","credit":"1103-hero"},
+  {"date":"2027-01-02","batch":"2027-01-02-v653","implementer":"Codex","card":"【Xセイバー】","change":"バナー追加","summary":"1103環境にバナーを５枚追加しました。","menuPage":"credits","credit":"1103-x-saber"},
+  {"date":"2027-01-02","batch":"2027-01-02-v653","implementer":"Codex","card":"【AFOP】","change":"バナー追加","summary":"1402環境にバナーを６枚追加しました。","menuPage":"credits","credit":"1402-af-op"},
   {"date":"2027-01-01","batch":"2027-01-01-v652","implementer":"Codex","card":"ジェネレーション・チェンジ","change":"裁定修正","summary":"《即神仏》《本陣強襲》と比較する理由を補足し、英語版の処理の違いを抜粋して掲載。","qaIds":["R-BE5QO1I1"]},
   {"date":"2027-01-01","batch":"2027-01-01-v651","implementer":"Codex","card":"ジェネレーション・チェンジ","change":"裁定修正","summary":"対象のコントロールが移った場合の判断根拠を補足。英語版と類似裁定を比較し、TF6の検証結果は参考情報として掲載。","qaIds":["R-BE5QO1I1"]},
   {"date":"2027-01-01","batch":"2027-01-01-v650","implementer":"Codex","card":"D-HERO ディアボリックガイ","change":"カード追加","summary":"墓地から除外するコストと同名カードの特殊召喚。"},

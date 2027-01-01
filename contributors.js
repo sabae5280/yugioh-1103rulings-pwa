@@ -37,7 +37,13 @@
       X: "https://x.com/T_Morikawa_F", note: "https://note.com/t_fort_morikawa", 主催: organizer("9W04L") } },
     { deck: "六武衆", name: "大嵐", gallery: "1103-samurai", preview: "./images/credits/ooarashi-533-sm.webp", detail: "./images/credits/ooarashi-533.webp", links: {
       X: "https://x.com/adsoji3", blog: "https://oo-arashi.hatenablog.com/" } },
-    { deck: "HERO", name: "くりすま", gallery: "1103-hero", banners: ["xmas-1", "xmas-2", "xmas-3", "xmas-4", "xmas-5"], links: {
+    { deck: "HERO", name: "くりすま", gallery: "1103-hero",
+      variants: [
+        { key: "1103-hero", label: "ピュアHERO" },
+        { key: "1103-hero-alive", label: "アライブHERO" },
+        { key: "1103-hero-beat", label: "元祖HEROビート", credit: "ストラウス氏" }
+      ],
+      banners: ["xmas-1", "xmas-2", "xmas-3", "xmas-4", "xmas-5"], links: {
       X: "https://x.com/xmas8787", note: "https://note.com/uenog" } },
     { deck: "TGガジェット", name: "みらーふぉーす", gallery: "1103-tggadget", banners: ["mirrorforce-1", "mirrorforce-2"], links: {
       X: "https://x.com/ayumirrorforce", blog: "http://blog.livedoor.jp/mirror_force/",
@@ -101,8 +107,9 @@
       links: hebiichigoLinks },
     { deck: "ジェムナイト", name: "いっとー", gallery: "1103-gem-knight", banners:["itto-gem-1","itto-gem-2","itto-gem-3","itto-gem-4","itto-gem-5"], accent: "#83e1f3",
       links: { X: "https://x.com/nadekoperopero?s=11" } },
-    { deck:"B・D・P", name:"AXL", anchor:"1103-bdp", links:axlLinks, accent:"#ffca65" },
-    recruit("Xセイバー","1103-x-saber","thumb376-474.webp"),
+    { deck:"B・D・P", name:"AXL", gallery:"1103-bdp", banners:["axl-bdp-1", "axl-bdp-2", "axl-bdp-3", "axl-bdp-4", "axl-bdp-5"], links:axlLinks, accent:"#ffca65" },
+    { deck: "Xセイバー", anchor: "1103-x-saber", name: "監修協力者募集中", recruiting: true, links: {},
+        banners: ["x-saber-1", "x-saber-2", "x-saber-3", "x-saber-4", "x-saber-5"] },
   ];
   // 1103の末尾５枠は固定。新しいデッキは上の profiles に追加する。
   const fixedTail1103 = [
@@ -188,7 +195,8 @@
       }
     },
       // The directory can list these decks before a supervisor or ranking is assigned.
-      recruit("AFOP", "1402-af-op", "thumb376-170.webp"),
+      { deck: "AFOP", anchor: "1402-af-op", name: "監修協力者募集中", recruiting: true, links: {},
+        banners: ["af-op-1", "af-op-2", "af-op-3", "af-op-4", "af-op-5", "af-op-6"] },
       recruit("ラヴァル", "1402-laval", "thumb376-757.webp"),
       recruit("ライロ征竜", "1402-lightsworn-ruler", "thumb376-747.webp"),
       recruit("水精鱗", "1402-mermail", "thumb376-673.webp"),

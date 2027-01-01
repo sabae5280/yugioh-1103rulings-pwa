@@ -1,6 +1,23 @@
 {
-  "sourceCommit": "b34ebf52ff8edcc49e69e1abf364b0e66a42513e",
+  "sourceCommit": "a8d3e624a4dccb2644be827bda3b0baf2810c82e",
   "entries": [
+    {
+      "sha": "a8d3e624a4dccb2644be827bda3b0baf2810c82e",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2027-01-01T13:59:01Z",
+      "date": "2027-01-01T13:59:01Z",
+      "message": "v652 《ジェネレーション・チェンジ》の綴じ込みを短縮し《本陣強襲》の英語版と比較\n\n実装担当：Codex\n変更内容：《即神仏》《本陣強襲》との共通点を冒頭に追加。《破壊指輪》の記載を削除し、2013年と2019年の英語版の該当箇所を抜粋。TF6の位置付け、回答、難解区分を維持。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "recent-updates.js",
+        "rulings-update-v614.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "b34ebf52ff8edcc49e69e1abf364b0e66a42513e",
       "author": "igaiundine",

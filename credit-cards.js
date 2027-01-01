@@ -429,6 +429,79 @@ const recipes = {
       ["ヴァイロン・ディシグマ",1], ["ジェムナイト・パール",1], ["No.16 色の支配者ショック・ルーラー",1],
     ],
   },
+  "1103-bdp": {
+    Main: [
+      ["バーサーク・デッド・ドラゴン",2], ["フェニキシアン・クラスター・アマリリス",1], ["椿姫ティタニアル",2],
+      ["ローンファイア・ブロッサム",2], ["ダンディライオン",1], ["グローアップ・バルブ",1],
+      ["スポーア",1], ["イービル・ソーン",3], ["カースド・フィグ",1],
+      ["ボタニティ・ガール",1], ["クリッター",1], ["トラゴエディア",1],
+      ["メタモルポット",1], ["デーモンとの駆け引き",3], ["貪欲な壺",1],
+      ["トレード・イン",2], ["超栄養太陽",3], ["ワン・フォー・ワン",1],
+      ["おろかな埋葬",1], ["死者蘇生",1], ["増草剤",1],
+      ["禁じられた聖槍",1], ["我が身を盾に",1], ["サイクロン",1],
+      ["ハリケーン",1], ["スキルドレイン",3], ["リビングデッドの呼び声",1],
+      ["くず鉄のかかし",1], ["聖なるバリア －ミラーフォース－",1], ["棘の壁",1],
+      ["神の宣告",1],
+    ],
+    Side: [
+      ["ロードポイズン",1], ["カースド・フィグ",1], ["パペット・プラント",1],
+      ["D.D.クロウ",2], ["エフェクト・ヴェーラー",1], ["Ｄ・Ｄ・Ｒ",1],
+      ["ブラック・ホール",1], ["サイクロン",1], ["ポリノシス",1],
+      ["スターライト・ロード",1], ["ダスト・シュート",1], ["神の警告",1],
+      ["群雄割拠",2],
+    ],
+    Extra: [
+      ["フォーミュラ・シンクロン",2], ["ＴＧ レシプロ・ドラゴン・フライ",1], ["アームズ・エイド",1],
+      ["ＴＧハイパー・ライブラリアン",2], ["A・O・J カタストル",1], ["氷結界の龍 ブリューナク",1],
+      ["アーカナイト・マジシャン",1], ["ブラック・ローズ・ドラゴン",1], ["スターダスト・ドラゴン",1],
+      ["氷結界の龍 トリシューラ",1], ["シューティング・スター・ドラゴン",1], ["シューティング・クェーサー・ドラゴン",1],
+      ["虚空海竜リヴァイエール",1],
+    ],
+  },
+  "1103-hero-alive": {
+    Main: [
+      ["E・HERO アナザー・ネオス",3], ["E・HERO バブルマン",3], ["E・HERO エアーマン",1],
+      ["E・HERO オーシャン",1], ["BF－精鋭のゼピュロス",1], ["E－エマージェンシーコール",3],
+      ["ヒーローアライブ",3], ["ミラクル・フュージョン",3], ["デュアルスパーク",3],
+      ["Ｒ－ライトジャスティス",3], ["超融合",3], ["未来融合－フューチャー・フュージョン",1],
+      ["増援",1], ["死者蘇生",1], ["神の宣告",1],
+      ["ヒーロー・ブラスト",3], ["次元幽閉",3], ["奈落の落とし穴",2],
+      ["聖なるバリア －ミラーフォース－",1],
+    ],
+    Side: [
+      ["D.D.アサイラント",3], ["異次元の女戦士",3], ["トラゴエディア",1],
+      ["マシュマロン",1], ["オネスト",1], ["サイクロン",2],
+      ["砂塵の大竜巻",2], ["異次元からの帰還",1], ["リビングデッドの呼び声",1],
+    ],
+    Extra: [
+      ["E・HERO The シャイニング",3], ["E・HERO アブソルートZero",1], ["E・HERO ガイア",2],
+      ["E・HERO Great TORNADO",1], ["E・HERO ノヴァマスター",1], ["Ｅ・ＨＥＲＯ エスクリダオ",1],
+      ["No.16 色の支配者ショック・ルーラー",2], ["ヴァイロン・ディシグマ",1], ["ジェムナイト・パール",1],
+      ["No.39 希望皇ホープ",1], ["カチコチドラゴン",1],
+    ],
+  },
+  "1103-hero-beat": {
+    Main: [
+      ["冥府の使者ゴーズ",1], ["E・HERO アナザー・ネオス",3], ["ライオウ",3],
+      ["E・HERO エアーマン",1], ["魔導戦士ブレイカー",3], ["オネスト",1],
+      ["E－エマージェンシーコール",3], ["増援",1], ["ミラクル・フュージョン",3],
+      ["ブラック・ホール",1], ["死者蘇生",1], ["強欲で謙虚な壺",3],
+      ["サイクロン",2], ["デュアルスパーク",3], ["超融合",2],
+      ["奈落の落とし穴",2], ["ヒーロー・ブラスト",2], ["聖なるバリア －ミラーフォース－",1],
+      ["ダスト・シュート",1], ["王宮の弾圧",1], ["神の警告",2],
+    ],
+    Side: [
+      ["N・グラン・モール",1], ["ライトロード・ハンター ライコウ",1], ["D.D.クロウ",2],
+      ["超融合",1], ["収縮",2], ["砂塵の大竜巻",2],
+      ["スキル・サクセサー",3], ["スキルドレイン",2], ["神の宣告",1],
+    ],
+    Extra: [
+      ["波動竜騎士 ドラゴエクィテス",1], ["E・HERO Great TORNADO",1], ["E・HERO ノヴァマスター",1],
+      ["E・HERO The シャイニング",3], ["Ｅ・ＨＥＲＯ エスクリダオ",1], ["E・HERO アブソルートZero",2],
+      ["キメラテック・フォートレス・ドラゴン",1], ["E・HERO ガイア",1], ["ジェムナイト・パール",1],
+      ["No.16 色の支配者ショック・ルーラー",1], ["イビリチュア・メロウガイスト",1], ["インヴェルズ・ローチ",1],
+    ],
+  },
   "1103-samurai": {
     Main: [
       ["真六武衆－キザン",3], ["真六武衆－カゲキ",3], ["六武衆の影武者",3],
@@ -1251,6 +1324,11 @@ const recipes = {
 
 // 未掲載のカードは公式DBの見本画像と詳細ページを使う。サイトに登録されたらそちらを優先。
 const recipeOnly = {
+  "ボタニティ・ガール": {"cid":7892,"en":"Botanical Girl","kind":"効果","stats":"水　植物族　レベル3"},
+  "トレード・イン": {"cid":7248,"en":"Trade-In","kind":"通常魔法","stats":"魔法カード"},
+  "棘の壁": {"cid":8074,"en":"Wall of Thorns","kind":"通常罠","stats":"罠カード"},
+  "ロードポイズン": {"cid":5485,"en":"Lord Poison","kind":"効果","stats":"水　植物族　レベル4"},
+  "ポリノシス": {"cid":7929,"en":"Pollinosis","kind":"カウンター罠","stats":"罠カード"},
   "太陽風帆船": {"cid":10233,"en":"Solar Wind Jammer","kind":"効果","stats":"光　機械族　レベル5"},
   "カオス・ウィザード": {"cid":4121,"en":"Kamionwizard","kind":"融合","stats":"闇　魔法使い族　レベル4"},
   "音楽家の帝王": {"cid":4501,"en":"Musician King","kind":"融合","stats":"光　魔法使い族　レベル5"},
@@ -1327,6 +1405,7 @@ const colors = {
   "ラギア": ["#fb6139","#8b1c19","#ffc25b","#fd7331"],
   "暗黒界": ["#5c4388","#1c1037","#cbadff","#b478ff"],
   "六武衆": ["#a82129","#340e19","#ffda78","#ff7650"],
+  "B・D・P": ["#9d1e3b","#4c152d","#ffce79","#ffaf9a"],
   "HERO": ["#266cce","#102754","#ffe092","#7dbdff"],
   "TGガジェット": ["#d53231","#621321","#ffdb5e","#95ecbc"],
   "デブリ・ジャンド": ["#289d87","#123953","#e6d797","#4ef6d0"],
@@ -1432,6 +1511,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 #stage{position:relative;height:clamp(222px,58cqw,55svh);overflow:hidden;container-type:size;background:linear-gradient(160deg,#222c33,#171e23 85%)}
 #stage.illustrated{background:linear-gradient(#ffffff70,#ffffff70),#e4eff6 var(--art) center var(--art-y) / cover no-repeat}
 /* セリフがケースの後ろに隠れないよう、上部に余白をとる。 */
+#stage.bdp-art .launch .deck{top:11cqh;width:min(49cqw,55cqh,248px)}
+#stage.bdp-art .cue b{white-space:nowrap;font-size:min(10.5cqh,9.4cqw,44px)}
 #stage.ojama-art .launch .deck{top:min(13cqh,10cqw);width:min(47cqw,53cqh,260px)}
 #stage.ojama-art{isolation:isolate}
 #stage.ojama-art::before,#stage.ojama-art::after{content:"";position:absolute;z-index:-1;top:0;right:0;width:min(44cqw,50cqh);aspect-ratio:614/471;pointer-events:none;
@@ -1503,6 +1584,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
 #variants button[aria-pressed=true]{background:var(--metal);color:#0a2330;box-shadow:0 2px 6px #0003}
 #variants button[aria-pressed=true]::before{content:"";display:inline-block;width:5px;height:9px;margin-right:8px;transform:translateY(-1px) rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0}
 #variants button:focus-visible{outline-color:white;outline-offset:1px}
+#variants:has(button:nth-child(3)){width:min(calc(100% - 12px),464px);gap:2px}
+#variants:has(button:nth-child(3)) button{font-size:clamp(11px,3.55cqw,14px);white-space:nowrap;line-height:1.3}
+#variants:has(button:nth-child(3)) button:nth-child(2){flex:1.17}
+#variants:has(button:nth-child(3)) button:nth-child(3){flex:1.34}
+#variants:has(button:nth-child(3)) button[aria-pressed=true]::before{display:none}
+#variants small{display:block;margin-top:2px;opacity:.88;font-size:.85em;font-weight:500}
 .focused #variants{display:none}
 .recipe #pack{top:var(--rail);width:min(97%,calc((100cqh - var(--rail) - 12px)*var(--fit)))}
 #sections{position:absolute;display:flex;inset:0 0 auto;height:var(--rail);align-items:stretch;justify-content:center;gap:5px;z-index:2;padding:5px max(6px,calc(50% - 238px));background:#10151ef5;border-bottom:1px solid #eeddb530}
@@ -1539,6 +1626,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--metal);outline-offs
  :host(.expanded) .recipe:has(#variants):not(.focused) #stage{grid-column:2;grid-row:1/-1;height:100%}
  :host(.expanded) .recipe:has(#variants):not(.focused) .bar strong{display:none}
  :host(.expanded) #variants{align-self:center}
+ :host(.expanded) #variants:has(button:nth-child(3)){flex-direction:column;gap:4px}
+ :host(.expanded) #variants:has(button:nth-child(3)) button{flex:auto;min-height:38px;padding:4px}
 }
 #detail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;padding:8px 9%;overflow:auto}
 .focused #stage{height:clamp(330px,57cqw,60svh)}
@@ -1806,6 +1895,7 @@ const backgrounds = {
   "1103-laggia": ["credit-laggia.png","42%"],
   "1103-debris": ["credit-debris.jpg","28%"],
   "1103-tggadget": ["credit-tggadget.jpg","45%"],
+  "1103-bdp": ["images/credit-backgrounds/1103-bdp.webp","26%","bdp-art"], // デーモンとの駆け引き
   "1103-hero": ["images/credit-backgrounds/1103-hero.webp","42%"], // ミラクル・フュージョン
   "1103-karakuri": ["images/credit-backgrounds/1103-karakuri.webp","20%"], // 借カラクリ蔵
   "1103-water-synchro": ["images/credit-backgrounds/1103-water-synchro.webp","16%"], // ジェネクス・ウンディーネ
@@ -1880,7 +1970,7 @@ window.mountCreditCards = function(host, person, onOpen) {
   }
   let data = sectionData(section);
   const variantPicker = variants.length ? `<div id="variants" role="group" aria-label="構築の切り替え">
-    ${variants.map(({key,label}) => `<button type="button" data-variant="${key}" aria-pressed="${key===variantKey}" aria-controls="stage">${label}</button>`).join("")}
+    ${variants.map(({key,label,credit}) => `<button type="button" data-variant="${key}" aria-pressed="${key===variantKey}" aria-controls="stage">${label}${credit ? `<small>${credit}</small>` : ""}</button>`).join("")}
   </div>` : "";
   const root = host.shadowRoot || host.attachShadow({mode:"open"});
   const dialog = host.closest(".credit-dialog");
