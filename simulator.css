@@ -348,3 +348,101 @@ html[data-theme="light"] #ssLog .era-note summary,
 html[data-theme="light"] #ssLog .era-note summary::before {color:var(--ss-ac)}
 html[data-theme="light"] #ssDialog #ssEffectQuery {box-shadow:0 -6px 0 var(--card)}
 html[data-theme="light"] #sxSticky [data-act=jump] {box-shadow:0 3px 7px #192b3a30}
+
+/* 個別計算は１列で、適用順の履歴と次の操作を近くに置く。 */
+#ssDetail{max-width:520px;margin:0 auto;padding:12px 10px 6px;border:1px solid var(--ss-edge);border-radius:16px;background:linear-gradient(150deg,#102638,#081421 70%,#102434);--ss-up:#7bfbbd;--ss-down:#ff9c98;overflow-wrap:anywhere}
+html[data-theme="light"] #ssDetail{background:var(--card);--ss-up:#067357;--ss-down:#b12b3e}
+#ssDetail #ssStart{border:0;padding:0;margin-bottom:12px;background:none}
+#ssDetail #ssStart #ssQuery{min-height:54px;background:var(--ss-plate);border-color:var(--ss-ac)}
+#ssDetail .ss-segs button{font-size:13px;padding-inline:7px}
+#ssDetail .ss-tools{grid-template-columns:1.25fr 1fr;gap:7px;margin:10px 0}
+#ssDetail .ss-tools button{min-height:44px;font-size:14px}
+#ssDetail #ssApply{background:var(--ss-ac);border-color:var(--ss-ac);color:var(--ss-on-ac)}
+#ssDetail #ssFight[aria-expanded=true]{color:var(--ss-ac);border-color:var(--ss-ac)}
+#ssDetail .ss-board{padding:9px;column-gap:10px;grid-template-columns:22% minmax(0,1fr)}
+#ssDetail .ss-target{margin:8px -9px -9px}
+#ssDetail :is(.ss-stat,#sxSticky,.ss-values) .ss-raised{color:var(--ss-up)}
+#ssDetail :is(.ss-stat,#sxSticky,.ss-values) .ss-lowered{color:var(--ss-down)}
+#ssDetail .ss-stats .ss-stat b{font-size:clamp(22px,7.9cqw,35px)}
+#ssDetail .ss-stats .ss-stat b.ss-large{font-size:clamp(15px,5cqw,22px)}
+#ssDetail .ss-stat span small{display:none}
+#ssDetail .ss-stat>small{font-size:11px}
+#ssDetail #ssLog{margin:8px 0 0;background:var(--ss-plate);border-radius:9px;border:1px solid var(--ss-edge);padding:0 9px;font-variant-numeric:tabular-nums}
+#ssDetail .ss-start{padding:4px 19px 4px 0;min-height:33px;gap:7px;font-size:12px}
+#ssDetail .ss-start .ss-values{margin:0}
+#ssDetail .ss-start button{padding:1px 4px;font-size:12px;min-height:32px;color:var(--ss-ac);background:none;border:none}
+#ssDetail .ss-row summary{min-height:40px;padding:5px 0;gap:6px;line-height:1.4}
+#ssDetail .ss-row summary .ss-caption{flex:1;font-weight:600;min-width:0}
+#ssDetail .ss-row summary svg{width:13px;height:13px}
+#ssDetail .ss-row .ss-explain{margin:0 0 8px;font-size:12px}
+#ssDetail .ss-row .ss-math{padding:6px;margin-bottom:5px;font-size:12px;background:var(--ss-key)}
+#ssDetail .ss-step{min-width:22px}
+#ssDetail .ss-values{font-size:13px}
+#ssDetail .ss-values i{display:inline-block;min-width:2.7em;text-align:right}
+#ssDetail #ssBattle{margin:0 0 10px;padding:9px}
+#ssDetail #ssBattle :is(.sx-roles,.sx-steps){margin-top:0}
+#ssDetail #ssBattle .sx-steps span{padding:8px 1px}
+#ssDetail #ssBattle .sx-steps [aria-current]{font-weight:800}
+#ssDetail .ss-assist{margin:8px 0 0;justify-items:start}
+#ssDetail #ssGuide{background:none;border:0;min-height:38px;color:var(--muted);font-size:13px}
+#ssDetail #ssGuide svg{color:var(--ss-ac)}
+#ssDetail #ssPad.ss-quick{display:flex;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity;padding:0 0 3px;gap:6px}
+#ssDetail #ssPad.ss-quick button{flex:0 0 calc(23% - 5px);scroll-snap-align:start}
+#ssDetail #ssPad.ss-quick .ss-art{aspect-ratio:1.45}
+#ssDetail #ssPad.ss-quick span+span{font-size:clamp(10px,3.1cqw,13px)}
+#ssDetail .ss-help .ss-example img{width:37px;aspect-ratio:.685;object-fit:cover;border-radius:3px}
+#ssDetail .ss-help details{border-top:1px solid var(--ss-edge);margin-top:7px}
+#ssDetail .ss-help summary{padding:10px 0;font-weight:700;cursor:pointer}
+#ssDetail .ss-help p{margin:6px 0 12px}
+#ssDetail #ssShort button[data-demo]{grid-template-columns:1fr}
+#ssDetail #ssShort button[data-demo] span+span{font-size:11px}
+#ssDetail .ss-help #ssShort .ss-art{width:100%;aspect-ratio:auto}
+#ssDetail .ss-help #ssShort .ss-art img{width:135%;top:50%;transform:translate(-50%,-43%)}
+#ssDetail :is(button,summary){scroll-margin-bottom:calc(55px + var(--dock-room,72px))}
+@container(max-width:350px){
+ #ssDetail .ss-tools button{font-size:12px;gap:4px}
+ #ssDetail .ss-row summary{font-size:12px;gap:4px}
+ #ssDetail .ss-values{font-size:12px}
+ #ssDetail .ss-segs button{padding-inline:5px;font-size:12px}
+}
+
+/* 操作する場所だけを照らす、４タップの案内 */
+#ssTour{position:fixed;inset:0;z-index:1770;touch-action:none;user-select:none;cursor:pointer;isolation:isolate;color-scheme:dark;color:#f4fcff;line-height:1.45;font:600 15px/1.45 system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;letter-spacing:0}
+#ssTour *{box-sizing:border-box}
+#ssTour .ss-focus{position:absolute;border:2px solid #7cf3e0;box-shadow:0 0 0 100vmax rgb(3 11 20/.71),0 0 22px #52ffe744,inset 0 0 8px #80ffef17;border-radius:15px;pointer-events:none}
+#ssTour .ss-arrow{stroke:#8ffde9;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3.3;position:absolute;width:42px;height:34px;filter:drop-shadow(0 1px 5px #1e927f88);pointer-events:none}
+#ssTour .ss-callout{position:absolute;width:min(calc(100vw - 32px),360px);background:linear-gradient(135deg,#12334a,#0d2034 80%);border:1px solid #54aaad;padding:9px 14px 13px;border-radius:17px;box-shadow:0 11px 40px #0005;text-align:left}
+#ssTour .ss-progress,#ssTour .ss-instruction,#ssTour .ss-bars{display:flex;align-items:center;gap:10px}
+#ssTour .ss-progress{min-height:33px;margin:0 0 5px}
+#ssTour .ss-count{font:700 13px/1.4 Arial;color:#a0f7e8;font-variant-numeric:tabular-nums}
+#ssTour .ss-bars{gap:4px}
+#ssTour .ss-bars i{width:18px;height:4px;border-radius:4px;background:#34536a}
+#ssTour .ss-bars i.on{background:#71ebd7}
+#ssTour button{font:inherit;display:inline-flex;align-items:center;justify-content:center;border:0;box-shadow:none;min-height:38px;cursor:pointer;margin-left:auto;flex-shrink:0;touch-action:manipulation}
+#ssTour .ss-skip{color:#bed6e3;background:none;font-size:13px;padding:2px 4px;margin-right:-4px}
+#ssTour .ss-next{min-width:63px;font-weight:750;font-size:14px;color:#092731;background:#81eee1;border-radius:10px;padding:8px 11px}
+#ssTour button:focus-visible{outline:2px solid #d3f9fc;outline-offset:3px}
+#ssTour strong{font-size:clamp(14px,4vw,16px);line-height:1.5;color:#f4fcff;overflow-wrap:anywhere;text-wrap:balance}
+@media(max-height:415px){#ssTour .ss-callout{padding:4px 10px 9px}#ssTour .ss-progress{margin-bottom:0}#ssTour button{min-height:32px}}
+/* 狭い画面では、共通の戻る・上へボタンの間に使い方を置く。 */
+#ssMobileHelp{display:none}
+#ssDetail .ss-assist{justify-items:center}
+@media(max-width:700px) and (min-height:510px){
+ #siteMenu[data-page=simulator] .site-menu__drawer{
+   height:calc(100dvh - var(--dock-room,84px) - 52px);
+   padding-bottom:14px;scroll-padding-bottom:12px
+ }
+ #siteMenu[data-page=simulator] #ssMobileHelp {
+   position:fixed;inset:auto auto calc(var(--dock-room,84px) + 6px) 50%;transform:translateX(-50%);
+   z-index:1190;display:inline-flex;gap:7px;align-items:center;justify-content:center;
+   min-height:40px;min-width:145px;padding:4px 14px;border:1px solid var(--line,#344756);
+   font:650 14px/1.4 system-ui,sans-serif;letter-spacing:normal;border-radius:25px;
+   background:var(--paper,#101416);color:var(--ink,#dbf5fa);cursor:pointer
+ }
+ #ssMobileHelp svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}
+ #ssDetail .ss-assist{display:none}
+ #ssDetail :is(button,summary){scroll-margin-bottom:12px}
+ body:has(#siteMenu[data-page=simulator]) > .archive-float{
+   bottom:calc(var(--dock-room,84px) + 3px)
+ }
+}

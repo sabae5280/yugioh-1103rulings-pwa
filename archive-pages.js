@@ -36,6 +36,7 @@ window.ArchivePages = (() => {
     window.AdminMode?.leave();
     if (!imageLightbox.hidden) closeLightbox();
     document.dispatchEvent(new Event('gb-leave-home'));
+    if (current === 'simulator' && route !== current) window.ShrinkSimulator?.leave();
     current = route;
     document.body.classList.add('menu-open');
     document.getElementById('archiveHome').hidden = true;
@@ -86,7 +87,7 @@ window.ArchivePages = (() => {
     }
     window.observeFormatDecks?.(body);
     if (!profile && !(keepDirectory && fromProfile)) {
-      scroller.scrollTop = scroll;
+      scroller.scrollTop = page === 'simulator' ? 0 : scroll;
       (heading.hidden ? label : heading).focus({preventScroll:true});
     }
   }
@@ -95,6 +96,7 @@ window.ArchivePages = (() => {
     if (!current) return;
     window.AdminMode?.leave();
     if (host.dataset.profile) window.hideArchiveCredit?.();
+    if (current === 'simulator') window.ShrinkSimulator?.leave();
     current = '';
     delete host.dataset.page;
     delete host.dataset.profile;
@@ -141,6 +143,7 @@ window.ArchivePages = (() => {
   }
 
   function back(fallback) {
+    if (current === 'simulator' && window.ShrinkSimulator?.back()) return;
     const favoriteBack = body.querySelector('[data-favorite-back]');
     if (favoriteBack) { favoriteBack.click(); return; }
     if (history.state?.archiveFrom && history.length > 1) {

@@ -22,9 +22,9 @@
   const keys = Object.keys(topics);
   // Keep the menu's full tour separate from the simulator's own help.
   const saintTips = [
-    ['効果の順番','チェーン計算では、|発動した順に|並べてくださいね。\n最後のカードから|順に解決しますよ。'],
-    ['手入力','カードが|見つからないときは、|個別計算で|攻撃力と守備力を|手入力できますよ。'],
-    ['環境の切り替え','環境を切り替えると、|同じ計算履歴で|結果を比べられます。']
+    ['チェーン計算','発動した順に|並べてくださいね。'],
+    ['個別計算','適用した順に|１枚ずつ選びます。'],
+    ['計算例','計算例は|「使い方」から|試せますよ。']
   ];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let position = 0;
@@ -69,6 +69,9 @@
     else menu.querySelector('.site-menu__page').after(host);
     say(page==='simulator' ? 0 : Math.max(0, keys.indexOf(page)));
   }
+  document.addEventListener('ss-mode',e=>{
+    if(!menu.hidden&&menu.dataset.page==='simulator')say(e.detail==='detail'?1:0);
+  });
   new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['hidden','data-page','data-profile']});
   reduced.addEventListener('change',sync);
   sync();

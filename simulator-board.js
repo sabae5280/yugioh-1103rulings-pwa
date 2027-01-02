@@ -1,4 +1,4 @@
-// チェーン計算。カードと検索語は本サイトから取得し、操作状態は同じタブで保持する。
+// チェーン計算。カードと検索語は本サイトから取得し、入力は収縮ちゃんを離れると破棄する。
 window.ShrinkBoard = (() => {
 "use strict";
 const {effects:base,byName,gunner,special,library,options,modeOf}=ShrinkEngine;
@@ -58,11 +58,8 @@ img{display:block;object-fit:contain;height:auto;width:100%;border-radius:inheri
 #hero.done .stat{color:var(--gold);border-color:#96764896;background:#171717b0}
 #hero.done .number{filter:drop-shadow(0 0 5px #ffbd3677)}
 .zeroes{overflow:hidden;background:#122132}
-.pool{min-height:41px;width:100%;justify-content:flex-start;gap:10px;padding:4px 12px;border-radius:0;color:#d2e0f0;text-align:left;font-size:clamp(13px,3.5cqw,16px)}
 .area+.area{border-top:1px solid #2c4052}
 .pool .find,.rowhead .find{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;color:#a5cfde;white-space:nowrap;font-weight:bold}
-.pool .find{background:#0a1829;border:1px solid #2b475d;padding:5px 12px;border-radius:7px}
-.badge{width:23px;height:23px;display:grid;place-items:center;color:#adbed0;font:bold 13px Arial;border:1px solid #476076;background:#1e3144;border-radius:7px;flex:none}
 #chain{display:flex;flex-direction:column;gap:var(--spacing);position:relative}
 .slot{--accent:var(--mint);padding:0 11px 10px;position:relative;isolation:isolate;transition:border-color .18s,background .2s;overflow:visible}
 .rowhead{height:34px;font-size:13px;gap:5px;letter-spacing:.045em;color:#9bf4ea}
@@ -126,7 +123,6 @@ footer button{font:inherit;font-size:11.5px;letter-spacing:.01em;min-height:32px
  main{padding:10px}
  .slot{padding-bottom:8px}
  .rowhead{height:31px}
- .pool{min-height:38px}
  .heroBody{gap:5px}
  #hero{padding:8px 10px}
  #original{padding:6px 10px}
@@ -141,8 +137,6 @@ footer button{font:inherit;font-size:11.5px;letter-spacing:.01em;min-height:32px
  #selectMonster span{padding:0 7px;font-size:11.5px}
  .slot{padding-left:8px;padding-right:8px}
  .pick{gap:7px}
- .pool{padding:4px 8px;gap:6px}
- .pool .find{padding:5px 8px}
  .legend{font-size:9px}
  .detail small{font-size:10px}
  footer{letter-spacing:.02em;font-size:9px}
@@ -219,17 +213,6 @@ h1{margin:0;letter-spacing:.045em;font-size:clamp(21px,6.25cqw,28px)}
 input::placeholder{color:#acc2d4;opacity:1}
 #firstCount{font-size:14px;color:#adc8d9;margin:0 0 10px 2px}
 #firstList .results{max-height:55dvh}
-#example{align-items:center;justify-content:flex-start;min-height:121px;position:relative;isolation:isolate;overflow:hidden;padding:12px 14px;gap:clamp(10px,4.3cqw,22px);border:1px solid #325570;background:radial-gradient(ellipse 55% 140% at 8% 12%,#215372bf,transparent),linear-gradient(111deg,#14334d,#0e2337 58%,#11273b);border-radius:15px}
-#example:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,#a1d9ff0b 0,transparent 1px 7px);mask-image:linear-gradient(90deg,black,transparent 85%)}
-.fan{position:relative;display:block;width:26cqw;aspect-ratio:1.1;max-width:120px;flex:none}
-.fan img{position:absolute;left:22%;top:6%;width:56%;border-radius:4%;box-shadow:0 0 0 .6px #b6daff73,0 5px 13px #02091596}
-.fan img:first-child{transform:translate(-30%,8%) rotate(-17deg) scale(.92)}
-.fan img:nth-child(2){transform:translate(30%,8%) rotate(17deg) scale(.92)}
-.fan img:last-child{transform:translate(0,-2%) rotate(-3deg)}
-.demoText{display:grid;gap:6px;text-align:left}
-.demoText strong{font-size:clamp(16px,4.85cqw,22px);letter-spacing:.03em}
-.demoText small{color:#b9cfe3;font-size:clamp(12px,3.2cqw,15px);font-weight:500;line-height:1.5;letter-spacing:-.023em;white-space:nowrap;margin-left:-.4em}
-#example>.ico{margin-left:auto;width:33px;height:33px;border-radius:50%;color:#092130;background:#70e6db;padding:8px;box-shadow:0 0 18px #37ebe31a}
 #selectMonster{min-height:39px;padding-left:8px}
 #selectMonster span{width:39px;justify-content:center;flex:none}
 #name{font-size:clamp(16px,4.8cqw,21px)}
@@ -239,13 +222,10 @@ input::placeholder{color:#acc2d4;opacity:1}
 #hero.done .finalTitle{color:var(--gold)}
 #hero.done .legend{color:#f6dc9b}
 .zeroes{background:#101e2e;border-color:#293e53;border-radius:11px}
-.pool{min-height:44px;font-size:14px}
-.pool .find{font-size:13px}
 .toggle{color:#bfdbec}
 .toggle .ico{margin-left:auto;width:18px;transform:rotate(180deg);color:#83e3de}
 .toggle[aria-expanded=true] .ico{transform:none}
 .toggle+.area{border-top:1px solid var(--edge)}
-.badge{width:24px;height:24px}
 #chain{gap:13px}
 #board .slot{padding:8px 3px 8px 10px}
 #board .bodyrow{display:grid;grid-template-columns:minmax(0,1fr) 44% 30px;gap:3px;min-height:59px;margin:0}
@@ -323,9 +303,6 @@ footer{font-size:11px;letter-spacing:.06em}
  .eyebrow{font-size:11px}
  .eras{gap:1px}
  .eras button{min-width:39px}
- .demoText small{font-size:12px;white-space:normal}
- #example{padding:10px;gap:9px;min-height:107px}
- #example>.ico{width:26px;height:26px;padding:6px}
  #board .bodyrow{grid-template-columns:minmax(0,1fr) 43% 26px}
  #board .pick{gap:7px}
  .detail small{font-size:12px}
@@ -343,9 +320,6 @@ footer{font-size:11px;letter-spacing:.06em}
 #details:not([hidden])~#rate{margin-left:auto}
 @media(max-width:345px){#details{gap:4px;padding-inline:1px}#details>.ico{display:none}}
 .toggle[aria-expanded=true] .badge{display:none}
-.fan img{transform-origin:center bottom}
-.fan img:first-child{transform:translate(-24%,8%) rotate(-14deg) scale(.91)}
-.fan img:nth-child(2){transform:translate(24%,8%) rotate(14deg) scale(.91)}
 #board .area .slot .detail b{font-size:clamp(13px,3.8cqw,17px)}
 #board .area .slot .detail .long{font-size:clamp(12px,3.6cqw,16px)}
 .slot .detail small{line-break:strict}
@@ -389,17 +363,12 @@ h1{font-size:clamp(19px,6.1cqw,26px)}
 #issues{color:#ffbca9;font-size:14px}
 .invalid{border-color:#ff9979}
 #start:disabled:not(:host(.running) #start){background:#203341;color:#b0c2d1;border:1px solid #404f5e}
-.available{display:grid;grid-template-columns:1fr 1fr}
-.available .pool{flex-direction:row;gap:5px;padding-inline:5px;justify-content:center;font-size:clamp(12px,3.5cqw,14px);line-height:1.5}
-.available .pool+.pool{border-left:1px solid var(--edge)}
-.available .ico{color:var(--mint);width:14px}
 .area .rowname{font-size:12px;letter-spacing:0}
 .area+.area{border:0}
 .area .forward{display:none}
 #board .area .slot{padding-inline:7px 1px}
 .fallback{width:32px;flex:none;display:grid;place-items:center;aspect-ratio:0.7;background:#183349;border:1px solid #32556c;color:#93d6dc;border-radius:4px}
 .pic .fallback{width:100%}
-.fan .fallback{display:none}
 .objects,.examples{margin-top:12px}
 #modal .results.objects button{font-size:15px}
 #modal h3{line-height:1.5}
@@ -419,13 +388,8 @@ footer button .ico{color:var(--mint)}
  .brand{gap:5px}
  .brand>svg{display:none}
  .eras button{font-size:12px;min-width:37px}
- .demoText small{font-size:12px;white-space:normal}
- .demoText strong{font-size:15px}
- #example{gap:8px;padding:9px 10px;min-height:102px}
- #example>.ico{width:25px;height:25px;padding:5px}
  #board .pick{gap:6px}
  #board .bodyrow{grid-template-columns:minmax(0,1fr) 43% 25px}
- .available .pool{display:grid;grid-template-columns:14px auto;padding:6px}
  .msg{font-size:12px}
  #details{font-size:12px;gap:4px}
  #details .ico{display:none}
@@ -456,10 +420,46 @@ footer button .ico{color:var(--mint)}
 .finalTitle{grid-area:2/1}
 #final{grid-area:3/1}
 
+/* 入力前でも選べる０・１・２ */
+main.empty,main.empty:focus-within{padding:12px;gap:12px}
+header .brand{gap:8px}
+.brand>svg{width:30px;height:32px}
+h1{font-size:clamp(18px,5.7cqw,23px)}
+#entry{padding:0}
+#firstQuery{height:51px}
+#zeroes{border:0;border-radius:12px;background:none;overflow:visible;display:grid;gap:7px}
+#board .blank{padding:9px 14px 9px 11px;gap:12px;min-height:59px;width:100%;border-radius:12px;border:1px dashed #45667c;background:#102234;color:#e3f5ff;font-size:15px;letter-spacing:.02em;font-weight:680;text-align:left;justify-content:flex-start;line-height:1.35}
+#board .blank .index{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;color:#7bf1e4;background:#143938;border:1px solid #285b5a;font:700 18px/1 Arial,sans-serif}
+#board .blank .index>.ico{width:18px;height:18px}
+#board .blank>.ico{margin-left:auto;width:22px;height:22px;color:var(--mint)}
+#board .blank.prior{background:#142335;border:1px solid #374e61;color:#c3d5e4}
+#board .prior .index{background:#203248;color:#c6d8e9;border-color:#405568}
+#board .blank:hover,#board .blank:focus-visible{border-color:#79ede0;background:#153144}
+.area .slot{margin:0}
+#board .controls.single{grid-template-columns:1fr}
+#board #start:disabled{background:#192b3c;box-shadow:none;border:1px solid #31485a;color:#8b9fab}
+#board #issues{margin:0;font-weight:600;line-height:1.45}
+#board .slot.invalid small{color:#ffae9b}
+#modal .walk{background:#133140;border:1px solid #407184;color:#9bfbeb;width:100%;min-height:44px}
+#modal .examples button{display:flex;align-items:center;gap:10px}
+#modal .examples button>.ico{width:16px;flex:none}
+#modal .examples{max-height:none;overflow:visible}
+#modal .limits{margin-top:14px;padding:12px 3px;border-top:1px solid #395165;font-size:14px}
+#modal .limits summary{cursor:pointer}
+footer{justify-content:center;gap:0}
+#chainHelp{color:#acd4e3;font-size:14px;padding:4px 10px;min-height:40px}
+@media(max-width:370px){main.empty,main.empty:focus-within{padding:9px;gap:9px}.brand>svg{display:none}#board .blank{min-height:51px}#board .blank .index{width:27px;height:27px;font-size:16px}}
+
+@media(max-width:700px) and (min-height:510px){
+ footer{display:none}
+ :host(.running) .foot{bottom:0}
+ #board button{scroll-margin-bottom:12px}
+}
 </style>
 
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
 <defs>
+<symbol id="links" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
@@ -480,7 +480,7 @@ footer button .ico{color:var(--mint)}
 <header>
 <div class="brand">
 <svg viewBox="0 0 48 48" width="43" height="43" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M18 5H6v12M30 5h12v12M18 43H6V31M30 43h12V31"/><g stroke-linecap="round"><path d="m9 9 9 9h-7m7 0v-7M39 9l-9 9h7m-7 0v-7M9 39l9-9h-7m7 0v7M39 39l-9-9h7m-7 0v7" stroke-width="2.6"/></g></g><path fill="#e9ffff" d="m24 18 6 6-6 6-6-6z"/></svg>
-<div><div class="eyebrow">攻守シミュレーター</div>
+<div>
 <h1>収縮ちゃん</h1></div></div>
 <div class="eras" role="group" aria-label="裁定の環境">
 <button data-era="1103" aria-pressed="true">1103</button><button data-era="1209" aria-pressed="false">1209</button><button data-era="1402" aria-pressed="false">1402</button>
@@ -488,16 +488,11 @@ footer button .ico{color:var(--mint)}
 </header>
 <section id="entry" aria-label="モンスターを選ぶ">
 <div class="searchLine">
-<label class="search"><svg class="ico"><use href="#search"/></svg><input type="search" placeholder="モンスター名・読みで検索" autocomplete="off" enterkeyhint="search" id="firstQuery" aria-label="モンスターを検索"></label>
+<label class="search"><svg class="ico"><use href="#search"/></svg><input type="search" placeholder="対象モンスターを検索" autocomplete="off" enterkeyhint="search" id="firstQuery" aria-label="モンスターを検索"></label>
 </div>
 <div id="firstList" hidden><p id="firstCount" role="status"></p><div class="results"></div></div>
-<button id="example" data-action="demo">
-<span class="fan" aria-hidden="true"></span>
-<span class="demoText"><strong>青眼の例を試す</strong><small>《突進》に《収縮》</small></span>
-<svg class="ico"><use href="#play"/></svg>
-</button>
 </section>
-<div id="board" hidden>
+<div id="board">
 <section id="hero" aria-label="計算対象と最終ステータス">
 <button class="heroCard" data-action="monster" aria-label="モンスターを変更"><img id="art" alt=""><span class="outcome" id="marker"></span></button>
 <div class="heroBody">
@@ -509,13 +504,13 @@ footer button .ico{color:var(--mint)}
 <div id="cost" hidden></div><div id="chain"></div>
 <div id="adder"><button data-action="add"><svg class="ico"><use href="#plus"/></svg>チェーンを追加<span id="amount"></span></button></div>
 <section id="original"><h2>元々の攻守</h2><div id="initial"></div></section>
-<button data-action="home" id="home">選択を解除</button><p id="issues" role="alert" hidden></p><div class="foot">
+<p id="issues" role="alert" hidden></p><div class="foot">
 <div id="line"><button data-action="details" id="details" hidden><svg class="ico"><use href="#log"/></svg>計算の内訳・環境比較<span id="difference"></span></button>
 <div class="msg" id="message" role="status" aria-live="polite"></div><button data-action="rate" id="rate" aria-label="再生速度を変更">1.0×</button></div>
 <div class="controls"><button data-action="play" id="start"></button><button data-action="reset" id="reset"></button></div>
 </div>
 </div>
-<footer><button data-action="help"><svg class="ico"><use href="#help"/></svg>使い方</button><button data-action="samples"><svg class="ico"><use href="#log"/></svg>カードガンナー・除去の例</button></footer>
+<footer><button data-action="help" id="chainHelp"><svg class="ico"><use href="#help"/></svg>使い方・計算例</button></footer>
 </main>
 <dialog id="choose" aria-labelledby="prompt"><section class="dialogbody">
 <div class="modalHeader"><h2 id="prompt"></h2><button data-action="close" aria-label="閉じる"><svg class="ico"><use href="#close"/></svg></button></div>
@@ -553,19 +548,23 @@ const chainKeys=[...starter.slice(0,2),'drain','mst','pleiades','thunder','mirro
 let uid=0;
 const newSlot=entry=>({...entry,id:'s'+(++uid),order:uid});
 const pre=()=>[...slots.prior,...slots.aura].sort((a,b)=>a.order-b.order);
-const ordered=()=>[...pre(),...slots.chain];
+const ordered=()=>[...pre(),...slots.chain.filter(Boolean)];
+// モンスター未選択時は候補だけを提示する。実際の対象を選んだ時点でもう一度検査する。
+const candidateTarget=()=>target||{name:'対象モンスター',atk:0,def:0};
+const filled=()=>slots.chain.filter(Boolean).length;
+const incomplete=()=>filled()!==slots.chain.length;
 function refName(id){
  if(id==='monster')return target.name;
  const entry=ordered().find(e=>e.id===id);
  return entry?effects[entry.key].name:'対象を選び直してください';
 }
 function reference(e,i){
- return choices(slots,'chain',i,target,e.key).find(c=>c.id===e.targetId);
+ return choices(slots,'chain',i,candidateTarget(),e.key).find(c=>c.id===e.targetId);
 }
 function optionsFor(group,i){
- const opts=({chain:chainKeys,prior:priorKeys,aura:auraKeys})[group].slice();
+ const opts=({chain:chainKeys,prior:priorKeys,aura:auraKeys,zero:[...auraKeys,...priorKeys]})[group].slice();
  const ownUsed=['chain','prior'].some(g=>slots[g].some((e,j)=>e.key==='gunner'&&(g!==group||j!==i)));
- if(target.name===gunner&&!ownUsed&&(group==='prior'||group==='chain'&&i===0))opts.unshift('gunner');
+ if(target?.name===gunner&&!ownUsed&&(group==='prior'||group==='zero'||group==='chain'&&i===0))opts.unshift('gunner');
  return [...new Set(opts)].filter(k=>group!=='chain'||i===0||!firstOnly.includes(k));
 }
 const needDetail=c=>!Number.isFinite(c.atk)||!Number.isFinite(c.def)||!!special[c.name]||c.kind==='トークン';
@@ -604,10 +603,10 @@ const summary=e=>{
  if(['united','mage','gachi'].includes(k))return '攻守 ＋'+(effects[k].per*v);
  return descriptions[k]||effects[k].hint;
 };
-let expanded=false,events=[],history=[],target,era='1103',slots,track=[],player='ready',time=0,speed=1,raf=0,stamp=0,activeIndex=-2,completed=new Set(),lastSpeak='',selection=null;
+let events=[],history=[],target,era='1103',slots,track=[],player='ready',time=0,speed=1,raf=0,stamp=0,activeIndex=-2,completed=new Set(),lastSpeak='',selection=null;
 const dialog=$('#choose'),title=$('#prompt'),modal=$('#modal');
 const eras=['1103','1209','1402'];
-const caption={prior:'適用済みの効果',aura:'永続・装備の効果',chain:'チェーン',monster:'モンスター検索'};
+const caption={zero:'適用済みの効果',prior:'適用済みの効果',aura:'永続・装備の効果',chain:'チェーン',monster:'モンスター検索'};
 const paths=[
 'M3 0H19L21 2 17.5 5.5H4.5L1 2Z','M20.8 3 22 4.3V16L19.3 18.4 16.6 16V7Z',
 'M19.3 19.9 22 22.4V33.8L20.6 35.2 16.6 31.1V22.4Z',
@@ -661,23 +660,37 @@ function paint(box,cur,t=1,prev=null){
 const attrs=(section,i)=>'data-action="choose" data-group="'+section+'" data-pos="'+i+'"';
 function slot(g,i){
  const chain=g==='chain',row=slots[g][i],a=attrs(g,i),name=chain?'チェーン'+wide(i+1):caption[g],card=lookup(row.key);
- const swap=chain&&i>0&&!firstOnly.includes(slots.chain[i-1].key);
- const turn=chain&&i>0?'<div class="forward">'+ico('arrow')+'</div>':'';
+ const swap=chain&&i>0&&slots.chain[i-1]&&!firstOnly.includes(slots.chain[i-1].key);
+ const turn=chain&&i>0&&slots.chain[i-1]?'<div class="forward">'+ico('arrow')+'</div>':'';
  const label=chain?'<span class="rowname">チェーン <b class="no">'+wide(i+1)+'</b></span>':'<span class="rowname">開始前'+wide(pre().indexOf(row)+1)+'</span>';
  return '<section class="slot" id="'+g+i+'" aria-label="'+name+' '+html(card.name)+'">'+turn+
  '<div class="bodyrow"><button class="pick" '+a+' aria-label="'+name+'の'+html(card.name)+'を変更"><span class="pic">'+art(card)+'</span><span class="detail">'+label+'<b class="'+(card.name.length>=7?'long':'')+'">'+html(card.name)+'</b><small>'+html(summary(row))+'</small><span class="outcome"></span><span class="resultNote"></span></span></button><div class="stats"></div>'+
  '<button class="remove" data-action="remove" data-group="'+g+'" data-pos="'+i+'" aria-label="'+name+'から'+html(card.name)+'を外す">'+ico('close')+'</button></div>'+
  (swap?'<button class="swap" data-action="swap" data-pos="'+i+'" title="発動順を入れ替える" aria-label="チェーン'+wide(i)+'と'+wide(i+1)+'を入れ替える">'+ico('xchg')+'</button>':'')+'</section>';
 }
+function emptyRow(i){
+ const zero=i<0,n=zero?0:i+1,action=attrs(zero?'zero':'chain',zero?0:i);
+ return '<button class="blank '+(zero?'prior':'pending')+'" id="'+(zero?'zeroAdd':'chain'+i)+'" '+action+'>'+
+   '<span class="index">'+(zero?'0':ico('links'))+'</span><span>'+(zero?'適用済みの効果':'チェーン '+wide(n))+'</span>'+ico('plus')+'</button>';
+}
 function prelude(){
- const area=$('#zeroes'),list=pre();
- const toggle='<button class="pool toggle" data-action="toggle" aria-expanded="'+expanded+'"><span class="badge">0</span>チェーン開始前の効果'+ico('arrow')+'</button>';
- const add=['prior','aura'].map(g=>'<button class="pool" '+attrs(g,slots[g].length)+'>'+ico('plus')+caption[g]+'</button>').join('');
- area.innerHTML=(!list.length?toggle:'')+((expanded||list.length)?'<div class="available">'+add+'</div>':'')+
- list.map((e,i)=>{
-   const g=slots.aura.includes(e)?'aura':'prior';
-   return '<div class="area" data-place="開始前'+wide(i+1)+'">'+slot(g,slots[g].indexOf(e))+'</div>';
+ const list=pre();
+ $('#zeroes').innerHTML=emptyRow(-1)+list.map(e=>{
+  const g=slots.aura.includes(e)?'aura':'prior';
+  return '<div class="area">'+slot(g,slots[g].indexOf(e))+'</div>';
  }).join('');
+}
+function inputs(){
+ prelude();
+ $('#chain').innerHTML=Array.from({length:Math.max(2,slots.chain.length)},(_,i)=>slots.chain[i]?slot('chain',i):emptyRow(i)).join('');
+ $('#amount').textContent=slots.chain.length+' / 5';
+ $('#adder').hidden=slots.chain.length<2||slots.chain.length===5||incomplete();
+ $('#cost').hidden=true;
+ $('#cost').replaceChildren();
+ $('main').classList.toggle('hasInput',!!(target||ordered().length));
+ $('#hero').hidden=$('#original').hidden=!target;
+ $('#entry').hidden=!!target;
+ $('#advice').hidden=true;
 }
 function orderRows(result){
  const indexes=new Map();
@@ -704,21 +717,23 @@ function render(){
  $('#hero').removeAttribute('data-outcome');
  $('#marker').textContent='';$('#issues').hidden=true;
  for(const b of $$('[data-era]'))b.setAttribute('aria-pressed',b.dataset.era===era);
- $('#entry').hidden=!!target;$('#board').hidden=!target;$('main').classList.toggle('empty',!target);
- if(!target){controls();return}
+ $('main').classList.toggle('empty',!target);
+ inputs();
+ $$('.slot .stats').forEach(box=>makeStats(box));
+ if(!target){say('');controls();return}
  $('#art').hidden=!target.img;$('.heroCard').classList.toggle('missing',!target.img);
  if(target.img)$('#art').src=target.img;
  $('#name').textContent=target.name;
  makeStats($('#initial'),target);makeStats($('#final'));
- prelude();
- $('#chain').innerHTML=slots.chain.map((_,i)=>slot('chain',i)).join('');
- $('#chain').hidden=!slots.chain.length;
- $('#amount').textContent=slots.chain.length+' / 5';$('#adder').hidden=slots.chain.length===5;
  const advice=$('#advice'),own=byName.get(target.name)?.personal||special[target.name];
- const canMill=target.name===gunner&&!slots.chain.length&&!slots.prior.some(e=>e.key==='gunner');
+ const canMill=target.name===gunner&&!slots.chain[0]&&!slots.prior.some(e=>e.key==='gunner');
  advice.hidden=!canMill&&(!own||target.name===gunner);
  advice.dataset.action=canMill?'gun':'individual';
- advice.textContent=canMill?'自身の効果を発動　墓地へ送る枚数を選択':'自身の効果・戦闘条件は個別計算へ';
+ advice.textContent=canMill?'墓地へ送る枚数を選ぶ':'自身の効果は個別計算へ';
+ if(incomplete()){
+  $('#issues').hidden=false;$('#issues').textContent='チェーン１を選択してください';
+  say('');controls();return;
+ }
  const missing=[];
  slots.chain.forEach((e,i)=>{
    if(actions[e.key]&&!reference(e,i)){
@@ -730,19 +745,20 @@ function render(){
  events=ordered();
  preview=run(target,era,slots);
  history=orderRows(preview);
- $$('.slot .stats').forEach(box=>makeStats(box));
+ if(!$('#cost').hidden)makeStats($('#send .stats'));
  track=[{box:$('#original'),label:'元々の攻守',after:preview.initial,duration:1150},...history];
  track.push({box:$('#hero'),label:'計算結果',after:preview.current,before:track.at(-1).after,duration:1450});
  const sequence=history.filter(o=>o.g==='chain').map(o=>wide(o.i+1)).join(' → ');
- say(!sequence?'チェーン開始前の攻守を計算します':slots.chain.length===1?'チェーン１を解決します':'チェーン '+sequence+' の順に解決します');
+ say(sequence?'解決順　'+sequence:'適用済みの効果');
  controls();
 }
 function reset(demo=false){
  target=demo?db.get('青眼の白龍'):null;
- expanded=false;
+ if(dialog.open)dialog.close();
+ selection=null;
  slots={prior:[],aura:[],chain:demo?[newSlot({key:'rush'}),newSlot({key:'shrink'})]:[]};
- $('#firstQuery').value='';$('#firstList').hidden=true;$('#example').hidden=false;
- $('#firstList .results').replaceChildren();
+ $('#firstQuery').value='';$('#firstList').hidden=true;
+ $('#board').hidden=false;$('#firstList .results').replaceChildren();
  render();top();
 }
 function follow(element,final){
@@ -750,7 +766,7 @@ function follow(element,final){
  if(!d)return;
  const r=element.getBoundingClientRect(),base=$('.foot').getBoundingClientRect().top;
  const topY=Math.max(4,d.querySelector('.site-menu__header')?.getBoundingClientRect().bottom||0);
- const bottom=Math.min(innerHeight-86,base-8);
+ const bottom=Math.min(innerHeight-86,d.getBoundingClientRect().bottom-10,base-8);
  if(r.top<topY||r.bottom>bottom||final){
   const dest=d.scrollTop+r.top-topY-Math.max(6,(bottom-topY-r.height)*.30);
   d.scrollTo({top:final?0:Math.max(0,dest),behavior:reduced.matches?'instant':'smooth'});
@@ -829,7 +845,10 @@ function controls(){
  const running=player==='running'||player==='paused';
  $('#seeResult').hidden=$('#details').hidden=player!=='finished';
  $('.finalTitle b').textContent=player==='finished'?'計算結果　内訳を見る ›':'計算結果';
- $('.foot').hidden=!target||!events.length;$('#home').hidden=!!events.length;
+ const ready=!!target&&events.length>0&&!incomplete();
+ $('#line').hidden=!ready;
+ $('#reset').hidden=!target&&!ordered().length&&!$('#firstQuery').value;
+ $('.controls').classList.toggle('single',$('#reset').hidden);
  if(player==='finished'){
   const diff=new Set(comparison().map(pair)).size>1;
   $('#difference').textContent=diff?'環境差あり':'';
@@ -841,7 +860,7 @@ function controls(){
  $('#reset').setAttribute('aria-label',$('#reset').title);
  $('#rate').textContent=speed.toFixed(1)+'×';
  for(const b of $$('main button'))b.disabled=running&&!['play','rate','reset'].includes(b.dataset.action);
- $('#start').disabled=!$('#issues').hidden;
+ $('#start').disabled=!ready||!$('#issues').hidden;
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function delta(step,axis){return step.after[axis]>step.before[axis]?'up':step.after[axis]<step.before[axis]?'down':'same'}
@@ -886,12 +905,12 @@ function open(titleText,body,focus='button'){
 const aliases={thunder:'サンブレ',compulsory:'強脱',moon:'月書',dust:'砂塵',phoenix:'爆風',veiler:'ヴェーラー',pleiades:'プレアデス'};
 function bindSearch(inp,list,count,group,i,initial=false){
  const monster=group==='monster',opts=monster?null:optionsFor(group,i);
- const current=monster?target?.name:slots[group][i]?.key;
+ const current=monster?target?.name:slots[group]?.[i]?.key;
  function matches(){
   const q=searchTokens(inp.value);
   if(initial){
    $('#firstList').hidden=!q.length;
-   $('#example').hidden=!!q.length;
+   $('#board').hidden=!!q.length;
    if(!q.length){list.innerHTML='';return;}
   }
   let results=[];
@@ -905,7 +924,7 @@ function bindSearch(inp,list,count,group,i,initial=false){
    results.push({score,markup:'<button data-action="'+(initial?'first':'select')+'" data-key="'+html(key)+'" aria-current="'+(key===current)+'">'+art(c)+'<span>'+html(c.name)+'<small>'+html(hint)+'</small></span>'+(key===current?ico('ok'):'')+'</button>'});
   }
   list.innerHTML=results.sort((a,b)=>b.score-a.score).map(r=>r.markup).join('');
-  count.textContent=results.length?(monster&&results.length===40?'先頭４０件を表示':'候補　'+wide(results.length)+'件'):(monster?'該当なし。個別計算では攻守を手入力できます。':'この欄の候補に該当しません。発動順と個別計算の対応カードもご確認ください。');
+  count.textContent=results.length?(monster&&results.length===40?'先頭４０件を表示':'候補　'+wide(results.length)+'件'):(monster?'該当なし。個別計算で手入力できます。':'該当するカードがありません');
   list.scrollTop=0;
  }
  inp.oninput=matches;
@@ -925,8 +944,10 @@ function commit(row){
   if(!next)return;
   if(needDetail(next)){dialog.close();return window.ShrinkSimulator.detail(next,era)}
   target=next;
+  $('#board').hidden=false;
+  $('#firstQuery').value='';$('#firstList').hidden=true;$('#firstList .results').replaceChildren();
   if(target.name!==gunner){
-   for(const g of ['prior','chain'])slots[g]=slots[g].filter(e=>e.key!=='gunner');
+   for(const g of ['prior','chain'])if(slots[g].some(e=>e.key==='gunner'))slots[g]=slots[g].filter(e=>e.key!=='gunner');
   }
  }else{
   const old=slots[group][i];
@@ -936,7 +957,7 @@ function commit(row){
    if(old.key===row.key)e.id=old.id;
   }
   slots[group][i]=e;
-  if(group!=='chain')expanded=false;
+
  }
  if(dialog.open)dialog.close();
  render();
@@ -946,27 +967,32 @@ function commit(row){
  }else top();
 }
 function chooseObject(key){
- const {group,i}=selection,def=actions[key],items=choices(slots,group,i,target,key);
+ const {group,i}=selection,def=actions[key],items=choices(slots,group,i,candidateTarget(),key);
  selection.key=key;
  const prev=slots[group][i]?.targetId;
  const list=items.map(it=>'<button data-action="object" data-id="'+html(it.id)+'" aria-current="'+(prev===it.id)+'">'+art(getCard(it.name))+'<span>'+html(it.label)+'</span></button>').join('');
- const msg=def.scope==='magic'?'「チェーン開始前の効果」に魔法・罠を登録するか、対象のカードを先に発動してください。':'対象に取れる表側表示のカードを確認してください。';
- open(def.name,'<p>'+html(def.hint)+'</p>'+(list?'<h3>対象を選択</h3><div class="results objects">'+list+'</div>':'<h3>選べる対象がありません</h3><p>'+msg+'</p>')+
-  '<p>自分・相手の区別、発動条件、コストは実際の状況に合わせてください。</p><button class="del" data-action="back">カードを選び直す</button>',null);
+ const msg=def.scope==='magic'?'先に魔法・罠を登録してください。':'対象にできるカードがありません。';
+ open(def.name,(list?'<h3>対象を選択</h3><div class="results objects">'+list+'</div>':'<p>'+msg+'</p>')+
+  (!list||!target||incomplete()||i>0&&!slots.chain[i-1]?'<button class="del" data-action="later">対象をあとで選ぶ</button>':'')+
+  '<button class="del" data-action="back">カードを選び直す</button>',null);
 }
 function select(key){
+ if(selection.group==='zero'){
+  const group=auraKeys.includes(key)?'aura':'prior';
+  selection={group,i:slots[group].length};
+ }
  const {group,i}=selection;
  if(group==='monster')return commit(key);
  if(actions[key])return chooseObject(key);
  const prev=slots[group][i],param=questions[key],card=lookup(key);
  if(!param)return commit({key});
  if(key==='gunner'){
-  open('カードガンナー','<div class="previewCard">'+art(card)+'<span>墓地へ送る枚数を選択</span></div><div class="mill">'+[1,2,3].map(n=>'<button data-action="mill" data-pos="'+n+'" aria-pressed="'+(prev?.value===n)+'">'+wide(n)+'枚<small>＋'+(n*500)+'</small></button>').join('')+'</div><p>'+(group==='chain'?'発動時にコストを払い、チェーン１の解決時に攻撃力を計算します。':'自身の効果を既に解決したものとして計算します。')+'</p>');
+  open('カードガンナー','<div class="previewCard">'+art(card)+'<span>墓地へ送る枚数を選択</span></div><div class="mill">'+[1,2,3].map(n=>'<button data-action="mill" data-pos="'+n+'" aria-pressed="'+(prev?.value===n)+'">'+wide(n)+'枚<small>＋'+(n*500)+'</small></button>').join('')+'</div><p>'+(group==='chain'?'上昇はチェーン１の解決時。':'解決済みとして適用。')+'</p>');
   return;
  }
  const [label,opts,min,max]=param,variant=Array.isArray(opts);
- const value=prev?.key===key?prev.value??prev.x??prev.mode:(variant?modeOf(effects[key],target,null):null);
- const control=variant?'<select id="variable">'+opts.map(([k,n])=>'<option value="'+k+'" '+(k===value?'selected':'')+'>'+html(n)+'</option>').join('')+'</select>':'<input id="variable" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" value="'+(value??(key==='c110'?target.level:opts)??0)+'" required>';
+ const value=prev?.key===key?prev.value??prev.x??prev.mode:(variant?modeOf(effects[key],candidateTarget(),null):null);
+ const control=variant?'<select id="variable">'+opts.map(([k,n])=>'<option value="'+k+'" '+(k===value?'selected':'')+'>'+html(n)+'</option>').join('')+'</select>':'<input id="variable" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" value="'+(value??(key==='c110'?target?.level??opts:opts)??0)+'" required>';
  open(card.name,'<div class="previewCard">'+art(card)+'<span>'+html(effects[key].hint)+'</span></div><form><label>'+html(label)+control+'</label><button type="submit" class="modalBtn">設定する</button></form>','#variable');
  $('form',modal).onsubmit=e=>{
   e.preventDefault();const v=$('#variable').value;
@@ -993,7 +1019,15 @@ function details(){
  open('計算の内訳・環境比較','<h3>'+html(target.name)+'</h3>'+table+(same?'<p>３環境とも同じ結果です。</p>':withShrink?'<p>《収縮》の効果処理時に、1402のみ《突進》の上昇分を加え直します。</p>':'<p>環境によって結果が異なります。</p>')+'<h3>'+era+' の処理順</h3><ol class="log">'+breakdown+'</ol>'+note+'<p>本サイトで採用した処理に基づく試算です。各環境での使用可否や発動条件はご自身で確認してください。</p><button class="modalBtn" data-action="close">閉じる</button>',null);
 }
 function help(){
- open('チェーン計算の使い方','<h3>発動順にカードを追加</h3><p>「０」ではチェーン開始前の効果を種類ごとに選びます。２種類を通して登録した順に反映します。装備を先に適用した場合は、装備カードから登録してください。</p><p>「チェーンを追加」で発動順に５枚まで並べます。カード名で変更、×で登録を取り消します。２枚の間のボタンで発動順を入れ替えられます。</p><h3>除去・無効化を試す</h3><p>《サイクロン》などを追加し、対象を選びます。同名カードは開始前の番号やチェーン番号で区別します。カードがフィールドを離れた時点で、残った効果から攻守を再計算します。</p><p>最後に発動したカードから解決します。処理直後の攻守が各行の右に残ります。再生中の右下のボタンで結果まで進み、計算後に金色の結果をタップすると、３環境を比較できます。</p><h3>計算の範囲</h3><p>表側表示モンスター１体の攻守を試算します。自身の効果は必要に応じて登録してください。計算対象がフィールドを離れた場合や裏側守備表示になった場合は、以降の攻守を表示しません。</p><p>カードプール、発動できるタイミング、対象の条件、コントローラー、手札や素材などのコストはご自身で確認してください。入力した枚数は固定です。戦闘ダメージや新たに誘発する効果は計算しません。</p><p>「個別計算・ダメステ」では手入力やカード固有の条件を設定し、解決する順に効果を適用できます。２つの画面の履歴は別々に保持します。</p><button class="modalBtn" data-action="close">閉じる</button>',null);
+ const change=target||ordered().length;
+ const item=(i,title,sub,name)=>'<button data-action="sample" data-pos="'+i+'">'+art(getCard(name))+'<span>'+title+'<small>'+sub+'</small></span>'+ico('play')+'</button>';
+ open('使い方','<button class="walk" data-action="walk">'+ico('help')+'４ステップの案内を見る</button>'+
+  '<h3>計算例</h3>'+(change?'<p>選んだ例に入力を置き換えます。</p>':'')+
+  '<div class="results examples">'+item(-1,'青眼の白龍','チェーン１《突進》　２《収縮》','青眼の白龍')+
+  demos.map(([title,sub,name],i)=>item(i,title,sub,name)).join('')+'</div>'+
+  '<details class="limits"><summary>操作と計算の範囲</summary><p>０には既に適用した効果を順に登録。チェーンは発動順に５つまで。最後に発動したカードから解決します。</p>'+
+  '<p>カードをタップして変更、×で削除。矢印で順番を交換できます。金色の結果から３環境の内訳を確認できます。</p>'+
+  '<p>表側モンスター１体の攻守を試算します。場を離れた場合や裏側になった場合は表示を終了します。発動の可否、コスト、枚数、コントローラーは手動で確認してください。</p></details>', null);
 }
 const demos=[
  ['カードガンナーで３枚','自身の効果を発動',gunner,[],[{key:'gunner',value:3}]],
@@ -1015,55 +1049,77 @@ function loadDemo(i){
  }
  render();top();
 }
-function examples(){
- open('計算例を選択',(target?'<p>選んだ例で現在のチェーンを置き換えます。</p>':'')+'<div class="results examples">'+demos.map(([title,sub,name],i)=>'<button data-action="sample" data-pos="'+i+'">'+art(getCard(name))+'<span>'+title+'<small>'+sub+'</small></span></button>').join('')+'</div>',null);
-}
 root.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const {action:a,era:v,group,key,pos}=b.dataset,i=Number(pos);
  if(v&&eras.includes(v)&&era!==v){era=v;render();return}
  if(a==='close')dialog.close();
  if(a==='play')play();
- if(a==='demo')reset(true);
+ if(a==='walk'){dialog.close();window.ShrinkSimulator.startWalkthrough('chain')}
  if(a==='first'){selection={group:'monster',i:0};commit(key)}
  if(a==='monster')choose('monster',0);
- if(a==='choose')choose(group,i);
+ if(a==='choose'){
+  const old=group==='chain'&&slots.chain[i];
+  if(old&&actions[old.key]&&!reference(old,i)){selection={group,i};chooseObject(old.key)}
+  else choose(group,i);
+ }
  if(a==='select')select(key);
  if(a==='mill')commit({key:'gunner',value:i});
  if(a==='back')choose(selection.group,selection.i);
+ if(a==='later')commit({key:selection.key});
  if(a==='object')commit({key:selection.key,targetId:b.dataset.id});
  if(a==='help')help();
- if(a==='samples')examples();
- if(a==='sample')loadDemo(i);
+ if(a==='sample')i===-1?reset(true):loadDemo(i);
  if(a==='individual')window.ShrinkSimulator.detail(target,era);
  if(a==='gun'){selection={group:'chain',i:0};select('gunner')}
  if(a==='details')details();
- if(a==='toggle'){expanded=!expanded;prelude();$('.toggle').focus({preventScroll:true})}
  if(a==='rate'){speed=({1:1.5,1.5:2,2:0.5,0.5:1})[speed];controls()}
  if(a==='reset'){
   if(player==='running'||player==='paused'){time=Infinity;display()}
   else reset();
  }
- if(a==='home')reset();
  if(a==='add'&&slots.chain.length<5)choose('chain',slots.chain.length);
  if(a==='swap'&&i>0&&!firstOnly.includes(slots.chain[i-1].key)){
   [slots.chain[i],slots.chain[i-1]]=[slots.chain[i-1],slots.chain[i]];
   render();$('#chain'+i+' .swap')?.focus({preventScroll:true});
  }
- if(a==='remove'){slots[group].splice(i,1);render()}
+ if(a==='remove'){
+  slots[group].splice(i,1);
+  while(slots.chain.length&&!slots.chain.at(-1))slots.chain.pop();
+  render();
+ }
 });
 function pause(){if(player==='running')play();if(!host.isConnected&&dialog.open)dialog.close()}
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 document.addEventListener('gb-leave-home',pause);
-$('#example .fan').innerHTML=['突進','収縮','青眼の白龍'].map(n=>art(getCard(n))).join('');
+dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
+function clear(){
+ speed=1;
+ era=environmentMode==='1402-only'?'1402':environmentMode.startsWith('1209')?'1209':'1103';
+ reset();
+ modal.replaceChildren();
+ $('#art').removeAttribute('src');
+ $('#name').textContent='';
+ $('#marker').textContent='';
+ $('#initial').replaceChildren();
+ $('#final').replaceChildren();
+}
+function prepareGuide(){
+ if(!$('#board').hidden)return;
+ $('#firstList').hidden=true;
+ $('#board').hidden=false;
+ return ()=>{$('#firstList').hidden=false;$('#board').hidden=true};
+}
+function anchors(){
+ return [target?$('#selectMonster'):$('#entry .search'),$('#zeroAdd'),$('#chain').getBoundingClientRect().height<174&&innerHeight>550?$('#chain'):$('#chain0'),$('#start')];
+}
 function show(element){
  element.replaceChildren(host);
  if(tray)return;
  tray=element;
- era=environmentMode==='1402-only'?'1402':environmentMode.startsWith('1209')?'1209':'1103';
- reset();
+ clear();
  bindSearch($('#firstQuery'),$('#firstList .results'),$('#firstCount'),'monster',0,true);
 }
-return {show,pause};
+return {show,pause,clear,anchors,help,prepareGuide};
 })();

@@ -1755,11 +1755,6 @@ async function goBackToCard() {
     }
     if (previous.simOrigin) {
       openMenu("simulator");
-      const {scrollTop, index} = previous.simOrigin;
-      const link = menuPageBody.querySelectorAll("[data-sim-link]")[index];
-      if (link?.closest("details")) link.closest("details").open = true;
-      link?.focus({preventScroll:true});
-      siteMenu.querySelector(".site-menu__drawer").scrollTop = scrollTop;
     }
     if (previous.flowOrigin) {
       openMenu('decision');
@@ -2629,8 +2624,7 @@ siteMenu.addEventListener("click", (event) => {
   const simLink = event.target.closest("[data-sim-link]");
   if (simLink && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
     event.preventDefault();
-    const origin = {mode:environmentMode, scrollTop:siteMenu.querySelector(".site-menu__drawer").scrollTop,
-      index:[...menuPageBody.querySelectorAll("[data-sim-link]")].indexOf(simLink)};
+    const origin = {mode:environmentMode};
     const linkedHash = location.hash;
     const params = new URLSearchParams(simLink.hash.slice(1));
     simLink.closest("dialog")?.close();

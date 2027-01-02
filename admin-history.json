@@ -1,6 +1,30 @@
 {
-  "sourceCommit": "aa1aa190d7adf4d69c8745a135ecf6c6f1fe1f00",
+  "sourceCommit": "6f9a18ccdddae893373236190cd6dd29dccf8177",
   "entries": [
+    {
+      "sha": "6f9a18ccdddae893373236190cd6dd29dccf8177",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2027-01-02T00:37:06Z",
+      "date": "2027-01-02T00:37:06Z",
+      "message": "v654 収縮ちゃんに発動順の入力・除去対象の選択と攻守の再計算を追加\n\n実装担当：Codex\n変更内容：チェーン開始前の効果と最大５件の発動を入力し、逆順に解決。カードガンナーの発動コストと効果処理を分け、スキルドレインの適用時点や装備・永続効果の除去を反映。個別計算・ダメージステップと３環境比較を併設。聖女の案内、追加ファイルの読み込み、オフライン版、索引と管理履歴を更新。",
+      "files": [
+        "admin-history.json",
+        "index.html",
+        "menu-guide.js",
+        "optional-assets.js",
+        "scripts/test-simulator-chain.cjs",
+        "search-readings.json",
+        "simulator-board.js",
+        "simulator-cards.js",
+        "simulator-chain.js",
+        "simulator-engine.js",
+        "simulator.css",
+        "simulator.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "aa1aa190d7adf4d69c8745a135ecf6c6f1fe1f00",
       "author": "sabae5280",
