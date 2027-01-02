@@ -12,6 +12,11 @@
 // fingerprint(text), fingerprint(basicLines(overview).join('\n')).
 // Custom notes and version rules in card-profile.js have priority over these rows.
 window.GBEffectRows = {
+  "9397:v1": [4212745041,870632156,[["効果の発動（任意）",[1,2,3,4,5],{"location":"魔法＆罠ゾーン","targets":false,"chain":true,"timing":"時の任意","damageStep":false}],["残存効果",[7,8,9,10],{"chain":false}]],{"text":"カードの発動時には対象を取らない。","targets":false}], // ヴァイロン・エレメント
+  "8920:v1": [427087030,2024295967,[["装備条件",[2],{"extraTags":["効果外テキスト"]}],["効果の適用",[4,5],{"chain":false}],["効果の発動（任意）",[7,8,9,10,11],{"location":"墓地","targets":false,"chain":true,"timing":"場合の任意","damageStep":true}]],{"text":"フィールドの表側表示の「ヴァイロン」モンスター１体を対象に取る。","targets":true}], // ヴァイロン・マテリアル
+  "9375:v1": [4047792753,2937110128,[["誘発効果（任意）",[1,2,3,4,5,7,8],{"location":"墓地","targets":true,"chain":true,"equips":true,"cost":"５００ライフポイントを払う","timing":"場合の任意","damageStep":true}],["効果の発動（任意）",[10,11,12,13],{"location":"魔法＆罠ゾーン","targets":true,"chain":true,"cost":"装備カード扱いとして装備されているこのカードを墓地へ送る","damageStep":false}]]], // ヴァイロン・スフィア
+  "9379:v1": [3659867588,3883458340,[["起動効果",[1,2,3],{"location":"モンスターゾーン","targets":true,"chain":true,"extraTags":["回数制限"]}],["残存効果による処理",[5,6,7],{"chain":false}]]], // ヴァイロン・ハプト
+  "5729:v1": [2840699548,1727722271,[["カードの発動",[1,2],{"location":"魔法＆罠ゾーン","targets":true,"chain":true,"cost":"手札のカード１枚を墓地に送って","activation":true}],["効果の適用",[4,5],{"chain":false}],["効果の適用",[7,8],{"chain":false}]]], // 閃光の双剣－トライス
   "7892:v1": [467476325,1418138256,[["誘発効果（任意）",[2,3,4,5],{"location":"墓地","targets":false,"chain":true,"timing":"時の任意","damageStep":true}]]], // ボタニティ・ガール
   "7892:v2": [886138533,1418138256,[["誘発効果（任意）",[2,3,4,5],{"location":"墓地","targets":false,"chain":true,"timing":"時の任意","damageStep":true}]]], // ボタニティ・ガール
   "7929:v1": [3649666739,1444093603,[["カードの発動",[2,4,5,7,8,9],{"location":"魔法＆罠ゾーン","targets":false,"cost":"自分フィールド上に存在する植物族モンスター１体をリリースして","damageStep":true}]]], // ポリノシス
