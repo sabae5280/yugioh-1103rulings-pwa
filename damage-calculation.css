@@ -85,3 +85,8 @@
   .afterHelp {text-decoration:none;min-height:0}
   #afterMeaning {display:none!important}
 }
+
+
+/* ③－ⅴの決定と④・⑥の処理を同じ配色で対応させる。 */
+#sheet .group:is([data-group="43"],[data-group="45"]) {--deep:#76501b;--pale:#fdf0d4}
+#sheet .group:is([data-group="46"],[data-group="69"]) {--deep:#564378;--pale:#efe8f8}

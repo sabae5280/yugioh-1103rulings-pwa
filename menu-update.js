@@ -10,7 +10,7 @@
  const track=notice.querySelector('.notice-track');
  const original=track.textContent;
  track.replaceChildren();
- const parts=original.split(/(ファンメイドの非公式サイト|各権利者|運営・ジャッジ)/);
+ const parts=original.split(/(非営利・ファンメイドの非公式サイト|各権利者|運営・ジャッジ)/);
  for(const [i,text] of parts.entries()){const span=document.createElement('span');span.textContent=text;if(i%2)span.className='led-accent-'+i;track.append(span);}
  const releaseText=`　 ◆ 直近のカード・テーマ更新：${updatedCount}枚　 ◆ サイト最終更新日：${release.updated.replaceAll('-','/')}　`;
  const status=document.createElement('span');status.className='led-release';status.textContent=releaseText;track.append(status);

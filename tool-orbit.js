@@ -2,40 +2,45 @@
 (() => {
   const home = document.getElementById('toolsHome');
   const links = [...home.querySelectorAll('.tool-row')];
-  const labels = ['ダメステ表', '収縮ちゃん', '裁定資料', '裁定決定'];
-  const captions = ['発動できるタイミングを確認', '攻撃力・守備力の変化を計算', '早見表と原本の画像・PDF', '裁定を決める手順を確認'];
-  if (links.length !== labels.length) return;
+  if (links.length !== 4) return;
+  // This preview is deliberately not a link. Only the diamond is selectable.
+  const planned = document.createElement('div');
+  planned.setAttribute('role', 'group');
+  planned.setAttribute('aria-disabled', 'true');
+  links.push(planned);
+  const labels = ['ダメステ表', '裁定資料・PDF', '裁定決定', '収縮ちゃん', 'エンドフェイズ'];
+  const titles = links.slice(0,-1).map(link => link.querySelector('span').firstChild.textContent.trim());
+  titles.push('エンドフェイズ自動処理');
+  const names = titles.map((title,i) => i === 3 ? title + '（ステータス自動計算）' : title);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stage = document.createElement('div');
   stage.className = 'relic-stage';
   stage.innerHTML = `
     <div class="relic-view">
       <div class="relic-window"></div>
-      <span class="relic-frame" aria-hidden="true"></span>
       <button class="relic-prev" type="button" aria-label="前のツール"></button>
       <button class="relic-next" type="button" aria-label="次のツール"></button>
     </div>
     <div class="relic-choices" role="group" aria-label="ツールを選ぶ">
-      <div class="relic-compass" aria-hidden="true"><i></i></div>
     </div>
     <span class="visually-hidden" role="status" aria-live="polite"></span>`;
   const portal = stage.querySelector('.relic-window');
   const options = stage.querySelector('.relic-choices');
   const status = stage.querySelector('[role="status"]');
-  const titles = links.map(a => a.querySelector('span').firstChild.textContent.trim());
   const choices = links.map((link, i) => {
     link.className = 'relic-door';
     link.dataset.relic = i;
-    link.setAttribute('aria-label', titles[i] + 'を開く　' + captions[i]);
+    const locked = link === planned;
+    link.setAttribute('aria-label', names[i] + (locked ? '　実装予定' : 'を開く'));
     link.innerHTML = `<span class="relic-scene" aria-hidden="true"></span>
-      <span class="relic-caption"><strong>${titles[i]}</strong><small>${captions[i]}</small></span>
-      <span class="relic-open">開く<span aria-hidden="true"></span></span>`;
+      <span class="relic-caption"><strong>${titles[i]}</strong>${i === 3 ? '<small>ステータス自動計算</small>' : ''}</span>
+      <span class="relic-open">${locked ? '実装予定' : '開く<span aria-hidden="true"></span>'}</span>`;
     portal.append(link);
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.relic = i;
     button.className = 'relic-choice';
-    button.setAttribute('aria-label', titles[i] + 'を選ぶ');
+    button.setAttribute('aria-label', names[i] + (locked ? '（実装予定）を表示' : 'を選ぶ'));
     button.innerHTML = `<span class="relic-float"><span class="relic-gem" aria-hidden="true"><span class="relic-scene"></span></span>
       <span class="relic-name">${labels[i]}</span></span>`;
     options.append(button);
@@ -53,7 +58,7 @@
     stage.dataset.active = current;
     if (!animate) return;
     previewed = true;
-    status.textContent = titles[current] + 'を選択。円の中か、同じひし形を押すと開きます。';
+    status.textContent = names[current] + (selected === planned ? 'は実装予定です。' : 'を選択。円の中か、同じひし形を押すと開きます。');
     flight?.remove();
     selected.getAnimations?.().forEach(anim => anim.cancel());
     if (reduced.matches || !stage.animate || !stage.offsetWidth) return;
@@ -77,7 +82,9 @@
     selected.animate([{ opacity:.12 },{ opacity:1 }], {duration:310, easing:'ease-out'});
   }
   choices.forEach((button, i) => button.addEventListener('click', () => {
-    if (i === current && previewed) links[i].click();
+    if (i === current && previewed) {
+      if (links[i] !== planned) links[i].click();
+    }
     else select(i);
   }));
   stage.querySelector('.relic-prev').onclick = () => select(current - 1);
@@ -90,6 +97,10 @@
     choices[current].focus({preventScroll:true});
   });
   select(0, false);
-  home.append(stage);
+  const backdrop = document.createElement('div');
+  backdrop.className = 'relic-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  backdrop.innerHTML = '<span class="relic-seven"></span><span class="relic-sweep"></span>';
+  home.append(backdrop, stage);
   home.classList.add('relic-ready');
 })();

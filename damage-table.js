@@ -99,8 +99,8 @@ function openList(group){
 const rowGroups=[
   [], [3,88,89,5], [4,6,7,8], [9,10,11], [12,91,13,14,90], [15,16,17],
   [18,19,20], [21,22,23], [87,24,25,26], [27,28,29],
-  [30,93,31,32], [33,34,35], [36,37,38,92], [39,40,41], [42,43,44],
-  [94,95,45,46], [48,49,50], [51,52,53], [54,55,56], [47,57,58,59],
+  [30,93,31,32], [33,34,35], [36,37,38,92], [39,40,41], [42,43,46,44],
+  [94,45,95], [48,49,50], [51,52,53], [54,55,56], [47,57,58,59],
   [60,61,62], [63,65], [66,67,68], [70,96,73,97], [98,71,72,76], [69,74,75,77], [78,79,80]
 ];
 const groupRows=new Map(rowGroups.flatMap((ids,row)=>ids.map(id=>[id,row])));
@@ -113,7 +113,7 @@ for(const row of sheet.querySelectorAll('.groups[data-row]')){
     box.innerHTML='<button class="category" aria-haspopup="dialog"><b></b><span></span></button><button class="more" aria-haspopup="dialog"><span class="plus">＋</span><span class="total"></span></button>';
     const first=box.firstElementChild,last=box.lastElementChild;
     first.dataset.step=tag||stage.split('　')[0].replace('フリータイミング','').replace('ダメージステップ開始時','ダメステ開始').replace('バトルステップ待機','待機');
-    const titleBreak = g===87 ? '上昇した' : g===22 ? 'リバース・' : '';
+    const titleBreak = title.startsWith('身代わりグループ') ? '身代わり' : g===87 ? '上昇した' : g===22 ? 'リバース・' : '';
     if(titleBreak && title.startsWith(titleBreak)){
       first.firstChild.append(titleBreak, document.createElement('br'), title.slice(titleBreak.length));
     } else first.firstChild.textContent=title;
@@ -208,7 +208,7 @@ function leaveForCard(event){
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=658&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=659&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -276,7 +276,7 @@ function showSupplement(card){
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=658&resume=1');
+    else location.replace('./damage-step.html?v=659&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));

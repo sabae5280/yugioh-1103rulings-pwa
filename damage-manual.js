@@ -13,7 +13,7 @@ const phases=[1,2,2,2,2,3,4,5,5,5,6,6,6,6,6,7,7,7,7,7,0,0,8,9,9,9,10];
 const phaseShortcuts=all('.phaseStrip [data-jump]');
 const jumpers=all('nav [data-jump]'), heads=sheet.querySelector('.columns');
 const grids=all('.grid',sheet), rows=all('.groups[data-row]',sheet);
-const timingNames=['攻撃宣言前の選択','攻撃条件・永続効果','誘発効果','TPの発動例','NTPの発動例','フリータイミング','表にする前','ⅰ 表側表示にする','ⅰ 攻撃力の変動','ⅱ 計算前フリータイミング','ⅰ 効果処理','ⅱ 攻守確定','ⅲ ダメージ確定','ⅳ ダメージ発生','ⅴ 戦闘破壊確定','制限・発動フラグ・身代わり','ダメージを与えた時','ダメージを受けた時など','戦闘を行った後','自壊・連続攻撃など','開始直後','最初の攻撃宣言前','リバース・戦闘後','破壊した側','破壊された側','関連する処理','交代・破壊など'];
+const timingNames=['攻撃宣言前の選択','攻撃条件・永続効果','誘発効果','TPの発動例','NTPの発動例','フリータイミング','表にする前','ⅰ 表側表示にする','ⅰ 攻撃力の変動','ⅱ 計算前フリータイミング','ⅰ 効果処理','ⅱ 攻守確定','ⅲ ダメージ確定','ⅳ ダメージ発生','ⅴ 戦闘破壊確定','制限・発動フラグ・身代わり','ダメージを与えた時','ダメージを受けた時など','戦闘を行った後','自壊・連続攻撃など','開始直後','最初の攻撃宣言前','リバース・戦闘後','破壊した側','破壊された側','身代わり・行き先など','交代・破壊など'];
 const names=['Ⓢ','⓪','⓪－ⅰ','⓪－ⅱ','①','②','③','④','⑤','⑥','⑦'];
 const category={
  W:['強制①','強制の誘発効果',1],V:['任意②','任意の誘発効果',2],H:['手札③','任意の誘発効果',3],
@@ -139,7 +139,7 @@ $('ranges').onclick=()=>{
   const recommended=!general&&(k===81?activeRow>=6&&activeRow<=10:k===82?active<=5||active===10:false);
   body.append(action(label+'　›',()=>k===85?modal($('trigger')):openList(k),recommended?'rangeActive':''),el('p',note));
  }
- for(const [k,p] of [[94,7],[95,7],[52,7],[67,8],[70,9],[96,9],[98,9],[71,9]]){
+ for(const [k,p] of [[43,6],[46,6],[45,7],[94,7],[95,7],[52,7],[67,8],[69,9],[70,9],[96,9],[98,9],[71,9]]){
   if(active===p||general)body.append(action(names[p]+'　'+groups[k][1]+' ›',()=>openList(k)));
  }
  modal($('rangeHelp'));
@@ -165,7 +165,9 @@ grids.forEach((grid,i)=>{
    if(special!==label)box.append(el('p',special.replace(/([^。])$/,'$1。')));
    if(r>=1&&r<=4)box.append(el('p','「攻撃宣言時」に発動できるのは最初のチェーンまでです。その後も攻撃が続くなら、⓪－ⅱで新たなチェーンを組めます。'));
    if(r===10)box.append(el('p','《オネスト》などを③－ⅰに発動する場合も、このチェーンに加える必要があります。'));
-   if(r>=15&&r<=19)box.append(el('p','④の冒頭に適用中の永続罠を確認します。発動フラグの確認もチェーンブロックを作りません。同時に条件を満たした効果を行ごとに分けて発動することはできません。'));
+   if(r===14)box.append(el('p','任意の身代わりは③－ⅴで適用を宣言し、強制の身代わりは条件を満たせば必ず適用します。実際の処理はグループAが④の冒頭、グループBが⑥の冒頭です。'));
+   if(r===25)box.append(el('p','⑥の冒頭にグループBの身代わりを処理します。同時に条件を満たした誘発効果は１つのチェーンに組みます。'));
+   if(r>=15&&r<=19)box.append(el('p','④の冒頭にグループAの身代わりを処理し、適用中の永続罠を確認します。発動フラグの確認もチェーンブロックを作りません。同時に条件を満たした効果を行ごとに分けて発動することはできません。'));
    box.append(el('p','処理中に新たに発動条件を満たした誘発効果は、この記号にかかわらず、一連の処理後に新たなチェーンブロックを組んで発動します。任意効果は発動できる場合に限ります。','callout'));modal($('after'));
   };
  });
@@ -178,7 +180,7 @@ function artMarks(k,id){
  if(code==='N')marks.push('other');
  if(code==='D')marks.push('lingering');
  if('ZU'.includes(code))marks.push('replace');
- if(k===73||equipEffects.has(id)||catalog[id].name==='ダブルツールD＆C')marks.push('equip');
+ if(k===73||equipEffects.has(id)||['ダブルツールD＆C','パワー・ツール・ドラゴン'].includes(catalog[id].name))marks.push('equip');
  if(location==='手札')marks.push('hand');
  if(location.includes('墓地'))marks.push('grave');
  if(window.damageFlagsFor(k,id).length||k===91||catalog[id].proof)marks.push('note');

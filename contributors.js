@@ -165,7 +165,7 @@
       deck: "S・F・X", name: "AXL", accent: "#ffca65",
       gallery:"1209-sfx", banners:["axl-sfx-1","axl-sfx-2","axl-sfx-3","axl-sfx-4"], links:axlLinks
     }, powagucho,
-      { deck:"カオスドラゴン", name:"よんふ", anchor:"1209-chaos-dragon", links:yonfuLinks, accent:"#bfaffc" },
+      { ...recruit("カオスドラゴン","1209-chaos-dragon","mr2-56-images/9955.webp"), name: "監修者募集中" },
       { ...recruit("暗黒界","1209-darkworld","thumb376-035.webp"), name: "監修者募集中",
         banners: ["darkworld-1209-1","darkworld-1209-2","darkworld-1209-3","darkworld-1209-4"] },
       { ...recruit("アライブHERO","1209-alive-hero","thumb376-126.webp"), name: "監修者募集中",

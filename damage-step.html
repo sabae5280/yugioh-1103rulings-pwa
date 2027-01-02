@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="./damage-principles.css?v=533">
 <link rel="stylesheet" href="./damage-badges.css?v=515">
 <link rel="stylesheet" href="./damage-frames.css?v=516">
-<link rel="stylesheet" href="./damage-calculation.css?v=533">
+<link rel="stylesheet" href="./damage-calculation.css?v=659">
 <link rel="stylesheet" href="./navigation.css?v=642">
 <link rel="stylesheet" href="./standalone-navigation.css?v=603">
 <script src="./navigation.js?v=642" defer></script>
@@ -458,8 +458,8 @@
 <div class="cell note" style="grid-area:5 / 5 / span 1 / span 1"><div class="words"><p>軽減や受ける側の変更を反映する。③－ⅰで発動した《クリボー》の効果が適用されていれば０になる。</p><p>０の場合、戦闘ダメージを与えた時・受けた時の効果は発動しない。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <div class="cell timing endrow" style="grid-area:6 / 3 / span 1 / span 1"><strong>③－ⅴ</strong><b>戦闘破壊確定</b><small>耐性・身代わり</small></div>
 <div class="cell groups endrow" data-row="14" style="grid-area:6 / 4 / span 1 / span 1"></div>
-<div class="cell note endrow" style="grid-area:6 / 5 / span 1 / span 1"><div class="words"><p>戦闘破壊が確定したモンスターは、<em>原則として⑥で墓地へ送る。</em> 攻撃力０の攻撃表示モンスター同士はどちらも破壊されない。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div></section>
-<div class="band aqua" id="post" style="grid-column:1;grid-row:10"><h2>④　ダメージ計算後</h2><p><em>冒頭に適用中の永続罠を確認。</em> グアイバ系は発動フラグを確認し、⑥に発動できるかを判定する。同時に条件を満たした効果は１つのチェーンに組む。</p></div>
+<div class="cell note endrow" style="grid-area:6 / 5 / span 1 / span 1"><div class="words"><p><em>身代わりはここで決定。Aは④、Bは⑥の冒頭に処理。</em></p><p>戦闘破壊が決まれば原則⑥に墓地へ送る。攻撃力０の攻撃表示同士はどちらも破壊されない。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div></section>
+<div class="band aqua" id="post" style="grid-column:1;grid-row:10"><h2>④　ダメージ計算後</h2><p><em>冒頭にグループAのエクシーズ素材を取り除く。</em> 適用中の永続罠と、グアイバ系の⑥に向けた発動フラグを確認する。同時に条件を満たした効果は１つのチェーンに組む。</p></div>
 <section aria-label="ダメージ計算後" class="grid sheet34 after" style="grid-column:1;grid-row:11;--rows:5">
 <div class="cell flow" style="grid-area:1 / 1 / span 5 / span 1"><svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 80 515"><path d="M53 15 H27 V500 H53" fill="none" stroke="#286177" stroke-width="3"></path><rect fill="white" height="240" width="60" x="10" y="137"></rect><text style="writing-mode:vertical-rl;font-size:18px;font-weight:800;letter-spacing:2px;fill:#174e60" text-anchor="start" x="39" y="158">同じタイミングで確認</text></svg></div>
 <div class="cell step" style="grid-area:1 / 2 / span 5 / span 1"><strong>④</strong><h3>ダメージ計算後</h3><small>永続罠を確認後<br/>誘発効果へ</small></div>
@@ -486,19 +486,19 @@
 <div class="cell groups" data-row="22"></div>
 <div class="cell note"><div class="words"><p>②で表側になった後、デッキや墓地へ移っても、<em>リバース効果は⑤にフィールドで発動する扱い。</em>対象を取る場合は発動時に選ぶ。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div></section>
 <div class="returnFlow" aria-hidden="true"></div>
-<div class="band aqua" id="s6" style="grid-column:1;grid-row:14"><h2>⑥　ダメージステップ終了時</h2><p>戦闘で破壊されたモンスターの行き先を確認。<em>表の上下にかかわらず、同時に条件を満たした誘発効果は１つのチェーンに組む。</em></p></div>
+<div class="band aqua" id="s6" style="grid-column:1;grid-row:14"><h2>⑥　ダメージステップ終了時</h2><p><em>冒頭にグループBの身代わりを処理する。</em> 戦闘で破壊されたモンスターの行き先を確認し、同時に条件を満たした誘発効果は１つのチェーンに組む。</p></div>
 <section aria-label="ダメージステップ終了時" class="grid extension aqua" style="grid-column:1;grid-row:15;--rows:3">
 <div class="cell flow" style="grid-area:1/1/span 3/2"><button class="returnWait" data-jump="wait" aria-label="⑥から⓪の待機に戻る">⓪へ<br>戻る</button></div>
 <div class="cell step" style="grid-area:1/2/span 3/3"><strong>⑥</strong><h3>ダメージステップ終了時</h3></div>
+<div class="cell timing"><b>関連する処理</b><small>身代わり・行き先など</small></div>
+<div class="cell groups" data-row="25"></div>
+<div class="cell note"><div class="words"><p>④で《イビリチュア・メロウガイスト》の効果を受けた相手は⑥でデッキに戻す。<em>戦闘を続ける場合は⓪の待機へ戻る。</em></p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <div class="cell timing"><b>破壊した側</b><small>相手の墓地送り</small></div>
 <div class="cell groups" data-row="23"></div>
 <div class="cell note"><div class="words"><p>相打ちでも《ジュラック・グアイバ》は発動できる。《ＢＦ－蒼炎のシュラ》は<em>相手が墓地へ送られた時に自身が表側表示で残る</em>必要がある。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <div class="cell timing"><b>破壊された側</b><small>自身の行き先を確認</small></div>
 <div class="cell groups" data-row="24"></div>
-<div class="cell note"><div class="words"><p>《キラー・トマト》は<em>戦闘で破壊され墓地へ送られた時</em>に発動できる。《クリッター》はフィールドから墓地へ送られれば発動する。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
-<div class="cell timing"><b>関連する処理</b><small>身代わり・行き先など</small></div>
-<div class="cell groups" data-row="25"></div>
-<div class="cell note"><div class="words"><p>④で《イビリチュア・メロウガイスト》の効果を受けた相手は⑥でデッキに戻す。<em>戦闘を続ける場合は⓪の待機へ戻る。</em></p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div></section>
+<div class="cell note"><div class="words"><p>《キラー・トマト》は<em>戦闘で破壊され墓地へ送られた時</em>に発動できる。《クリッター》はフィールドから墓地へ送られれば発動する。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div></section>
 <div class="band blue" id="end" style="grid-column:1;grid-row:16"><h2>⑦　エンドステップ</h2><p>⓪で攻撃を行わず、お互いに優先権を放棄した場合に進む。ダメージステップ終了時やエンドフェイズとは異なる。</p></div>
 <section aria-label="エンドステップ" class="grid extension blue" style="grid-column:1;grid-row:17;--rows:1">
 <div class="cell flow" style="grid-area:1/1/span 1/2"><span>↓</span></div>
@@ -615,14 +615,14 @@
 </details>
 </template>
 <script src="./card-margins.js?v=638"></script>
-<script src="./damage-data.js?v=656"></script>
-<script src="./damage-effects.js?v=516"></script><script src="./rulings-update-v515.js?v=515"></script>
-<script src="./damage-battle.js?v=656"></script>
+<script src="./damage-data.js?v=659"></script>
+<script src="./damage-effects.js?v=659"></script><script src="./rulings-update-v515.js?v=515"></script>
+<script src="./damage-battle.js?v=659"></script>
 <script src="./damage-timing.js?v=533"></script>
 <script src="./damage-calculation.js?v=533"></script>
 <script src="./damage-flags.js?v=656"></script>
 <script src="./damage-frames.js?v=658"></script>
-<script src="./damage-table.js?v=658"></script><script src="./damage-manual.js?v=658"></script>
+<script src="./damage-table.js?v=659"></script><script src="./damage-manual.js?v=659"></script>
 <script src="./damage-rules.js?v=469"></script><script src="./damage-illustrations.js?v=550"></script>
 <script src="./damage-sequences.js?v=658"></script>
 </body>
