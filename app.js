@@ -482,6 +482,7 @@ for (const item of allRulings) {
   }
 }
 
+window.applyRulingUpdates663(allRulings);
 // Count the published questions after revisions. Multiple answers to a question count once.
 const registeredCards = allRulings.filter(item => item.type !== 'category');
 function rulingEntries(item) {

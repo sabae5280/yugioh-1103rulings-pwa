@@ -1,10 +1,13 @@
-// Scan margins in source pixels [top, right, bottom, left]. Previews have their own measurements.
+// Scan margins in source pixels [top, right, bottom, left, optional clockwise degrees].
+// Measure the four edges after rotating about the image center. Previews have their own measurements.
 (() => {
   const margins = {
+    "./card-cdip-jp058.webp": [10,9,6,7,0.67],
+    "./card-exvc-jp022.webp": [2,3,2,2],
     "./card-dtc4-jp056.webp": [3,10,4,8],
-    "./card-dtc3-jp088.webp": [8,13,6,8],
+    "./card-dtc3-jp088.webp": [9,9,8,7,-0.35],
     "./card-dtc4-jp034.webp": [2,10,4,3],
-    "./card-dtc4-jp038.webp": [2,7,2,4],
+    "./card-dtc4-jp038.webp": [2,6,6,3],
     "./card-304-037.webp": [1,7,4,4],
     "./card-csoc-jp027.webp": [12,14,12,15],
     "./card-csoc-jp074.webp": [7,14,9,9],
@@ -19,15 +22,15 @@
     "./card-stor-jp024.webp": [1,7,1,1],
     "./card-stor-jp023.webp": [1,6,1,1],
     "./card-ston-jp013.webp": [5,6,3,4],
-    "./card-pc2-007.webp": [5,9,2,2],
+    "./card-pc2-007.webp": [6,10,6,3,-0.08],
     "./card-ston-jp006.webp": [5,7,6,5],
     "./card-ston-jp004.webp": [6,6,2,4],
     "./card-sdm-021.webp": [6,10,5,2],
     "./card-lodt-jp054.webp": [3,10,6,3],
-    "./card-potd-jp045.webp": [5,5,4,3],
+    "./card-potd-jp045.webp": [8,12,8,7,0.73],
     "./card-dp05-jp020.webp": [5,7,5,2],
-    "./card-abyr-jp011.webp": [7,13,14,2],
-    "./card-tp03-jp009.webp": [1,6,1,1],
+    "./card-abyr-jp011.webp": [8,16,16,5,0.39],
+    "./card-tp03-jp009.webp": [3,8,3,3,0.31],
     "./card-dl4-036.webp": [1,2,1,2],
     "./card-tp15-jp008.webp": [1,6,1,1],
     "./card-anpr-jp058.webp": [7,10,8,5],
@@ -40,10 +43,10 @@
     "./card-abpf-jp026.webp": [3,8,3,1],
     "./card-dt02-jp024.webp": [6,10,9,5],
     "./card-dt14-jp032.jpeg": [0,0,0,0],
-    "./card-dtc3-jp111.jpeg": [6,6,4,5],
-    "./card-cblz-jp053.jpeg": [4,6,4,5],
-    "./card-pp15-jp006.jpeg": [3,6,6,7],
-    "./card-shsp-jp051.jpeg": [6,7,7,6],
+    "./card-dtc3-jp111.jpeg": [9,13,11,5,-0.61],
+    "./card-cblz-jp053.jpeg": [6,10,11,6,-0.12],
+    "./card-pp15-jp006.jpeg": [7,9,10,6,0.11],
+    "./card-shsp-jp051.jpeg": [9,12,15,8,0.06],
     "./card-fotb-jp020.webp": [5,11,7,3],
     "./card-harpies-pet-dragon-1999.jpeg": [5,13,7,3],
     "./card-ltgy-jp055.jpeg": [5,4,3,2],
@@ -59,36 +62,36 @@
     "./card-dtc2-jp101.webp": [10,18,27,11],
     "./card-pp13-jp008.webp": [1,6,2,1],
     "./card-prio-jp045.webp": [10,10,4,10],
-    "./card-dtc3-jp063.webp": [7,9,7,3],
+    "./card-dtc3-jp063.webp": [10,11,9,6,-0.4],
     "./card-dtc3-jp064.webp": [6,8,6,3],
     "./card-dtc4-jp031.webp": [3,5,2,1],
-    "./card-dtc3-jp065.webp": [3,10,12,4],
+    "./card-dtc3-jp065.webp": [8,12,13,6,0.04],
     "./card-dtc3-jp079.webp": [4,8,10,4],
     "./card-dtc3-jp081.webp": [3,9,8,2],
     "./card-crv-jp035.webp": [4,6,3,2],
-    "./card-potd-jp003.webp": [7,6,2,3],
+    "./card-potd-jp003.webp": [9,8,4,6,0.21],
     "./card-dtc3-jp061.webp": [6,9,10,5],
     "./card-dtc4-jp049.webp": [2,6,4,1],
-    "./card-dtc3-jp086.webp": [9,9,7,4],
+    "./card-dtc3-jp086.webp": [12,12,9,7,-0.38],
     "./card-dtc1-jp106.webp": [22,25,24,9],
-    "./card-be1-jp092.webp": [4,0,8,4],
+    "./card-be1-jp092.webp": [6,10,10,6,-0.05],
     "./card-dtc3-jp091.webp": [7,9,10,5],
-    "./card-abyr-jp031.webp": [8,11,9,2],
-    "./card-abyr-jp010.webp": [2,8,7,1],
+    "./card-abyr-jp031.webp": [10,13,11,4,-0.24],
+    "./card-abyr-jp010.webp": [5,11,10,3,-0.31],
     "./card-ep12-jp001.webp": [4,7,6,3],
     "./card-cblz-jp043.webp": [6,8,8,4],
-    "./card-pr03-jp007.webp": [7,10,12,5],
+    "./card-pr03-jp007.webp": [9,12,14,7,0.17],
     "./card-pr03-jp006.webp": [6,10,12,5],
-    "./card-pr03-jp016.webp": [4,7,6,2],
-    "./card-trc1-jp024.webp": [7,10,11,4],
+    "./card-pr03-jp016.webp": [6,10,8,4,0.31],
+    "./card-trc1-jp024.webp": [9,13,13,6,-0.3],
     "./card-jotl-jp039.webp": [2,4,6,5],
     "./card-exp4-jp005.webp": [1,7,13,8],
     "./card-pr02-jp009.webp": [0,5,1,1],
     "./card-be1-jp051.webp": [6,3,1,2],
     "./card-dt14-jp043.webp": [0,0,0,0],
-    "./card-abyr-jp057.webp": [7,10,8,3],
+    "./card-abyr-jp057.webp": [10,12,10,5,0.26],
     "./card-ep12-jp042.webp": [7,11,7,1],
-    "./card-ltgy-jp079.webp": [3,9,1,2],
+    "./card-ltgy-jp079.webp": [4,10,10,4,0.03],
     "./recipe-11074.png": [3,4,3,4],
     "./card-phsw-jp059.webp": [2,7,2,2],
     "./card-sod-jp034.webp": [2,2,3,2],
@@ -120,39 +123,39 @@
     "./card-be2-jp202.webp": [4,6,9,5],
     "./card-gx05-jp001.webp": [4,5,3,4],
     "./card-exvc-jp079.webp": [1,4,1,1],
-    "./card-dl1-112.webp": [3,6,10,6],
+    "./card-dl1-112.webp": [8,10,10,6,0.37],
     "./card-ptdn-jp074.webp": [4,6,4,3],
-    "./card-vb09-jp001.webp": [5,11,2,2],
+    "./card-vb09-jp001.webp": [7,10,8,6,0.54],
     "./card-stbl-jp030.webp": [0,1,2,0],
     "./card-tdgs-jp062.webp": [3,6,3,3],
     "./card-taev-jp039.webp": [5,2,5,8],
-    "./card-dtc3-jp075.webp": [2,6,7,3],
+    "./card-dtc3-jp075.webp": [8,8,9,7,-0.16],
     "./card-tdgs-jp032.webp": [4,7,2,4],
     "./card-ee1-jp256.webp": [0,1,5,4],
     "./card-be2-jp221.webp": [4,9,19,6],
-    "./card-be2-jp222.jpg": [6,9,2,3],
-    "./card-dp2-jp025.webp": [2,5,3,4],
+    "./card-be2-jp222.jpg": [7,10,5,5,0.22],
+    "./card-dp2-jp025.webp": [7,6,2,5,0.02],
     "./card-rgbt-jp048.webp": [4,7,4,4],
     "./card-drev-jp047.webp": [1,6,1,0],
     "./card-ysd4-jp041.webp": [1,3,1,1],
     "./card-tdgs-jp043.webp": [5,10,6,4],
     "./card-dtc4-jp024.webp": [6,1,1,7],
     "./card-dtc4-jp013.webp": [1,6,6,2],
-    "./card-vjmp-jp045.jpg": [0,5,3,1],
+    "./card-vjmp-jp045.jpg": [3,6,4,4,-0.46],
     "./card-dt02-jp011.webp": [5,7,4,5],
     "./card-crms-jp015.webp": [3,7,7,5],
     "./card-303-025.webp": [6,8,2,2],
     "./card-crms-jp060.webp": [4,6,4,5],
     "./card-abpf-jp071.webp": [1,4,1,2],
     "./card-dt10-jpb01.webp": [1,3,3,1],
-    "./card-csoc-jp041.webp": [2,5,3,4],
+    "./card-csoc-jp041.webp": [5,9,9,7,0.06],
     "./card-dt08-jp039.webp": [0,6,2,0],
     "./card-anpr-jp030.webp": [3,4,3,4],
     "./card-tdgs-jp017.webp": [3,5,3,3],
-    "./card-crms-jp055.webp": [2,6,0,1],
-    "./card-exp1-jp030.webp": [4,5,0,2],
-    "./card-dtc1-jp101.webp": [6,11,21,9],
-    "./card-dtc4-jp011.webp": [2,4,1,2],
+    "./card-crms-jp055.webp": [3,8,7,5],
+    "./card-exp1-jp030.webp": [5,7,4,4,0.12],
+    "./card-dtc1-jp101.webp": [8,15,24,11],
+    "./card-dtc4-jp011.webp": [3,6,4,2,-0.12],
 
     "./card-phsw-jp015.webp": [1,6,0,0],
     "./card-sod-jp038.webp": [5,7,4,4],
@@ -276,7 +279,7 @@
     "./card-308-039.webp": [6,6,5,4],
     "./card-gx04-jp002.webp": [2,7,6,3],
     "./card-crv-jp016.jpeg": [2,6,5,5],
-    "./card-be1-jp245.jpeg": [5,5,5,2],
+    "./card-be1-jp245.jpeg": [6,7,5,5,0.22],
     "./card-sd5-jp008.jpeg": [4,4,5,5],
     "./card-orcs-jp043.jpeg": [4,5,4,5],
     "./card-le12-jp001.jpeg": [5,11,9,5],
@@ -325,7 +328,7 @@
     "./cno102-prio-jp044.png": [6,3,4,5],
     "./cno103-prio-jp043.png": [3,6,9,5],
     "./no104-jotl-jp055.png": [3,4,3,4],
-    "./cno104-jotl-jp056.png": [2,4,5,4],
+    "./cno104-jotl-jp056.png": [5,6,4,4,-0.36],
     "./cno106-og02-jp001.jpeg": [0,5,2,0],
     "./reptilianne-gardna-abpf-jp016.webp": [1,5,0,0],
     "./reptilianne-naga-abpf-jp017.webp": [0,4,1,0],
@@ -441,14 +444,14 @@
     "./number-17-leviathan-dragon-genf-jp039.webp": [5,7,3,3],
     "./herald-of-purple-light-eoj-jp019.webp": [1,4,0,1],
     "./gravekeepers-watcher-ee1-jp012.webp": [0,0,0,0],
-    "./blue-eyes-white-dragon-sm-51.webp": [3,5,3,4],
+    "./blue-eyes-white-dragon-sm-51.webp": [6,7,6,7,-0.15],
     "./hecatrice-pp11-jp007.webp": [6,11,7,6],
     "./penguin-soldier-be2-jp105.webp": [5,4,4,4],
     "./fabled-ragin-dt06-jp038.webp": [2,6,10,8],
     "./mist-wurm-dt01-jp032.webp": [3,5,3,3],
     "./chamberlain-of-the-six-samurai-glas-jp001.webp": [1,4,4,4],
     "./wonder-wand-genf-jp045.webp": [1,5,0,0],
-    "./banisher-of-the-radiance-eoj-jp022.webp": [4,7,9,5],
+    "./banisher-of-the-radiance-eoj-jp022.webp": [4,8,11,6,0.43],
     "./secret-village-csoc-jp061.webp": [5,6,6,6],
     "./dd-sprite-stor-jp004.webp": [0,5,0,0],
     "./zeta-reticulant-le09-jp004.webp": [6,6,4,5],
@@ -484,7 +487,7 @@
     "./super-rejuvenation-dl5-043.jpg": [8,13,10,6],
     "./summoner-monk-le8-jp002.jpg": [8,9,6,6],
     "./mr2-56-images/5780.webp": [0,0,0,0],
-    "./mr2-56-images/4262.webp": [0,0,0,0],
+    "./mr2-56-images/4262.webp": [2,2,2,4,0.12],
     "./mr2-56-images/5593.webp": [0,0,2,2],
     "./mr2-56-images/7827.webp": [0,0,0,0],
     "./mr2-56-images/6374.webp": [0,0,2,0],
@@ -507,7 +510,7 @@
     "./mr2-56-images/9955.webp": [0,0,0,3],
     "./des-lacooda-tp03-jp004.jpg": [11,12,9,6],
     "./mr2-34-images/10125.webp": [0,0,0,1],
-    "./mr2-34-images/10509.webp": [0,0,1,0],
+    "./mr2-34-images/10509.webp": [3,4,3,4,-0.36],
     "./mr2-34-images/7922.webp": [0,0,1,0],
     "./mr2-34-images/11096.webp": [0,0,0,1],
     "./mr2-34-images/7587.webp": [0,0,0,3],
@@ -515,7 +518,7 @@
     "./mr2-34-images/6399.webp": [0,0,0,0],
     "./mr2-34-images/7558.webp": [0,0,1,0],
     "./mr2-34-images/4664.webp": [0,0,1,0],
-    "./mr2-34-images/10795.webp": [0,0,0,0],
+    "./mr2-34-images/10795.webp": [0,0,2,5],
     "./mr2-34-images/7091.webp": [0,0,1,1],
     "./mr2-34-images/6405.webp": [2,1,1,1],
     "./gragonith-lodt-jp025.jpg": [4,8,8,5],
@@ -524,8 +527,8 @@
     "./mr2-34-images/10943.webp": [0,0,0,2],
     "./mr2-34-images/9395.webp": [0,0,0,2],
     "./mr2-34-images/10172.webp": [0,0,0,0],
-    "./mr2-34-images/7079.webp": [0,0,0,0],
-    "./mr2-34-images/4886.webp": [0,0,0,0],
+    "./mr2-34-images/7079.webp": [4,4,2,4,-0.12],
+    "./mr2-34-images/4886.webp": [2,2,2,5,0.09],
     "./mr2-34-images/6149.webp": [0,0,0,0],
     "./mr2-34-images/5868.webp": [0,0,0,0],
     "./mr2-34-images/8188.webp": [0,0,0,1],
@@ -539,13 +542,13 @@
     "./mr2-34-images/5918.webp": [0,0,0,2],
     "./mr2-34-images/6612.webp": [0,0,1,0],
     "./mr2-34-images/8516.webp": [1,0,0,1],
-    "./mr2-34-images/7415.webp": [0,0,0,0],
+    "./mr2-34-images/7415.webp": [4,2,2,5,-0.06],
     "./mr2-34-images/6090.webp": [0,0,0,0],
     "./mr2-34-images/6582.webp": [0,0,0,2],
     "./mr2-34-images/7167.webp": [0,0,2,2],
     "./mr2-34-images/7537.webp": [0,0,2,1],
     "./mr2-34-images/9322.webp": [0,0,0,2],
-    "./mr2-34-images/8316.webp": [0,0,3,0],
+    "./mr2-34-images/8316.webp": [4,5,4,5,-0.55],
     "./mr2-34-images/8159.webp": [0,0,1,0],
     "./mr2-34-images/4909.webp": [0,0,0,0],
     "./mr2-34-images/4891.webp": [0,0,1,0],
@@ -567,12 +570,12 @@
     "./mr2-battle-11092.webp": [0,1,1,1],
     "./mr2-battle-9368.webp": [1,1,0,0],
     "./mr2-battle-4887.webp": [1,1,0,1],
-    "./mr2-battle-5493.webp": [0,3,2,2],
+    "./mr2-battle-5493.webp": [3,5,4,4,0.53],
     "./mr2-battle-5124.webp": [2,1,2,0],
     "./mr2-battle-8616.webp": [0,0,0,0],
     "./mr2-battle-10747.webp": [2,1,1,1],
     "./mr2-battle-5990.webp": [1,0,1,0],
-    "./mr2-battle-6103.webp": [1,3,2,2],
+    "./mr2-battle-6103.webp": [3,5,4,4,-0.48],
     "./mr2-battle-9323.webp": [0,1,0,0],
     "./mr2-battle-8813.webp": [0,1,0,0],
     "./mr2-battle-8259.webp": [0,1,0,0],
@@ -1360,7 +1363,7 @@
     "./preview-card-5234753fcf.webp": [2, 5, 5, 4],
     "./preview-card-525abcf2c3.webp": [4, 5, 8, 5],
     "./preview-card-548c757d12.webp": [5, 6, 3, 4],
-    "./preview-card-56e0cdd832.webp": [5, 6, 6, 5],
+    "./preview-card-56e0cdd832.webp": [6,8,7,6],
     "./preview-card-57b272d1c4.webp": [2, 3, 0, 0],
     "./preview-card-599c6ea5ca.webp": [7, 9, 7, 6],
     "./preview-card-6659066d89.webp": [5, 7, 3, 3],
@@ -1412,7 +1415,7 @@
     "./quillbolt-hedgehog-1103.jpg": [12, 14, 6, 4],
     "./r-righteous-justice.png": [5, 9, 7, 3],
     "./ra-bk-20261022-card-01.png": [6, 9, 8, 5],
-    "./ra-bk-20261022-card-02.png": [6, 8, 8, 6],
+    "./ra-bk-20261022-card-02.png": [7,11,8,9,-0.04],
     "./ra-bk-20261022-card-03.png": [8, 10, 12, 7],
     "./ra-bk-20261022-card-04.png": [7, 9, 8, 5],
     "./ra-bk-20261022-card-05.png": [5, 12, 9, 2],
@@ -2476,6 +2479,27 @@
     "./ds515/9852.jpg": [8, 10, 13, 8],
   };
 
+  // Inverse-map the rounded crop into source space. CSS applies clip-path
+  // before transform, so the visible frame stays upright at every zoom level.
+  function rotatedClip(width, height, edges) {
+    const [top, right, bottom, left, degrees] = edges;
+    const rad = degrees * Math.PI / 180;
+    const cos = Math.cos(rad), sin = Math.sin(rad);
+    const w = width - left - right, h = height - top - bottom;
+    const radius = Math.min(w * 0.027, h * 0.0185);
+    const points = [];
+    for (const [i, x, y] of [[0,w,h],[1,0,h],[2,0,0],[3,w,0]]) {
+      for (let k = 0; k <= 6; k++) {
+        const angle = (i + k / 6) * Math.PI / 2;
+        const u = left + x + (x ? -radius : radius) + radius * Math.cos(angle) - width / 2;
+        const v = top + y + (y ? -radius : radius) + radius * Math.sin(angle) - height / 2;
+        points.push((50 + 100 * (cos*u + sin*v) / width) + '% ' +
+                    (50 + 100 * (cos*v - sin*u) / height) + '%');
+      }
+    }
+    return 'polygon(' + points.join(',') + ')';
+  }
+
   window.getCardScanMargins = src => margins[src] || [0, 0, 0, 0];
 
   // A preview can fall back to its original, and the zoom viewer reuses its image.
@@ -2483,6 +2507,10 @@
     const image = event.target;
     if (!(image instanceof HTMLImageElement)) return;
     const edges = margins[image.getAttribute('src')];
+    if (image.dataset.scanRotated) {
+      image.style.removeProperty('clip-path');
+      delete image.dataset.scanRotated;
+    }
     if (!edges) {
       image.classList.remove('trim-card');
       return;
@@ -2500,7 +2528,13 @@
     const scaleX = width / visibleWidth;
     const scaleY = height / visibleHeight;
     image.style.setProperty('--card-inset', `${y}% ${100 * right / width}% ${100 * bottom / height}% ${x}%`);
-    image.style.setProperty('--card-fit', `scale(${scaleX}, ${scaleY}) translate(-${x}%, -${y}%)`);
+    let fit = `scale(${scaleX}, ${scaleY}) translate(-${x}%, -${y}%)`;
+    if (edges[4]) {
+      fit += ` translate(50%, 50%) rotate(${edges[4]}deg) translate(-50%, -50%)`;
+      image.style.clipPath = rotatedClip(width, height, edges);
+      image.dataset.scanRotated = 'true';
+    }
+    image.style.setProperty('--card-fit', fit);
     image.classList.add('trim-card');
 
     // The floor mirrors the lower part of the same visible rectangle.

@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "f599c98ed4f19337f580d940a1b7d5283aeb36f7",
+  "sourceCommit": "9b046aebffe0fc76cf3bc0a150528e92f0c35f8c",
   "entries": [
+    {
+      "sha": "9b046aebffe0fc76cf3bc0a150528e92f0c35f8c",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2027-01-02T21:38:02+09:00",
+      "date": "2027-01-02T21:38:02+09:00",
+      "message": "v662 ヴァイロン４枚と閃光の双剣－トライスを追加、装備関連の裁定とルビを更新\n\n実装担当：Codex\n変更内容：新規５枚と画像、日英テキスト、効果タグを追加。パワー・ツール・ドラゴンとヴァイロン・シグマを含むQ&A計18件、スフィアと詳細解説の相互リンク、カード12枚と詳細解説４件のルビを反映。",
+      "files": [
+        "admin-history.json",
+        "card-304-037.webp",
+        "card-dtc3-jp088.webp",
+        "card-dtc4-jp034.webp",
+        "card-dtc4-jp038.webp",
+        "card-dtc4-jp056.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-margins.js",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-update-v662.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "f599c98ed4f19337f580d940a1b7d5283aeb36f7",
       "author": "sabae5280",
