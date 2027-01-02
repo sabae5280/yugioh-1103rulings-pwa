@@ -1,6 +1,27 @@
 {
-  "sourceCommit": "6f9a18ccdddae893373236190cd6dd29dccf8177",
+  "sourceCommit": "e696f0cdb25725f1e9e7274b5f1727032f7c052e",
   "entries": [
+    {
+      "sha": "e696f0cdb25725f1e9e7274b5f1727032f7c052e",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2027-01-02T02:05:02Z",
+      "date": "2027-01-02T02:05:02Z",
+      "message": "v655 収縮ちゃんのチェーン計算と個別計算を分け、操作案内と計算例を追加\n\n実装担当：Codex\n変更内容：モンスターを選ぶ前から０・チェーン１・２の入力を可能にし、個別計算は効果の適用順とダメージステップの攻守を表示。４タップの案内と青眼の白龍・カードガンナーの計算例を追加。離脱時と戻る１回目で両方の計算をリセット。読み込み番号、オフライン保存、検索索引、管理履歴を更新。",
+      "files": [
+        "admin-history.json",
+        "app.js",
+        "archive-pages.js",
+        "index.html",
+        "menu-guide.js",
+        "search-readings.json",
+        "simulator-board.js",
+        "simulator.css",
+        "simulator.js",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "6f9a18ccdddae893373236190cd6dd29dccf8177",
       "author": "sabae5280",

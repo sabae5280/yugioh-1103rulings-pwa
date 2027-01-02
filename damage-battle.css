@@ -141,3 +141,20 @@
   #sheet .group .category {height:100%}
   #sheet .group[data-group="11"] .category {gap:1px; line-height:1.05; letter-spacing:-.02em}
 }
+
+/* ④～⑥の比較表は、該当するカテゴリとカードの補足から開く。 */
+:is(#groupDetails,#notices) .battleComparison {
+  margin:.7em 0; border:1px solid #9bb7c2; border-radius:6px;
+  color:#173b50; background:#f4f9fb; font-size:clamp(13px,3.4vw,16px);
+}
+.battleComparison summary {padding:.7em; color:#124969; font-weight:750; cursor:pointer}
+.battleComparison summary:is(:hover,:focus-visible) {background:#dceff6}
+.battleComparison table {border-collapse:collapse; width:100%; line-height:1.45}
+.battleComparison caption {padding:.3em .7em .7em; text-align:left}
+.battleComparison :is(th,td) {padding:.42em; border:1px solid #adbec9; text-align:left}
+.battleComparison thead th {color:#fff; background:#214d64; text-align:center}
+.battleComparison tbody th {font-weight:600; background:#f4f9fb}
+.battleComparison tbody td {background:white; color:#183845}
+.battleComparison .verdict {width:5.2em; font-weight:800; text-align:center; color:#156455}
+.battleComparison .verdict.denied {color:#973924; background:#fff6f1}
+:is(#groupDetails,#notices) .battleComparison p {margin:.65em .8em; line-height:1.6}

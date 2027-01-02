@@ -167,7 +167,8 @@
     }, powagucho,
       { deck:"カオスドラゴン", name:"よんふ", anchor:"1209-chaos-dragon", links:yonfuLinks, accent:"#bfaffc" },
       recruit("暗黒界","1209-darkworld","thumb376-035.webp"),
-      recruit("アライブHERO","1209-alive-hero","thumb376-126.webp"),
+      { ...recruit("アライブHERO","1209-alive-hero","thumb376-126.webp"),
+        banners: ["alive-hero-1209-1","alive-hero-1209-2","alive-hero-1209-3","alive-hero-1209-4"] },
       recruit("ガジェット","1209-gadget","preview-card-0fb33461fa.webp"),
       recruit("聖刻","1209-hieratic","thumb376-431.webp"),
       recruit("ガイドラビット","1209-guide-rabbit","thumb376-778.webp"),
@@ -185,6 +186,7 @@
       }
     }, {
       deck: "征竜", name: "よんふ", accent: "#ffb864",
+      banners: ["yonfu-ruler-1","yonfu-ruler-2","yonfu-ruler-3","yonfu-ruler-4","yonfu-ruler-5"],
       links:yonfuLinks
     }, {
       deck: "ギアギア", name: "41", gallery: "1402-geargia",
