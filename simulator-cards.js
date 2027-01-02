@@ -20,6 +20,8 @@ window.ShrinkCards = (() => {
       atk: stat(stats.atk), def: stat(stats.defense),
       attribute: stats.attribute || "", race: stats.race || "",
       level: stats.level ?? null, rank: stats.rank ?? null,
+      search: [...(member ? [record?.reading, item.reading] : cardSearchReadings(item)),
+        ...(item.aliases || []), record?.passcode].filter(Boolean),
       cid: record?.cid ?? null, en: record?.en || "",
       img, thumb: window.CARD_IMAGE_PREVIEWS?.[img] || img
     };
@@ -42,8 +44,7 @@ window.ShrinkCards = (() => {
       for (const record of window.GBCardRecords[item.name] || []) {
         const card = get(group ? record.name : item.name);
         if (card?.type !== "monster") continue;
-        const readings = group ? [record.reading, item.reading] : cardSearchReadings(item);
-        const keys = [card.name, ...readings, ...(item.aliases || []), card.en, record.passcode];
+        const keys = [card.name, ...card.search, card.en];
         index.push({card, keys: [...new Set(keys.map(normalize).filter(Boolean))]});
       }
     }

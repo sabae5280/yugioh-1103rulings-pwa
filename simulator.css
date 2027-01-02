@@ -1,15 +1,14 @@
-/* The simulator stays in the archive drawer. Use the full width on narrow screens. */
-.site-menu:has(#shrinkSimulator) {grid-template-columns:1fr min(720px,calc(100vw - 24px))}
-.site-menu:has(#shrinkSimulator) .site-menu__drawer {width:100%;scrollbar-gutter:stable}
+/* The simulator shares the archive page's drawer and navigation. */
+.site-menu:has(#shrinkSimulator) .site-menu__drawer {scrollbar-gutter:stable}
 .site-menu:has(#shrinkSimulator) .site-menu__page {padding:0;border:0;margin-top:10px;background:none}
 .site-menu:has(#shrinkSimulator) #menuPageTitle {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
 #shrinkSimulator {
   --ss-ac:#7ce6dd;--ss-gold:#ffcf7b;--ss-blue:#90d7ff;--ss-edge:#3e505e;
-  --ss-plate:#111a21;--ss-key:#26333d;
+  --ss-plate:#111a21;--ss-key:#26333d;--ss-on-ac:#0c2a29;
   color:#f1f6fb;line-height:1.5;font-size:14px;container-type:inline-size;
 }
 #shrinkSimulator [hidden] {display:none!important}
-html[data-theme="light"] #shrinkSimulator {background:transparent}
+html[data-theme="light"] #shrinkSimulator {background:transparent;--ss-on-ac:#fff}
 #shrinkSimulator :is(button,a,summary,input) {touch-action:manipulation}
 #shrinkSimulator button {
   display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;
@@ -18,15 +17,25 @@ html[data-theme="light"] #shrinkSimulator {background:transparent}
   color:inherit;min-height:40px;padding:6px 9px;transition:background-color .15s,border-color .15s;
 }
 #shrinkSimulator button:disabled {opacity:.45;cursor:default}
+#ssModes {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+  max-width:520px;margin:0 auto 14px;background:var(--ss-plate);
+  border:1px solid var(--ss-edge);border-radius:12px;padding:4px;
+}
+#ssModes button[data-mode] {
+  color:var(--muted);background:none;border:0;min-height:40px;
+  font-size:clamp(12px,3.8cqw,15px);font-weight:700;padding-inline:4px;
+}
+#ssModes button[aria-pressed="true"] {color:var(--ss-on-ac);background:var(--ss-ac)}
 #shrinkSimulator svg {width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 #shrinkSimulator :is(a,button,input,summary):focus-visible {outline:2px solid var(--ss-ac);outline-offset:2px}
 #shrinkSimulator h3 {font-size:16px;font-weight:750;letter-spacing:.01em;margin:0;color:inherit}
 #shrinkSimulator :is(.ss-bar,.ss-head,.ss-dialog-head,.ss-start) {display:flex;align-items:center;justify-content:space-between;gap:4px}
-#shrinkSimulator .ss-bar {margin:2px 0 10px}
-#shrinkSimulator .ss-bar strong {display:flex;align-items:center;gap:6px;font-size:clamp(19px,5.5cqw,24px);letter-spacing:.025em;white-space:nowrap}
+#shrinkSimulator .ss-bar {margin:0 0 13px}
+#shrinkSimulator .ss-bar strong {display:flex;align-items:center;gap:6px;font-size:clamp(19px,5.5cqw,24px);font-weight:800;letter-spacing:.02em;white-space:nowrap}
 #shrinkSimulator .ss-bar strong svg {width:26px;height:26px;color:var(--ss-ac);stroke-width:2.2}
 #ssStart {
-  margin-top:16px;padding:clamp(12px,3.5cqw,18px);border-radius:15px;
+  margin:0 0 14px;padding:clamp(12px,3.5cqw,18px);border-radius:15px;
   border:1px solid var(--ss-edge);background:var(--ss-plate);
 }
 #ssStart label {font-size:15px;font-weight:700;display:block;margin-bottom:9px}
@@ -82,7 +91,7 @@ html[data-theme="light"] #shrinkSimulator {background:transparent}
 #shrinkSimulator .ss-target button {flex:auto;min-height:39px;background:none;border:0;border-radius:0;color:#cfebf2;padding:6px;font-size:12px}
 #shrinkSimulator .ss-target button+button {border-left:1px solid #8cbbc035}
 #shrinkSimulator .ss-target button svg {width:15px;color:var(--ss-ac)}
-.ss-actions,.ss-assist,.ss-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.ss-actions,.ss-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
 .ss-actions {grid-template-columns:1fr 1.16fr 1fr}
 #shrinkSimulator .ss-actions button {font-size:12px;padding:5px 2px}
 #shrinkSimulator .ss-actions button[data-act=turn] {color:var(--ss-gold)}
@@ -129,7 +138,7 @@ html[data-theme="light"] #shrinkSimulator {background:transparent}
 .ss-step {min-width:23px;border-radius:5px;color:#c3d9ea;background:#30414d;text-align:center;font:600 12px/23px system-ui}
 .ss-explain {font-size:13px;line-height:1.65;margin:-2px 15px 9px 28px;color:#cbd8df}
 .ss-explain a {margin-right:9px;min-height:31px}
-.ss-assist {margin-bottom:18px}
+.ss-assist {margin:13px 0 20px;display:grid}
 #ssDialog {color:var(--ink);border:1px solid #4d616e;background:#1b242c;box-shadow:0 18px 55px #0009;
   border-radius:15px;padding:0;max-width:calc(100vw - 24px);width:440px;max-height:min(83dvh,720px);overscroll-behavior:contain;
   font-size:14px;overflow-wrap:anywhere}
@@ -138,7 +147,7 @@ html[data-theme="light"] #shrinkSimulator {background:transparent}
 #ssDialog form {padding:12px 16px 17px}
 #ssDialog input:not([type=radio]) {width:100%;min-width:0;display:block;background:#0d171e;color:#f1fafa;font-size:16px;font-weight:500;border:1px solid #566d79;border-radius:7px;padding:11px}
 #ssDialog input::placeholder {color:#a3b7c2}
-#ssDialog #ssQuery {position:sticky;top:59px;z-index:2;box-shadow:0 -6px 0 #1b242c}
+#ssDialog :is(#ssQuery,#ssEffectQuery) {position:sticky;top:59px;z-index:2;box-shadow:0 -6px 0 #1b242c}
 #ssDialog :is(fieldset,.ss-field){display:block;font-weight:600;margin:11px 0 4px;padding:0;min-width:0;font-size:14px;border:none}
 #ssDialog :is(legend,.ss-field input) {padding-inline:0;margin-bottom:6px}
 #ssDialog .ss-field input {margin-top:5px}
@@ -163,7 +172,6 @@ html[data-theme="light"] #shrinkSimulator {background:transparent}
 .ss-live div {display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;font-size:12px}
 #ssDialog .ss-live button {min-height:36px}
 @container (min-width:520px) {
-  .ss-quick {grid-template-columns:repeat(6,minmax(0,1fr))}
   #shrinkSimulator .ss-board {grid-template-columns:90px 1fr;gap:0 18px}
   #shrinkSimulator .ss-target button {font-size:14px}
   #shrinkSimulator .ss-actions button {font-size:14px}
@@ -182,7 +190,6 @@ html[data-theme="light"] #shrinkSimulator {background:transparent}
   .ss-stat.def {padding-left:6px}
 }
 @media(max-width:699px) {
-  .site-menu:has(#shrinkSimulator) {grid-template-columns:0 minmax(0,1fr)}
   .site-menu:has(#shrinkSimulator) .site-menu__drawer {padding-inline:12px;scrollbar-gutter:auto}
 }
 @media(hover:hover) {
@@ -191,3 +198,153 @@ html[data-theme="light"] #shrinkSimulator {background:transparent}
   #shrinkSimulator a:hover {text-decoration:underline}
 }
 #shrinkSimulator button:not(:disabled):active {transform:translateY(1px)}
+
+/* 個別計算・ダメージステップ */
+#ssShort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#ssShort button[data-demo]{gap:0;display:grid;grid-template-columns:1fr;background:linear-gradient(0deg,#111e2b,#263a48);padding:0;position:relative;overflow:hidden;border:1px solid #3f5668;border-radius:11px;letter-spacing:0}
+#ssShort button[aria-pressed=true]{border-color:#7ce6dd;background:#173d42;color:#9bf3e3;box-shadow:0 0 0 1px #7ce6dd}
+#ssShort button[aria-pressed=true]:after{content:'✓';position:absolute;right:5px;top:5px;width:17px;font:800 12px/17px system-ui;background:#82eddf;color:#0c3030;border-radius:50%}
+#ssShort .ss-art{border:0;width:100%;height:clamp(46px,14cqw,70px);aspect-ratio:auto}
+#ssShort .ss-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c122211,#0b101400 65%,#0b121885)}
+#ssShort .ss-art img{position:absolute;width:135%;height:auto;top:50%;left:50%;transform:translate(-50%,-43%)}
+#ssShort [data-demo="TG ラッシュ・ライノ"] img{transform:translate(-50%,-37%)}
+#ssShort button span+span{display:block;text-align:center;font-size:clamp(10px,3.24cqw,14px);padding:7px 0;line-height:1.4;white-space:nowrap}
+#ssFormula{padding:6px 12px;font:650 14px/1.45 system-ui,sans-serif;color:var(--ss-gold);background:#251f19;border-radius:7px;margin-top:7px;overflow-wrap:anywhere}
+#ssFormula span{color:#cda876;font-size:11px;margin-right:6px}
+#ssOwn,#ssBattle{border:1px solid #344957;background:#141f29;border-radius:12px;padding:12px;margin-top:9px}
+#ssBattle{background:linear-gradient(110deg,#12262c,#111e28);border-color:#2f5057}
+#ssOwn p,#ssPhaseHint{margin:5px 0 0;font-size:13px;line-height:1.62;color:#c2d1de}
+#ssPhaseHint:empty,#ssOwn:empty,.sx-others:empty{display:none}
+#ssPhaseHint{margin:0 0 8px;color:var(--ss-gold)}
+.sx-title{display:flex;align-items:center;gap:4px;justify-content:space-between;flex-wrap:wrap}
+.sx-title b{font-size:14px;line-height:1.5}
+.sx-title b svg{color:var(--ss-ac);margin-right:2px}
+.sx-title span{color:#a6c3d5;font-weight:600;font-size:12px}
+.sx-row{display:flex;gap:6px;margin-top:8px}
+.sx-row button{flex:1}
+#shrinkSimulator .sx-row button{padding:6px 2px;min-height:39px;gap:4px}
+#shrinkSimulator .sx-mill button {font-size:15px;color:#f6f9fa;background:#273641;border-color:#466071}
+.sx-mill small{font:600 12px/1.4 system-ui;color:var(--ss-gold)}
+.sx-check{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:#bed4e3;font-weight:550;font-size:12px;line-height:1.6;cursor:pointer}
+.sx-check input{height:17px;width:17px;accent-color:var(--ss-ac);margin:0;flex:none}
+#shrinkSimulator .sx-primary{width:100%;margin-top:9px;background:#79dfd5;min-height:43px;color:#0b2f34;font-size:14px;font-weight:800;border-color:#87ede3}
+#shrinkSimulator .sx-primary:hover{background:#a1f5eb;color:#082628}
+#shrinkSimulator .sx-row .sx-primary{margin:0;flex:2}
+#shrinkSimulator .sx-roles{border-radius:8px;background:#0a151d;padding:3px;gap:3px}
+#shrinkSimulator .sx-roles button{border:0;background:none;color:#a9c1cf;font-size:clamp(11px,3.3cqw,13px);min-height:34px;border-radius:6px}
+#shrinkSimulator .sx-roles button[aria-pressed=true]{background:#23494e;color:#a3f8e8}
+#shrinkSimulator .sx-in{border-color:#7ce6dd}
+.sx-steps{display:flex;gap:4px;font-weight:600;font-size:clamp(10px,3.1cqw,12px);color:#a2bdc7;text-align:center;margin-top:10px}
+.sx-steps span{flex:auto;padding:6px 0;background:#0e1920;border-radius:5px;border-bottom:2px solid #40515d}
+.sx-steps [aria-current]{border-color:#7ce6dd;color:#a1ffed;background:#214349}
+.sx-others{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sx-others span{display:flex;border:1px solid #3d5469;border-radius:7px;background:#14202d}
+.sx-others span.sx-max{border-color:#bf9162;color:#ffda95}
+#shrinkSimulator .sx-others button{background:none;border:none;min-height:34px;padding:5px 8px;font:700 14px/1 system-ui}
+#shrinkSimulator .sx-others button+button{border-left:1px solid #425a6a;border-radius:0;color:var(--muted)}
+#shrinkSimulator .sx-others svg{width:14px}
+#ssOwn .sx-hint{font-size:12px}
+#shrinkSimulator .ss-face img{display:block}
+#ssOwn [data-effect="junk"]{width:100%;margin-top:8px}
+@container(min-width:740px){
+ .ss-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+ #shrinkSimulator .ss-controls .ss-head{margin-top:0}
+ #ssShort button[data-demo]{grid-template-columns:39% 1fr}
+ #ssShort button span+span{font-size:15px}
+ #ssShort .ss-art{height:68px}
+ #ssShort button[aria-pressed=true]:after{left:5px;top:5px}
+ #shrinkSimulator .ss-stat b{font-size:36px}
+ #shrinkSimulator .ss-choose{font-size:17px}
+ #shrinkSimulator .ss-stat b.ss-large{font-size:22px}
+ #shrinkSimulator .ss-quick button span+span{font-size:12px}
+}
+@container(max-width:339px){
+ #ssShort{gap:5px}
+ #ssShort button span+span{font-size:9.8px}
+ .sx-mill small{font-size:10px}
+ #ssOwn,#ssBattle{padding:9px}
+ #shrinkSimulator .sx-mill button{font-size:13px}
+ .sx-title span{font-size:11px}
+ .sx-check{font-size:11px}
+ #shrinkSimulator .ss-quick button span+span{font-size:10px}
+ #shrinkSimulator .ss-stat.def{padding-left:6px}
+ #shrinkSimulator .ss-stat b.ss-large{font-size:15px}
+}
+#sxSticky{position:sticky;top:var(--ss-header,64px);z-index:8;height:0}
+#sxSticky [data-act="jump"]{background:#162935fa;border:1px solid #4c7b86;box-shadow:0 5px 13px #0009;font-size:12px;display:flex;gap:9px;justify-content:space-between;align-items:center;padding:9px 11px;width:100%;border-radius:0 0 12px 12px}
+#sxSticky [data-act="jump"] span{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:left;white-space:nowrap}
+#sxSticky b{white-space:nowrap;color:var(--ss-gold)}
+#sxSticky b+b{color:var(--ss-blue)}
+#ssLog summary,.ss-controls button,.ss-actions button{scroll-margin-top:52px}
+#shrinkSimulator .ss-choose span{overflow-wrap:anywhere}
+#ssDialog form .ss-options label{min-width:80px}
+#shrinkSimulator .ss-target button{min-height:41px}
+.sx-roles span{font-size:12px}
+@container (max-width:335px){#shrinkSimulator .ss-target button{padding:5px 3px;font-size:11px}}
+.sx-number{white-space:nowrap} #ssStatus .ss-current b{margin-right:4px} #ssOwn .sx-mill button{white-space:nowrap}
+.ss-tools{display:grid;grid-template-columns:1.1fr 1fr;gap:7px;margin:0 0 10px}
+#shrinkSimulator .ss-tools button,#shrinkSimulator .moreDS{font-size:13px;padding:5px;min-height:42px}
+#shrinkSimulator .ss-tools button:first-child{background:#164049;border-color:#367780;color:#aefff2}
+.ss-tools small{font-size:11px;font-weight:600}
+#shrinkSimulator .moreDS{margin-top:6px;width:100%}
+#ssTriple{border:1px solid #31485a;border-radius:10px;background:#111f2c;color:#d1e1e8;padding:7px 10px;margin:7px 0;font-size:13px}
+#ssTriple summary{font-weight:700;min-height:26px;line-height:26px}
+#ssTriple summary small{float:right;color:var(--ss-gold)}
+#ssTriple>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}
+#shrinkSimulator #ssTriple button{padding:5px 0;display:grid;gap:2px;font-size:12px}
+#ssTriple button b{font-size:13px;overflow-wrap:anywhere}
+#ssTriple p{font-size:12px;margin:5px 0 0}
+#ssTriple button[aria-pressed=true],#ssLibTabs button[aria-pressed=true]{color:#93fff1;background:#143f45;border-color:#529c9b}
+#ssLibTabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+#shrinkSimulator #ssLibTabs button{min-height:32px;padding:3px 9px;font-size:12px}
+#ssLibCount{color:#aac5d3;font-size:12px}
+#ssMatches button>span+span{flex:1;min-width:0;overflow-wrap:anywhere}
+#ssMatches button em{min-width:32px;max-width:56px;color:var(--ss-ac);font-size:11px;font-style:normal;text-align:right}
+#ssDialog .card-info{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.7;margin:0 0 12px}
+#ssDialog .card-info img{width:52px;max-height:80px;object-fit:contain}
+#ssDialog .card-info a{font-size:12px}
+#ssDialog .ss-dialog-head h3{overflow-wrap:anywhere;min-width:0}
+#ssDialog .ss-art img{width:100%;top:0;transform:translateX(-50%);object-fit:cover}
+#ssOwn button[data-pick],#ssOwn button[data-act]{width:100%}
+#ssOwn .sx-others button{width:auto}
+#ssBattle .ss-field{margin-top:8px}
+#ssBoard .ss-face img{object-fit:contain}
+#ssBattle .ss-field input{width:100%;min-width:0;color:inherit;background:#0c171f;border:1px solid #526374;padding:8px;border-radius:6px;font-size:16px}
+#ssOwn button[data-act=add-other]{width:auto}
+#ssDialog .ss-warning,#ssDialog .ss-note,.ss-current{overflow-wrap:anywhere}
+@container(max-width:360px){#shrinkSimulator .ss-tools button{font-size:12px;gap:4px}#ssLibTabs button{padding:4px}#shrinkSimulator #ssTriple button b{font-size:11px}}
+#ssLog details.era-note {padding:8px 10px;margin:9px 0;border:1px solid #517070;border-radius:9px;background:#102330;color:#e6eff8}
+#ssLog .era-note summary {display:block;cursor:pointer;padding:3px 0;color:#96ecdd;font-weight:700}
+#ssLog .era-note summary::before{content:"＋ ";color:#8de6d8}
+#ssLog .era-note[open] summary::before{content:"− "}
+#ssLog .era-note b {display:block;margin-top:6px}
+#ssLog .era-note p {margin:5px 0;white-space:pre-line}
+
+/* テーマを切り替えても、条件と選択中の項目を同じ位置に表示する。 */
+html[data-theme="light"] #shrinkSimulator :is(
+  #ssShort button[data-demo], #ssBattle .ss-field input, .sx-mill button,
+  .sx-others span, #sxSticky [data-act=jump]
+) {background:var(--card);border-color:var(--control-line);color:var(--ink)}
+html[data-theme="light"] #shrinkSimulator :is(
+  #ssBattle,#ssOwn,#ssTriple,#ssLog details.era-note,.sx-roles,.sx-steps span
+) {background:var(--surface-raised);border-color:var(--line);color:var(--ink)}
+html[data-theme="light"] #shrinkSimulator :is(
+  #ssOwn p,.sx-title span,.sx-check,.sx-roles button,#ssLibCount
+) {color:var(--muted)}
+html[data-theme="light"] #shrinkSimulator :is(
+  #ssShort button[aria-pressed=true], #ssTriple button[aria-pressed=true],
+  #ssLibTabs button[aria-pressed=true], .sx-roles button[aria-pressed=true],
+  .sx-steps [aria-current],.ss-tools button:first-child
+) {color:var(--ss-ac);border-color:var(--ss-ac);background:var(--selected);box-shadow:none}
+html[data-theme="light"] #shrinkSimulator .sx-primary,
+html[data-theme="light"] #ssShort button[aria-pressed=true]::after {
+  background:var(--ss-ac);color:var(--ss-on-ac);border-color:var(--ss-ac)
+}
+html[data-theme="light"] #shrinkSimulator :is(#ssFormula,.sx-others span.sx-max) {
+  background:#fff3dc;color:var(--ss-gold);border-color:var(--ss-gold)
+}
+html[data-theme="light"] #ssFormula span {color:var(--ss-gold)}
+html[data-theme="light"] #ssLog .era-note summary,
+html[data-theme="light"] #ssLog .era-note summary::before {color:var(--ss-ac)}
+html[data-theme="light"] #ssDialog #ssEffectQuery {box-shadow:0 -6px 0 var(--card)}
+html[data-theme="light"] #sxSticky [data-act=jump] {box-shadow:0 3px 7px #192b3a30}

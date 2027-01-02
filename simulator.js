@@ -22,7 +22,7 @@ window.ShrinkSimulator = (() => {
   const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
   const num=v=>v==null?"？":String(v);
   const link=(name,text)=> {
-    const href=cards.href(name);
+    const href=name && cards.href(name);
     return href ? `<a href="${esc(href)}" data-sim-link>${esc(text||name)}${icon("arrow")}</a>` : "";
   };
   const image=card=>card?.img ? `<img src="${esc(card.thumb || card.img)}" alt="" loading="lazy" decoding="async">` : "";
@@ -38,15 +38,268 @@ window.ShrinkSimulator = (() => {
     sent:["墓地へ送った枚数",3,1,3],
     total:["レベル２以下のモンスターの合計攻撃力",null,0,999999]
   };
+  const {battleEffects,gunner,avatar,roles}=window.ShrinkEngine;
+  const rhino="TG ラッシュ・ライノ", jane="ライトロード・パラディン ジェイン", cipher="サイファー・スカウター", junk="ジャンク・ウォリアー";
+  const featured=[[gunner,"カードガンナー"],[avatar,"邪神アバター"],[rhino,"ラッシュ・ライノ"]];
+  const sessions=new Map();
+  let role="attack", warrior=false, split=false;
+  const swords='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l4 1 12 13-2 2L4 7zM15 21l6-6m-3 3 4 4M9 15l-3 4-2-2 3-4m6-6 4-3 4-1-1 4-4 3M3 15l6 6m-3-3-4 4"/></svg>';
+  function swapDemo(name){
+    if(name===target?.name)return;
+    if(target)sessions.set(target.name,{target,role,warrior,events,split,defending,alien,enemy});
+    const saved=sessions.get(name);
+    if(!saved) return selectTarget(name);
+    ({target,role,warrior,events,split,defending,alien,enemy}=saved);
+    tab="quick";dialog.close();render();
+  }
+  function shortcutBar(){
+    return '<div id="ssShort">'+featured.map(([n,label])=>`<button data-demo="${n}" aria-label="${n}"><span class="ss-art">${image(cards.get(n))}</span><span>${label}</span></button>`).join('')+'</div>';
+  }
+  function monsterEffect(c){
+    const key=target.name, ability=battleEffects[key];
+    const title=(name,sub="")=>`<div class="sx-title"><b>${name}</b><span>${sub}</span></div>`;
+    if(key===gunner){
+      if(c.sent){
+        const boost=result.parts.find(p=>p.key==="gunner" && !p.ended);
+        const status=!boost?"上昇分は失われています。効果の無効が解除されても戻りません。":
+          c.a.used.includes(boost.id)?"自身の効果で ＋"+(500*c.sent)+"（"+c.sent+" × 500）。ターン終了時まで。":
+          "現在の攻撃力には上昇分を別途加算しません。計算履歴で適用順を確認できます。";
+        return title(c.waiting?"効果の解決待ち":"このターンは発動済み",c.sent+"枚を墓地へ送った")+
+          (c.waiting?`<button class="sx-primary" data-act="resolve">効果を解決する${icon("arrow")}</button><p>先に《スキルドレイン》などを適用して、無効になった場合も試せます。</p>`:
+          `<p>${status} もう一度試すには「１つ戻す」で発動前まで戻すか、「ターン終了」を押してください。</p>`);
+      }
+      return title("墓地へ送る枚数","１ターンに１度")+
+        `<div class="sx-row sx-mill">${[1,2,3].map(n=>`<button data-send="${n}" ${c.battle?"disabled":""}>${n}枚<small>＋${500*n}</small></button>`).join('')}</div>
+         <label class="sx-check"><input type="checkbox" data-split ${split?"checked":""} ${c.battle?"disabled":""}>発動コストの支払いと効果の解決を分ける</label>
+         ${c.battle?"<p>ダメージステップ中は発動できません。</p>":c.negated?"<p>効果無効中。コストは支払いますが攻撃力は上がりません。</p>":""}`;
+    }
+    if(key===avatar){
+      const roots=result.parts.filter(p=>p.op==="dread"&&!p.ended);const max=Math.max(0,...c.others,...roots.map(p=>p.x));
+      return title("他のモンスターの攻撃力","最高 "+max)+
+        '<p>両フィールドの表側表示モンスターを１体ずつ追加します。《邪神アバター》は全て除きます。</p>'+
+        `<div class="sx-row sx-fieldset">${[1800,2500,3000].map(n=>`<button data-atk="${n}" ${c.others.length===9?"disabled":""}>${n}</button>`).join("")}<button data-act="add-other" ${c.others.length===9?"disabled":""}>手入力</button></div>
+         <div class="sx-others">${c.others.map((v,i)=>`<span class="${v===max?"sx-max":""}"><button data-change="${i}" aria-label="攻撃力${v}を変更">${v}${icon("pen")}</button><button data-remove="${i}" aria-label="攻撃力${v}を除く">${icon("close")}</button></span>`).join("")}</div>
+         <p class="sx-hint">${c.negated?"効果無効中は最高値を参照しません。":roots.length?"ドレッド・ルートの攻撃力も参照します。数値や適用順は「効果の変更・解除」から調整できます。":c.others.length?"最高攻撃力 ＋ １００ を攻守に適用。数値を押すと変更できます。":"他に参照できるモンスターがいないため、攻守は１００です。"}</p>`;
+    }
+    if(ability) return title("自身の効果",ability.condition==="warrior"?"誘発効果":"永続効果")+`<p>${ability.guide.replace(/[０-９]+/g,n=>'<span class="sx-number">'+n+'</span>')}</p>`;
+    if(key===junk)return title("シンクロ召喚時","自身の効果")+`<button data-effect="junk" ${c.battle||result.parts.some(p=>p.key==="junk")?"disabled":""}>レベル２以下の合計攻撃力を入力</button>`;
+    if(special[key])return "";
+    const rule=byName.get(key);
+    if(rule?.personal)return ownPanel(rule,c);
+    if(rule)return '<p>'+esc(rule.hint)+'</p><button data-act="this-card">このカードの効果を見る</button>';
+    if(target.kind==="通常"||target.kind==="トークン")return "";
+    return '<p>このカード固有の効果は自動判定の対象外です。必要に応じて汎用効果で数値を指定してください。</p>';
+  }
+  function phaseControls(c){
+    const b=c.battle;
+    if(!b) return `<div class="sx-title"><b>${swords} 戦闘条件</b><span>ダメージステップ前</span></div>
+      <div class="sx-row sx-roles" role="group" aria-label="戦闘条件">${[["attack","攻撃する"],["direct","直接攻撃"],["receive","攻撃を受ける"]].map(([k,n])=>`<button data-role="${k}" aria-pressed="${k===role}">${n}</button>`).join("")}</div>
+      ${target.name===cipher&&role!=="direct"?`<label class="sx-check"><input type="checkbox" data-warrior ${warrior?"checked":""}>戦闘相手は戦士族</label>`:""}
+      ${extraBattle()}<button class="sx-primary" data-act="enter" ${c.waiting?"disabled":""}>${swords}ダメージステップに入る${icon("arrow")}</button>`;
+    const phase=b.phase;
+    const steps=[[1,"①② 計算前"],[3,"③ 計算時"],[4,"④〜⑥ 計算後"]];
+    return `<div class="sx-title"><b>${swords} ダメージステップ</b><span>${roles[b.role]}</span></div>
+     <div class="sx-steps">${steps.map(([n,t])=>`<span ${phase===n?'aria-current="step"':""}>${t}</span>`).join("")}</div>
+     <div class="sx-row">${phase===4?"":`<button class="sx-primary" data-act="${phase===1?"calculate":"after"}">${phase===1?"ダメージ計算へ":"計算後へ"}${icon("arrow")}</button>`}
+      <button class="${phase===4?"sx-primary":""}" data-act="exit">${phase===4?"ダメージステップ終了":"終了"}</button></div>`;
+  }
+  function locked(key,c){
+    if(key==="gunner")return target.name!==gunner || !!c.battle || c.sent>0;
+    if(key==="junk")return target.name!==junk || !!c.battle || result.rows.some(r=>r.key==="junk");
+    if(effects[key]?.op&&effects[key].op!=='legacy')return c.waiting||!permitted(effects[key],c.battle,modeOf(effects[key],target,c.battle));
+    if(c.waiting)return !["drain","chalice","lance","shrink","negate","rush","limiter"].includes(key);
+    const b=c.battle;
+    if(!b||effects[key].generic)return false;
+    if(key==="honest" || key==="kalut")return b.phase>3||b.role==="direct";
+    return b.phase!==1 || !["shrink","rush","chalice","lance","limiter","mirror"].includes(key) || (key==="mirror" && b.role==="receive");
+  }
+  function renderBattle(){
+    const c=result.current;
+    for(const el of host.querySelectorAll('[data-demo]'))el.setAttribute("aria-pressed",target?.name===el.dataset.demo);
+    $("#sxSticky button").innerHTML=`<span>${esc(target.name)}</span><b>ATK ${result.destroyed?"—":c.atk}</b><b>DEF ${result.destroyed?"—":c.def}</b>↑`;
+    const choice=$("#ssOwn");
+    choice.innerHTML=result.destroyed?"":monsterEffect(c);
+    choice.hidden=!choice.innerHTML;
+    $("#ssBattle").hidden=result.destroyed;
+    $("#ssBattle").innerHTML=result.destroyed?"":phaseControls(c)+
+      (c.battle?'<button class="moreDS" data-act="in-battle">'+icon("find")+' ダメージステップの効果を探す</button>':'')+
+      (result.parts.some(p=>p.bp&&!p.ended)&&!c.battle?'<button class="moreDS" data-act="bp">バトルフェイズ終了</button>':'');
+    $("#ssBoard .ss-board").classList.toggle('sx-in',!!c.battle);
+    for(const el of host.querySelectorAll('#ssPad [data-effect]'))el.disabled=locked(el.dataset.effect,c);
+    if(c.waiting)$('[data-act="turn"]').disabled=true;
+    const math=$("#ssFormula");
+    math.innerHTML=result.destroyed?"":`<span>攻</span> ${esc(c.a.expr)}${c.a.expr===String(c.atk)?"":" ＝ "+c.atk}`;
+    math.hidden=!math.innerHTML || (c.a.expr===String(c.atk)&&!c.battle);
+    $("#ssPhaseHint").textContent=c.waiting?"解決前に適用できる主な効果を表示しています。":c.battle?c.battle.phase===1?"《収縮》はダメージ計算前まで適用できます。":"この段階では《収縮》を発動できません。":"";
+  }
+  function fieldDialog(index){
+    const values=result.current.others.slice();
+    panel(index===undefined?"モンスターを追加":"攻撃力の変更",amount("value","現在の攻撃力",index===undefined?null:values[index],0,999999)+
+      '<div class="ss-note">《邪神アバター》以外の表側表示モンスターの数値を入力してください。</div>',
+      d=>{values[index??values.length]=d.value;apply({key:"field",others:values})},index===undefined?"追加する":"変更する");
+  }
+
+  const {library,byName,byIndex,options,fields,modeOf,whyBlocked,permitted}=window.ShrinkEngine;
+  let defending=false,alien=false,enemy=2000;
+  function eraNote(key){
+    const entry=byIndex.get(effects[key]?.i);
+    const q=entry?.cases?.[0];
+    const a=q?.answers.find(a=>a.environments.includes(era));
+    if(!a)return '';
+    return '<details class="era-note"><summary>'+era+'の関連Q&amp;A　'+esc(entry.name)+'</summary><b>'+esc(q.question)+'</b><p>'+esc(a.answer.split('[[')[0].trim())+'</p></details>';
+  }
+  function compare(){
+    if(!events.length||result.destroyed)return '';
+    const calcs=eras.map(v=>v===era?result.current:run(target,v,events).current);
+    const diff=new Set(calcs.map(c=>c.atk+'/'+c.def)).size>1;
+    const garden=events.some(e=>e.key==='garden'&&e.status==='gone');
+    const specialCase=events.some(e=>e.key==='c45'&&e.mode!=='other')&&events.some(e=>e.key==='shrink');
+    return '<details id="ssTriple" '+(diff||garden?'open':'')+'><summary>３環境の攻守を比較 <small>'+(diff||garden?'裁定差あり':'同じ結果')+'</small></summary><div>'+eras.map((v,i)=>'<button data-era="'+v+'" aria-pressed="'+(v===era)+'">'+v+'<b>'+calcs[i].atk+' / '+calcs[i].def+'</b>'+(garden?'<small>ローズ・トークン '+(i?'１':'０')+'体</small>':'')+'</button>').join('')+'</div>'+
+    (specialCase?'<p>ガイアの1103当時の回答は調整中です。ここでは《収縮》の再計算表を採用しています。</p>':'')+'<p>同じ順番で再計算。カードの使用可否は判定しません。</p></details>';
+  }
+  function startCard(c){
+    if(c.token){
+      const token=c.i===347?{...cards.get('冥府の使者カイエントークン'),count:0,atk:0,def:0}:{name:'影武者狸トークン',atk:0,def:0,kind:'トークン',img:cards.get(c.name).img};
+      panel(c.name,replacing()+amount('x',...c.fields[0]),d=>{sessions.clear();replaceTarget(token,[{key:c.code,x:d.x}])},'トークンで計算する');return;
+    }
+    sessions.clear();selectTarget(c.name);
+  }
+  // 《スキルドレイン》は攻守変動カードの件数に含めず、効果無効の操作として検索できる。
+  const drainRule={...effects.drain,i:"drain",type:"trap",legacy:"drain",code:"drain"};
+  let effectIndex;
+  function openLibrary(filter='all'){
+    effectIndex??=[...library,drainRule].map(c=>{
+      const card=cards.get(c.name);
+      const keys=[c.name,c.hint,card?.en,effects[c.code].short,...(card?.search||[])].filter(Boolean).map(normalize);
+      return {c,card,keys};
+    });
+    const filters=[['all','全て'],['phase','ダメステ'],['personal','自身'],['fixed','数値指定など'],['table','固定表'],['equip','装備・全体'],['spell','魔法'],['trap','罠']];
+    panel('効果を検索','<div class="finder"><input type="search" id="ssEffectQuery" aria-label="効果を検索" aria-controls="ssMatches" autocomplete="off" placeholder="カード名・読み・通称"><div id="ssLibTabs">'+filters.map(([key,title])=>'<button data-filter="'+key+'">'+title+'</button>').join('')+'</div><div id="ssLibCount" role="status"></div></div><div id="ssMatches"></div>');
+    const el=$('#ssEffectQuery'),list=$('#ssMatches');
+    function search(){
+      const tokens=searchTokens(el.value);
+      const choices=effectIndex.filter(({c,keys})=>{
+        if(filter!=='all'&&!c[filter]&&c.type!==filter&&!(filter==='equip'&&(c.aura||c.group||effects[c.code].equip||effects[c.code].aura)))return false;
+        return tokens.every(t=>keys.some(s=>s.includes(t)));
+      });
+      const query=tokens.join('');
+      if(query)choices.sort((a,b)=>Number(b.keys[0]===query)-Number(a.keys[0]===query));
+      $('#ssLibCount').textContent=!query&&filter==='all'?'攻守変動 '+library.length+'種 ＋ 《スキルドレイン》':choices.length+'件　／　カード名を押して操作を選択';
+      $('#ssLibTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
+      list.innerHTML=choices.map(({c,card})=>{
+        const own=c.personal&&(!c.mixed||c.i===259),entry=own&&c.name!==target?.name||c.token;
+        const direct=!!target&&!entry&&c.legacy&&c.i!==306;
+        const label=c.token?'トークン':entry?'対象にする':!target?'使い方':c.mixed?'作用先を選択':c.personal?'自身':'適用';
+        return '<button type="button" class="ss-'+c.type+'" '+(direct?'data-effect="'+c.code+'" '+(locked(c.code,result.current)?'disabled':''):'data-pick="'+c.i+'"')+'><span class="ss-art">'+image(card)+'</span><span>'+esc(c.name)+'<small>'+esc(c.hint)+'</small></span><em>'+label+'</em></button>';
+      }).join('')||'<p class="ss-note">該当なし。検索語を短くするか「全て」に切り替えてください。</p>';
+      dialog.scrollTop=0;
+    }
+    $('#ssLibTabs').onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;search()}};
+    el.oninput=search;search();
+  }
+  function chooseRule(c){
+    if(c.token)return startCard(c);
+    if(!target){
+      const own=c.personal&&c.type==='monster';
+      return panel(c.name,'<div class="ss-note">'+esc(c.hint)+'</div>'+
+        (own?'':'<p class="ss-note">先に効果を受けるモンスターを選び、「効果を検索」からこのカードを追加してください。</p>')+
+        link(c.name,'カードの裁定'),
+        ()=>{if(own)return startCard(c);dialog.close();drawer.scrollTop=0;$('#ssQuery').focus({preventScroll:true})},
+        own?'このモンスターで計算する':'モンスターを検索');
+    }
+    if(c.personal&&(!c.mixed||c.i===259)&&target.name!==c.name||c.op==='auto'||c.op==='legacy'&&!c.legacy){
+      if(c.name===target.name&&!special[c.name]){dialog.close();drawer.scrollTop=0;return}
+      return panel(c.name,'<div class="ss-note">'+esc(c.hint)+'</div>'+replacing(),()=>startCard(c),'このモンスターで計算する');
+    }
+    if(c.legacy)return effect(c.legacy);
+    return customPanel(c);
+  }
+  function customPanel(c,prior,selected){
+    const state=result.current,b=state.battle;
+    let mode=selected??prior?.mode??modeOf(c,target,b);
+    const opts=c.untilMine?options.until:options[c.op];
+    if(!mode&&opts)mode=opts[0][0];
+    const otherSelf=c.mixed&&mode==='me'&&c.name!==target.name;
+    const blocked=state.waiting?'《カードガンナー》の効果を先に解決してください。':prior||otherSelf?'':whyBlocked(c,target,b,mode,result.parts,state);
+    let body='<div class="card-info">'+image(cards.get(c.name))+'<div>'+esc(c.hint)+'<br>'+link(c.name,'カードの裁定')+'</div></div>';
+    if(opts&&!prior&&!(c.i===165&&target.name!==avatar)&&!(c.mixed&&c.i===259&&c.name!==target.name))body+=group('variant',c.mixed?'計算する側':'適用条件',opts,mode);
+    if(prior&&[140,179,220,34,165].includes(c.i))body+=group('variant','適用条件',opts,mode);
+    if(otherSelf)body+=replacing();
+    if(blocked)body+='<div class="ss-warning">'+esc(blocked)+'</div>';
+    const args=fields(c,mode);
+    if(!otherSelf&&!blocked)args.forEach(([l,v,min,max],i)=>{
+      let def=prior?.[i?'y':'x']??v;
+      if(!prior&&c.i===110)def=target.level||0;
+      if(!prior&&c.i===305&&b)def=b.opponent;
+      body+=amount(i?'y':'x',l,def,min,max)
+    });
+    if(c.i===57)body+='<p class="ss-note">＋７００はターン中、＋３００はこの罠が表側でいる間です。解除時も別々に扱います。</p>';
+    if(c.i===271)body+='<p class="ss-note">このターンに魔法を発動済みとして登録します。</p>';
+    if([28,35,36,37,39,40,338,348,27,87].includes(c.i))body+='<p class="ss-note">先に効果を登録し、ダメージステップを進めてください。</p>';
+    if(c.i===101)body+='<p class="ss-note">特殊召喚した時点からの回数を更新してください。</p>';
+    if(c.i===57&&target.race&&target.race!=='獣戦士族')body+='<div class="ss-warning">対象は獣戦士族です。種族を変更している場合のみ適用してください。</div>';
+    if(c.i===165&&target.name===c.name)body+='<div class="ss-warning">自身の効果では自身の攻守は半減しません。別の《邪神ドレッド・ルート》がいる場合に適用してください。</div>';
+    if(c.i===110&&target.rank)body+='<p class="ss-warning">エクシーズモンスターにはレベルがありません。</p>';
+    if(c.i===295)body+='<p class="ss-note">エクシーズ素材に使用した場合に、エクシーズモンスターが得る効果です。</p>';
+    if(c.i===45&&era==='1103')body+='<p class="ss-note">1103での《収縮》との組み合わせは調整中の記録があり、再計算表を採用しています。</p>';
+    if(c.i===158&&state.atk<=0)body+='<p class="ss-warning">攻撃対象の攻撃力がズムウォルトを上回る場合に適用します。</p>';
+    const live=c.own||[98,135].includes(c.i)&&mode==='me';
+    const existing=live&&!prior&&result.parts.find(p=>p.i===c.i&&!p.ended&&p.mode===mode);
+    if(existing&&args.length)return customPanel(c,existing);
+    if(existing)body+='<p class="ss-note">既に登録済みです。解除する場合は「効果の変更・解除」を開いてください。</p>';
+    panel(c.name,body,blocked||existing?null:d=>{
+      if(otherSelf)return startCard(c);
+      if(c.i===141&&d.x%100)return $('#ssError').textContent='１００の倍数を入力してください。';
+      if(c.i===305&&d.x<=state.atk)return $('#ssError').textContent='相手の攻撃力が自分より高い時に適用できます。';
+      if(c.i===158&&d.x>=state.atk)return $('#ssError').textContent='ズムウォルトの攻撃力を上回る対象を選んでください。';
+      apply({key:prior?'reconfigure':c.code,ref:prior?.id,mode,x:d.x,y:d.y});
+    },otherSelf?'このモンスターで計算する':prior?'条件を変更する':c.op==='nitro'?'魔法発動を記録':c.i===67?'２０００ライフポイントを払ったものとして適用':'適用する');
+    dialog.querySelectorAll('[name=variant]').forEach(el=>el.onchange=()=>customPanel(c,prior,el.value));
+  }
+  function ownPanel(c,state){
+    if(!c)return '';
+    const mode=modeOf(c,target,state.battle);
+    const existing=result.parts.find(p=>p.i===c.i&&p.mode===mode&&p.own&&!p.ended);
+    const msg=whyBlocked(c,target,state.battle,mode,result.parts,state);
+    const extra=c.i===308?' 戦闘条件で相手の表示形式を選びます。':'';
+    const text=existing?(existing.disabled?'無効化中':existing.paused||'適用中'):msg||'';
+    return '<div class="sx-title"><b>自身の効果</b><span>'+(c.damage?'ダメステ':c.own?'永続効果':'')+'</span></div><p>'+esc(c.hint+extra)+'</p>'+
+    (text?'<p class="sx-hint">'+esc(text)+'</p>':'')+
+    (existing&&!fields(c,mode).length?'<button data-act="active">効果の変更・解除</button>':'<button data-pick="'+c.i+'" '+(msg&&!c.mixed?'disabled':'')+'>'+(existing?'条件を変更する':c.i===67?'２０００ライフポイントを払って発動':c.i===271?'魔法の発動を記録':c.i===259?'ランク合計／蘇生時の倍化':'効果の条件を設定')+'</button>');
+  }
+  function extraBattle(){
+    const has=op=>result.parts.some(p=>p.op===op&&!p.ended);
+    return (role==='attack'&&target.name===byIndex.get(308).name?'<label class="sx-check"><input type="checkbox" data-defending '+(defending?'checked':'')+'>攻撃対象は守備表示</label>':'')+
+    (role!=='direct'&&has('alien')?'<label class="sx-check"><input type="checkbox" data-alien '+(alien?'checked':'')+'>エーリアンと戦闘</label>':'')+
+    (role==='attack'&&(has('sky')||has('metal'))?amount('enemy','攻撃対象の攻撃力',enemy):'');
+  }
+
   const nano={name:"ナノブレイカー",atk:1600,def:1800};
   const examples=[
+    {label:"カードガンナーと《収縮》",detail:"３枚を墓地へ送り、元々の攻撃力から再計算",target:gunner,steps:[{key:"gunner",value:3},{key:"shrink"}]},
+    {label:"邪神アバターと《銀幕の鏡壁》",detail:"他の最高攻撃力２５００。攻撃力だけを最後に半減",target:avatar,steps:[{key:"field",others:[1800,2500]},{key:"mirror"}]},
+    {label:"ラッシュ・ライノと《ゲイル》",detail:"攻守の固定後に攻撃した場合",target:rhino,steps:[{key:"gale"},{key:"enter",role:"attack"}]},
+    {label:"ジェインで直接攻撃",detail:"ラッシュ・ライノとの違いを確認",target:jane,steps:[{key:"enter",role:"direct"}]},
+    {label:"サイファー・スカウター",detail:"戦士族からの攻撃。ダメージ計算時に攻守を判定",target:cipher,steps:[{key:"enter",role:"receive",warrior:true}]},
+    {label:"ジャンク・ウォリアー",detail:"レベル２以下の合計攻撃力を指定",target:junk,steps:[]},
     {label:"《銀幕の鏡壁》→《ゲイル》",detail:"《青眼の白龍》の攻撃力を固定してから再び半減",target:"青眼の白龍",steps:[{key:"mirror"},{key:"gale"}]},
-    {label:"《巨大化》→《収縮》",detail:"元々の攻撃力1600で、先に倍にする場合",target:nano,steps:[{key:"mega",value:"less"},{key:"shrink"}]},
-    {label:"《収縮》→《巨大化》",detail:"元々の攻撃力1600で、先に半分にする場合",target:nano,steps:[{key:"shrink"},{key:"mega",value:"less"}]},
+    {label:"《巨大化》→《収縮》",detail:"元々の攻撃力１６００で、先に倍にする場合",target:nano,steps:[{key:"mega",value:"less"},{key:"shrink"}]},
+    {label:"《収縮》→《巨大化》",detail:"元々の攻撃力１６００で、先に半分にする場合",target:nano,steps:[{key:"shrink"},{key:"mega",value:"less"}]},
     {label:"《聖杯》→《ゲイル》→《収縮》",detail:"環境を切り替えて結果を比較",target:"青眼の白龍",steps:[{key:"chalice"},{key:"gale"},{key:"shrink"}]},
     {label:"攻撃力０に《オネスト》",detail:"《神聖なる球体》と《禁じられた聖槍》",target:"神聖なる球体",steps:[{key:"lance"},{key:"honest",value:1900}]},
     {label:"《ゲイル》適用後の装備破壊",detail:"《団結の力》で２体分強化",target:"サイバー・ドラゴン",steps:[{key:"united",value:2},{key:"gale"},{key:"break",ref:1}]}
   ];
+  examples.push(
+    {label:'天璇 → 収縮',detail:'暗炎星－ユウシで継続分と一時上昇を比較',target:'暗炎星－ユウシ',steps:[{key:'c57',mode:'both'},{key:'shrink'}]},
+    {label:'ブリリアント → 収縮',detail:'全体強化の1103と1209の違い',target:'青眼の白龍',steps:[{key:'brilliant'},{key:'shrink'}]},
+    {label:'カードガンナー → 巨大化',detail:'３枚を墓地へ送ってから倍化',target:gunner,steps:[{key:'gunner',value:3},{key:'mega',value:'less'}]},
+    {label:'ブルーセイリオス → 収縮',detail:'マイナス２４００を再計算するか比較',target:'青眼の白龍',steps:[{key:'c229'},{key:'shrink'}]},
+    {label:'邪神アバターとドレッド・ルート',detail:'効果の変更・解除から適用順を切り替え',target:avatar,steps:[{key:'c165',mode:'last',x:4000}]},
+    {label:'太陽風帆船とスキルドレイン',detail:'無効化が解除されても元々の攻守は半分に戻りません',target:byIndex.get(201).name,steps:[{key:'c201'},{key:'drain'},{key:'toggle',ref:2}]},
+    {label:'お注射天使リリー',detail:'ダメージ計算時に効果を発動してみる',target:byIndex.get(67).name,steps:[{key:'enter',role:'attack'},{key:'calculate'}]},
+    {label:'古狸三太夫のトークン → 収縮',detail:'ターン終了後まで確認',target:{name:'影武者狸トークン',atk:0,def:0},steps:[{key:'c260',x:2500},{key:'shrink'},{key:'end'}]},
+    {label:'ブラック・ガーデン',detail:'効果処理時にモンスターが手札に戻った場合の環境差',target:'青眼の白龍',steps:[{key:'garden',status:'gone'}]}
+  );
   let target,era,events=[],tab="quick",result,host,dialog,drawer,submit;
   const $=q=>host.querySelector(q);
   // 画像を保存していないオフライン時も、名称と数値で選択できる。
@@ -56,7 +309,7 @@ window.ShrinkSimulator = (() => {
     if (img.closest(".ss-art,.ss-face")) img.outerHTML=icon("badge");
     else img.remove();
   }
-  function show(root) {
+  function mountDetail(root) {
     host=root;
     drawer=root.closest(".site-menu__drawer");
     era??=environmentMode==="1402-only"?"1402":environmentMode.startsWith("1209")?"1209":"1103";
@@ -64,9 +317,14 @@ window.ShrinkSimulator = (() => {
       <strong>${icon("badge")}収縮ちゃん</strong>
       <div class="ss-segs" role="group" aria-label="裁定の適用環境">${eras.map(v=>`<button data-era="${v}">${v}</button>`).join("")}</div></div>
       <div id="ssStart"></div>
+      ${shortcutBar()}
+      <div class="ss-tools"><button data-act="all">${icon("find")} 効果を検索 <small>${library.length}種</small></button><button data-act="examples">${icon("stack")} 裁定例を試す</button></div>
       <div id="ssWork" hidden>
+      <div id="sxSticky"><button type="button" data-act="jump" hidden></button></div>
       <div class="ss-main">
         <section aria-label="計算対象と現在の攻守"><div id="ssBoard"></div>
+          <div id="ssFormula"></div><div id="ssCompare"></div><section id="ssOwn"></section>
+          <section id="ssBattle"></section>
           <div class="ss-actions">
             <button data-act="undo">${icon("undo")}１つ戻す</button>
             <button data-act="turn">${icon("end")}ターン終了</button>
@@ -75,16 +333,16 @@ window.ShrinkSimulator = (() => {
           <div id="ssStatus"></div>
         </section>
         <section class="ss-controls" aria-labelledby="ssAdd">
-          <div class="ss-head"><h3 id="ssAdd">効果を適用</h3><button data-act="all">${icon("find")}対応カード</button></div>
+          <div class="ss-head"><h3 id="ssAdd">効果を適用</h3><button data-act="all">${icon("find")}効果を検索</button></div>
+          <p id="ssPhaseHint"></p>
           <div class="ss-tabs" role="group" aria-label="操作の種類">
             <button data-tab="quick">よく使うカード</button><button data-tab="generic">汎用効果</button>
           </div><div id="ssPad"></div>
         </section>
       </div>
       <section id="ssLog" aria-label="計算履歴"></section>
-      <div class="ss-assist"><button data-act="examples">${icon("stack")}裁定例を試す</button>
-        <button data-act="help">${icon("book")}使い方・計算根拠</button></div>
       </div>
+      <div class="ss-assist"><button data-act="help">${icon("book")}使い方・計算根拠</button></div>
       <dialog id="ssDialog" aria-labelledby="ssPrompt"></dialog>`;
     dialog=$("#ssDialog");
     dialog.addEventListener("click",e=>{
@@ -96,17 +354,41 @@ window.ShrinkSimulator = (() => {
     dialog.addEventListener("submit",formSubmit);
     host.addEventListener("click",click);
     host.addEventListener("error",unavailableImage,true);
+    host.addEventListener("change",change);
+    if (drawer && window.IntersectionObserver) {
+      const header=drawer.querySelector(".site-menu__header");
+      let watcher;
+      const watchBoard=()=>{
+        const height=header?.offsetHeight || 0;
+        host.style.setProperty("--ss-header",height+"px");
+        watcher?.disconnect();
+        watcher=new IntersectionObserver(([entry])=>{
+          $("#sxSticky button").hidden=!target || !entry.boundingClientRect.height ||
+            entry.isIntersecting || entry.boundingClientRect.bottom>height+1;
+        },{root:drawer,rootMargin:"-"+height+"px 0px 0px 0px"});
+        watcher.observe($("#ssBoard"));
+      };
+      watchBoard();
+      if (header && window.ResizeObserver) new ResizeObserver(watchBoard).observe(header);
+    }
     if (!target) {
       $(".ss-segs").hidden=true;
       choose(true);
     } else render();
   }
 
+  function change(e){
+    if(e.target.hasAttribute('data-defending'))defending=e.target.checked;
+    if(e.target.hasAttribute('data-alien'))alien=e.target.checked;
+    if(e.target.hasAttribute('data-warrior'))warrior=e.target.checked;
+    if(e.target.hasAttribute('data-split'))split=e.target.checked;
+  }
   function padButton(key,wide=false) {
     const p=effects[key];
-    if (p.generic) return `<button data-effect="${key}" class="ss-custom"><b>${p.hint}</b>${p.name}</button>`;
+    const dim=locked(key,result.current)?"disabled":"";
+    if (p.generic) return `<button ${dim} data-effect="${key}" class="ss-custom"><b>${p.hint}</b>${p.name}</button>`;
     const card=cards.get(p.name);
-    return `<button type="button" class="ss-effect ss-${card?.type}" data-effect="${key}" aria-label="${p.name}　${p.hint}" title="${p.name}　${p.hint}">
+    return `<button type="button" ${dim} class="ss-effect ss-${card?.type}" data-effect="${key}" aria-label="${p.name}　${p.hint}" title="${p.name}　${p.hint}">
       <span class="ss-art">${image(card)}</span>
       <span>${esc(wide?p.name:p.short||p.name)}${wide?`<small>${p.hint}</small>`:""}</span></button>`;
   }
@@ -124,7 +406,7 @@ window.ShrinkSimulator = (() => {
     const unit=a?c.a:c.d;
     return `<div class="ss-stat ${axis}"><span>${a?"ATK":"DEF"}<small>${a?"攻撃力":"守備力"}</small></span>
       <b class="${num(c[axis]).length>5?"ss-large":""}">${destroyed?"—":c[axis]}</b>
-      <small>元々 ${c.base[axis]}${!destroyed&&unit.raw<0?`<em>計算上 ${unit.raw}</em>`:""}</small></div>`;
+      <small>元々 ${target.name===avatar?"？":c.base[axis]}${!destroyed&&unit.raw<0?`<em>計算上 ${unit.raw}</em>`:""}</small></div>`;
   }
   function render() {
     if ($("#ssWork").hidden) {
@@ -136,6 +418,7 @@ window.ShrinkSimulator = (() => {
     result=run(target,era,events);
     const {current:c,destroyed,parts,rows}=result;
     const last=rows.at(-1);
+    $("#ssCompare").innerHTML=compare();
     const count=parts.find(p=>p.key==="counter");
     host.querySelectorAll("[data-era]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.era===era));
     $("#ssBoard").innerHTML=`<div class="ss-board">
@@ -143,19 +426,22 @@ window.ShrinkSimulator = (() => {
       <div class="ss-data"><button class="ss-choose" data-act="choose"><span>${esc(target.name)}</span>${icon("find")}</button>
         <div class="ss-stats" aria-live="polite" aria-atomic="true">${stat("atk")}${stat("def")}</div></div>
       <div class="ss-target"><button data-act="choose">${icon("find")}モンスター検索</button>
-        <button data-act="manual">${icon("pen")}手入力</button>${count&&!destroyed?`<button data-ref="0" data-act="adjust">${count.name} ${count.value}</button>`:""}</div>
+        <button data-act="manual">${icon("pen")}手入力</button>
+        ${count&&!destroyed?`<button data-ref="0" data-act="adjust">${count.name} ${count.value}</button>`:""}</div>
       </div>`;
     $('[data-act="undo"]').disabled=!last;
-    $('[data-act="turn"]').disabled=!last || destroyed || last.key==="end";
+    $('[data-act="turn"]').disabled=!last || destroyed || (last.key==="end"&&!parts.some(p=>p.left>0&&!p.ended));
     const states=[destroyed?"エンドフェイズに破壊":null, c.negated?"効果無効":null,c.lance?"魔法・罠を受けない":null,
       !destroyed&&pending()?"エンドフェイズに破壊予定":null].filter(Boolean);
-    const live=parts.filter(p=>p.id && !p.ended && (p.aura||p.equip||p.turn||p.generic||p.self));
+    const live=parts.filter(isVisible);
     $("#ssStatus").innerHTML=`${states.length?`<div class="ss-flags">${states.map(v=>`<span>${v}</span>`).join("")}</div>`:""}
-      <div class="ss-current" role="status">${last?`<b>${esc(last.label)}${last.skipped?"（適用なし）":""}</b> ${esc(last.note)}`:
-      "効果を解決する順にカードをタップしてください。適用条件はご自身で確認してください。"}</div>
+      <div class="ss-current" role="status">${last?`<b>${esc(last.label)}${last.skipped?"（適用なし）":""}</b> ${esc(last.note).replace(/[０-９]+/g,n=>'<span class="sx-number">'+n+'</span>')}`:
+      "効果を解決する順にカードをタップしてください。"}</div>
       ${!destroyed && live.length?`<button class="ss-active" data-act="active">${icon("stack")}効果の変更・解除（${live.length}）${icon("arrow")}</button>`:""}`;
     $(".ss-controls").hidden=destroyed;
+    $(".ss-tools [data-act=all]").disabled=destroyed;
     pad();
+    renderBattle();
     log();
   }
   function pending() {
@@ -177,7 +463,7 @@ window.ShrinkSimulator = (() => {
         <div class="ss-explain">${esc(r.note)}
           ${r.after.a.raw<0?`<div>計算上の攻撃力は ${r.after.a.raw}。参照する攻撃力は０です。</div>`:""}
           ${r.after.d.raw<0?`<div>計算上の守備力は ${r.after.d.raw}。参照する守備力は０です。</div>`:""}
-          <div>${link(r.link,"計算根拠を見る")}${["gale","garden","limiter","shrink"].includes(r.key)?link(rules.fix,"固定の解説"):""}</div>
+          ${eraNote(r.key)}<div>${link(r.link,"計算根拠を見る")}${["gale","garden","limiter","shrink"].includes(r.key)?link(rules.fix,"固定の解説"):""}</div>
         </div></details>`).join("")}`;
   }
   function apply(event) {
@@ -185,11 +471,12 @@ window.ShrinkSimulator = (() => {
     events.push(event);
     dialog.close();
     render();
-    if ($("#ssBoard").getBoundingClientRect().bottom<120) drawer.scrollTop=0;
+    if ($("#ssBoard").getBoundingClientRect().bottom<160 && ($("#sxSticky button").hidden || result.destroyed || result.current.waiting)) drawer.scrollTop=0;
   }
   function replaceTarget(card,steps=[]) {
-    target=card;events=steps.slice();dialog.close();drawer.scrollTop=0;
-    tab="quick";
+    target=card;defending=alien=false;enemy=2000;events=steps.slice();dialog.close();drawer.scrollTop=0;
+    tab="quick";role=steps.findLast(x=>x.key==="enter")?.role||"attack";
+    warrior=!!steps.findLast(x=>x.key==="enter")?.warrior;split=false;
     render();
   }
   function panel(title,body,action=null,button="適用する") {
@@ -250,36 +537,26 @@ window.ShrinkSimulator = (() => {
     const c=card||{name:"手入力",atk:result?.current.base.atk??null,def:result?.current.base.def??null};
     panel(card?card.name:"攻撃力・守備力を手入力",`<div class="ss-note">${card?"「？」を含むカードです。適用する元々の数値を指定してください。個別の決定方法は自動判定しません。":"効果を適用する前の、元々の数値を入力してください。"}</div>
       <div class="ss-pair">${amount("atk","攻撃力",c.atk)}${amount("def","守備力",c.def)}</div>${replacing()}`,
-      data=>replaceTarget({...c,...data}),"この数値で始める");
+      data=>{sessions.clear();replaceTarget({...c,...data})},"この数値で始める");
   }
   function selectTarget(name) {
     const c=cards.get(name), info=special[name];
+    if(!c)return manual({name,atk:null,def:null});
+    if (name===avatar)return replaceTarget({...c,atk:0,def:0});
+    const prof=byName.get(name);
+    if(prof?.personal&&!info&&(c.atk==null||c.def==null)){
+      replaceTarget({...c,atk:c.atk??0,def:c.def??0});
+      return customPanel(prof);
+    }
     if (!info) return c.atk==null||c.def==null?manual(c):replaceTarget(c);
     const bar=name==="神獣王バルバロス";
-    panel(name,(bar?group("count","召喚方法",[["0","通常（3000）"],["1","妥協召喚（1900）"]]):
+    panel(name,(bar?group("count","召喚方法",[["0","通常（３０００）"],["1","妥協召喚（１９００）"]]):
       amount("count",info.label,info.initial,info.min,info.max))+replacing(),
       data=>replaceTarget({...c,count:Number(data.count),
         atk:name==="キメラテック・フォートレス・ドラゴン"?1000*data.count:c.atk??0,def:c.def??0}),"この条件で始める");
   }
 
-  function allCards() {
-    panel("対応カードを検索",`<input id="ssQuery" type="search" aria-label="効果を検索" placeholder="カード名・略称で検索" autocomplete="off">
-      <div id="ssMatches"></div>`);
-    function search() {
-      const tokens=searchTokens($("#ssQuery").value);
-      const names=Object.keys(effects).filter(key=>{
-        const p=effects[key];
-        if (p.generic) return false;
-        const item=findCard(p.name);
-        const values=[p.name,p.short,p.hint,...(item?cardSearchReadings(item):[]),...(item?.aliases||[])].filter(Boolean).map(normalize);
-        return tokens.every(t=>values.some(s=>s.includes(t)));
-      });
-      $("#ssMatches").innerHTML=names.map(k=>padButton(k,true)).join("") ||
-        '<div class="ss-note">この効果には対応していません。「汎用効果」で数値を指定できます。</div><button type="button" class="ss-text" data-act="generic">汎用効果を開く</button>';
-    }
-    $("#ssQuery").oninput=search;
-    search();
-  }
+  function allCards(){openLibrary()}
   function condition(key) {
     const test=target.target;
     if (key==="limiter" && test && target.race!=="機械族") return "自分の機械族モンスターに適用します。";
@@ -292,6 +569,8 @@ window.ShrinkSimulator = (() => {
   }
   function effect(key,prior) {
     const p=effects[key], type=p.input, warning=prior?"":condition(key);
+    if(p.custom||p.op&&p.op!=="legacy")return customPanel(byIndex.get(p.i),prior);
+    if(key==='garden')return panel(p.name,group("status","効果処理時の状態",[["field","表側で存在"],["down","裏側になった"],["gone","手札に戻った"]])+'<p class="ss-note">モンスターが手札に戻った場合のトークンの有無を比較します。対象の退場は盤面に反映しません。</p>',data=>apply({key,...data}));
     const done=data=>apply(prior?{key:"adjust",ref:prior.id,value:data.value}:{key,...data});
     if (!type && !warning) return done({});
     let form=warning?`<div class="ss-warning">${warning}現在のカード情報と異なります。条件を満たす場合のみ適用してください。</div>`:"";
@@ -299,7 +578,7 @@ window.ShrinkSimulator = (() => {
     if (type==="attacker") {
       const extra=result.parts.some(p=>p.key==="mirror" && !p.ended);
       const text=extra ? "同じ１枚なら再攻撃しても半減は１回だけです。別の《銀幕の鏡壁》も適用すると、それぞれ１回ずつ半減します。"
-        : "このモンスターが攻撃を宣言した場合に適用します。攻撃終了後も半減は続きます。鏡壁が場を離れたときや、このモンスターが裏側表示になったときは「効果の変更・解除」で終了してください。";
+        : "このモンスターが攻撃を宣言した場合に適用します。攻撃終了後も半減は続きます。《銀幕の鏡壁》がフィールドを離れたときや、このモンスターが裏側表示になったときは「効果の変更・解除」で終了してください。";
       return panel(p.name,`<div class="ss-note">${text}</div>`,()=>done({}),extra?"別の１枚を適用する":"攻撃モンスターに適用する");
     } else if (type==="lp") {
       form+=group("value","《巨大化》を使う側のライフポイント",
@@ -324,20 +603,22 @@ window.ShrinkSimulator = (() => {
       done(data);
     },prior?"変更する":warning?"条件を満たすものとして適用":"適用する");
   }
+  function describeLabel(p){return fields(p,p.mode).map((f,i)=>f[0]+" "+(i?p.y:p.x)).join("、")}
+  function isVisible(p){return p.id&&!p.battle&&!p.ended&&(p.custom||p.aura||p.equip||p.turn||p.generic||p.self)}
   function activePanel() {
     const c=result.current;
-    const visible=result.parts.filter(p=>p.id && !p.ended && (p.equip||p.aura||p.turn||p.generic||p.self));
+    const visible=result.parts.filter(isVisible);
     panel("効果の変更・解除",`<div class="ss-note">条件が変わったときや、装備が外れたときに使います。入力ミスは「１つ戻す」で取り消せます。</div>`+
       visible.map(p=>{
         const action=(key,title)=>`<button data-act="${key}" data-ref="${p.id}">${title}</button>`;
-        const adjust=p.per && !p.self || p.key==="mega";
+        const adjust=p.per&&!p.self||p.key==="mega"||p.custom&&((p.aura||p.equip)&&(fields(p,p.mode).length||[34,140,165,179,220].includes(p.i)));
         const on=c.a.used.includes(p.id)||c.d.used.includes(p.id)||c.a.anchor===p.id||c.d.anchor===p.id;
         const state=p.disabled?"無効":p.paused||(p.amount!=null&&!on?"増減は反映されていません":"適用中");
-        const val=p.key==="mega"?{less:"倍",more:"半分",equal:"同じ"}[p.value]:
+        const val=p.custom?describeLabel(p):p.key==="mega"?{less:"倍",more:"半分",equal:"同じ"}[p.value]:
           p.per ? `${p.value} × ${p.per}` : "";
-        return `<div class="ss-live"><b>${p.id}　${esc(p.name)}</b>
+        return `<div class="ss-live"><b>${Math.floor(p.id)}　${esc(p.name)}</b>
           <small>${state}　${val}</small>
-          <div>${adjust?action("adjust",p.key==="mega"?"ライフ差を変更":"数を変更"):""}
+          <div>${adjust?action("adjust",p.key==="mega"?"ライフ差を変更":p.custom?"条件変更":"数を変更"):""}
           ${p.equip||p.aura?action("toggle",p.disabled?"無効を解除":"無効化"):""}
           ${p.key==="limiter"?"エンドフェイズの破壊は残ります。":p.equip?action("break","装備を破壊"):action("remove","適用終了")}</div></div>`;
       }).join(""));
@@ -346,20 +627,48 @@ window.ShrinkSimulator = (() => {
     const b=e.target.closest("button");
     if (!b||b.disabled||b.type==="submit"&&b.form) return;
     const data=b.dataset, ref=Number(data.ref);
-    if (data.era) {era=data.era;render();return;}
+    if (data.era) {era=data.era;if(target)render();return;}
     if (data.tab) {tab=data.tab;pad();return;}
-    if (data.target) return selectTarget(data.target);
-    if (data.effect) return effect(data.effect);
+    if (data.demo) {swapDemo(data.demo);drawer.scrollTop=0;return;}
+    if (data.role) {role=data.role;renderBattle();return;}
+    if (data.send) return apply({key:split?"send":"gunner",value:Number(data.send)});
+    if (data.atk) return apply({key:"field",others:[...result.current.others,Number(data.atk)]});
+    if (data.remove!=null) return apply({key:"field",others:result.current.others.filter((_,i)=>i!==Number(data.remove))});
+    if (data.change!=null) return fieldDialog(Number(data.change));
+    if (data.target) {sessions.clear();return selectTarget(data.target);}
+    if(data.pick!=null)return chooseRule(data.pick==="drain"?drainRule:byIndex.get(Number(data.pick)));
+    if (data.effect) {
+      if(locked(data.effect,result.current))return;
+      if(data.effect==="gunner" && split) {
+        return panel(gunner,amount("value","墓地へ送る枚数",3,1,3),({value})=>apply({key:"send",value}),"コストを支払う");
+      }
+      return effect(data.effect);
+    }
     if (data.example!=null) {
+      sessions.clear();
       const ex=examples[Number(data.example)];
       return replaceTarget(typeof ex.target==="string"?cards.get(ex.target):ex.target,ex.steps);
     }
     switch(data.act) {
+      case "jump":drawer.scrollTop=0;return;
+      case "add-other":return fieldDialog();
+      case "resolve":case "calculate":case "after":case "exit":return apply({key:data.act});
+      case "enter":{
+        const input=$('#ssBattle [name="enemy"]');
+        if(input){
+          if(!/^\d{1,6}$/.test(input.value.normalize("NFKC"))){input.setCustomValidity("０から９９９９９９で入力してください。");input.reportValidity();input.oninput=()=>input.setCustomValidity("");return}
+          enemy=Number(input.value.normalize("NFKC"));
+        }
+        return apply({key:"enter",role,warrior,defending,alien,opponent:enemy});
+      }
       case "choose":return choose();
       case "manual":return manual();
       case "cancel":return dialog.close();
       case "generic":dialog.close();tab="generic";pad();return;
       case "all":return allCards();
+      case "this-card":return chooseRule(byName.get(target.name));
+      case "in-battle":return openLibrary("phase");
+      case "bp":return apply({key:"bp"});
       case "active":return activePanel();
       case "adjust":{
         const part=result.parts.find(p=>p.id===ref);
@@ -380,27 +689,94 @@ window.ShrinkSimulator = (() => {
           '<button data-act="restart" class="ss-text">最初のモンスター検索に戻る</button>',
           ()=>replaceTarget(target),"このモンスターでやり直す");
       case "restart":
+        sessions.clear();
         target=result=null;
         events=[];
         tab="quick";
         dialog.close();
         drawer.scrollTop=0;
-        show(host);
+        $("#ssWork").hidden=true;
+        $("#ssStart").hidden=false;
+        $(".ss-tools [data-act=all]").disabled=false;
+        for(const el of host.querySelectorAll('[data-demo]'))el.setAttribute("aria-pressed",false);
+        $(".ss-segs").hidden=true;
+        choose(true);
         return;
       case "examples":
         return panel("裁定例を試す",replacing()+examples.map((item,i)=>`<button class="ss-example" data-example="${i}"><span>${item.label}<small>${item.detail}</small></span>${icon("arrow")}</button>`).join(""));
       case "help":
         return panel("使い方・計算根拠",`<div class="ss-help">
-          <h4>１体の攻撃力・守備力を計算</h4>
-          <p>モンスターを検索するか、元々の攻撃力・守備力を手入力します。効果を解決する順にカードをタップしてください。発動条件を満たすか、対象に取れるか、いつ適用するかはご自身で確認してください。</p>
-          <p>選択したモンスター自身の効果も、必要に応じて「対応カード」や「汎用効果」から追加します。手札や素材の数などを最初に指定した効果は、自動で計算に含めます。</p>
+          <h4>個別計算の使い方</h4>
+          <p>モンスターを検索するか、元々の攻撃力・守備力を手入力します。効果を解決する順にカードをタップしてください。チェーンの途中でカードがフィールドを離れる場合は「チェーン計算」を使います。２つの計算は別々に保持します。</p>
+          <p>選択したモンスターに専用の操作がないときは、必要に応じて「効果を検索」や「汎用効果」から追加します。手札や素材の数などを最初に指定した効果は、自動で計算に含めます。</p>
+          <h4>効果の検索</h4>
+          <p>「効果を検索」からカード名や読みを入力します。自身の効果を持つカードは計算対象に選び、フィールドの条件を設定してください。装備や全体強化は、効果を受ける側を選んでから加えます。対象が複数のときは１体ずつ計算します。</p>
+          <p>「ダメステ」は戦闘関連のカード、「固定表」は本サイトの固定一覧にも載っているカードです。「数値指定など」は元々の数値変更や入れ替えも含みます。任意効果は該当する段階で操作してください。カウンターやライフポイント、相手の数値は自動追跡しません。</p>
+          <h4>３環境での再計算</h4>
           <p>環境を切り替えると、同じ履歴で再計算します。その環境で各カードを使えるかどうかは判定しません。</p>
+          <p>《収縮》適用前の《突進》などは1402で再計算します。全体強化やガイアの自己強化は1209以降で再計算します。《巨大化》を後から装備したときの自己強化は1103・1209で再計算します。</p>
+          <p>本サイトの<a href="./shrink-recalculation.png" target="_blank" rel="noopener">《収縮》の表</a>と<a href="./megamorph-recalculation.jpg" target="_blank" rel="noopener">《巨大化》の表</a>を基準に、個別記録がない組み合わせは同種の効果から推定しています。調整中だったガイアの1103も表に沿った試算です。</p>
+          <h4>自身の効果とダメージステップ</h4>
+          <p>上部の３体は切り替えても計算を保持します。モンスター検索や裁定例で選び直すと、新しい計算を始めます。その他の例は「裁定例を試す」から選べます。</p>
+          <p>《カードガンナー》は１～３枚を選びます。墓地へ送る枚数は発動時に決まります。「発動コストの支払いと効果の解決を分ける」をオンにすると、効果の解決前に《スキルドレイン》などを適用できます。</p>
+          <p>《邪神アバター》の「？」は計算上０として扱います。他のモンスターの攻撃力は手動で追加、変更、削除します。他のモンスターの攻撃力が戦闘中に変わる場合も数値を更新してください。《邪神ドレッド・ルート》は「効果を検索」から追加し、適用順を選択できます。</p>
+          <p>ラッシュ・ライノとジェインはダメージステップ開始時、サイファー・スカウターはダメージ計算時に判定します。①②と④～⑥をそれぞれまとめて表示します。「終了」で途中の操作を省略できます。</p>
+          <h4>計算の範囲</h4>
+          <p>本サイトの各環境の裁定をもとに、１体の攻守を計算します。魔法・罠の発動制限、戦闘破壊、ダメージ、チェーン全体の自動判定は行いません。フィールドの状態や発動条件は利用者が確認してください。</p>
           <h4>効果が外れたとき</h4><p>装備の破壊や効果の適用終了は「効果の変更・解除」で記録します。計算履歴の最後の操作は「１つ戻す」で取り消せます。</p>
           <p>「汎用効果」では、指定した数値や計算方法で攻撃力・守備力を計算します。個別の裁定や盤面の変化は自動で判定しません。半分にしたときの端数は<a href="https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=11530&amp;ope=5&amp;request_locale=ja" target="_blank" rel="noopener noreferrer">公式データベース</a>に従い四捨五入します。</p>
           <h4>《銀幕の鏡壁》の計算</h4>
-          <p>このサイトの３環境の裁定に沿って、装備や固定値を含めて最後に攻撃力を半減します。再攻撃で同じ１枚を追加する必要はありません。維持コストは計算しません。</p>
+          <p>本サイトの３環境の裁定に沿って、装備や固定値を含めて最後に攻撃力を半減します。再攻撃で同じ１枚を追加する必要はありません。維持コストは計算しません。</p>
           <h4>本サイトの関連項目</h4>${[rules.add,rules.fix,rules.self,"収縮","巨大化","銀幕の鏡壁"].map(n=>link(n)).join("")}</div>`);
     }
   }
-  return {show};
+  // ２つの計算は別々に保持し、裁定から戻ったときは同じ要素を再利用する。
+  let shell, chainRoot, detailRoot, modeButtons;
+  function setMode(which){
+    const individual=which==="detail";
+    if (individual) window.ShrinkBoard.pause?.();
+    else if (dialog?.open) dialog.close();
+    chainRoot.hidden=individual;
+    detailRoot.hidden=!individual;
+    for(const button of modeButtons) button.setAttribute("aria-pressed",button.dataset.mode===which);
+    if(individual && !host)mountDetail(detailRoot);
+    const scroll=shell.closest(".site-menu__drawer");
+    if(scroll)scroll.scrollTop=0;
+  }
+  function detail(card,environment){
+    if(eras.includes(String(environment)))era=String(environment);
+    setMode("detail");
+    if(target)render();
+    const name=typeof card==="string"?card:card?.name;
+    if(name && name!==target?.name) swapDemo(name);
+    if(!dialog.open)modeButtons[1].focus({preventScroll:true});
+  }
+  function show(root){
+    if(shell){
+      if(dialog?.open)dialog.close();
+      root.replaceChildren(shell);
+      return;
+    }
+    shell=document.createElement("div");
+    shell.innerHTML=`<div id="ssModes" role="group" aria-label="計算方法">
+      <button type="button" data-mode="chain" aria-controls="ssChain" aria-pressed="true">チェーン計算</button>
+      <button type="button" data-mode="detail" aria-controls="ssDetail" aria-pressed="false">個別計算・ダメステ</button>
+    </div>
+    <div id="ssChain"></div>
+    <div id="ssDetail" hidden></div>`;
+    root.replaceChildren(shell);
+    chainRoot=shell.querySelector("#ssChain");
+    detailRoot=shell.querySelector("#ssDetail");
+    modeButtons=shell.querySelectorAll("#ssModes button");
+    for(const b of modeButtons)b.addEventListener("click",()=>setMode(b.dataset.mode));
+    window.ShrinkBoard.show(chainRoot);
+    // 別ページに移った時点でチェーンの再生を止め、戻るまで状態を維持する。
+    const pages=root.closest("#menuPageBody");
+    if(pages) new MutationObserver(()=>{
+      if(pages.contains(shell))return;
+      window.ShrinkBoard.pause?.();
+      if(dialog?.open)dialog.close();
+    }).observe(pages,{childList:true});
+  }
+  return {show,detail};
 })();

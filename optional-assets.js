@@ -53,15 +53,17 @@
     root.setAttribute('aria-busy', 'true');
     root.innerHTML = '<p role="status">収縮ちゃんを読み込んでいます…</p>';
     try {
-      const [css, cards, engine, ui] = Array.from(
+      const [css, cards, engine, chain, board, ui] = Array.from(
         document.querySelectorAll('meta[data-feature="simulator"]'), node => node.dataset.offlineOptional
       );
-      if (!css || !cards || !engine || !ui) throw new Error('simulator');
+      if (!css || !cards || !engine || !chain || !board || !ui) throw new Error('simulator');
       await Promise.all([
         load(css),
         load(cards, () => window.ShrinkCards),
         load(engine, () => window.ShrinkEngine)
       ]);
+      await load(chain, () => window.ShrinkChain);
+      await load(board, () => window.ShrinkBoard);
       await load(ui, () => window.ShrinkSimulator);
       if (root.isConnected) window.ShrinkSimulator.show(root);
     } catch {
