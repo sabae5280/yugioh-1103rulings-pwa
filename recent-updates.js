@@ -1,4 +1,9 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-02","batch":"2027-01-02-v657","implementer":"Codex","card":"ボタニティ・ガール","change":"カード追加","summary":"守備力１０００以下の植物族を手札に加える効果と発動タイミング。"},
+  {"date":"2027-01-02","batch":"2027-01-02-v657","implementer":"Codex","card":"ポリノシス","change":"カード追加","summary":"植物族をリリースして無効にできる発動・召喚の範囲。"},
+  {"date":"2027-01-02","batch":"2027-01-02-v657","implementer":"Codex","card":"ロードポイズン","change":"カード追加","summary":"戦闘で破壊された場合の強制発動と特殊召喚できる植物族。"},
+  {"date":"2027-01-02","batch":"2027-01-02-v657","implementer":"Codex","card":"棘の壁","change":"カード追加","summary":"戦闘の巻き戻しで植物族が攻撃対象に選ばれた場合の発動例を掲載。","qaIds":["R-V65704Q1"]},
+  {"date":"2027-01-02","batch":"2027-01-02-v657","implementer":"Codex","card":"トレード・イン","change":"カード追加","summary":"レベル８のモンスターを捨てるコストと２枚ドローするための条件。"},
   {"date":"2027-01-02","batch":"2027-01-02-v656","implementer":"Codex","card":"ダメージステップ表","change":"戦闘破壊の処理を整理","summary":"④の《群雄割拠》《御前試合》の適用と、⑥に発動する効果を整理。《ジュラック・グアイバ》と《ＢＦ－蒼炎のシュラ》の発動条件を１１例で比較。","menuPage":"damageStep"},
   {"date":"2027-01-02","batch":"2027-01-02-v656","implementer":"Codex","card":"ジュラック・グアイバ","change":"Q&A追加・修正","summary":"戦闘破壊の判定と⑥の発動、デッキに戻った自身の特殊召喚、無効と破壊の扱いを整理。","qaIds":["R-DLGC4OVX","R-V65601Q1","R-JG7W4D29","R-V65601Q2","R-V65601Q3","R-I0DSU2RO","R-NXTA1NNN"]},
   {"date":"2027-01-02","batch":"2027-01-02-v656","implementer":"Codex","card":"カオスポッド","change":"Q&A修正","summary":"⑤の処理後にデッキに残った《ジュラック・グアイバ》を特殊召喚できる例を追記。","qaIds":["R-QE61SRHK"]},
