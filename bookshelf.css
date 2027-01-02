@@ -120,8 +120,8 @@
   .bs-bay:last-child .bs-volume:is([data-book="wiki"],[data-book="official"]) .bs-cover { display:flex; }
 }
 @container (min-width: 790px) {
-  #eventBookshelf .bs-bay:nth-child(2) .bs-volume:not([data-book="j8XR5"]), #eventBookshelf .bs-bay:first-child .bs-volume[data-book="Wy098"] { width:calc(var(--size) + 138px); }
-  .bs-bay:nth-child(2) .bs-volume .bs-cover, .bs-bay:first-child .bs-volume[data-book="Wy098"] .bs-cover { display:flex; }
+  #eventBookshelf .bs-bay:first-child .bs-volume[data-book="Wy098"] { width:calc(var(--size) + 138px); }
+  .bs-bay:first-child .bs-volume[data-book="Wy098"] .bs-cover { display:flex; }
 }
 #eventBookshelf .bs-lamp,.bs-astrolabe { position:relative; flex-shrink:0; width:clamp(54px,12cqw,100px); height:50%; margin-bottom:2px; }
 #eventBookshelf .bs-lamp span {
@@ -503,7 +503,18 @@ html.bs-reading-open,html.bs-reading-open body { overflow:hidden; }
     100% { clip-path:inset(96% 0 0); opacity:0 }
   }
 }
-@container (min-width:570px) and (max-width:845px) {
-  #eventBookshelf .bs-bay:nth-child(2) .bs-volume:not([data-book="j8XR5"]) { width:var(--size) }
-  #eventBookshelf .bs-bay:nth-child(2) .bs-volume:not([data-book="j8XR5"]) .bs-cover { display:none }
+/* 1209の3冊とその他の2冊を、照明と一緒に棚に収める。 */
+@container (max-width:490px) {
+  .bs-case .bs-bay:nth-child(2) .bs-row { gap:2cqw }
+  #eventBookshelf .bs-lamp { width:clamp(40px,12cqw,54px); margin-left:0 }
+  #eventBookshelf .bs-bay:nth-child(2) .bs-volume:not([data-book="j8XR5"]) { --size:clamp(28px,9.8cqw,46px) }
+  #eventBookshelf .bs-bay:nth-child(2) .bs-volume[data-book="j8XR5"] { --faceW:clamp(74px,24cqw,118px); margin-inline:1cqw }
+}
+@container (min-width:830px) {
+  #eventBookshelf .bs-bay:nth-child(2) .bs-volume[data-bs-env="1209"] {
+    width:calc(var(--size) + min(11cqw, 138px));
+  }
+  .bs-bay:nth-child(2) .bs-volume[data-bs-env="1209"] .bs-cover {
+    display:flex; padding-inline:10px 7px;
+  }
 }

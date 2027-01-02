@@ -1,4 +1,5 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-02","batch":"2027-01-02-v660","implementer":"Codex","card":"リンク集","change":"熱波亭の追加と大会の並び替え","summary":"1209環境の先頭に熱波亭を追加しました。大会と主催者のX、note、YouTubeを本から開けます。1103環境では難波レガCSの次に平成遊戯CS、群馬亭が並びます。","menuPage":"links"},
   {"date":"2027-01-02","batch":"2027-01-02-v659","implementer":"Codex","card":"ダメージステップ表","change":"戦闘破壊の身代わりを分類","summary":"③－ⅴで身代わりの適用を決めます。グループAは④の冒頭に素材を取り除き、グループBは⑥の冒頭にカードを墓地へ送るなどの処理を行います。","menuPage":"damageStep"},
   {"date":"2027-01-02","batch":"2027-01-02-v659","implementer":"Codex","card":"ツール","change":"背景と選択画面を変更","summary":"木目の上で七つ道具が動きます。ひし形でツールを選ぶと、上の円に画像と名前が表示されます。エンドフェイズ自動処理は実装予定です。","menuPage":"tools"},
   {"date":"2027-01-02","batch":"2027-01-02-v659","implementer":"Codex","card":"【カオスドラゴン】","change":"監修者を募集","summary":"1209環境の監修者を募集しています。バナーに《ライトパルサー・ドラゴン》を使用しました。","menuPage":"credits","credit":"1209-chaos-dragon"},

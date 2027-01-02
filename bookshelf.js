@@ -11,6 +11,7 @@
   // reports, videos, related. The last five are URLs. Leave unknown values out.
   // Only add a quote once supplied by its author.
   const profiles = {
+    'DoAx6': {"name":"ヒカリネット","role":"主催","portrait":"./images/events/yphikarinet.jpeg","x":"https://x.com/yphikarinet","color":"#a33125","social":"https://x.com/neppatei1209","icon":"./images/events/neppatei1209.jpeg","eventNote":"https://note.com/neppatei1209","videos":"https://www.youtube.com/@neppatei1209"},
     'gVnfo': {"name":"れあ","role":"主催","portrait":"./images/events/x-hanauta4.webp","x":"https://x.com/hanauta4","color":"#6d3966","social":"https://x.com/grimoire_cs","icon":"./images/events/x-grimoire_cs.webp","eventNote":"https://note.com/grimoire_cs","videos":"https://www.youtube.com/@GrimoCS","eventLinks":"https://lit.link/gurimocs"},
     'Q8VSz': {"name":"@16gateball","role":"主催","portrait":"./images/events/x-16gateball.webp","x":"https://x.com/16gateball","color":"#872e26","social":"https://x.com/CSygoheisei","icon":"./images/events/x-CSygoheisei.webp","noSuffix":true,"bio":"運営　ひょうはく氏"},
     '66Azh': {"name":"OVERSEAS","role":"主催店舗","portrait":"./images/events/x-overseas_ueno.webp","x":"https://x.com/overseas_ueno","color":"#31567d","social":"https://x.com/overseas_event","icon":"./images/events/x-overseas_event.webp","noSuffix":true},
@@ -73,6 +74,7 @@
     PGKbY:{location:'東京都渋谷区',results:'https://x.com/PZFace/status/2103820758862675970',rules:'2011年選考会形式（開催例）',related:'https://tonamel.com/competition/DAgsP'},
     '0Q3Oo':{location:'青森県弘前市・五所川原市'},
     TGuqD:{results:'https://x.com/ayumirrorforce/status/2109515924688846939'},
+    DoAx6:{location:'神奈川県',resultsLabel:'過去の大会結果（LIMITED）',results:'https://note.com/neppatei1209/n/n857873c27dd6'},
     MFVsa:{location:'東京都墨田区'},
     j8XR5:{location:'東京都渋谷区',reports:'https://note.com/sabae5280/n/ne82d700ebea4',venue:'渋谷区本町コミュニティセンター（開催実績）',related:'https://tonamel.com/competition/CJgnT'},
     PqgkD:{env:'2015 XCG',group:'2015 XCG',intro:'OCG × TCG',location:'東京・大阪',related:'https://note.com/41y/n/n6245931c8a5c'}
@@ -324,6 +326,7 @@
     button.style.setProperty('--binding',b.color);
     button.style.setProperty('--cut', [5,12,2,8,1,1,11,0,5,1,2,5,6,1,0][b.order%15]+'%');
     button.dataset.book = b.id;
+    if (b.row < 2) button.dataset.bsEnv = b.env;
     button.setAttribute('aria-haspopup','dialog');
     button.setAttribute('aria-label',b.title + (b.name ? '　'+(b.kind?'著者':b.role || '運営')+'：'+b.name+suffix(b) : '')+'を開く');
     // Only these volumes can display a front cover alongside the spine.
@@ -411,7 +414,7 @@
     const rules = facts([['採用ルール',!few && b.rules],['特殊規定',b.variants],['初参加・復帰',b.beginners],['貸出デッキ',b.rental],['特徴',b.features]]);
     if (info || rules) spreads.push([info && head('開催情報')+info, rules && head('大会の特徴')+rules].filter(Boolean));
     const profile = (b.quote ? head(b.kind ? '著者からのひとこと':'主催者からのひとこと')+para(b.quote):'')+para(b.bio);
-    const history = link('過去の大会結果',b.results)+link('入賞デッキレシピ',b.recipes)+link('大会レポート',b.reports)+
+    const history = link(b.resultsLabel || '過去の大会結果',b.results)+link('入賞デッキレシピ',b.recipes)+link('大会レポート',b.reports)+
       link('配信・対戦動画',b.videos)+link(b.kind || b.related?.startsWith('https://note.com/') ? '関連記事' : '開催例を見る',b.related);
     const decks = b.decks?.map(([title,key]) => `<a href="#credit=${escape(key)}" data-bs-deck="${escape(key)}">${escape(title)}<span aria-hidden="true">›</span></a>`).join('') || '';
     const background = [b.other,b.mini].filter(Boolean).map(p=>identify(p)+contact(p)).join('');
