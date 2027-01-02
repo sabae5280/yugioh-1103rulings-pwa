@@ -1,4 +1,8 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-02","batch":"2027-01-02-v658","implementer":"Codex","card":"ダメージステップ表","change":"掲載例と操作ボタンを追加","summary":"発動できる範囲を示す４列に４８枚を掲載。①〜⑥の追加誘発をカードの重なりで示し、タップでチェーンごとの処理を確認できるようにしました。","menuPage":"damageStep"},
+  {"date":"2027-01-02","batch":"2027-01-02-v658","implementer":"Codex","card":"ツール","change":"選択画面を変更","summary":"ひし形をタップすると円の中に選んだツールが表示されます。円の中か同じひし形をもう一度タップすると開きます。","menuPage":"tools"},
+  {"date":"2027-01-02","batch":"2027-01-02-v658","implementer":"Codex","card":"【暗黒界】","change":"バナー追加","summary":"1209環境の暗黒界に４枚のバナーを追加。アライブHEROとともに監修者の募集を表示します。","menuPage":"credits","credit":"1209-darkworld"},
+  {"date":"2027-01-02","batch":"2027-01-02-v658","implementer":"Codex","card":"【アライブHERO】","change":"募集表示を変更","summary":"1209環境のバナー全体を暗くし、中央に「監修者募集中」と表示します。","menuPage":"credits","credit":"1209-alive-hero"},
   {"date":"2027-01-02","batch":"2027-01-02-v657","implementer":"Codex","card":"ボタニティ・ガール","change":"カード追加","summary":"守備力１０００以下の植物族を手札に加える効果と発動タイミング。"},
   {"date":"2027-01-02","batch":"2027-01-02-v657","implementer":"Codex","card":"ポリノシス","change":"カード追加","summary":"植物族をリリースして無効にできる発動・召喚の範囲。"},
   {"date":"2027-01-02","batch":"2027-01-02-v657","implementer":"Codex","card":"ロードポイズン","change":"カード追加","summary":"戦闘で破壊された場合の強制発動と特殊召喚できる植物族。"},

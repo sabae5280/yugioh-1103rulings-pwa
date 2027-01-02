@@ -64,6 +64,11 @@
     title.querySelector('.archive-title-fallback').hidden = false;
   });
   let run = 0;
+  function sizeDock() {
+    const style = getComputedStyle(hero);
+    const scale = parseFloat(style.minWidth) / parseFloat(style.width);
+    if (Number.isFinite(scale) && scale > 0) hero.style.setProperty('--dock-scale', scale);
+  }
   async function reveal() {
     const token = ++run;
     title.classList.remove('circular');
@@ -73,8 +78,9 @@
     if (token !== run) return;
     html.classList.remove('title-entry');
     if (quiet.matches || location.hash || title.classList.contains('no-art')) return;
-    void title.offsetWidth;
     title.classList.add('circular');
+    sizeDock();
+    window.addEventListener('resize', sizeDock);
   }
   // Hidden banners lose their CSS animations. Commit the docked state before
   // leaving home so reopening it never starts another reveal.
@@ -83,6 +89,8 @@
     ++run;
     html.classList.remove('title-entry');
     title.classList.remove('circular');
+    hero.style.removeProperty('--dock-scale');
+    window.removeEventListener('resize', sizeDock);
     hero.removeEventListener('animationend', ended);
     hero.removeEventListener('animationcancel', ended);
     document.removeEventListener('gb-leave-home', stop);

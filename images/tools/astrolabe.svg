@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-200 -200 400 400" fill="none">
+ <defs>
+  <linearGradient id="met" x2=".3" y2="1">
+   <stop stop-color="#fafcff"/><stop offset=".22" stop-color="#9cacbc"/><stop offset=".41" stop-color="#ffffff"/><stop offset=".59" stop-color="#55728c"/><stop offset=".8" stop-color="#e0efff"/><stop offset="1" stop-color="#426479"/>
+  </linearGradient>
+  <linearGradient id="gold" x2=".4" y2="1">
+   <stop stop-color="#b08747"/><stop offset=".23" stop-color="#fff0bb"/><stop offset=".42" stop-color="#b17a3f"/><stop offset=".65" stop-color="#fff3ca"/><stop offset=".97" stop-color="#9e7036"/>
+  </linearGradient>
+  <linearGradient id="gem" x2=".2" y2="1">
+   <stop stop-color="#063e9a"/><stop offset=".32" stop-color="#08ceff"/><stop offset=".55" stop-color="#b1ffff"/><stop offset=".7" stop-color="#1398ff"/><stop offset="1" stop-color="#0a3155"/>
+  </linearGradient>
+  <g id="wing" stroke-linejoin="round">
+   <path d="M0 -183 Q16 -193 34 -180 Q49 -169 77 -163 Q67 -158 48 -166 Q22 -179 14 -164 L0 -155Z" fill="url(#met)" stroke="#486c8a" stroke-width="1.2"/>
+   <path d="M10 -178 C37 -195 60 -152 71 -171 C73 -184 50 -181 58 -172 Q61 -170 62 -174 M21 -182 C34 -201 53 -167 36 -170 C28 -172 31 -179 35 -176 M22 -176 Q59 -163 91 -151" stroke="#63482c" stroke-width="3.1"/>
+   <path d="M10 -178 C37 -195 60 -152 71 -171 C73 -184 50 -181 58 -172 Q61 -170 62 -174 M21 -182 C34 -201 53 -167 36 -170 C28 -172 31 -179 35 -176 M22 -176 Q59 -163 91 -151" stroke="url(#gold)" stroke-width="2.1"/>
+  </g>
+  <g id="crest">
+   <use xlink:href="#wing"/><use xlink:href="#wing" transform="scale(-1 1)"/>
+   <path d="M0 -199L11 -184L27 -175L10 -165L0 -152L-10 -165L-27 -175L-11 -184Z" fill="url(#met)" stroke="#31526b" stroke-width="1.2"/>
+   <path d="M0 -194L17 -175L0 -157L-17 -175Z" fill="#254368" stroke="url(#gold)" stroke-width="3"/>
+   <path d="M0 -188L10 -175L0 -162L-10 -175Z" fill="url(#gem)" stroke="#e8ffff" stroke-width="1.2"/>
+  </g>
+  <g id="point">
+   <path d="M0 -192L10 -176L0 -161L-10 -176Z" fill="url(#met)" stroke="#635030" />
+   <path d="M0 -188L6 -176L0 -166L-6 -176Z" fill="url(#gem)" stroke="url(#gold)" stroke-width="2"/>
+  </g>
+ </defs>
+ <circle r="178" stroke="#315471" stroke-width="8"/>
+ <circle r="178" stroke="url(#met)" stroke-width="6"/>
+ <circle r="174" stroke="url(#gold)" stroke-width="2.8"/>
+ <circle r="170" stroke="#04377b" stroke-width="6"/>
+ <circle r="170" stroke="url(#gem)" stroke-width="4"/>
+ <circle r="166" stroke="url(#met)" stroke-width="5"/>
+ <circle r="163" stroke="url(#gold)" stroke-width="1.5"/>
+ <circle r="184" stroke="#9f7d48" stroke-width="1" stroke-dasharray="1 4.78"/>
+ <circle r="187" stroke="#ffedc5" stroke-width="1" stroke-dasharray="55 18.435"/>
+ <circle r="161" stroke="#edfaff" stroke-opacity=".65"/>
+ <use xlink:href="#point" transform="rotate(45)"/><use xlink:href="#point" transform="rotate(-45)"/>
+ <use xlink:href="#point" transform="rotate(135)"/><use xlink:href="#point" transform="rotate(-135)"/>
+ <use xlink:href="#crest"/><use xlink:href="#crest" transform="rotate(180)"/>
+</svg>

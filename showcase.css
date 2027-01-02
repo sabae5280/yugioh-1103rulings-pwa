@@ -141,7 +141,7 @@ html[data-theme="light"] #supervisorShowcase {
 }
 .showcase-art img { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
 .showcase-art.credit-recruiting::after {
-  content:'監修協力者募集中'; position:absolute; inset:0; display:grid; place-items:center;
+  content:attr(data-recruiting); position:absolute; inset:0; display:grid; place-items:center;
   color:#fff; background:#020e1db3; font:750 clamp(10px,9cqi,34px)/1.4 system-ui,sans-serif;
   text-shadow:0 2px 5px #000; letter-spacing:.04em; white-space:nowrap;
 }

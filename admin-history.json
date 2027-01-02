@@ -1,6 +1,34 @@
 {
-  "sourceCommit": "4b3de25ce7f0b6731c79d37cd7405d9eacf85944",
+  "sourceCommit": "8827b7f389ac6d738d8dce3fa928b9506eb72228",
   "entries": [
+    {
+      "sha": "8827b7f389ac6d738d8dce3fa928b9506eb72228",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2027-01-02T04:54:51Z",
+      "date": "2027-01-02T04:54:51Z",
+      "message": "v657 《棘の壁》《トレード・イン》など５枚と戦闘の巻き戻しのQ&Aを追加\n\n実装担当：Codex\n変更内容：《ボタニティ・ガール》《ポリノシス》《ロードポイズン》《棘の壁》《トレード・イン》の画像・概要・収録版・英語版・効果タグを追加。《棘の壁》に《ロードポイズン》の特殊召喚を例にしたQ&Aを掲載。",
+      "files": [
+        "admin-history.json",
+        "card-306-028.webp",
+        "card-crms-jp079.webp",
+        "card-csoc-jp027.webp",
+        "card-csoc-jp074.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-spells.js",
+        "card-english-traps.js",
+        "card-margins.js",
+        "card-sd13-jp018.webp",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-update-v657.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "4b3de25ce7f0b6731c79d37cd7405d9eacf85944",
       "author": "sabae5280",

@@ -10,6 +10,7 @@ function el(tag,txt,cls){
 function action(label,fn,cls){const b=el('button',label,cls);b.onclick=fn;return b;}
 const phaseTitles=['Ⓢ スタートステップ','⓪ バトルステップ・待機','⓪－ⅰ 攻撃宣言時','⓪－ⅱ 攻撃宣言後','① ダメージステップ開始時','② ダメージ計算前','③ ダメージ計算時','④ ダメージ計算後','⑤ 戦闘結果解決時','⑥ ダメージステップ終了時','⑦ エンドステップ'];
 const phases=[1,2,2,2,2,3,4,5,5,5,6,6,6,6,6,7,7,7,7,7,0,0,8,9,9,9,10];
+const phaseShortcuts=all('.phaseStrip [data-jump]');
 const jumpers=all('nav [data-jump]'), heads=sheet.querySelector('.columns');
 const grids=all('.grid',sheet), rows=all('.groups[data-row]',sheet);
 const timingNames=['攻撃宣言前の選択','攻撃条件・永続効果','誘発効果','TPの発動例','NTPの発動例','フリータイミング','表にする前','ⅰ 表側表示にする','ⅰ 攻撃力の変動','ⅱ 計算前フリータイミング','ⅰ 効果処理','ⅱ 攻守確定','ⅲ ダメージ確定','ⅳ ダメージ発生','ⅴ 戦闘破壊確定','制限・発動フラグ・身代わり','ダメージを与えた時','ダメージを受けた時など','戦闘を行った後','自壊・連続攻撃など','開始直後','最初の攻撃宣言前','リバース・戦闘後','破壊した側','破壊された側','関連する処理','交代・破壊など'];
@@ -27,6 +28,7 @@ const category={
  U:['身代り','身代わりの処理'],O:['処理','効果の処理']
 };
 const hitList=catalog.map(()=>[]);
+const sequenceHits=new Map();
 // Match the chart's reading order even when a new category was appended later.
 const displayOrder=rows.flatMap(row=>rowGroups[row.dataset.row]);
 for(const k of [...displayOrder,...groups.map((_,k)=>k).filter(k=>!groupRows.has(k))]){
@@ -45,6 +47,7 @@ function effectCaption(code){
 const isResponse=t=>'RCKS'.includes(t);
 const shortRange=k=>['①～③－ⅰ','Ⓢ～②・⑦','直接チェーン','直接チェーン','新たに誘発','Ⓢ・⓪・⑦'][k-81];
 function timing(k,id){
+ if(sequenceHits.has(k))return sequenceHits.get(k).at+' 追加誘発';
  if(k===93)return '①～③－ⅰ';
  if(k===25||k===26)return [106,110].includes(id)?'①～③－ⅰ':id===108?'②':'①～②';
  if(!groupRows.has(k))return shortRange(k);
@@ -74,7 +77,7 @@ function refresh(){
  for(const rail of rails){
    const available=(rect(rail.parentNode).bottom-topMargin())/scale;
    const k=+rail.querySelector('.stack').dataset.group;
-   rail.classList.toggle('compact',available<[330,520,520,760][k-81]);
+   rail.classList.toggle('compact',available<[680,950,1160,1010][k-81]);
  }
  const here=$('here');
  const inOverview=rect(sheet).top>rect(viewport).top+2;
@@ -87,10 +90,22 @@ function refresh(){
  jumpers.forEach((b,i)=>{
    const on=i===active && mode!=='fit' && !inOverview;
    b.classList.toggle('selected',on);
+   if(i>=4 && i<=9){
+     const control=phaseShortcuts[i-4];
+     if(on)control.setAttribute('aria-current','step');else control.removeAttribute('aria-current');
+   }
    if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
  });
 }
 function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(refresh);}}
+// Several timings share the same maximum scroll offset near the end of the chart.
+window.savedRow=()=>pin?.row;
+window.restoreRow=row=>{
+ if(rowByNum(row)){
+   pin={row,y:viewport.scrollTop};
+   refresh();
+ }
+};
 window.manualJump=id=>{
  const phase=jumpers.findIndex(b=>b.dataset.jump===id);
  pin={row:rowNum(rows.find(r=>phases[rowNum(r)]===phase)),y:viewport.scrollTop};
@@ -227,11 +242,29 @@ window.decoratePreview=(k,id)=>{
 function highlightedPhases(k,id){
  if(k===81)return [4,5,6];
  if(k===82)return [0,1,2,3,4,5,10];
- if(k===93)return '①～③－ⅰ';
+ if(k===93)return [4,5,6];
  if(k===25||k===26)return [106,110].includes(id)?[4,5,6]:id===108?[5]:[4,5];
  return [];
 }
 const cardsIndex=catalog.flatMap((c,i)=>c&&hitList[i].length?[{id:i,keys:[c.name,...(chartReadings[i]||[])].flat().filter(Boolean).map(normalize)}]:[]);
+// Index the examples alongside regular hits without copying full card records.
+window.registerDamageSequence=(button,at,title,refs)=>{
+ const k=groups.length+sequenceHits.size;
+ sequenceHits.set(k,{button,at,title});
+ for(const ref of refs){
+   let id=ref;
+   if(Array.isArray(ref)){
+     const [name,image,reading,en]=ref;
+     id=catalog.findIndex(c=>c?.name===name);
+     if(id<0){
+       id=catalog.push({name,image:'./'+image,directArt:true})-1;
+       hitList[id]=[];
+       cardsIndex.push({id,keys:[name,reading,en].map(normalize)});
+     }
+   }
+   if(!hitList[id].includes(k))hitList[id].push(k);
+ }
+};
 function normalize(value){
  return String(value).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-96)).replace(/[\s・《》.－‐−―、'’!-]/gu,'');
 }
@@ -261,6 +294,12 @@ let selectedId=null,cursor=-1;
 function goTo(k,id){
  closeDialogs();
  cursor=hitList[id].indexOf(k);
+ if(sequenceHits.has(k)){
+   const {button}=sequenceHits.get(k);
+   jumpNode(button);
+   window.manualJump(phaseShortcuts[Number(button.dataset.example)-1].dataset.jump);
+   return;
+ }
  const place=locateNode(k,id);
  const phase=!groupRows.has(k)?[4,5,4,4,7,0][k-81]:undefined;
  jumpNode(place,phase);
@@ -282,6 +321,10 @@ function resetHits(){
 }
 function paint(id){
  for(const k of hitList[id]){
+   if(sequenceHits.has(k)){
+     sequenceHits.get(k).button.classList.add('searchHit');
+     continue;
+   }
    const holder=sheet.querySelector('.group[data-group="'+k+'"], .stack[data-group="'+k+'"]');
    holder?.classList.add('lit');
    let n=locateNode(k,id);
@@ -293,6 +336,7 @@ function paint(id){
      }
    }
    n?.classList.add('searchHit');
+   for(const other of all('.specifiedCards .art[data-group="'+k+'"][data-card="'+id+'"]',sheet))other.classList.add('searchHit');
    if(groupRows.has(k))rowByNum(groupRows.get(k)).classList.add('matchedRow');
    const covered=highlightedPhases(k,id);
    if(covered.length)for(const row of rows){
@@ -363,8 +407,9 @@ function showMatches(){
  const body=$('occurrences');body.replaceChildren();
  for(const k of hitList[id]){
    const line=el('div',undefined,'occur');
-   const label=timing(k,id)+'　'+groups[k][1]+(window.damageFlagsFor(k,id).length||k===91?'　※':'');
-   const detail=action(label+' ›',()=>openCard(k,itemFor(k,id)));
+   const seq=sequenceHits.get(k);
+   const label=timing(k,id)+'　'+(seq?seq.title:groups[k][1]+(window.damageFlagsFor(k,id).length||k===91?'　※':''));
+   const detail=action(label+' ›',()=>seq?seq.button.click():openCard(k,itemFor(k,id)));
    detail.setAttribute('aria-haspopup','dialog');
    const jump=action('表へ',()=>goTo(k,id));
    jump.setAttribute('aria-label',label+'の位置へ');

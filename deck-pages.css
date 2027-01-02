@@ -81,7 +81,7 @@
   border-radius: 6px;
 }
 .credit-recruiting::after {
-  content: "監修協力者募集中";
+  content: attr(data-recruiting);
   position: absolute;
   inset: 0;
   display: grid;
@@ -98,23 +98,3 @@
 
 .credit-recruiting img { aspect-ratio:16/9; object-fit:cover; object-position:center 39%; }
 .credit-art.credit-recruiting img { aspect-ratio:16/9; object-fit:cover; object-position:center 39%; }
-
-/* アライブHEROの募集表示は絵柄の黒い帯に合わせる。 */
-body .credit-recruiting:has(> img[src*="/alive-hero-1209-"])::after {
-  inset: auto auto 0 0;
-  height: 15%;
-  width: 46%;
-  background: none;
-  color: white;
-  font-size: clamp(8px, 4.8cqi, 40px);
-  font-weight: 900;
-  letter-spacing: .02em;
-  white-space: nowrap;
-  text-shadow: 0 1px 3px #000, 0 0 4px #000;
-}
-body .credit-recruiting:has(> img[src*="/alive-hero-1209-2"])::after {
-  left: auto;
-  right: 0;
-  transform: rotate(-8deg);
-  transform-origin: bottom left;
-}

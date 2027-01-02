@@ -80,7 +80,7 @@
         button.setAttribute('aria-label', name.textContent + '　' + person.speaker);
         const art = document.createElement('span');
         art.className = 'showcase-art';
-        if (person.recruiting) art.classList.add('credit-recruiting');
+        directory.markRecruiting(art, person);
         art.append(image);
         button.append(art, name);
         button.onclick = () => directory.open(person);
@@ -122,7 +122,7 @@
   let currentEra, items, selected, art;
   let onScreen = false, captionOnScreen = false;
   let playing = !reduce.matches, timer = 0, frame = 0, autoFrame = 0;
-  let position = 0, destination = 0, drag, suppressClick = false;
+  let position = 0, destination = 0, drag, suppressClick = false, coasting = false;
   let phase = 0;
   const cells = new Map();
   const active = () => onScreen && tiers.hidden && !document.hidden;
@@ -181,7 +181,7 @@
       if (cell.preview !== person.preview) {
         cell.preview = person.preview;
         el.dataset.key = person.key;
-        image.parentElement.classList.toggle('credit-recruiting', Boolean(person.recruiting));
+        directory.markRecruiting(image.parentElement, person);
         image.fetchPriority = i === 0 ? 'auto' : 'low';
         image.alt = person.title;
         setPreview(image, person);
@@ -221,6 +221,7 @@
     pauseAuto();
     cancelAnimationFrame(frame);
     frame = 0;
+    coasting = false;
   }
 
   // Manual selection rests for five seconds. Autoplay draws only while visible,
@@ -253,12 +254,17 @@
     else autoFrame = requestAnimationFrame(move);
   }
 
-  function settle(to) {
+  function settle(to, speed = 0) {
     stop();
     destination = to;
     const start = performance.now();
     const from = position;
-    const duration = 235 + Math.min(2, Math.abs(to - from)) * 68;
+    // Match the start of the cubic ease-out to the finger's speed in decks/ms.
+    const distance = Math.abs(to - from);
+    coasting = speed > 0;
+    const duration = coasting
+      ? Math.min(2900, Math.max(320, 3 * distance / speed))
+      : 235 + Math.min(2, distance) * 68;
     function animate(now) {
       const t = reduce.matches ? 1 : Math.min(1, Math.max(0, now - start) / duration);
       const progress = 1 - (1 - t) ** 3;
@@ -267,6 +273,7 @@
       if (t < 1) frame = requestAnimationFrame(animate);
       else {
         frame = 0;
+        coasting = false;
         position = destination = wrap(to, items.length);
         draw();
         schedule(5000);
@@ -321,7 +328,7 @@
     showTiers(!tiers.hidden);
   }
 
-  const step = by => settle(destination + by);
+  const step = by => settle((coasting ? Math.round(position) : destination) + by);
   prev.onclick = () => step(-1);
   next.onclick = () => step(1);
   open.onclick = () => {
@@ -349,35 +356,61 @@
   // Let vertical swipes scroll the page; capture only a horizontal gesture.
   stage.onpointerdown = event => {
     if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    const interrupted = coasting;
     stop();
-    suppressClick = false;
+    suppressClick = interrupted;
     drag = { id:event.pointerId, x:event.clientX, y:event.clientY, from:position,
-      pitch:Math.max(68, stage.clientWidth * .35) };
+      pitch:Math.max(68, stage.clientWidth * .35), samples:[{ x:event.clientX, t:event.timeStamp }] };
   };
+  // As in the card museum, use only the final 100 ms and discount a pause
+  // before lift-off. Record the last touch even between animation frames.
+  function sample(event) {
+    const { samples, from, x, pitch } = drag;
+    position = from + (x - event.clientX) / pitch;
+    if (samples[samples.length - 1].x === event.clientX) return;
+    samples.push({ x:event.clientX, t:event.timeStamp });
+    while (samples.length > 2 && event.timeStamp - samples[1].t >= 100) samples.shift();
+  }
   stage.onpointermove = event => {
     if (drag?.id !== event.pointerId) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (!drag.horizontal) {
       if (Math.hypot(dx,dy) < 6) return;
       suppressClick = true;
-      if (Math.abs(dy) > Math.abs(dx)) { stopDrag(); schedule(); return; }
+      if (Math.abs(dy) > Math.abs(dx)) { stopDrag(); settle(Math.round(position)); return; }
       drag.horizontal = true;
       stage.setPointerCapture(event.pointerId);
       stage.classList.add('dragging');
     }
-    position = drag.from - dx / drag.pitch;
+    sample(event);
     if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(); });
   };
   function release(event) {
     if (event.pointerId !== drag?.id) return;
     if (!drag.horizontal) {
-      // Keep a stopped banner in place on a tap or when the browser takes over scrolling.
+      // A tap while coasting stops the shelf without opening an unintended profile.
       stopDrag();
-      schedule();
+      if (suppressClick) settle(Math.round(position));
+      else schedule();
+      return;
+    }
+    const ended = event.type === 'pointerup';
+    if (ended) sample(event);
+    const { samples, pitch } = drag;
+    const first = samples[0], last = samples[samples.length - 1];
+    const fresh = Math.max(0, Math.min(1, 1 - (event.timeStamp - last.t - 60) / 120));
+    const velocity = (first.x - last.x) * fresh / (pitch * Math.max(15, last.t - first.t));
+    const speed = Math.min(.024, Math.abs(velocity));
+    if (ended && !reduce.matches && speed >= .0012) {
+      // These banners are wider and fewer than the cards. Coast a little less
+      // and avoid a full revolution through the same decks on one swipe.
+      const distance = Math.min(items.length - 1, speed * (625 + Math.min(300, speed * 17000)));
+      stopDrag();
+      settle(Math.round(position + Math.sign(velocity) * distance), speed);
       return;
     }
     let to = Math.round(position);
-    if (event.type === 'pointerup' && to === Math.round(drag.from) &&
+    if (ended && to === Math.round(drag.from) &&
         Math.abs(event.clientX - drag.x) >= 26) to += Math.sign(drag.x - event.clientX);
     stopDrag();
     settle(to);

@@ -166,8 +166,9 @@
       gallery:"1209-sfx", banners:["axl-sfx-1","axl-sfx-2","axl-sfx-3","axl-sfx-4"], links:axlLinks
     }, powagucho,
       { deck:"カオスドラゴン", name:"よんふ", anchor:"1209-chaos-dragon", links:yonfuLinks, accent:"#bfaffc" },
-      recruit("暗黒界","1209-darkworld","thumb376-035.webp"),
-      { ...recruit("アライブHERO","1209-alive-hero","thumb376-126.webp"),
+      { ...recruit("暗黒界","1209-darkworld","thumb376-035.webp"), name: "監修者募集中",
+        banners: ["darkworld-1209-1","darkworld-1209-2","darkworld-1209-3","darkworld-1209-4"] },
+      { ...recruit("アライブHERO","1209-alive-hero","thumb376-126.webp"), name: "監修者募集中",
         banners: ["alive-hero-1209-1","alive-hero-1209-2","alive-hero-1209-3","alive-hero-1209-4"] },
       recruit("ガジェット","1209-gadget","preview-card-0fb33461fa.webp"),
       recruit("聖刻","1209-hieratic","thumb376-431.webp"),
@@ -347,8 +348,14 @@
       return item;
     });
   }
+  // Use the same label on the banner, in the caption, and for screen readers.
+  function markRecruiting(art, person) {
+    art.classList.toggle("credit-recruiting", Boolean(person.recruiting));
+    if (person.recruiting) art.dataset.recruiting = person.name;
+    else delete art.dataset.recruiting;
+  }
   window.ArchiveContributors = {
-    environments, entries, bannerFiles,
+    environments, entries, bannerFiles, markRecruiting,
     open(person) {
       featured = person;
       try { window.ArchivePages.credit(person.key); }
@@ -453,7 +460,7 @@
       banner.onerror = () => { banner.onerror = null; banner.src = person.preview; };
       banner.src = person.detail;
       banner.alt = person.deck + "　" + speaker + (person.recruiting ? "" : "の監修バナー") + (person.detail.startsWith("data:") ? "（画像準備中です）" : "");
-      banner.parentElement.classList.toggle("credit-recruiting", Boolean(person.recruiting));
+      markRecruiting(banner.parentElement, person);
       contact.hidden = Boolean(person.recruiting);
       showPortrait(contact, person);
       dialog.querySelector("#creditName").textContent = person.name;
@@ -513,7 +520,7 @@
         const image = tile.querySelector("img");
         if (person.recruiting) {
           const art = document.createElement("span");
-          art.className = "credit-recruiting";
+          markRecruiting(art, person);
           image.replaceWith(art);
           art.append(image);
         }

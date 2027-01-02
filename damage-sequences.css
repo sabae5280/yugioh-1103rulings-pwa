@@ -1,0 +1,139 @@
+/* The horizontal chart remains one sheet. Keep navigation outside its zoomed area. */
+@media screen {
+  .phaseStrip {
+    display:flex; flex:none; align-items:stretch; justify-content:center; gap:4px;
+    background:white; padding:3px 6px 5px; z-index:8; border-bottom:1px solid #91acbb;
+  }
+  .phaseStrip button {
+    display:flex; align-items:center; justify-content:center; gap:.25em;
+    flex:1 1 0; min-width:0; max-width:110px; min-height:36px;
+    padding:2px 0; background:#edf4f8; color:#163f5d; border-radius:4px;
+    font-size:15px; font-weight:750; line-height:1.15; white-space:nowrap;
+  }
+  .phaseStrip [data-jump] {background:#fff4c9;color:#694506}
+  .phaseStrip [data-jump=calc] {background:#ffe0bf;color:#7d3206}
+  .phaseStrip :is([data-jump=post],[data-jump=s5],[data-jump=s6],#toExamples) {background:#daefed;color:#145359}
+  .phaseStrip button:hover {box-shadow:inset 0 0 0 1px currentColor}
+  .phaseStrip button:is([aria-current],[aria-expanded=true]) {background:#174764;color:white}
+  .phaseStrip button span {font-size:13px}
+  #principles.folded>:is(.overview,.dsMobile,.compactRules,#effectLegend,.periodNote) {display:none!important}
+  #principles .ruleSummary {
+    grid-column:1/-1;display:flex; align-items:center;gap:1em; text-align:left;
+    padding:.55em .85em; min-height:40px; line-height:1.4; color:#173d55;
+    border:1px solid #af976f; background:#fffdf3f0;
+  }
+  .ruleSummary b {flex:none;font-size:1.06em}
+  .ruleSummary i {font-style:normal;font-size:1.2em;margin-left:auto}
+  .ruleSummary i::after {content:'＋'}
+  .ruleSummary[aria-expanded=true] i::after {content:'−'}
+  #principles .ruleSummary span {font-size:.89em}
+  #sheet .grid.calculation .step,#sheet .grid.calculation .timing {background:#ffe7ca;color:#7d3206}
+  #sheet .damage .step {background:#fff3c5}
+  #sheet .extension .step {background:#d9f0ee}
+  #sheet .side.c5, #sheet .side.c5 .rail {background:#eef6fc;color:#153e61}
+  #sheet .side.c5 {box-shadow:inset 5px 0 #245c80,inset 0 -4px #245c80,inset 0 4px #245c80}
+  #sheet .c5 .railHead {background:#1b3d56}
+  #sheet .side.c5 .pile {border-color:#c1d8e8}
+  #sheet .side .compact .stack {gap:7px 5px;padding:5px}
+  #sheet .side.limited .narrow .rail {position:static}
+  #sheet .limited .narrow {padding:4px 4px 4px 8px; justify-content:space-between}
+  #sheet .limited .narrow .stack {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px 3px}
+  #sheet .limited .narrow .pile {display:block; min-height:0; padding:0; border:0}
+  #sheet .limited .narrow .pile .namelink {display:none}
+  #sheet .limited .narrow .stack .pile .art {width:100%;height:auto;aspect-ratio:1;margin:0}
+  #sheet .limited .narrow>p {margin-top:0;visibility:visible; font-size:14px}
+  #sheet .limited .narrow .railHead {font-size:16px}
+}
+@media screen and (max-width:790px) {
+  .phaseStrip {gap:3px;padding-inline:4px}
+  .phaseStrip button {font-size:13px}
+  .phaseStrip [data-jump] {flex-direction:column;gap:1px;font-size:15px}
+  .phaseStrip button span {font-size:11px}
+}
+@media screen and (max-width:550px) {
+  .phaseStrip {gap:2px}
+  .phaseStrip button {font-size:12px}
+  .phaseStrip button:not([data-jump]) {flex:none;padding-inline:5px}
+  .phaseStrip [data-jump] {font-size:16px}
+  .phaseStrip [data-jump] span,.ruleSummary span {display:none}
+}
+@media screen and (max-width:360px) {
+  .phaseStrip button:not([data-jump]) {font-size:11px;padding-inline:2px}
+}
+@media screen and (max-height:450px) {
+  .phaseStrip {padding-block:1px}
+  .phaseStrip button {min-height:29px}
+  .phaseStrip [data-jump] span {display:none}
+}
+.specified {width:100%;padding:4px 1px 1px}
+.specifiedTitle {background:#ffe0bf;color:#7d3206;font-size:16px;font-weight:800;line-height:1.8}
+.specifiedCards {display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-block:5px}
+#sheet .specifiedCards .art {width:48px;height:48px; margin:0}
+#sheet .specifiedCards .art .effectCaption {display:none}
+#sheet .specifiedCards .art .artMarks {max-width:100%}
+#sheet .specifiedCards[data-special="32"] .art {width:55px;height:55px}
+#sheet .side.trig {display:grid;grid-template-columns:100%;align-content:stretch;grid-template-rows:calc(var(--bh) - 3px) var(--rh) 1fr}
+#sheet .side.seqStart {grid-template-rows:calc(var(--bh) - 3px) var(--rh) calc(2 * var(--rh)) var(--rh)}
+#sheet .side.seqAfter,#sheet .side.seqEnd {grid-template-rows:calc(var(--bh) - 3px) var(--rh) var(--rh) 1fr}
+#sheet .side.seqCalc {grid-template-rows:calc(var(--bh) - 3px) var(--rh) repeat(4,auto);align-items:center}
+#sheet .side.trig .strip {display:grid;align-content:center;font-size:17px;font-weight:750;padding:0;line-height:1.25;align-self:stretch}
+#sheet .seqNote {display:flex;align-items:center;line-height:1.55;text-align:left;padding:10px 20px;color:#204250;font-size:17px}
+#sheet .seqExample {
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+  gap:7px;min-height:0;padding:4px 9px 8px; background:#e1f2ef; color:#124854;
+  box-shadow:inset 0 1px #83b6b1,inset 0 -1px #83b6b1;
+}
+#sheet .seqExample:is(:hover,:focus-visible) {background:#c4e9e6;box-shadow:inset 0 0 0 3px #14647a}
+.seqHeading {display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:780;line-height:1.35}
+.seqHeading b {background:#135862;color:white;padding:2px 7px;border-radius:4px;font-size:15px}
+.seqTrack {display:flex;justify-content:center;align-items:center;isolation:isolate;--size:56px;--rise:11px}
+.seqPile {display:flex;align-items:center;position:relative;flex:none;top:calc(var(--offset) * var(--rise))}
+.seqPile+.seqPile {margin-left:calc(var(--size) * -.17)}
+.seqPile+.seqPile::before {
+  content:'›';display:grid;place-items:center;position:absolute;left:-12px;top:22%;z-index:2;
+  width:18px;height:18px;padding-bottom:2px;box-sizing:border-box;
+  background:#12545b;color:white;border:1px solid white;border-radius:50%;
+  font:700 20px/13px Arial,sans-serif;box-shadow:1px 2px 3px #17365852;
+}
+.seqScan {display:block;position:relative;overflow:hidden;background:#f9f3de;border-radius:3px;outline:2px solid var(--card-frame);outline-offset:-1px}
+.seqScan img {position:absolute;width:136%;max-width:none;height:auto;left:-18%;top:-36%}
+.seqTrack .tile,.seqScan {width:var(--size);height:var(--size);box-shadow:1px 3px 5px #1a233848}
+.seqPile :is(.tile,.seqScan)+:is(.tile,.seqScan) {margin-left:calc(var(--size) * -.43);top:4px}
+.seqPile :is(.tile,.seqScan):nth-child(3) {top:8px}
+.seqExample[data-example="6"] .seqTrack {--size:53px;--rise:15px}
+.seqExample[data-example="4"] .seqTrack {--size:44px;--rise:18px}
+
+#sheet .triggerTiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;align-content:center;gap:12px 3px;padding:5px}
+#sheet .triggerTiles>b,#sheet .triggerTiles>button {grid-column:1/-1;justify-self:center}
+#sheet .triggerTiles .trigcard .art {width:67px;height:67px}
+#sheet .triggerTiles .trigcard b {font-size:13px;line-height:1.3;margin:7px 0 0}
+#sheet .triggerTiles .trigcard p {display:none}
+#seqDialog {width:min(94vw,600px)}
+#seqDialog .modalbody {font-size:15px;line-height:1.65}
+#seqRounds {list-style:none;margin:14px 0;padding:0}
+#seqRounds li {position:relative;display:grid;gap:6px;padding:10px 12px;background:#f1f8f8;border-left:3px solid #1c7174}
+#seqRounds li+li {margin-top:22px}
+#seqRounds li+li::before {content:'↓';position:absolute;top:-25px;left:1em;color:#1c7174;font-weight:800}
+#seqRounds .seqStep {color:#10555b}
+#seqRounds a {display:flex;gap:8px;align-items:center;color:#19496d;line-height:1.4;font-weight:700;text-decoration:none;--size:36px}
+#seqRounds a span:last-child {min-width:0;text-decoration:underline;text-underline-offset:3px}
+#seqRounds a:is(:hover,:focus-visible) {color:#855020}
+#seqRounds a .tile {width:var(--size);height:var(--size)}
+#seqRounds a :is(.tile,.seqScan,small) {flex:none}
+#seqRounds a small {color:#455963;font-size:12px}
+#seqPoint {margin-bottom:14px;color:#754408;background:#fff4cb;padding:10px 12px}
+@media print {
+  #sheet .limited .narrow .rail {display:block;width:100%}
+  #sheet .side .rail .stack {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;padding:5px}
+  #sheet .side .rail .stack .pile {padding:0}
+  #sheet .side .rail .stack .pile .namelink {display:none}
+  #sheet .side .rail .stack .pile .art,#sheet .specifiedCards .art {width:42px;height:42px}
+  #sheet .specifiedCards {padding:2px;gap:4px}
+  #sheet .side.trig .strip {font-size:16px}
+  #sheet .seqExample {gap:4px;padding:2px 5px 6px}
+  #sheet .seqTrack {--size:41px}
+  #sheet .seqExample[data-example="4"] .seqTrack {--size:29px}
+  #sheet .seqExample[data-example="6"] .seqTrack {--size:38px}
+  #sheet .seqNote {font-size:16px;line-height:1.32;padding:2px 9px}
+  #sheet .triggerTiles .trigcard .art {width:54px;height:54px}
+}

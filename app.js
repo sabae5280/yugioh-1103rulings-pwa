@@ -1577,7 +1577,7 @@ function syncSearchGallery() {
 function guidePositionLinks(name) {
   const links = [];
   if (window.DAMAGE_MANUAL_CARDS?.has(name)) {
-    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=656&card=' + encodeURIComponent(name)]);
+    links.push(['damage-step', 'ダメージステップ表', './damage-step.html?v=658&card=' + encodeURIComponent(name)]);
   }
   for (const [key, guide] of Object.entries(window.MR2Guides || {})) {
     if (guide.names.includes(name)) links.push([key, guide.title, window.mr2GuideURL(key, name)]);
@@ -1675,7 +1675,7 @@ function returnToGuide() {
   if (history.length > 1 && document.referrer.split('?')[0] === new URL(page, location.href).href) {
     history.back();
   } else {
-    location.replace(damage ? page + '?v=656&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
+    location.replace(damage ? page + '?v=658&resume=1' : window.mr2GuideURL(sourceGuide, guideCard));
   }
 }
 function syncBackToCardButton() {
