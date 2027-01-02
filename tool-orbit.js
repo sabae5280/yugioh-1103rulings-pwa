@@ -101,6 +101,14 @@
   backdrop.className = 'relic-backdrop';
   backdrop.setAttribute('aria-hidden', 'true');
   backdrop.innerHTML = '<span class="relic-seven"></span><span class="relic-sweep"></span>';
-  home.append(backdrop, stage);
+  const note = document.createElement('div');
+  note.className = 'relic-note';
+  note.setAttribute('role', 'note');
+  note.setAttribute('aria-label', 'ツール利用時の注意');
+  note.innerHTML = `<strong><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M10.35 3.65a1.9 1.9 0 0 1 3.3 0l8.5 14.75a1.9 1.9 0 0 1-1.65 2.85h-17a1.9 1.9 0 0 1-1.65-2.85z"/>
+      <path d="M12 9v5m0 3v.1" stroke-width="2.4"/>
+    </svg>デジタル移行途中です。</strong>各ツールには不備や不具合が想定されます。以前さばえが作成した、<a href="#library" data-menu-page="library">PDF版</a>も併せてご活用くださいませ。`;
+  home.append(backdrop, stage, note);
   home.classList.add('relic-ready');
 })();

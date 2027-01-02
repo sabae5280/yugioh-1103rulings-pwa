@@ -1,4 +1,8 @@
 window.RECENT_UPDATES = [
+  {"date":"2027-01-02","batch":"2027-01-02-v661","implementer":"Codex","card":"ダメージステップ表","change":"発動条件と追加誘発の例を整理","summary":"④の発動フラグと⑥の発動条件を照らし合わせられます。⑥にスキルドレイン・次元系・ソウルドレインの比較と、キラー・トマトから終末の騎士を特殊召喚する例を追加しました。追加誘発の欄からほかの100例も開けます。","menuPage":"damageStep"},
+  {"date":"2027-01-02","batch":"2027-01-02-v661","implementer":"Codex","card":"リンク集","change":"時魔CSを追加し、本棚の並べ替えに対応","summary":"その他環境に時魔CS（各地）を追加しました。本棚の並べ替えボタンで、大会の表示順を切り替えられます。","menuPage":"links"},
+  {"date":"2027-01-02","batch":"2027-01-02-v661","implementer":"Codex","card":"裁定決定フローチャート","change":"ゲームでの検証方法を補足","summary":"TF6、WCS2011、YGOPro、マスターデュエルについて、それぞれの検証結果を裁定の確認にどう使うかを追記しました。","menuPage":"decision"},
+  {"date":"2027-01-02","batch":"2027-01-02-v661","implementer":"Codex","card":"ツール","change":"PDF版の案内を追加","summary":"ツール選択画面の左下に注意書きを追加しました。文中の「PDF版」から裁定資料を開けます。","menuPage":"tools"},
   {"date":"2027-01-02","batch":"2027-01-02-v660","implementer":"Codex","card":"リンク集","change":"熱波亭の追加と大会の並び替え","summary":"1209環境の先頭に熱波亭を追加しました。大会と主催者のX、note、YouTubeを本から開けます。1103環境では難波レガCSの次に平成遊戯CS、群馬亭が並びます。","menuPage":"links"},
   {"date":"2027-01-02","batch":"2027-01-02-v659","implementer":"Codex","card":"ダメージステップ表","change":"戦闘破壊の身代わりを分類","summary":"③－ⅴで身代わりの適用を決めます。グループAは④の冒頭に素材を取り除き、グループBは⑥の冒頭にカードを墓地へ送るなどの処理を行います。","menuPage":"damageStep"},
   {"date":"2027-01-02","batch":"2027-01-02-v659","implementer":"Codex","card":"ツール","change":"背景と選択画面を変更","summary":"木目の上で七つ道具が動きます。ひし形でツールを選ぶと、上の円に画像と名前が表示されます。エンドフェイズ自動処理は実装予定です。","menuPage":"tools"},

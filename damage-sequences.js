@@ -1,4 +1,4 @@
-// 右端の例は各タイミングに１つ。配列の１行が１回のチェーンを表す。
+// 右端の事例。rounds の１行が１回のチェーンを表す。
 (() => {
   'use strict';
   const controls=[byId('rulesSwitch'),byId('rulesSummary')];
@@ -27,6 +27,7 @@
 
   // 早見表に本体カードの全データを取り込まず、追加誘発に使う絵柄だけを参照。
   const cards={
+    knight:['終末の騎士','thumb376-366.webp','しゅうまつのきし','Armageddon Knight'],
     gunner:['カードガンナー','preview-card-29d2b6af5e.webp','カードガンナー','Card Trooper'],
     wulf:['ライトロード・ビースト ウォルフ','thumb376-749.webp','ライトロードビーストウォルフ','Wulf, Lightsworn Beast'],
     grapha:['暗黒界の龍神 グラファ','thumb376-035.webp','あんこくかいのりゅうしん グラファ','Grapha, Dragon Lord of Dark World'],
@@ -103,6 +104,15 @@
         [[219],'狙撃兵が相手のセットカード１枚を対象に取り、破壊します。']
       ],
       point:'４回目に狙撃兵自身を手札に戻すと、発動前に墓地から移動するため、５回目には進みません。'
+    },
+    {
+      title:'トマトから終末の騎士へ',at:'⑥ 終了時',env:'1103・1209',
+      field:'自分の《キラー・トマト》で相手の攻撃表示の《ジュラック・グアイバ》を攻撃しました。トマトが戦闘で破壊されて墓地へ送られ、両方の効果を発動します。',
+      rounds:[
+        [[356,274],'ターンプレイヤーのトマトがチェーン１です。逆順に処理し、相手はグアイバで「ジュラック」を特殊召喚します。最後に自分はトマトで《終末の騎士》を特殊召喚します。'],
+        [['knight'],'《終末の騎士》の特殊召喚で前のチェーンの処理が終わったため、新たなチェーンで任意の誘発効果を発動できます。デッキから闇属性モンスター１体を墓地へ送ります。']
+      ],
+      point:'グアイバが攻撃した場合、両方の効果を発動するとチェーン１がグアイバ、チェーン２がトマトです。《終末の騎士》の特殊召喚後にグアイバの効果処理が続くため、《終末の騎士》は発動タイミングを逃します。'
     }
   ];
   const wide=n=>'０１２３４５６７８９'[n];
@@ -142,6 +152,20 @@
     });
     modal(byId('seqDialog'));
   }
+  // 見出しはスクロールしても残るので、どのタイミングからも事例集を開ける。
+  const headingCell=sheet.querySelector('.columns>div:last-child');
+  const collection=element('a','seqCollection screen-only','その他の例');
+  collection.append(element('span','','100例 ›'));
+  collection.href='./damage-examples.html?v=661';
+  collection.addEventListener('click',leaveForCard);
+  headingCell.classList.add('seqColumn');
+  const headingLabel=element('span','',headingCell.textContent.replace('解決タイミング','\n解決タイミング'));
+  headingCell.replaceChildren(headingLabel,collection);
+  const tomato=element('button','seqExample');
+  tomato.dataset.example='7';
+  tomato.dataset.phase='6';
+  tomato.setAttribute('aria-haspopup','dialog');
+  sheet.querySelector('.seqEnd .seqExample').before(tomato);
   for(const button of sheet.querySelectorAll('.seqExample')){
     const c=cases[Number(button.dataset.example)-1];
     button.setAttribute('aria-controls','seqDialog');

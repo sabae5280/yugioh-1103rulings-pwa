@@ -1,6 +1,29 @@
 {
-  "sourceCommit": "82fc50a29bdea8f5fedc5b66a169b7c22f957984",
+  "sourceCommit": "68f7e855034b15c642cf1a5ee227c0fc6f6470e9",
   "entries": [
+    {
+      "sha": "68f7e855034b15c642cf1a5ee227c0fc6f6470e9",
+      "author": "sabae5280",
+      "committer": "sabae5280",
+      "authoredAt": "2027-01-02T09:27:31Z",
+      "date": "2027-01-02T09:27:31Z",
+      "message": "v660 リンク集の1209環境に熱波亭を追加し、大会の掲載順を変更\n\n実装担当：Codex\n変更内容：熱波亭のロゴ・大会バナー・主催者画像と各リンクを掲載。1103環境は寒波亭、難波レガCS、平成遊戯CS、群馬亭、神戸メナカップの順に変更。1209環境では熱波亭を先頭にし、2段目の5冊と照明が画面に収まるように調整。",
+      "files": [
+        "admin-history.json",
+        "bookshelf.css",
+        "bookshelf.js",
+        "images/events/neppa-banner.jpeg",
+        "images/events/neppatei1209.jpeg",
+        "images/events/yphikarinet.jpeg",
+        "index.html",
+        "media-list.json",
+        "menu-content.js",
+        "recent-updates.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "82fc50a29bdea8f5fedc5b66a169b7c22f957984",
       "author": "sabae5280",

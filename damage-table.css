@@ -97,7 +97,7 @@ h1{font-size:45px;letter-spacing:.025em;font-weight:900;line-height:1.15;color:#
 .total{font-size:14px;letter-spacing:-.02em;font-weight:700}
 .group:focus-within,.category:hover,.more:hover{background:var(--pale)}
 .more:hover .plus{background:var(--deep);color:white}
-@media(hover:hover){.art:hover{transform:scale(1.18);z-index:2;outline:2px solid white;box-shadow:0 2px 10px #132f47aa}}
+@media(hover:hover) and (pointer:fine){.art:hover{transform:scale(1.18);z-index:2;outline:2px solid white;box-shadow:0 2px 10px #132f47aa}}
 .note{padding:3px 10px;display:flex;align-items:stretch;gap:5px;font-size:17px;font-weight:550;line-height:1.42;border-right:0;line-break:strict;overflow-wrap:anywhere}
 .note p{padding-left:13px;position:relative}
 .note p:before{content:'';position:absolute;width:5px;height:5px;background:var(--deep);left:0;top:.63em}

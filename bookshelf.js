@@ -11,6 +11,7 @@
   // reports, videos, related. The last five are URLs. Leave unknown values out.
   // Only add a quote once supplied by its author.
   const profiles = {
+    'nnQ40': {"name":"おおぬき","role":"主催","x":"https://x.com/oonk_ch","social":"https://x.com/tokimacs","portrait":"./images/events/x-oonk_ch.webp","icon":"./images/events/tokima-icon.jpeg","color":"#572482","formats":"GOAT・0703・1103など","wide":true},
     'DoAx6': {"name":"ヒカリネット","role":"主催","portrait":"./images/events/yphikarinet.jpeg","x":"https://x.com/yphikarinet","color":"#a33125","social":"https://x.com/neppatei1209","icon":"./images/events/neppatei1209.jpeg","eventNote":"https://note.com/neppatei1209","videos":"https://www.youtube.com/@neppatei1209"},
     'gVnfo': {"name":"れあ","role":"主催","portrait":"./images/events/x-hanauta4.webp","x":"https://x.com/hanauta4","color":"#6d3966","social":"https://x.com/grimoire_cs","icon":"./images/events/x-grimoire_cs.webp","eventNote":"https://note.com/grimoire_cs","videos":"https://www.youtube.com/@GrimoCS","eventLinks":"https://lit.link/gurimocs"},
     'Q8VSz': {"name":"@16gateball","role":"主催","portrait":"./images/events/x-16gateball.webp","x":"https://x.com/16gateball","color":"#872e26","social":"https://x.com/CSygoheisei","icon":"./images/events/x-CSygoheisei.webp","noSuffix":true,"bio":"運営　ひょうはく氏"},
@@ -68,16 +69,44 @@
   };
   // 掲載回固有の連絡先と開催実績は各団体にひも付ける。
   const detailsById = {
-    Wy098:{note:'https://note.com/kanpatei1103',location:'神奈川県横浜市・川崎市',format:'個人戦・３人チーム戦'},
-    MW8fT:{location:'大阪府大阪市浪速区ほか'}, wrXCz:{location:'東京都新宿区'},
-    jw3Rz:{location:'兵庫県神戸市',venue:'御影公会堂（開催実績）',format:'チーム戦（開催例）',reports:'https://note.com/menakanamenaka/n/n98c6189f5a61',results:'https://x.com/menaka1103ygo/status/2083378540595257551'},
-    PGKbY:{location:'東京都渋谷区',results:'https://x.com/PZFace/status/2103820758862675970',rules:'2011年選考会形式（開催例）',related:'https://tonamel.com/competition/DAgsP'},
-    '0Q3Oo':{location:'青森県弘前市・五所川原市'},
+    Wy098:{note:'https://note.com/kanpatei1103',format:'個人戦・３人チーム戦'},
+    MW8fT:{location:'大阪府大阪市浪速区ほか'},
+    jw3Rz:{venue:'御影公会堂（開催実績）',format:'チーム戦（開催例）',reports:'https://note.com/menakanamenaka/n/n98c6189f5a61',results:'https://x.com/menaka1103ygo/status/2083378540595257551'},
+    PGKbY:{results:'https://x.com/PZFace/status/2103820758862675970',rules:'2011年選考会形式（開催例）',related:'https://tonamel.com/competition/DAgsP'},
+
     TGuqD:{results:'https://x.com/ayumirrorforce/status/2109515924688846939'},
-    DoAx6:{location:'神奈川県',resultsLabel:'過去の大会結果（LIMITED）',results:'https://note.com/neppatei1209/n/n857873c27dd6'},
-    MFVsa:{location:'東京都墨田区'},
-    j8XR5:{location:'東京都渋谷区',reports:'https://note.com/sabae5280/n/ne82d700ebea4',venue:'渋谷区本町コミュニティセンター（開催実績）',related:'https://tonamel.com/competition/CJgnT'},
-    PqgkD:{env:'2015 XCG',group:'2015 XCG',intro:'OCG × TCG',location:'東京・大阪',related:'https://note.com/41y/n/n6245931c8a5c'}
+    DoAx6:{resultsLabel:'過去の大会結果（LIMITED）',results:'https://note.com/neppatei1209/n/n857873c27dd6'},
+
+    j8XR5:{reports:'https://note.com/sabae5280/n/ne82d700ebea4',venue:'渋谷区本町コミュニティセンター（開催実績）',related:'https://tonamel.com/competition/CJgnT'},
+    PqgkD:{env:'2015 XCG',group:'2015 XCG',intro:'OCG × TCG',related:'https://note.com/41y/n/n6245931c8a5c'}
+  };
+  // Place labels describe regular events. Off-site collaborations stay in the book.
+  const places = {
+    'Wy098': {"region":"関東","location":"神奈川県横浜市・川崎市","intro":"全国各地でコラボ大会やエリア予選も開催しています。"},
+    'MW8fT': {"region":"関西","location":"大阪府大阪市・なんば／日本橋"},
+    'Q8VSz': {"region":"関東","location":"埼玉県越谷市、東京都内など"},
+    'wrXCz': {"region":"関東","location":"東京都新宿区・市ヶ谷など"},
+    'jw3Rz': {"region":"関西","location":"兵庫県神戸市・御影"},
+    'k9QeA': {"region":"関西","location":"大阪府大阪市浪速区・中央区"},
+    'dyetl': {"region":"韓国","location":"ソウル特別市永登浦区・堂山"},
+    'pZwvY': {"region":"東海","location":"静岡県浜松市中央区"},
+    'TGuqD': {"region":"関東","location":"東京都渋谷区本町","crop":[55,67,210]},
+    '9W04L': {"region":"関東","location":"東京都北区（滝野川会館）","crop":[78,41,209]},
+    'BGWyj': {"region":"関西","location":"大阪府大阪市浪速区・日本橋"},
+    'etHAj': {"region":"関西","location":"大阪府大阪市中央区・心斎橋"},
+    'UfUxO': {"region":"東北","location":"青森県青森市浪岡"},
+    'PGKbY': {"region":"関東","location":"東京都渋谷区本町","crop":[43,31,278]},
+    '0Q3Oo': {"region":"東北","location":"青森県弘前市・五所川原市"},
+    'l0oF7': {"region":"中国","location":"岡山県岡山市北区・岡山駅周辺","crop":[53,51,175]},
+    '06TwD': {"region":"東海","location":"愛知県名古屋市中村区・名駅"},
+    '66Azh': {"region":"関東","location":"東京都台東区上野","crop":[60,24,165]},
+    '7Q0w1': {"region":"関東","location":"関東"},
+    'DoAx6': {"region":"関東","location":"神奈川県横浜市など"},
+    'gVnfo': {"region":"関西","location":"大阪府大阪市中央区・心斎橋"},
+    'MFVsa': {"region":"関東","location":"東京都墨田区・押上","crop":[49,50,306]},
+    'PqgkD': {"region":"関東・関西","location":"東京都内・大阪府大阪市"},
+    'j8XR5': {"region":"関東","location":"東京都内・埼玉県越谷市など","crop":[20,25,270]},
+    'nnQ40': {"region":"各地","location":"東京都中央区八丁堀、静岡県沼津市、大阪市心斎橋","crop":[53,35,175]}
   };
   const groups = ['1103環境', '1209・その他の環境', '大会の案内', '参考サイト・個人ブログ'];
   const tpl = document.createElement('template');
@@ -92,7 +121,7 @@
       const src = link.querySelector('img')?.getAttribute('src') || '';
       const id = row === 2 ? link.dataset.book : new URL(link.href).pathname.split('/').pop();
       catalogue.push({id, title, row, env, group, url:link.href, banner:src.includes('placeholder') ? '' : src,
-        color:'#38515b', section:Number(link.dataset.section || 0), order:catalogue.length, ...profiles[id], ...detailsById[id]});
+        color:'#38515b', section:Number(link.dataset.section || 0), order:catalogue.length, ...profiles[id], ...detailsById[id], ...places[id]});
     });
   });
   if (!catalogue.length) return;
@@ -125,16 +154,18 @@
     return node.animate(frames, { duration:ms, easing:'cubic-bezier(.3,.02,.18,1)', ...options }).finished.catch(() => {});
   };
   const badge = (b, person=false) => {
-    const src = person ? b.portrait : b.icon || (b.kind && b.portrait);
+    const crop = !person && b.crop;
+    const src = person ? b.portrait : crop && !b.wide ? b.banner : b.icon || (b.kind && b.portrait);
+    const focus = crop ? ' bs-crop" style="--cx:'+crop[0]+'%;--cy:'+crop[1]+'%;--zoom:'+crop[2]+'%' : '';
     const char = person ? b.name?.[0] : b.emblem || b.title[0];
-    return '<span class="bs-seal" aria-hidden="true">'+escape(char || b.title[0])+
+    return '<span class="bs-seal'+focus+'" aria-hidden="true">'+escape(char || b.title[0])+
       (src ? '<img alt="" decoding="async" loading="lazy" src="'+escape(src)+'">' : '')+'</span>';
   };
   function spine(b) {
     const by = b.kind ? '著者' : b.role || '運営';
     return `<span class="bs-spine"><span class="bs-stamp">${escape(b.kind || b.env.slice(0,4))}</span>
       <span class="bs-inscription"><strong>${serif(b.spine || b.title)}</strong>${b.name ? '<span>'+by+'：'+serif(b.name)+suffix(b)+'</span>' : ''}</span>
-      ${badge(b)}</span>`;
+      ${b.region ? '<span class="bs-region">'+escape(b.region).replace('・','<br>')+'</span>' : ''}${badge(b)}</span>`;
   }
   const linework = `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
     <circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="34"/>
@@ -170,9 +201,9 @@
   const tabs = '<div class="bs-topics" role="group" aria-label="参考サイトの分類">'+
     topics.map(title => '<button type="button">'+title+'</button>').join('')+'</div>';
   shelf.innerHTML = `<div class="bs-heading"><h2 id="bs-heading">協力・サポート関係にあるイベント<wbr>／各種リンク集</h2>
-    <button class="bs-sort" type="button" aria-pressed="false" aria-label="本を色順に並べ替え">
+    <button class="bs-sort" type="button" aria-label="開催地域順に並べ替え" title="開催地域順に並べ替え">
       <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h4v16H3zM10 4h3v16h-3zM15 6l3-1 4 14-3 1z"/></svg>
-      <span>色順</span></button></div>
+      <span>開催地域</span></button><span class="bs-sr" role="status" aria-live="polite"></span></div>
     <div class="bs-case">${groups.map((name, i) => `<div class="bs-bay" role="group" aria-label="${name}">
       <div class="bs-row">${i === 2 ? thirdRow : '<div class="bs-collection"></div>'}
       ${i === 1 ? '<button type="button" aria-label="本棚の照明" title="本棚の照明" aria-pressed="true" class="bs-lamp"><span></span></button>' : ''}
@@ -218,6 +249,7 @@
         image.alt = '';
         image.draggable = false;
         image.classList.toggle('bs-square', !!event.square);
+        image.classList.toggle('bs-wide-img', !!event.wide);
         image.src = event.banner;
         broadcast.append(image);
       }
@@ -328,7 +360,7 @@
     button.dataset.book = b.id;
     if (b.row < 2) button.dataset.bsEnv = b.env;
     button.setAttribute('aria-haspopup','dialog');
-    button.setAttribute('aria-label',b.title + (b.name ? '　'+(b.kind?'著者':b.role || '運営')+'：'+b.name+suffix(b) : '')+'を開く');
+    button.setAttribute('aria-label',b.title + (b.region?'　'+b.region:'') + (b.name ? '　'+(b.kind?'著者':b.role || '運営')+'：'+b.name+suffix(b) : '')+'を開く');
     // Only these volumes can display a front cover alongside the spine.
     if (b.spine?.length >= 12) button.classList.add('bs-long');
     button.innerHTML = '<i class="bs-pages" aria-hidden="true"></i>'+spine(b)+(b.row===1 || ['Wy098','wiki','official'].includes(b.id) ? cover(b) : '');
@@ -370,15 +402,33 @@
     const [r,g,blue] = b.color.slice(1).match(/../g).map(v => parseInt(v,16));
     return (Math.atan2(Math.sqrt(3)*(g-blue),2*r-g-blue)*180/Math.PI+360)%360;
   };
+  // The label is the next action. Ties always use the original shelf order.
+  const regions = ['北海道','東北','関東','甲信越','北陸','東海','関西','中国','四国','九州','沖縄','韓国','各地'];
+  function place(b) {
+    const index = regions.indexOf(b.region?.split('・')[0]);
+    return index < 0 ? regions.length : index;
+  }
+  const modes = [
+    {key:'initial',title:'初期位置',action:'初期位置に戻す',rank:b=>b.order},
+    {key:'region',title:'開催地域',action:'開催地域順に並べ替え',rank:place},
+    {key:'color',title:'色',action:'色順に並べ替え',rank:dye}
+  ];
+  let mode = 0;
   sort.onclick = () => {
-    const sorted = sort.getAttribute('aria-pressed') !== 'true';
-    sort.setAttribute('aria-pressed',String(sorted));
+    mode = (mode+1) % modes.length;
+    const current = modes[mode], next = modes[(mode+1)%modes.length];
+    sort.dataset.order = current.key;
+    sort.querySelector('span').textContent = next.title;
+    sort.title = next.action;
+    sort.setAttribute('aria-label', next.action);
+    shelf.querySelector('.bs-sr').textContent = mode ? current.title+'順に並べ替えました' : '初期位置に戻しました';
     const before = catalogue.map(b => b.button.getBoundingClientRect());
-    [...catalogue].sort((a,b) => sorted ? dye(a)-dye(b) : a.order-b.order).forEach(b => shelves[b.row].append(b.button));
-    showFirstShelf(shelfPage);
+    for (const b of catalogue) b.button.getAnimations?.().filter(a=>a.id==='bs-position').forEach(a=>a.cancel());
+    [...catalogue].sort((a,b) => current.rank(a)-current.rank(b) || a.order-b.order).forEach(b => shelves[b.row].append(b.button));
+    showFirstShelf(0);
     const after = catalogue.map(b => b.button.getBoundingClientRect());
     catalogue.forEach((b,i) => {
-      if (b.button.hidden || !before[i].width) return;
+      if (b.button.hidden || !before[i].width || reduced.matches) return;
       const dx = before[i].left-after[i].left;
       const dy = before[i].bottom-after[i].bottom;
       const lift = 22+(i*17)%45;
@@ -386,7 +436,7 @@
         {transform:`translate(${dx}px,${dy}px)`},
         {transform:`perspective(600px) translate3d(${dx*.52}px,-${lift}px,48px) rotate(${i%2?6:-6}deg) rotateY(${i%2?-23:23}deg)`,offset:.46},
         {transform:'none'}
-      ], 760, {delay:(i%5)*45,fill:'backwards',easing:'ease-in-out'});
+      ], 540, {id:'bs-position',delay:(i%5)*28,fill:'backwards',easing:'ease-in-out'});
     });
   };
 
@@ -399,9 +449,10 @@
     const para = text => text ? '<p>'+escape(text)+'</p>' : '';
     const firstLink = link(b.kind ? 'サイトを開く' : 'Tonamelで大会を見る',b.url,true);
     const few = !b.venue && !b.frequency && !b.since && !b.capacity && !b.variants && !b.beginners && !b.rental && !b.features;
+    const poster = b.banner ? '<img class="bs-banner'+(b.square ? ' bs-square' : '')+'" decoding="async" src="'+escape(b.banner)+'" alt="'+escape(b.title)+'">' : '<div class="bs-vignette">'+linework+'</div>';
     const first = `<span class="bs-chapter">${escape(b.kind || b.group)}</span>`+
-      (b.banner ? `<img class="bs-banner${b.square ? ' bs-square' : ''}" decoding="async" src="${escape(b.banner)}" alt="${escape(b.title)}">` : '<div class="bs-vignette">'+linework+'</div>')+
-      head(b.title)+facts([['開催地の例',b.location],['対応環境',b.row < 2 && b.env!=='その他' ? b.env : ''],['開催形式',few && b.format],['採用ルール',few && b.rules]])+para(b.intro);
+      (b.wide ? '<span class="bs-wide">'+poster+'</span>' : poster)+
+      head(b.title)+facts([['主な開催地',b.location],['対応環境',b.formats || (b.row < 2 && b.env!=='その他' ? b.env : '')],['開催形式',few && b.format],['採用ルール',few && b.rules]])+para(b.intro);
     const who = p => p.role || (p.kind ? '著者' : '主催');
     const identify = p => p.name ? `<div class="bs-author">${badge(p,true)}<span><small>${who(p)}</small><strong>${escape(p.name)}${suffix(p)}</strong></span></div>`
       : '<div class="bs-author">'+badge(p)+'<strong>'+escape(p.kind ? p.title : '大会情報')+'</strong></div>';

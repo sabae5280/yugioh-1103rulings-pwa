@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>マスタールール２　ダメージステップ＋α　完全解説マニュアル｜遊戯王GB RULINGS ARCHIVE</title>
-<link rel="stylesheet" href="./damage-table.css?v=469">
+<link rel="stylesheet" href="./damage-table.css?v=661">
 <link rel="stylesheet" href="./damage-manual.css?v=469">
 <link rel="stylesheet" href="./damage-rules.css?v=480">
 <link rel="stylesheet" href="./damage-illustrations.css?v=482">
@@ -13,11 +13,12 @@
 <link rel="stylesheet" href="./damage-principles.css?v=533">
 <link rel="stylesheet" href="./damage-badges.css?v=515">
 <link rel="stylesheet" href="./damage-frames.css?v=516">
-<link rel="stylesheet" href="./damage-calculation.css?v=659">
+<link rel="stylesheet" href="./damage-calculation.css?v=661">
 <link rel="stylesheet" href="./navigation.css?v=642">
 <link rel="stylesheet" href="./standalone-navigation.css?v=603">
 <script src="./navigation.js?v=642" defer></script>
-<link rel="stylesheet" href="./damage-sequences.css?v=658">
+<link rel="stylesheet" href="./damage-sequences.css?v=661">
+<link rel="stylesheet" href="./damage-impact.css?v=661">
 </head>
 <body>
 <header class="tools">
@@ -57,7 +58,7 @@
 <button data-jump="s5"><b>⑤</b>戦闘結果解決時</button>
 <button data-jump="s6"><b>⑥</b>ダメステ終了時</button>
 <button data-jump="end"><b>⑦</b>エンドステップ</button>
-</nav><h3>列に移動</h3><div class="columnList"><button data-col="0">進行</button><button data-col="3">該当カード</button><button data-col="4">処理と注意点</button><button data-col="5">限定・攻守</button><button data-col="7">無効系</button><button data-col="9">追加誘発</button></div><div class="navOptions"><button id="ranges" aria-haspopup="dialog">発動範囲を見る</button><button id="print">印刷（A3横）</button></div></div></dialog>
+</nav><h3>列に移動</h3><div class="columnList"><button data-col="0">進行</button><button data-col="3">該当カード</button><button data-col="4">処理と注意点</button><button data-col="5">手札・攻守</button><button data-col="7">無効系</button><button data-col="9">追加誘発</button></div><div class="navOptions"><button id="ranges" aria-haspopup="dialog">発動範囲を見る</button><button id="print">印刷（A3横）</button></div></div></dialog>
 <dialog class="rulesLayer" id="periodRule" aria-labelledby="periodTitle">
 <div class="modalhead"><div><div class="when">マスタールール２　当サイトの採用基準</div><h2 id="periodTitle">手札で発動する誘発効果のルールについて</h2></div>
 <form method="dialog"><button aria-label="閉じる" class="close" autofocus>×</button></form></div>
@@ -339,7 +340,7 @@
 
 
 <div class="frame">
-<div class="columns"><div>進行</div><div>ステップ</div><div>タイミング</div><div>効果カテゴリ・該当カード</div><div><span>処理と注意点</span><b><button type="button" class="afterHelp" aria-expanded="false" aria-describedby="afterMeaning">処理後</button></b></div><div>ダメステ限定<br/>発動可能効果</div><div class="statColumn">攻守変動<br/>魔法・罠</div><div class="counterColumn">カウンター罠</div><div>無効系の<br/>誘発即時効果</div><div>追加誘発解決タイミング</div></div>
+<div class="columns"><div>進行</div><div>ステップ</div><div>タイミング</div><div>効果カテゴリ・該当カード</div><div><span>処理と注意点</span><b><button type="button" class="afterHelp" aria-expanded="false" aria-describedby="afterMeaning">処理後</button></b></div><div>ダメステ限定<br/>手札の誘発即時効果</div><div class="statColumn">攻守変動<br/>魔法・罠</div><div class="counterColumn">カウンター罠</div><div>無効系の<br/>誘発即時効果</div><div>追加誘発解決タイミング</div></div>
 <div class="band blue" id="opening" style="grid-column:1;grid-row:2"><h2><span class="sring">S</span>　スタートステップ</h2><p>バトルフェイズに入った直後の１度だけ。次の攻撃を行う時は、ここを通らず⓪の待機へ戻る。先攻の第１ターンはバトルフェイズに入れない。</p></div>
 <section aria-label="スタートステップ" class="grid extension blue" style="grid-column:1;grid-row:3;--rows:2">
 <div class="cell flow" style="grid-area:1/1/span 2/2"><span>↓</span></div>
@@ -444,8 +445,9 @@
 <p><b>線より下</b>　ダメージ計算を行えば、場を離れても戦闘は成立。場に残った《剣闘獣》は⑦の入れ替えに必要な戦闘条件を満たす。</p>
 <p>ダメージ計算時の表示形式を参照する効果は、この時点の表示形式で判定する。</p>
 </div>
-<div class="boundaryExamples"><span>戦闘モンスターが場を離れる例<br/>《お注射天使リリー》の発動を<br/>《天罰》で無効にし破壊</span>
-<div class="one" data-g="84" data-id="396"></div><div class="one" data-g="84" data-id="395"></div><div class="one" data-g="84" data-id="399"></div><div class="one" data-g="83" data-id="384"></div>
+<div class="boundaryExamples">
+<div class="one" data-g="30" data-id="133"></div><b aria-hidden="true">→</b><div class="one" data-g="83" data-id="384"></div>
+<span><b>例　ダメージ計算を行わない場合</b><br/>《お注射天使リリー》の効果に《天罰》を<br/>チェーン。発動を無効にし、リリーを破壊。</span>
 </div></aside>
 <div class="cell timing" style="grid-area:3 / 3 / span 1 / span 1"><strong>③－ⅱ</strong><b>攻守確定</b><small>永続効果などを適用</small></div>
 <div class="cell groups" data-row="11" style="grid-area:3 / 4 / span 1 / span 1"></div>
@@ -465,16 +467,16 @@
 <div class="cell step" style="grid-area:1 / 2 / span 5 / span 1"><strong>④</strong><h3>ダメージ計算後</h3><small>永続罠を確認後<br/>誘発効果へ</small></div>
 <div class="cell timing" style="grid-area:1 / 3 / span 1 / span 1"><b>④の冒頭</b><small>制限・確認・身代わり</small></div>
 <div class="cell groups" data-row="15" style="grid-area:1 / 4 / span 1 / span 1"></div>
-<div class="cell note" style="grid-area:1 / 5 / span 1 / span 1"><div class="words"><p>《群雄割拠》《御前試合》の制限により墓地へ送った場合、<em>戦闘破壊にはならない。</em> グアイバの効果は④には発動しない。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
+<div class="cell note" style="grid-area:1 / 5 / span 1 / span 1"><div class="words"><p>《群雄割拠》《御前試合》の制限により墓地へ送った場合、<em>戦闘破壊にはならない。</em> 《ジュラック・グアイバ》は④には発動しない。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <div class="cell timing" style="grid-area:2 / 3 / span 1 / span 1"><b>与えた時</b><small>戦闘ダメージ</small></div>
 <div class="cell groups" data-row="16" style="grid-area:2 / 4 / span 1 / span 1"></div>
 <div class="cell note" style="grid-area:2 / 5 / span 1 / span 1"><div class="words"><p><em>直接攻撃で</em>戦闘ダメージを与えた時に発動する効果は、守備表示モンスターへの貫通ダメージでは発動しない。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <div class="cell timing" style="grid-area:3 / 3 / span 1 / span 1"><b>受けた時など</b><small>表側の罠も確認</small></div>
 <div class="cell groups" data-row="17" style="grid-area:3 / 4 / span 1 / span 1"></div>
 <div class="cell note" style="grid-area:3 / 5 / span 1 / span 1"><div class="words"><p>《ダメージ・コンデンサー》はこの時にカードを発動できる。《ダメージ＝レプトル》は<em>ダメージステップに入る前</em>に発動しておく。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
-<div class="cell timing" style="grid-area:4 / 3 / span 1 / span 1"><b>戦闘を行った後</b><small>戦闘相手への処理</small></div>
+<div class="cell timing" style="grid-area:4 / 3 / span 1 / span 1"><b>戦闘を行った後</b><small>戦闘相手への処理</small><strong class="merrowTiming">メロウガイストの誘発</strong></div>
 <div class="cell groups" data-row="18" style="grid-area:4 / 4 / span 1 / span 1"></div>
-<div class="cell note" style="grid-area:4 / 5 / span 1 / span 1"><div class="words"><p>《イビリチュア・メロウガイスト》は<em>④で発動・解決し、⑥でデッキに戻す。</em> ⑤で発動するリバース効果は無効にならない。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
+<div class="cell note" style="grid-area:4 / 5 / span 1 / span 1"><div class="words"><p><em>④でメロウガイストの誘発効果（優先度２）を発動・解決。</em>⑤のリバース効果は通常通り処理し、⑥で戦闘相手をデッキに戻す。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <div class="cell timing endrow" style="grid-area:5 / 3 / span 1 / span 1"><b>ほかの誘発・適用</b><small>自壊・連続攻撃など</small></div>
 <div class="cell groups endrow" data-row="19" style="grid-area:5 / 4 / span 1 / span 1"></div>
 <div class="cell note endrow" style="grid-area:5 / 5 / span 1 / span 1"><div class="words"><p>《破滅の女神ルイン》《コアキメイル・ベルグザーク》の連続攻撃の効果は、<em>３環境とも④</em>に発動する。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div></section>
@@ -487,35 +489,37 @@
 <div class="cell note"><div class="words"><p>②で表側になった後、デッキや墓地へ移っても、<em>リバース効果は⑤にフィールドで発動する扱い。</em>対象を取る場合は発動時に選ぶ。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div></section>
 <div class="returnFlow" aria-hidden="true"></div>
 <div class="band aqua" id="s6" style="grid-column:1;grid-row:14"><h2>⑥　ダメージステップ終了時</h2><p><em>冒頭にグループBの身代わりを処理する。</em> 戦闘で破壊されたモンスターの行き先を確認し、同時に条件を満たした誘発効果は１つのチェーンに組む。</p></div>
-<section aria-label="ダメージステップ終了時" class="grid extension aqua" style="grid-column:1;grid-row:15;--rows:3">
-<div class="cell flow" style="grid-area:1/1/span 3/2"><button class="returnWait" data-jump="wait" aria-label="⑥から⓪の待機に戻る">⓪へ<br>戻る</button></div>
-<div class="cell step" style="grid-area:1/2/span 3/3"><strong>⑥</strong><h3>ダメージステップ終了時</h3></div>
+<section aria-label="ダメージステップ終了時" class="grid extension aqua battleFinish" style="grid-column:1;grid-row:15;--rows:4">
+<div class="cell flow" style="grid-area:1/1/span 4/2"><button class="returnWait" data-jump="wait" aria-label="⑥から⓪の待機に戻る">⓪へ<br>戻る</button></div>
+<div class="cell step" style="grid-area:1/2/span 4/3"><strong>⑥</strong><h3>ダメージステップ終了時</h3></div>
 <div class="cell timing"><b>関連する処理</b><small>身代わり・行き先など</small></div>
 <div class="cell groups" data-row="25"></div>
 <div class="cell note"><div class="words"><p>④で《イビリチュア・メロウガイスト》の効果を受けた相手は⑥でデッキに戻す。<em>戦闘を続ける場合は⓪の待機へ戻る。</em></p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <div class="cell timing"><b>破壊した側</b><small>相手の墓地送り</small></div>
 <div class="cell groups" data-row="23"></div>
-<div class="cell note"><div class="words"><p>相打ちでも《ジュラック・グアイバ》は発動できる。《ＢＦ－蒼炎のシュラ》は<em>相手が墓地へ送られた時に自身が表側表示で残る</em>必要がある。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
+<div class="cell note"><div class="words"><p>グアイバは<em>相打ちや⑤のライコウで場を離れても、⑥にフィールドで発動できる。</em>シュラは相手が墓地へ送られた時に表側表示で残る必要がある。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
+<aside class="impactLine" aria-label="⑥　適用中のカードによる影響">
+  <button type="button" data-impact="skill" aria-controls="impactGuide" aria-haspopup="dialog"><span class="impactArt" aria-hidden="true"></span><b>▲ スキルドレイン</b><span>効果処理時も表側表示なら効果無効</span></button>
+  <button type="button" data-impact="dimension" aria-controls="impactGuide" aria-haspopup="dialog"><span class="impactArt" aria-hidden="true"></span><b>↕ 次元系</b><span>除外されると墓地送りの条件を満たさない</span></button>
+  <button type="button" data-impact="soul" aria-controls="impactGuide" aria-haspopup="dialog"><span class="impactArt" aria-hidden="true"></span><b>▼ ソウルドレイン</b><span>墓地・除外のモンスターは発動不可</span><small>1209・1402</small></button>
+</aside>
 <div class="cell timing"><b>破壊された側</b><small>自身の行き先を確認</small></div>
 <div class="cell groups" data-row="24"></div>
 <div class="cell note"><div class="words"><p>《キラー・トマト》は<em>戦闘で破壊され墓地へ送られた時</em>に発動できる。《クリッター》はフィールドから墓地へ送られれば発動する。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div></section>
-<div class="band blue" id="end" style="grid-column:1;grid-row:16"><h2>⑦　エンドステップ</h2><p>⓪で攻撃を行わず、お互いに優先権を放棄した場合に進む。ダメージステップ終了時やエンドフェイズとは異なる。</p></div>
+<div class="band blue" id="end" style="grid-column:1;grid-row:16"><h2>⑦　エンドステップ</h2><p>⓪の待機中に双方が続けて優先権を放棄すると⑦へ。バトルフェイズ終了時に発動する効果は、優先権に従い１つずつ別のチェーンで処理する。</p></div>
 <section aria-label="エンドステップ" class="grid extension blue" style="grid-column:1;grid-row:17;--rows:1">
 <div class="cell flow" style="grid-area:1/1/span 1/2"><span>↓</span></div>
 <div class="cell step" style="grid-area:1/2/span 1/3"><strong>⑦</strong><h3>エンドステップ</h3></div>
 <div class="cell timing hasfc"><b>バトルフェイズ終了時</b><small>交代・破壊など</small><button aria-haspopup="dialog" aria-label="エンドステップのフリーチェーン一覧" class="fc" data-timing="エンドステップ"><img class="fc-symbol" src="./icons/ds-free.png" alt="Free Chain"></button></div>
 <div class="cell groups" data-row="26"></div>
-<div class="cell note"><div class="words"><p>終了時の処理を終えた後、メインフェイズ２へ進む。このステップからバトルステップには戻らない。</p></div><button aria-haspopup="dialog" aria-label="処理後　○　同じタイミングで任意に次のチェーンを組めます" class="mark yes" tabindex="0" title="同じタイミングで任意に次のチェーンを組めます">○</button></div></section>
+<div class="cell note"><div class="words"><p>戦闘を行った「剣闘獣」が複数いても、<em>１体ずつ別のチェーンで交代</em>する。<button class="jumpRule" data-open="78" aria-haspopup="dialog">交代の例</button></p><p>処理を終えたらメインフェイズ２へ。⓪には戻らない。</p></div><button aria-haspopup="dialog" aria-label="処理後　○　同じタイミングで任意に次のチェーンを組めます" class="mark yes" tabindex="0" title="同じタイミングで任意に次のチェーンを組めます">○</button></div></section>
 <div class="side gray" style="grid-column:2;grid-row:2/6"><div class="blackout"><b>Ⓢ・⓪</b><p>ダメージステップには<br/>まだ入っていない。</p></div></div>
 <div class="side limited" style="grid-column:2;grid-row:6/10"><div class="narrow"><div class="rail"><strong>① 〜 ③－ⅰ</strong><div class="stack" data-group="81"></div></div>
-<div class="specified" aria-label="ダメージ計算時を指定するモンスター">
-<div class="specifiedTitle">③－ⅰを指定</div>
-<div class="specifiedCards" data-special="30"></div>
+<div class="specified" aria-label="ダメージ計算時に手札から発動する誘発即時効果">
+<button class="specifiedTitle" data-open="31" aria-haspopup="dialog">③－ⅰを指定　›</button>
 <div class="specifiedCards" data-special="31"></div>
 </div><p>③－ⅰは最初のチェーンまで</p></div><div class="blackout"><b>③－ⅱ 〜 ⅴ</b><p>攻守・ダメージ・<br/>戦闘破壊の確定</p></div></div>
-<div class="side shorts" style="grid-column:2;grid-row:10/12"><div class="strip"><b>④　計算後</b>戦闘ダメージを<br/>受けた時</div><div class="one" data-g="52" data-id="226"></div><p>ダメージ・<br/>コンデンサー</p><div class="one" data-g="52" data-id="225"></div><p>ヘル・テンペスト</p><p>それぞれの発動条件を満たす場合に限る。</p></div>
-<div class="side micro" style="grid-column:2;grid-row:12/14"><div class="strip"><b>⑤　戦闘結果</b></div><div class="one" data-g="67" data-id="271"></div></div>
-<div class="side shorts" style="grid-column:2;grid-row:14/16"><div class="strip"><b>⑥　終了時</b>戦闘で破壊され<br/>墓地へ送られた時</div><div class="one" data-g="98" data-id="356"></div><p>キラー・トマト</p><div class="one" data-g="98" data-id="358"></div><p>ピラミッド・<br/>タートル</p></div>
+<div class="side gray" style="grid-column:2;grid-row:10/16"><div class="blackout"><b>④ 〜 ⑥</b><p>手札で発動する<br/>誘発効果は<br/>該当カード欄へ。</p></div></div>
 <div class="side gray" style="grid-column:2;grid-row:16/18"><div class="blackout"><b>⑦　範囲外</b></div></div>
 <div class="side allow stats statColumn" style="grid-column:3;grid-row:2/8"><div class="rail"><div class="strip"><b>速攻魔法・罠</b>ダメステでは<br/>②－ⅱまで</div><div class="stack" data-group="82"></div></div><p>攻撃力・守備力を<br/>直接変える効果</p><strong class="spellLimit">②－ⅱ ここまで</strong></div>
 <div class="side gray barred statColumn" style="grid-column:3;grid-row:8/16"><div class="blackout"><b>③〜⑥</b><p>通常の攻守変動<br/>魔法・罠は<br/>発動できない。</p></div><div class="blackout"><b>計算時の指定</b><p>指定された③－ⅰに発動する。</p><div class="specifiedCards" data-special="32"></div></div><div class="blackout"><b>装備中の効果</b><p>既に装備した《メタル化・魔法反射装甲》は③でも効果を適用する。</p></div></div>
@@ -578,6 +582,25 @@
 <div class="modalbody"><div id="effectTags"></div><section class="explainer"><h3>該当タイミングでの処理と補足</h3><p id="explanation"></p><div id="notices"></div></section><div class="actions"><button id="locate">表で位置を確認</button></div><div class="identity"><a id="detail"><span id="portrait"></span><b>詳細を見る ›</b></a><div><small id="env"></small><h3>カードテキスト</h3><p id="card-text"></p></div></div>
 <div id="related"></div></div></dialog>
 <dialog aria-labelledby="finderTitle" id="finder"><div class="modalhead"><div><div class="when">ダメージステップ表</div><h2 id="finderTitle">カード検索</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><input aria-label="カード名・読み・英語名" autocapitalize="off" autocomplete="off" id="query" placeholder="カード名・読み・英語名" type="search"/><p aria-live="polite" id="quantity"></p><div id="results"></div></div></dialog><dialog aria-labelledby="matchesTitle" id="matches"><div class="modalhead"><div><div class="when">掲載タイミングと効果の種類</div><h2 id="matchesTitle">掲載タイミング</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="occurrences"></div></div></dialog><dialog aria-labelledby="afterTitle" id="after"><div class="modalhead"><div><div class="when">処理後</div><h2 id="afterTitle">同じタイミングでの発動</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="afterInfo"></div><button class="moreHelp">追加の誘発効果について ›</button></div></dialog><dialog aria-labelledby="rangeHelpTitle" id="rangeHelp"><div class="modalhead"><div><div class="when">発動条件を満たした場合</div><h2 id="rangeHelpTitle">発動範囲</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div><div class="modalbody"><div id="rangeInfo"></div></div></dialog><main hidden="" id="supplement"><button class="return">‹ ダメステ表に戻る</button><article></article></main>
+<dialog id="impactGuide" aria-labelledby="impactTitle">
+  <div class="modalhead"><div><div class="when">⑥　ダメージステップ終了時</div><h2 id="impactTitle">戦闘破壊と発動の条件</h2></div><form method="dialog"><button aria-label="閉じる" class="close">×</button></form></div>
+  <div class="modalbody">
+    <p>《ＢＦ－蒼炎のシュラ》が《キラー・トマト》を戦闘で破壊し、シュラは効果処理時まで表側表示で残ります。各行のカードだけが既に適用されている場合を比べます。</p>
+    <table>
+      <thead><tr><th scope="col">適用中のカード</th><th scope="col">シュラ<br><small>フィールド</small></th><th scope="col">トマト<br><small>墓地</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">なし</th><td>発動可</td><td>発動可</td></tr>
+        <tr data-impact="skill"><th scope="row">スキルドレイン</th><td>発動可<br>効果無効</td><td>発動可</td></tr>
+        <tr data-impact="dimension"><th scope="row">次元の裂け目<br>マクロコスモス</th><td>条件不成立</td><td>条件不成立</td></tr>
+        <tr data-impact="soul"><th scope="row">ソウルドレイン<br><small>1209・1402</small></th><td>発動可</td><td>発動不可</td></tr>
+      </tbody>
+    </table>
+    <section data-impact="skill"><h3>スキルドレイン　効果処理時に確認</h3><p>フィールドで発動したモンスター効果は、効果処理時にもそのモンスターが表側表示で残り、《スキルドレイン》の適用を受けていれば無効になります。既にフィールドを離れた場合や、墓地で発動した効果には適用しません。</p></section>
+    <section data-impact="dimension"><h3>次元系　墓地へ送られたかを確認</h3><p>《次元の裂け目》は墓地へ送られるモンスターを、《マクロコスモス》は墓地へ送られるカードを除外します。トマトが除外されると、シュラとトマトはどちらも墓地送りの条件を満たしません。《ジュラック・グアイバ》は戦闘相手が除外されても発動できます。</p></section>
+    <section data-impact="soul"><h3>ソウルドレイン　発動場所を確認</h3><p>墓地・除外状態でモンスター効果を発動できません。強制効果も発動しません。フィールドで発動する効果や、既に発動した効果は無効になりません。</p></section>
+    <p class="impactHint">本サイトのマスタールール２での扱いでは、⑤にライコウで破壊されたグアイバも⑥にフィールドで発動します。既に場を離れているため《スキルドレイン》で無効にならず、《ソウルドレイン》も発動を妨げません。</p>
+  </div>
+</dialog>
 <template id="battleComparison">
 <details class="battleComparison"><summary>⑥の発動を比較　グアイバとシュラ</summary>
 <table><caption>○ 発動できる　× 発動できない</caption>
@@ -591,7 +614,7 @@
 <tr><th scope="row">⑤《カオスポッド》で攻撃側がデッキに戻る</th><td class="verdict" aria-label="発動できる">○</td><td class="verdict denied" aria-label="発動できない">×</td></tr>
 <tr><th scope="row">⑤《ライトロード・ハンター ライコウ》が攻撃側を破壊</th><td class="verdict" aria-label="発動できる">○</td><td class="verdict denied" aria-label="発動できない">×</td></tr>
 <tr><th scope="row">⑤《異次元の戦士》《異次元の女戦士》《D.D.アサイラント》の効果で両方を除外</th><td class="verdict" aria-label="発動できる">○</td><td class="verdict denied" aria-label="発動できない">×</td></tr>
-<tr><th scope="row">⑤《天罰》で戦闘相手を先に効果破壊</th><td class="verdict denied" aria-label="発動できない">×</td><td class="verdict denied" aria-label="発動できない">×</td></tr>
+<tr><th scope="row">⑤《天罰》《ナチュル・ランドオルス》等で戦闘相手を先に効果破壊</th><td class="verdict denied" aria-label="発動できない">×</td><td class="verdict denied" aria-label="発動できない">×</td></tr>
 <tr><th scope="row">④の冒頭に《群雄割拠》か《御前試合》で戦闘相手を墓地へ送る</th><td class="verdict denied" aria-label="発動できない">×</td><td class="verdict denied" aria-label="発動できない">×</td></tr>
 <tr><th scope="row">耐性・身代わりで戦闘相手が破壊されない</th><td class="verdict denied" aria-label="発動できない">×</td><td class="verdict denied" aria-label="発動できない">×</td></tr>
 </tbody></table>
@@ -617,13 +640,14 @@
 <script src="./card-margins.js?v=638"></script>
 <script src="./damage-data.js?v=659"></script>
 <script src="./damage-effects.js?v=659"></script><script src="./rulings-update-v515.js?v=515"></script>
-<script src="./damage-battle.js?v=659"></script>
+<script src="./damage-battle.js?v=661"></script>
 <script src="./damage-timing.js?v=533"></script>
-<script src="./damage-calculation.js?v=533"></script>
+<script src="./damage-calculation.js?v=661"></script>
 <script src="./damage-flags.js?v=656"></script>
 <script src="./damage-frames.js?v=658"></script>
-<script src="./damage-table.js?v=659"></script><script src="./damage-manual.js?v=659"></script>
+<script src="./damage-table.js?v=661"></script><script src="./damage-manual.js?v=661"></script>
 <script src="./damage-rules.js?v=469"></script><script src="./damage-illustrations.js?v=550"></script>
-<script src="./damage-sequences.js?v=658"></script>
+<script src="./damage-sequences.js?v=661"></script>
+<script src="./damage-impact.js?v=661"></script>
 </body>
 </html>

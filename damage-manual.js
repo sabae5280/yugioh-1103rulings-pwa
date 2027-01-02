@@ -77,7 +77,7 @@ function refresh(){
  for(const rail of rails){
    const available=(rect(rail.parentNode).bottom-topMargin())/scale;
    const k=+rail.querySelector('.stack').dataset.group;
-   rail.classList.toggle('compact',available<[680,950,1160,1010][k-81]);
+   if(k!==81)rail.classList.toggle('compact',available<[950,1160,1010][k-82]);
  }
  const here=$('here');
  const inOverview=rect(sheet).top>rect(viewport).top+2;
@@ -125,7 +125,8 @@ for(const side of rails){
  side.prepend(link);
 }
 const rangeSets=[
- ['① ～ ③－ⅰ　ダメステ限定',81,'③－ⅰでは最初のチェーンまで。'],
+ ['① ～ ③－ⅰ　手札の誘発即時効果',81,'③－ⅰでは最初のチェーンまで。'],
+ ['③－ⅰを指定する手札の誘発即時効果',31,'《クリボー》などはダメージ計算時に発動します。'],
  ['Ⓢ ～ ②・⑦　攻守変動の魔法・罠',82,'ダメージステップ中は原則として②－ⅱまで。計算時の指定があるカードは③－ⅰの欄を参照してください。'],
  ['カウンター罠',83,'発動条件を満たした場合、該当する発動に直接チェーンします。'],
  ['無効系の誘発即時効果',84,'カウンター罠にはチェーンできません。'],
@@ -136,7 +137,7 @@ $('ranges').onclick=()=>{
  const general=mode==='fit'||rect(sheet).top>rect(viewport).top+2;
  $('rangeHelp').querySelector('.when').textContent=general?'各カードの発動条件に従います':phaseTitles[active];
  for(const [label,k,note] of rangeSets){
-  const recommended=!general&&(k===81?activeRow>=6&&activeRow<=10:k===82?active<=5||active===10:false);
+  const recommended=!general&&(k===81?activeRow>=6&&activeRow<=10:k===82?active<=5||active===10:k===31&&activeRow===10);
   body.append(action(label+'　›',()=>k===85?modal($('trigger')):openList(k),recommended?'rangeActive':''),el('p',note));
  }
  for(const [k,p] of [[43,6],[46,6],[45,7],[94,7],[95,7],[52,7],[67,8],[69,9],[70,9],[96,9],[98,9],[71,9]]){
@@ -166,6 +167,7 @@ grids.forEach((grid,i)=>{
    if(r>=1&&r<=4)box.append(el('p','「攻撃宣言時」に発動できるのは最初のチェーンまでです。その後も攻撃が続くなら、⓪－ⅱで新たなチェーンを組めます。'));
    if(r===10)box.append(el('p','《オネスト》などを③－ⅰに発動する場合も、このチェーンに加える必要があります。'));
    if(r===14)box.append(el('p','任意の身代わりは③－ⅴで適用を宣言し、強制の身代わりは条件を満たせば必ず適用します。実際の処理はグループAが④の冒頭、グループBが⑥の冒頭です。'));
+   if(r===26)box.append(el('p',groups[78][3]),action('「剣闘獣」の交代例　›',()=>openList(78)));
    if(r===25)box.append(el('p','⑥の冒頭にグループBの身代わりを処理します。同時に条件を満たした誘発効果は１つのチェーンに組みます。'));
    if(r>=15&&r<=19)box.append(el('p','④の冒頭にグループAの身代わりを処理し、適用中の永続罠を確認します。発動フラグの確認もチェーンブロックを作りません。同時に条件を満たした効果を行ごとに分けて発動することはできません。'));
    box.append(el('p','処理中に新たに発動条件を満たした誘発効果は、この記号にかかわらず、一連の処理後に新たなチェーンブロックを組んで発動します。任意効果は発動できる場合に限ります。','callout'));modal($('after'));
@@ -299,7 +301,7 @@ function goTo(k,id){
  if(sequenceHits.has(k)){
    const {button}=sequenceHits.get(k);
    jumpNode(button);
-   window.manualJump(phaseShortcuts[Number(button.dataset.example)-1].dataset.jump);
+   window.manualJump(phaseShortcuts[Number(button.dataset.phase || button.dataset.example)-1].dataset.jump);
    return;
  }
  const place=locateNode(k,id);

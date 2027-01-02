@@ -17,7 +17,7 @@
 #eventBookshelf .bs-heading h2 { font-size:clamp(14px,3.6cqw,19px); line-height:1.5; margin:0; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; }
 #eventBookshelf .bs-sort { padding:7px 10px; display:flex; align-items:center; gap:5px; flex-shrink:0; border:1px solid var(--line); border-radius:11px; font-size:12px; font-weight:600; }
 .bs-sort svg { width:18px; height:18px; }
-#eventBookshelf .bs-sort[aria-pressed=true] { background:var(--ink); color:var(--paper); }
+#eventBookshelf .bs-sort[data-order="region"],#eventBookshelf .bs-sort[data-order="color"] { background:var(--ink); color:var(--paper); }
 .bs-case {
   position:relative; color:#ffe7ad; padding:clamp(8px,1.6cqw,16px) clamp(6px,1.3cqw,13px) 8px; border-radius:9px 9px 4px 4px;
   background:var(--wood),linear-gradient(90deg,#372013,#815236 1%,#362215 3%,#653d22 50%,#362215 97%,#815236 99%,#372013);
@@ -503,18 +503,46 @@ html.bs-reading-open,html.bs-reading-open body { overflow:hidden; }
     100% { clip-path:inset(96% 0 0); opacity:0 }
   }
 }
-/* 1209の3冊とその他の2冊を、照明と一緒に棚に収める。 */
-@container (max-width:490px) {
-  .bs-case .bs-bay:nth-child(2) .bs-row { gap:2cqw }
-  #eventBookshelf .bs-lamp { width:clamp(40px,12cqw,54px); margin-left:0 }
-  #eventBookshelf .bs-bay:nth-child(2) .bs-volume:not([data-book="j8XR5"]) { --size:clamp(28px,9.8cqw,46px) }
-  #eventBookshelf .bs-bay:nth-child(2) .bs-volume[data-book="j8XR5"] { --faceW:clamp(74px,24cqw,118px); margin-inline:1cqw }
+/* Region labels sit above the brass seal. */
+#eventBookshelf .bs-sort { min-width:95px; min-height:40px; justify-content:center; touch-action:manipulation }
+.bs-sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+.bs-region { flex:none; font:600 clamp(10px,2.65cqw,11px)/1.1 var(--bs-sans); color:#ffebc1; margin:0 0 3px; text-align:center; letter-spacing:.02em; white-space:nowrap; text-shadow:0 1px 1px #241202 }
+.bs-model .bs-region { font-size:10px }
+.bs-seal.bs-crop { overflow:hidden; isolation:isolate }
+.bs-seal.bs-crop img { inset:50% auto auto 50%; width:var(--zoom); max-width:none; height:auto; transform:translate(calc(-1 * var(--cx)),calc(-1 * var(--cy))); border-radius:0 }
+.bs-wide { display:block; aspect-ratio:3/1; width:100%; overflow:hidden; border-radius:4px; box-shadow:0 2px 5px #4021084a }
+.bs-wide .bs-banner { display:block; width:100%; height:100%; object-fit:cover; max-height:none; transform:scale(1.075); box-shadow:none; border-radius:0 }
+.bs-broadcast .bs-wide-img { transform:scale(1.075) }
+.bs-case .bs-bay:nth-child(-n+2) .bs-volume .bs-inscription { margin-top:14px; margin-bottom:3px }
+.bs-case .bs-volume:is([data-book="TGuqD"],[data-book="PqgkD"]) .bs-inscription strong { font-size:clamp(9px,2.55cqw,10px); letter-spacing:0 }
+.bs-case .bs-volume[data-book="j8XR5"] .bs-inscription strong { font-size:clamp(11px,3.16cqw,13px) }
+@container (max-width:345px) {
+  #eventBookshelf .bs-sort { min-width:70px }
+  .bs-sort svg { display:none }
 }
-@container (min-width:830px) {
-  #eventBookshelf .bs-bay:nth-child(2) .bs-volume[data-bs-env="1209"] {
-    width:calc(var(--size) + min(11cqw, 138px));
-  }
-  .bs-bay:nth-child(2) .bs-volume[data-bs-env="1209"] .bs-cover {
-    display:flex; padding-inline:10px 7px;
-  }
+/* 1209の３冊、その他の３冊、照明を同じ棚に収める。 */
+@container (max-width:540px) {
+  .bs-case .bs-bay:nth-child(2) .bs-row { gap:1.7cqw }
+  #eventBookshelf .bs-lamp { width:clamp(33px,10cqw,52px); margin-left:0 }
+  #eventBookshelf .bs-bay:nth-child(2) .bs-volume:not([data-book="j8XR5"]) { --size:clamp(27px,9.12cqw,46px) }
+  #eventBookshelf .bs-bay:nth-child(2) .bs-volume[data-book="j8XR5"] { --faceW:clamp(65px,21.75cqw,116px); margin-inline:.66cqw }
+  .bs-case .bs-volume[data-book="j8XR5"] .bs-cover strong { font-size:clamp(9px,2.9cqw,13px) }
 }
+@container (max-width:312px) {
+  #eventBookshelf .bs-bay:nth-child(2) .bs-volume[data-book="j8XR5"] { --faceW:0px; margin:0 }
+  .bs-case .bs-volume[data-book="j8XR5"] .bs-cover { display:none }
+  .bs-case .bs-volume[data-book="j8XR5"] .bs-spine { transform:none }
+  .bs-case .bs-volume[data-book="j8XR5"] .bs-pages { width:100%; transform:none; height:var(--depth) }
+  #eventBookshelf .bs-bay:nth-child(2) .bs-volume:not([data-book="j8XR5"]) { --size:11cqw }
+}
+@container (min-width:880px) {
+  #eventBookshelf .bs-bay:nth-child(2) .bs-volume[data-bs-env="1209"] { width:calc(var(--size) + min(10cqw, 133px)) }
+  .bs-bay:nth-child(2) .bs-volume[data-bs-env="1209"] .bs-cover { display:flex; padding-inline:10px 7px }
+}
+/* Keep a clear line between long tournament names and their regional tag. */
+#eventBookshelf .bs-bay:first-child .bs-volume:is([data-book="dyetl"],[data-book="UfUxO"],[data-book="06TwD"],[data-book="TGuqD"],[data-book="0Q3Oo"],[data-book="66Azh"]) { min-height:89% }
+.bs-case .bs-volume:is([data-book="dyetl"],[data-book="UfUxO"],[data-book="06TwD"]) .bs-inscription strong { font-size:clamp(11px,3.12cqw,12.5px); letter-spacing:.01em }
+.bs-case .bs-bay:nth-child(-n+2) .bs-seal { width:clamp(22px,5.85cqw,29px) }
+.bs-fact span { text-wrap:pretty }
+#eventBookshelf .bs-bay:nth-child(2) .bs-volume[data-book="j8XR5"] { height:85% }
+.bs-case .bs-volume[data-book="j8XR5"] .bs-inscription strong { font-size:clamp(11px,3.05cqw,12px) }

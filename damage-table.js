@@ -72,9 +72,16 @@ function appendBattleDetails(container,group,id){
     container.append(byId('battleRestriction').content.cloneNode(true));
   }
   if(id!==undefined)return;
-  for(const [title,text] of window.damageGroupCases[group]||[]){
+  for(const [title,text,faq] of window.damageGroupCases[group]||[]){
     const box=make('section','','timingExample');
     box.append(make('h3',title),make('p',text));
+    if(faq){
+      const source=make('a','公式Ｑ＆Ａで処理の順番を確認する ↗','rulingSource');
+      source.href='https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid='+faq+'&keyword=&ope=5&request_locale=ja&tag=-1';
+      source.target='_blank';
+      source.rel='noopener';
+      box.append(source);
+    }
     container.append(box);
   }
   for(const n of container.querySelectorAll('h3,p'))window.decorateDamageReferences?.(n);
@@ -100,7 +107,7 @@ const rowGroups=[
   [], [3,88,89,5], [4,6,7,8], [9,10,11], [12,91,13,14,90], [15,16,17],
   [18,19,20], [21,22,23], [87,24,25,26], [27,28,29],
   [30,93,31,32], [33,34,35], [36,37,38,92], [39,40,41], [42,43,46,44],
-  [94,45,95], [48,49,50], [51,52,53], [54,55,56], [47,57,58,59],
+  [94,45,95], [48,49,50], [51,52,53], [99,54,55,56], [47,57,58,59],
   [60,61,62], [63,65], [66,67,68], [70,96,73,97], [98,71,72,76], [69,74,75,77], [78,79,80]
 ];
 const groupRows=new Map(rowGroups.flatMap((ids,row)=>ids.map(id=>[id,row])));
@@ -142,14 +149,12 @@ for(const {name, text, image, env, reading, en, code, note} of [
   groups[k][4].push([id,note]);
   occurrenceInfo[k][id]=[code,code==='M'?'手札・魔法＆罠ゾーン':'魔法＆罠ゾーン',code==='T'?'01':''];
 }
-// The right-hand columns reference the same effect notes and tags as the rows.
-for(const id of [106,110]){
-  const item=groups[25][4].find(entry=>entry[0]===id);
-  if(item && !groups[limitedid][4].some(entry=>entry[0]===id)){
-    groups[limitedid][4].push(item);
-    occurrenceInfo[limitedid][id]=occurrenceInfo[25][id];
-  }
-}
+// ダメステ限定欄は手札で発動する誘発即時効果のみ。フィールドの例は本表に残す。
+groups[limitedid][1]='手札の誘発即時効果';
+groups[limitedid][4]=groups[limitedid][4].filter(([id])=>{
+  const [code,area]=occurrenceInfo[limitedid][id];
+  return code==='J' && area==='手札';
+});
 for (const el of sheet.querySelectorAll('.stack')){
  const k=+el.dataset.group;
  for(const item of groups[k][4]){
@@ -208,7 +213,7 @@ function leaveForCard(event){
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=659&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=661&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -276,7 +281,7 @@ function showSupplement(card){
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=659&resume=1');
+    else location.replace('./damage-step.html?v=661&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));

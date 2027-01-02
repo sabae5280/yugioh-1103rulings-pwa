@@ -43,6 +43,14 @@
   #sheet .limited .narrow .stack .pile .art {width:100%;height:auto;aspect-ratio:1;margin:0}
   #sheet .limited .narrow>p {margin-top:0;visibility:visible; font-size:14px}
   #sheet .limited .narrow .railHead {font-size:16px}
+  #sheet .columns .seqColumn {gap:10px;font-size:17px;line-height:1.2;white-space:pre-line}
+  #sheet .seqCollection {
+    display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+    padding:0 10px;background:#e2fffa;color:#114f5d;border-radius:5px;
+    text-decoration:none;white-space:nowrap;font-size:16px
+  }
+  .seqCollection span {font-size:14px}
+  #sheet .seqCollection:is(:hover,:focus-visible) {background:#fff0bf;color:#533c09}
 }
 @media screen and (max-width:790px) {
   .phaseStrip {gap:3px;padding-inline:4px}
@@ -74,10 +82,12 @@
 #sheet .specifiedCards[data-special="32"] .art {width:55px;height:55px}
 #sheet .side.trig {display:grid;grid-template-columns:100%;align-content:stretch;grid-template-rows:calc(var(--bh) - 3px) var(--rh) 1fr}
 #sheet .side.seqStart {grid-template-rows:calc(var(--bh) - 3px) var(--rh) calc(2 * var(--rh)) var(--rh)}
-#sheet .side.seqAfter,#sheet .side.seqEnd {grid-template-rows:calc(var(--bh) - 3px) var(--rh) var(--rh) 1fr}
+#sheet .side.seqAfter {grid-template-rows:calc(var(--bh) - 3px) var(--rh) var(--rh) 1fr}
+#sheet .side.seqEnd {grid-template-rows:calc(var(--bh) - 3px) auto 1fr 1fr auto}
 #sheet .side.seqCalc {grid-template-rows:calc(var(--bh) - 3px) var(--rh) repeat(4,auto);align-items:center}
 #sheet .side.trig .strip {display:grid;align-content:center;font-size:17px;font-weight:750;padding:0;line-height:1.25;align-self:stretch}
 #sheet .seqNote {display:flex;align-items:center;line-height:1.55;text-align:left;padding:10px 20px;color:#204250;font-size:17px}
+#sheet .seqEnd .seqNote {font-size:16px;line-height:1.36;padding:6px 14px}
 #sheet .seqExample {
   width:100%;height:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:center;
   gap:7px;min-height:0;padding:4px 9px 8px; background:#e1f2ef; color:#124854;
@@ -135,5 +145,6 @@
   #sheet .seqExample[data-example="4"] .seqTrack {--size:29px}
   #sheet .seqExample[data-example="6"] .seqTrack {--size:38px}
   #sheet .seqNote {font-size:16px;line-height:1.32;padding:2px 9px}
+  #sheet .seqEnd .seqNote {font-size:15px;padding:2px 9px}
   #sheet .triggerTiles .trigcard .art {width:54px;height:54px}
 }
