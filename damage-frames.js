@@ -4,7 +4,7 @@
 const damageCardFrame = (() => {
   const key = name => name.normalize('NFKC').replace(/[ ・-]/g, '').toLowerCase();
   const spells = new Set([
-    '突進',
+    '突進', '剣闘獣の底力',
     '次元の裂け目', 'ダブルツールD＆C',
     'ダブル・サイクロン', 'ゴーストリック・パレード', '月の書', 'エネミーコントローラー',
     '禁じられた聖槍', '禁じられた聖杯', '異次元からの埋葬', '禁じられた聖衣',

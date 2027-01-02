@@ -13,12 +13,12 @@
 <link rel="stylesheet" href="./damage-principles.css?v=533">
 <link rel="stylesheet" href="./damage-badges.css?v=515">
 <link rel="stylesheet" href="./damage-frames.css?v=516">
-<link rel="stylesheet" href="./damage-calculation.css?v=661">
+<link rel="stylesheet" href="./damage-calculation.css?v=664">
 <link rel="stylesheet" href="./navigation.css?v=642">
 <link rel="stylesheet" href="./standalone-navigation.css?v=603">
 <script src="./navigation.js?v=642" defer></script>
 <link rel="stylesheet" href="./damage-sequences.css?v=661">
-<link rel="stylesheet" href="./damage-impact.css?v=661">
+<link rel="stylesheet" href="./damage-impact.css?v=664">
 </head>
 <body>
 <header class="tools">
@@ -446,8 +446,14 @@
 <p>ダメージ計算時の表示形式を参照する効果は、この時点の表示形式で判定する。</p>
 </div>
 <div class="boundaryExamples">
-<div class="one" data-g="30" data-id="133"></div><b aria-hidden="true">→</b><div class="one" data-g="83" data-id="384"></div>
-<span><b>例　ダメージ計算を行わない場合</b><br/>《お注射天使リリー》の効果に《天罰》を<br/>チェーン。発動を無効にし、リリーを破壊。</span>
+<div class="one" data-g="30" data-id="133"></div><b aria-hidden="true">→</b>
+<div class="boundaryAnswers" role="group" aria-label="リリーの効果に直接チェーンするカードの例（いずれか１枚）">
+<div class="one" data-g="84" data-id="399"></div>
+<div class="one" data-g="84" data-id="396"></div>
+<div class="one" data-g="84" data-id="395"></div>
+<div class="one" data-g="83" data-id="384"></div>
+</div>
+<span><b>例　ダメージ計算を行わない場合</b><br/>《お注射天使リリー》の効果に、４枚のうち<br/>いずれか１枚を直接チェーン。<br class="screen-only"/>発動を無効にし、リリーを破壊。</span>
 </div></aside>
 <div class="cell timing" style="grid-area:3 / 3 / span 1 / span 1"><strong>③－ⅱ</strong><b>攻守確定</b><small>永続効果などを適用</small></div>
 <div class="cell groups" data-row="11" style="grid-area:3 / 4 / span 1 / span 1"></div>
@@ -465,7 +471,7 @@
 <section aria-label="ダメージ計算後" class="grid sheet34 after" style="grid-column:1;grid-row:11;--rows:5">
 <div class="cell flow" style="grid-area:1 / 1 / span 5 / span 1"><svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 80 515"><path d="M53 15 H27 V500 H53" fill="none" stroke="#286177" stroke-width="3"></path><rect fill="white" height="240" width="60" x="10" y="137"></rect><text style="writing-mode:vertical-rl;font-size:18px;font-weight:800;letter-spacing:2px;fill:#174e60" text-anchor="start" x="39" y="158">同じタイミングで確認</text></svg></div>
 <div class="cell step" style="grid-area:1 / 2 / span 5 / span 1"><strong>④</strong><h3>ダメージ計算後</h3><small>永続罠を確認後<br/>誘発効果へ</small></div>
-<div class="cell timing" style="grid-area:1 / 3 / span 1 / span 1"><b>④の冒頭</b><small>制限・確認・身代わり</small></div>
+<div class="cell timing" style="grid-area:1 / 3 / span 1 / span 1"><b>④の冒頭</b><small>制限・確認・身代わり</small><strong class="battleTiming">グアイバ系の発動フラグ</strong></div>
 <div class="cell groups" data-row="15" style="grid-area:1 / 4 / span 1 / span 1"></div>
 <div class="cell note" style="grid-area:1 / 5 / span 1 / span 1"><div class="words"><p>《群雄割拠》《御前試合》の制限により墓地へ送った場合、<em>戦闘破壊にはならない。</em> 《ジュラック・グアイバ》は④には発動しない。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <div class="cell timing" style="grid-area:2 / 3 / span 1 / span 1"><b>与えた時</b><small>戦闘ダメージ</small></div>
@@ -474,7 +480,7 @@
 <div class="cell timing" style="grid-area:3 / 3 / span 1 / span 1"><b>受けた時など</b><small>表側の罠も確認</small></div>
 <div class="cell groups" data-row="17" style="grid-area:3 / 4 / span 1 / span 1"></div>
 <div class="cell note" style="grid-area:3 / 5 / span 1 / span 1"><div class="words"><p>《ダメージ・コンデンサー》はこの時にカードを発動できる。《ダメージ＝レプトル》は<em>ダメージステップに入る前</em>に発動しておく。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
-<div class="cell timing" style="grid-area:4 / 3 / span 1 / span 1"><b>戦闘を行った後</b><small>戦闘相手への処理</small><strong class="merrowTiming">メロウガイストの誘発</strong></div>
+<div class="cell timing" style="grid-area:4 / 3 / span 1 / span 1"><b>戦闘を行った後</b><small>戦闘相手への処理</small><strong class="battleTiming">メロウガイストの<br>発動・解決</strong></div>
 <div class="cell groups" data-row="18" style="grid-area:4 / 4 / span 1 / span 1"></div>
 <div class="cell note" style="grid-area:4 / 5 / span 1 / span 1"><div class="words"><p><em>④でメロウガイストの誘発効果（優先度２）を発動・解決。</em>⑤のリバース効果は通常通り処理し、⑥で戦闘相手をデッキに戻す。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <div class="cell timing endrow" style="grid-area:5 / 3 / span 1 / span 1"><b>ほかの誘発・適用</b><small>自壊・連続攻撃など</small></div>
@@ -492,10 +498,10 @@
 <section aria-label="ダメージステップ終了時" class="grid extension aqua battleFinish" style="grid-column:1;grid-row:15;--rows:4">
 <div class="cell flow" style="grid-area:1/1/span 4/2"><button class="returnWait" data-jump="wait" aria-label="⑥から⓪の待機に戻る">⓪へ<br>戻る</button></div>
 <div class="cell step" style="grid-area:1/2/span 4/3"><strong>⑥</strong><h3>ダメージステップ終了時</h3></div>
-<div class="cell timing"><b>関連する処理</b><small>身代わり・行き先など</small></div>
+<div class="cell timing"><b>関連する処理</b><small>身代わり・行き先など</small><strong class="battleTiming">メロウガイストの適用<br>（デッキに戻す）</strong></div>
 <div class="cell groups" data-row="25"></div>
 <div class="cell note"><div class="words"><p>④で《イビリチュア・メロウガイスト》の効果を受けた相手は⑥でデッキに戻す。<em>戦闘を続ける場合は⓪の待機へ戻る。</em></p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
-<div class="cell timing"><b>破壊した側</b><small>相手の墓地送り</small></div>
+<div class="cell timing"><b>破壊した側</b><small>相手の墓地送り</small><strong class="battleTiming">グアイバ系の発動</strong></div>
 <div class="cell groups" data-row="23"></div>
 <div class="cell note"><div class="words"><p>グアイバは<em>相打ちや⑤のライコウで場を離れても、⑥にフィールドで発動できる。</em>シュラは相手が墓地へ送られた時に表側表示で残る必要がある。</p></div><button aria-haspopup="dialog" aria-label="処理後　×　同じタイミングで任意に次のチェーンは組めません" class="mark no" tabindex="0" title="同じタイミングで任意に次のチェーンは組めません">×</button></div>
 <aside class="impactLine" aria-label="⑥　適用中のカードによる影響">
@@ -640,12 +646,12 @@
 <script src="./card-margins.js?v=663"></script>
 <script src="./damage-data.js?v=659"></script>
 <script src="./damage-effects.js?v=659"></script><script src="./rulings-update-v515.js?v=515"></script>
-<script src="./damage-battle.js?v=661"></script>
+<script src="./damage-battle.js?v=664"></script>
 <script src="./damage-timing.js?v=533"></script>
 <script src="./damage-calculation.js?v=661"></script>
 <script src="./damage-flags.js?v=656"></script>
-<script src="./damage-frames.js?v=658"></script>
-<script src="./damage-table.js?v=661"></script><script src="./damage-manual.js?v=661"></script>
+<script src="./damage-frames.js?v=664"></script>
+<script src="./damage-table.js?v=664"></script><script src="./damage-manual.js?v=661"></script>
 <script src="./damage-rules.js?v=469"></script><script src="./damage-illustrations.js?v=550"></script>
 <script src="./damage-sequences.js?v=661"></script>
 <script src="./damage-impact.js?v=661"></script>

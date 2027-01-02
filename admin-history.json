@@ -1,6 +1,33 @@
 {
-  "sourceCommit": "9b046aebffe0fc76cf3bc0a150528e92f0c35f8c",
+  "sourceCommit": "b5a2901c9bac8dd5c374b00eec1d777c38e3792a",
   "entries": [
+    {
+      "sha": "b5a2901c9bac8dd5c374b00eec1d777c38e3792a",
+      "author": "igaiundine",
+      "committer": "igaiundine",
+      "authoredAt": "2027-01-02T14:45:23Z",
+      "date": "2027-01-02T14:45:23Z",
+      "message": "v663 サイバー・シャドー・ガードナーとバスター・ショットマンを追加し、ユニオンの概要とカード画像を整理\n\n実装担当：Codex\n変更内容：新規２枚と王宮のお触れのQ&A計17件、ユニオン３枚の共通説明、既存47枚と新規２枚の表示補正、傾きと余白の編集ルールを反映。",
+      "files": [
+        "AGENTS.md",
+        "admin-history.json",
+        "app.js",
+        "card-cdip-jp058.webp",
+        "card-effect-rows.js",
+        "card-english-monsters.js",
+        "card-english-traps.js",
+        "card-exvc-jp022.webp",
+        "card-margins.js",
+        "damage-step.html",
+        "index.html",
+        "media-list.json",
+        "recent-updates.js",
+        "rulings-update-v663.js",
+        "search-readings.json",
+        "site-release.js",
+        "sw.js"
+      ]
+    },
     {
       "sha": "9b046aebffe0fc76cf3bc0a150528e92f0c35f8c",
       "author": "igaiundine",

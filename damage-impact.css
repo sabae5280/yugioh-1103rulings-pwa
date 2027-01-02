@@ -1,5 +1,5 @@
-/* ④はメロウガイストの発動、⑥は戦闘相手の行き先。 */
-#sheet .timing .merrowTiming {color:#a6191e; font-weight:900; font-size:17px; line-height:1.35; margin-top:3px}
+/* ④の発動フラグと発動・解決、⑥の適用と発動を左欄で対照する。 */
+#sheet .timing .battleTiming {color:#a6191e; font-weight:900; font-size:17px; line-height:1.23; margin:3px 0 0; text-wrap:balance}
 #sheet .groups .group[data-group="99"] {
   --deep:#962020; --pale:#fff0e5;
   grid-template-columns:minmax(0,1fr) 40%; border:3px solid var(--deep);
@@ -45,7 +45,7 @@
 @media print {
   :root {--paperScale:.254}
   #sheet .frame {grid-template-rows:59px var(--bh) calc(2 * var(--rh)) var(--bh) var(--battle-height) var(--bh) calc(4 * var(--rh)) var(--bh) calc(5 * var(--rh) + var(--boundary-height)) var(--bh) calc(5 * var(--rh)) var(--bh) var(--rh) var(--bh) calc(3 * var(--rh) + var(--bh)) var(--bh) var(--rh)}
-  #sheet .timing .merrowTiming {font-size:22px}
+  #sheet .timing .battleTiming {font-size:16.5px; letter-spacing:0; line-height:1.15; margin:0}
   #sheet .group[data-group="99"] .art {width:55px;height:55px}
   #sheet .battleFinish .words {line-height:1.16}
   .impactLine button {font-size:21px; color:var(--tone); background:var(--wash)}

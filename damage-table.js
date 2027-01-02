@@ -134,21 +134,6 @@ for(const row of sheet.querySelectorAll('.groups[data-row]')){
     row.append(box);
   }
 }
-// 本体掲載版の画像・テキスト・対応環境を使い、単独ページでも検索可能にする。
-for(const {name, text, image, env, reading, en, code, note} of [
-  {"name":"突進","image":"./rush-recklessly-be1-jp027.webp","reading":"とっしん","en":"Rush Recklessly","env":"掲載環境　1103 ／ 1209 ／ 1402","text":"表側表示モンスター１体の攻撃力を、ターン終了時まで７００ポイントアップする。","code":"M","note":"対象の表側表示モンスター１体の攻撃力を７００アップします。ダメージステップでは②－ⅱまで発動できます。"},
-  {"name":"炎舞－「天璇」","image":"./thumb376-156.webp","reading":"えんぶ－てんせん","en":"Fire Formation - Tensen","env":"掲載環境　1209","text":"このカードの発動時に、自分フィールド上の獣戦士族モンスター１体を選択する。選択したモンスターの攻撃力はエンドフェイズ時まで７００ポイントアップする。\nまた、このカードがフィールド上に存在する限り、自分フィールド上の獣戦士族モンスターの攻撃力は３００ポイントアップする。","code":"T","note":"②－ⅱまでカードを発動できます。対象の獣戦士族の攻撃力を７００アップし、表側表示で存在する限り自分の獣戦士族全体の攻撃力を３００アップします。"},
-  {"name":"魔宮の賄賂","image":"./card-gx04-jp002.webp","reading":"まきゅうのわいろ","en":"Dark Bribe","env":"掲載環境　1103 ／ 1209 ／ 1402","text":"相手の魔法・罠カードの発動と効果を無効にし、そのカードを破壊する。相手はデッキからカードを１枚ドローする。","code":"C","note":"相手の魔法・罠カードの発動に直接チェーンします。相手がドローできない場合は発動できません。"},
-  {"name":"ポリノシス","image":"./card-csoc-jp074.webp","reading":"ポリノシス","en":"Pollinosis","env":"掲載環境　1103 ／ 1209 ／ 1402","text":"自分フィールド上に存在する植物族モンスター１体をリリースして発動する。魔法・罠カードの発動、モンスターの召喚・特殊召喚のどれか１つを無効にし破壊する。","code":"C","note":"発動コストとして自分フィールドの植物族１体をリリースします。ここでは魔法・罠カードの発動を無効にする場合を扱います。"},
-  {"name":"盗賊の七つ道具","image":"./seven-tools-of-the-bandit-dl4-058.webp","reading":"とうぞくのななつどうぐ","en":"Seven Tools of the Bandit","env":"掲載環境　1103","text":"１０００ライフポイントを払う。罠カードの発動を無効にし、それを破壊する。","code":"C","note":"罠カードの発動に直接チェーンし、１０００ライフポイントを払って発動します。カウンター罠の発動にもチェーンできます。"},
-  {"name":"鋼核の輝き","image":"./card-anpr-jp074.webp","reading":"こうかくのかがやき","en":"Iron Core Luster","env":"掲載環境　1103 ／ 1209 ／ 1402","text":"手札にある「コアキメイルの鋼核」１枚を相手に見せて発動する。相手の魔法・罠カードの発動を無効にし破壊する。","code":"C","note":"相手が魔法・罠カードを発動した時、発動コストとして手札の《コアキメイルの鋼核》１枚を見せます。"}
-]){
-  const k=code==='C'?counterid:statid;
-  const id=catalog.push({name,text,image,env,directArt:true})-1;
-  chartReadings[id]=[reading, [], en];
-  groups[k][4].push([id,note]);
-  occurrenceInfo[k][id]=[code,code==='M'?'手札・魔法＆罠ゾーン':'魔法＆罠ゾーン',code==='T'?'01':''];
-}
 // ダメステ限定欄は手札で発動する誘発即時効果のみ。フィールドの例は本表に残す。
 groups[limitedid][1]='手札の誘発即時効果';
 groups[limitedid][4]=groups[limitedid][4].filter(([id])=>{
@@ -202,7 +187,7 @@ const destination=new URLSearchParams(location.search).get('example');
 const saved=history.state?.damageTable;
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 function remember(){
-  const state={x:viewport.scrollLeft,y:viewport.scrollTop,scale,mode,selected:window.savedCards?.(),pinned:window.savedRow?.(),rulesOpen:!overview.classList.contains('folded')};
+  const state={x:viewport.scrollLeft,y:viewport.scrollTop,scale,mode,selectedNames:window.savedCards?.().map(id=>catalog[id].name),pinned:window.savedRow?.(),rulesOpen:!overview.classList.contains('folded')};
   history.replaceState({...history.state,damageTable:state},'');
   try {sessionStorage.setItem('gb-damage-422',JSON.stringify(state));} catch {}
 }
@@ -213,7 +198,7 @@ function leaveForCard(event){
 }
 function detailURL(id){
   const card=catalog[id];
-  return card.qa?'./damage-step.html?v=661&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
+  return card.qa?'./damage-step.html?v=664&example='+card.cid:card.external?'https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&request_locale=ja&cid='+card.external:'./?from=damage-step#card='+encodeURIComponent(card.name);
 }
 function openCard(group,[id,note]){
   hideTip();
@@ -281,7 +266,7 @@ function showSupplement(card){
   document.title=card.name+'｜ダメージステップ表';
   info.querySelector('.return').onclick=()=>{
     if(document.referrer.split('?')[0]===location.origin+location.pathname)history.back();
-    else location.replace('./damage-step.html?v=661&resume=1');
+    else location.replace('./damage-step.html?v=664&resume=1');
   };
   const article=info.querySelector('article');
   article.append(tile(catalog.indexOf(card)));
@@ -482,7 +467,10 @@ function restore(){
   window.showDamagePrinciples?.(!!state.rulesOpen);
   mode=state.mode;
   setScale(state.scale,false);
-  window.restoreSelection?.(state.selected);
+  // 追加誘発の例は表の末尾に登録される。旧版で保存した選択も同じカードに戻す。
+  const legacyExamples = ["ライトロード・ビースト ウォルフ","暗黒界の龍神 グラファ","アーティファクトの神智","アーティファクト－ベガルタ","アーティファクト－モラルタ","暗黒界の術師 スノウ","暗黒界の狩人 ブラウ","終末の騎士","水精鱗－アビスパイク","水精鱗－アビスグンデ","水精鱗－アビスタージ"];
+  const names = state.selectedNames ?? (state.selected || []).map(id=>legacyExamples[id-483] ?? catalog[id]?.name);
+  window.restoreSelection?.(names.map(name=>catalog.findIndex(card=>card?.name===name)));
   viewport.scrollTo(state.x,state.y);
   window.restoreRow?.(state.pinned);
 }
